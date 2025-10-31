@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.process.sh4re.domain.main.User;
+import com.process.sh4re.domain1.main.User;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.ApplicationException;
 import com.process.sh4re.exception.exception.AuthException;

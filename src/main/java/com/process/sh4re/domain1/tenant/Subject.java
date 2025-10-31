@@ -1,9 +1,6 @@
-package com.process.sh4re.domain.tenant;
+package com.process.sh4re.domain1.tenant;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -18,24 +15,21 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Handout extends Base {
+public class Subject extends Base {
   @NotBlank
-  private String title;
+  private String name;
 
   @NotBlank
   private String description;
 
-  @NotBlank
-  private String fileUrl;
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "subject_id")
   @NotNull
-  private Subject subject;
+  private Integer schoolYear;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "unit_id")
-  private Unit unit;
+  @NotNull
+  private Integer grade;
+
+  @NotNull
+  private Integer classNumber;
 
   @NotNull
   private Long authorId;

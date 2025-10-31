@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.main;
+package com.process.sh4re.domain1.main;
 
 import jakarta.persistence.Entity;
 import java.util.Date;

@@ -10,9 +10,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.common.UserAuthenticationHolder;
-import com.process.sh4re.domain.main.User;
-import com.process.sh4re.domain.tenant.Assignment;
-import com.process.sh4re.domain.tenant.Subject;
+import com.process.sh4re.domain1.main.User;
+import com.process.sh4re.domain1.tenant.Assignment;
+import com.process.sh4re.domain1.tenant.Subject;
 import com.process.sh4re.exception.status_code.AssignmentStatusCode;
 import com.process.sh4re.exception.exception.AssignmentException;
 import com.process.sh4re.security.AuthorizationService;
@@ -24,7 +24,7 @@ import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsRes;
 import com.process.sh4re.dto.assignment.getAssignment.GetAssignmentRes;
 import com.process.sh4re.dto.assignment.updateAssignment.UpdateAssignmentReq;
 import com.process.sh4re.dto.assignment.deleteAssignment.DeleteAssignmentReq;
-import com.process.sh4re.domain.tenant.Unit;
+import com.process.sh4re.domain1.tenant.Unit;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")

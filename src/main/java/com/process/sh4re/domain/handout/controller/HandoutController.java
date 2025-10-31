@@ -1,4 +1,4 @@
-package com.process.sh4re.controller;
+package com.process.sh4re.domain.handout.controller;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;

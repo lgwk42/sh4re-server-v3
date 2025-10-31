@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.process.sh4re.domain.main.UserRefreshToken;
+import com.process.sh4re.domain1.main.UserRefreshToken;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.repository.main.RefreshTokenRepository;

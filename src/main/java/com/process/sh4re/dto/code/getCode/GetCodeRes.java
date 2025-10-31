@@ -1,9 +1,9 @@
 package com.process.sh4re.dto.code.getCode;
 
 import java.time.format.DateTimeFormatter;
-import com.process.sh4re.domain.tenant.Code;
-import com.process.sh4re.domain.tenant.ClassPlacement;
-import com.process.sh4re.domain.main.User;
+import com.process.sh4re.domain1.tenant.Code;
+import com.process.sh4re.domain1.tenant.ClassPlacement;
+import com.process.sh4re.domain1.main.User;
 
 public record GetCodeRes(
     Long id,

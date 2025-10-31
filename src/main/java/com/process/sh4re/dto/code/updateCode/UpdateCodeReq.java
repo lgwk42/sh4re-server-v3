@@ -1,7 +1,7 @@
 package com.process.sh4re.dto.code.updateCode;
 
 import jakarta.validation.constraints.NotBlank;
-import com.process.sh4re.domain.tenant.Code;
+import com.process.sh4re.domain1.tenant.Code;
 
 public record UpdateCodeReq(
     @NotBlank String title,

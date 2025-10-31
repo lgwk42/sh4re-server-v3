@@ -1,6 +1,10 @@
-package com.process.sh4re.domain.tenant;
+package com.process.sh4re.domain1.tenant;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -15,21 +19,20 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Subject extends Base {
+public class Unit extends Base {
   @NotBlank
-  private String name;
+  private String title;
 
-  @NotBlank
+  @Column(columnDefinition = "TEXT")
   private String description;
 
   @NotNull
-  private Integer schoolYear;
+  private Integer orderIndex;
 
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "subject_id")
   @NotNull
-  private Integer grade;
-
-  @NotNull
-  private Integer classNumber;
+  private Subject subject;
 
   @NotNull
   private Long authorId;

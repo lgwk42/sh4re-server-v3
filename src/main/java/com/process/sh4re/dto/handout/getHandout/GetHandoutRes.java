@@ -1,9 +1,9 @@
 package com.process.sh4re.dto.handout.getHandout;
 
 import java.time.LocalDateTime;
-import com.process.sh4re.domain.main.User;
-import com.process.sh4re.domain.tenant.Handout;
-import com.process.sh4re.domain.tenant.Subject;
+import com.process.sh4re.domain1.main.User;
+import com.process.sh4re.domain1.tenant.Handout;
+import com.process.sh4re.domain1.tenant.Subject;
 
 public record GetHandoutRes(
     Long id,

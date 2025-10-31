@@ -1,7 +1,7 @@
 package com.process.sh4re.dto.announcement.getAnnouncement;
 
 import java.time.format.DateTimeFormatter;
-import com.process.sh4re.domain.tenant.Announcement;
+import com.process.sh4re.domain1.tenant.Announcement;
 
 public record GetAnnouncementRes(
     Long id,

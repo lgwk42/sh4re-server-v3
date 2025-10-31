@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.tenant;
+package com.process.sh4re.domain1.tenant;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

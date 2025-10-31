@@ -3,7 +3,7 @@ package com.process.sh4re.repository.main;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import com.process.sh4re.domain.main.User;
+import com.process.sh4re.domain1.main.User;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {

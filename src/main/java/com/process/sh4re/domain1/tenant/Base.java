@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.main;
+package com.process.sh4re.domain1.tenant;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.EntityListeners;

@@ -2,9 +2,9 @@ package com.process.sh4re.dto.code.getAllCodes;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import com.process.sh4re.domain.tenant.Code;
-import com.process.sh4re.domain.tenant.ClassPlacement;
-import com.process.sh4re.domain.main.User;
+import com.process.sh4re.domain1.tenant.Code;
+import com.process.sh4re.domain1.tenant.ClassPlacement;
+import com.process.sh4re.domain1.main.User;
 
 public record GetAllCodesRes(
     List<CodeDto> codes,

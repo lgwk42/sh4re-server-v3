@@ -1,4 +1,4 @@
-package com.process.sh4re.controller;
+package com.process.sh4re.domain.auth.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

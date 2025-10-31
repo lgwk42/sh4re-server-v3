@@ -3,7 +3,7 @@ package com.process.sh4re.dto.handout.updateHandout;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Length;
-import com.process.sh4re.domain.tenant.Handout;
+import com.process.sh4re.domain1.tenant.Handout;
 
 public record UpdateHandoutReq(
     @NotNull(message = "ID는 필수 입력값 입니다.")

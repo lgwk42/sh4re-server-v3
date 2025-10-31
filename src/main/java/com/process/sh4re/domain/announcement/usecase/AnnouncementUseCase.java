@@ -3,7 +3,8 @@ package com.process.sh4re.domain.announcement.usecase;
 import java.util.List;
 import java.util.Optional;
 
-import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
+import com.process.sh4re.domain.announcement.dto.*;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,11 +12,6 @@ import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
-import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
-import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsResponse;
-import com.process.sh4re.domain.announcement.dto.GetAnnouncementResponse;
-import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
 import com.process.sh4re.global.exception.ClassPlacementException;
@@ -29,7 +25,7 @@ import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 public class AnnouncementUseCase {
   private final AnnouncementRepository announcementRepository;
   private final UserAuthenticationHolder holder;
-  private final ClassPlacementService classPlacementService;
+  private final ClassPlacementUseCase classPlacementUseCase;
   private final AuthorizationUseCase authorizationUseCase;
 
   public Announcement save(Announcement announcement) {
@@ -46,7 +42,7 @@ public class AnnouncementUseCase {
 
   public GetAllAnnouncementsResponse getAllAnnouncements() {
     User user = holder.current();
-    Optional<ClassPlacement> classPlacementOpt = classPlacementService.findLatestClassPlacementByUserId(user.getId());
+    Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
     if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
     ClassPlacement classPlacement = classPlacementOpt.get();
     List<Announcement> announcements = announcementRepository
@@ -58,9 +54,9 @@ public class AnnouncementUseCase {
     return GetAllAnnouncementsResponse.from(announcements);
   }
 
-  public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementReq req) {
+  public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementRequest request) {
     User user = holder.current();
-    Announcement newAnnouncement = req.toEntity(user.getId());
+    Announcement newAnnouncement = request.toEntity(user.getId());
     this.save(newAnnouncement);
     return new CreateAnnouncementResponse(newAnnouncement.getId());
   }
@@ -71,10 +67,10 @@ public class AnnouncementUseCase {
     return GetAnnouncementResponse.from(announcement);
   }
 
-  public void updateAnnouncement(Long id, UpdateAnnouncementReq req) {
+  public void updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
     Announcement announcement = getAnnouncementById(id);
     authorizationUseCase.requireWriteAccess(announcement);
-    Announcement newAnnouncement = req.toEntity(announcement);
+    Announcement newAnnouncement = request.toEntity(announcement);
     this.save(newAnnouncement);
   }
 

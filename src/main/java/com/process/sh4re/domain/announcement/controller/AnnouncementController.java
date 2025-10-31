@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.announcement.controller;
 
+import com.process.sh4re.domain.announcement.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -14,11 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
-import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
-import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
-import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsResponse;
-import com.process.sh4re.domain.announcement.dto.GetAnnouncementResponse;
-import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
+
 import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
 
 
@@ -41,15 +38,15 @@ public class AnnouncementController {
   }
 
   @PostMapping
-  public ResponseEntity<ApiResponse<CreateAnnouncementResponse>> createAnnouncement(@Valid @RequestBody CreateAnnouncementReq req) {
-    CreateAnnouncementResponse response = announcementUseCase.createAnnouncement(req);
+  public ResponseEntity<ApiResponse<CreateAnnouncementResponse>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
+    CreateAnnouncementResponse response = announcementUseCase.createAnnouncement(request);
     return ResponseEntity.created(URI.create("/api/v1/announcements/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping("/{announcementId}")
-  public ResponseEntity<ApiResponse<Void>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementReq req) {
-    announcementUseCase.updateAnnouncement(announcementId, req);
+  public ResponseEntity<ApiResponse<Void>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
+    announcementUseCase.updateAnnouncement(announcementId, request);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 

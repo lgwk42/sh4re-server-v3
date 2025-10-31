@@ -3,6 +3,7 @@ package com.process.sh4re.domain.auth.usecase;
 import java.util.List;
 
 import com.process.sh4re.domain.auth.domain.Role;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
@@ -16,14 +17,13 @@ import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service
 @RequiredArgsConstructor
 public class AuthorizationUseCase {
     
     private final UserAuthenticationHolder holder;
-    private final ClassPlacementService classPlacementService;
+    private final ClassPlacementUseCase classPlacementUseCase;
     
     // =============== Subject 권한 검사 ===============
     public void requireReadAccess(Subject subject) {
@@ -138,7 +138,7 @@ public class AuthorizationUseCase {
         if (isAdminOrTeacher(user)) return true;
         if (subject.getAuthorId().equals(user.getId())) return true;
         
-        List<ClassPlacement> classPlacements = classPlacementService.findAllByUserId(user.getId());
+        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
                 .anyMatch(cp -> 
                     subject.getGrade().equals(cp.getGrade()) && 
@@ -180,7 +180,7 @@ public class AuthorizationUseCase {
         if (announcement.getAuthorId().equals(user.getId())) return true;
         
         // 같은 학년/반 학생들은 공지사항 읽기 가능
-        List<ClassPlacement> classPlacements = classPlacementService.findAllByUserId(user.getId());
+        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
                 .anyMatch(cp -> 
                     announcement.getGrade().equals(cp.getGrade()) && 

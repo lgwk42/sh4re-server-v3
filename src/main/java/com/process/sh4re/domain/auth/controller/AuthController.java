@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.controller;
 
+import com.process.sh4re.domain.auth.dto.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -14,12 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
-import com.process.sh4re.domain.auth.dto.RegisterResponse;
-import com.process.sh4re.domain.auth.dto.LoginReq;
-import com.process.sh4re.domain.auth.dto.LoginRes;
-import com.process.sh4re.domain.auth.dto.RefreshTokenRes;
-import com.process.sh4re.domain.auth.dto.RegisterReq;
-import com.process.sh4re.domain.auth.dto.ResetPasswordReq;
+
 import com.process.sh4re.domain.auth.usecase.AuthUseCase;
 
 
@@ -30,27 +26,27 @@ public class AuthController {
     private final AuthUseCase authUseCase;
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<LoginRes>> login(@Valid @RequestBody LoginReq loginRequest, HttpServletResponse response) {
-        LoginRes loginResponse = authUseCase.login(loginRequest, response);
+    public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) {
+        LoginResponse loginResponse = authUseCase.login(loginRequest, response);
         return ResponseEntity.ok(ApiResponse.success(loginResponse));
     }
 
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<RegisterResponse>> registerUser(@Valid @RequestBody RegisterReq registerRequest) {
+    public ResponseEntity<ApiResponse<RegisterResponse>> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
         RegisterResponse response = authUseCase.registerUser(registerRequest);
         return ResponseEntity.created(URI.create("/api/v1/users/" + response.userId()))
             .body(ApiResponse.success(response));
     }
 
     @PostMapping("/reset-password")
-    public ResponseEntity<ApiResponse<Void>> resetPassword(@Valid @RequestBody ResetPasswordReq resetPasswordReq) {
+    public ResponseEntity<ApiResponse<Void>> resetPassword(@Valid @RequestBody ResetPasswordRequest resetPasswordReq) {
         authUseCase.resetPassword(resetPasswordReq);
         return ResponseEntity.ok(ApiResponse.success(null));
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<ApiResponse<RefreshTokenRes>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
-        RefreshTokenRes refreshResponse = authUseCase.refreshToken(request, response);
+    public ResponseEntity<ApiResponse<RefreshTokenResponse>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
+        RefreshTokenResponse refreshResponse = authUseCase.refreshToken(request, response);
         return ResponseEntity.ok(ApiResponse.success(refreshResponse));
     }
 

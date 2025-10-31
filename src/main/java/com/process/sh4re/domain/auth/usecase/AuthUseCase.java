@@ -1,6 +1,8 @@
 package com.process.sh4re.domain.auth.usecase;
 
-import com.process.sh4re.domain.school.usecase.SchoolService;
+import com.process.sh4re.domain.auth.dto.*;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
+import com.process.sh4re.domain.school.usecase.SchoolUseCase;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -19,19 +21,12 @@ import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.auth.dto.LoginReq;
-import com.process.sh4re.domain.auth.dto.LoginRes;
-import com.process.sh4re.domain.auth.dto.RefreshTokenRes;
-import com.process.sh4re.domain.auth.dto.RegisterReq;
-import com.process.sh4re.domain.auth.dto.RegisterResponse;
-import com.process.sh4re.domain.auth.dto.ResetPasswordReq;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.global.exception.SchoolException;
 import com.process.sh4re.domain.auth.jwt.JwtTokenProvider;
 import com.process.sh4re.global.security.UserPrincipal;
-import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service
 @Transactional(transactionManager="mainTransactionManager")
@@ -41,9 +36,9 @@ public class AuthUseCase {
   private final PasswordEncoder passwordEncoder;
   private final JwtTokenProvider jwtTokenProvider;
   private final UserUseCase userUseCase;
-  private final SchoolService schoolService;
-  private final RefreshTokenService refreshTokenService;
-  private final ClassPlacementService classPlacementService;
+  private final SchoolUseCase schoolUseCase;
+  private final RefreshTokenUseCase refreshTokenUseCase;
+  private final ClassPlacementUseCase classPlacementUseCase;
   private final UserAuthenticationHolder holder;
   @Value("${cookie.domain:localhost}")
   private String COOKIE_DOMAIN;
@@ -64,12 +59,12 @@ public class AuthUseCase {
     return cookie;
   }
 
-  public LoginRes login(LoginReq loginReq, HttpServletResponse response) {
+  public LoginResponse login(LoginRequest loginRequest, HttpServletResponse response) {
     // 인증 시도
     Authentication authentication = authenticationManager.authenticate(
         new UsernamePasswordAuthenticationToken(
-            loginReq.username(),
-            loginReq.password()
+            loginRequest.username(),
+            loginRequest.password()
         )
     );
 
@@ -85,33 +80,33 @@ public class AuthUseCase {
     String refreshToken = jwtTokenProvider.generateRefreshToken(user);
 
     // refreshToken 저장
-    refreshTokenService.saveOrUpdateRefreshToken(user.getUsername(), refreshToken);
+    refreshTokenUseCase.saveOrUpdateRefreshToken(user.getUsername(), refreshToken);
 
     // 쿠키 설정
     Cookie refreshCookie = createCookie("refreshToken", refreshToken);
     response.addCookie(refreshCookie);
 
     // 응답 객체 생성 및 반환
-    return new LoginRes(accessToken);
+    return new LoginResponse(accessToken);
   }
 
-  public RegisterResponse registerUser(RegisterReq registerReq) {
+  public RegisterResponse registerUser(RegisterRequest registerRequest) {
     // Check if username already exists
-    userUseCase.validateUsername(registerReq.username());
+    userUseCase.validateUsername(registerRequest.username());
 
     // Find School. If it doesn't exist, throw an error.
-    School school = schoolService
-        .findByCode(registerReq.schoolCode())
+    School school = schoolUseCase
+        .findByCode(registerRequest.schoolCode())
         .orElseThrow(() -> SchoolException.of(SchoolStatusCode.SCHOOL_NOT_FOUND));
 
     // Create User Entity
-    User user = registerReq.toUserEntity(passwordEncoder, school);
+    User user = registerRequest.toUserEntity(passwordEncoder, school);
 
     // Save the user (register)
     userUseCase.save(user);
 
     // Create ClassPlacement Entity
-    ClassPlacement classPlacement = registerReq.toClassPlacement(
+    ClassPlacement classPlacement = registerRequest.toClassPlacement(
         user.getId()
     );
 
@@ -119,13 +114,13 @@ public class AuthUseCase {
     TenantContext.setTenantId(user.getSchool().getTenantId());
 
     // Save the classPlacement
-    classPlacementService.save(classPlacement);
+    classPlacementUseCase.save(classPlacement);
 
     // return response
     return new RegisterResponse(user.getId());
   }
 
-  public RefreshTokenRes refreshToken(HttpServletRequest request, HttpServletResponse response){
+  public RefreshTokenResponse refreshToken(HttpServletRequest request, HttpServletResponse response){
     // 1. 쿠키에서 Refresh Token 꺼내기
     String refreshToken = jwtTokenProvider.getRefreshTokenFromRequest(request);
 
@@ -145,14 +140,14 @@ public class AuthUseCase {
     String newRefreshToken = jwtTokenProvider.generateNewRefreshToken(user);
     response.addCookie(createCookie("refreshToken", newRefreshToken));
 
-    return new RefreshTokenRes(newAccessToken);
+    return new RefreshTokenResponse(newAccessToken);
   }
 
   public void logout(UserDetails userDetails) {
-    refreshTokenService.deleteByUsername(userDetails.getUsername());
+    refreshTokenUseCase.deleteByUsername(userDetails.getUsername());
   }
 
-  public void resetPassword(ResetPasswordReq resetPasswordReq) {
+  public void resetPassword(ResetPasswordRequest resetPasswordReq) {
     User user = holder.current();
     if(passwordEncoder.matches(resetPasswordReq.password(), user.getPassword())) {
       user.setPassword(passwordEncoder.encode(resetPasswordReq.newPassword()));

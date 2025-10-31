@@ -1,7 +1,9 @@
-package com.process.sh4re.service.tenant;
+package com.process.sh4re.domain.announcement.usecase;
 
 import java.util.List;
 import java.util.Optional;
+
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

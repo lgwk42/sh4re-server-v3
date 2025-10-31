@@ -7,7 +7,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.auth.domain.User;
-import com.process.sh4re.service.main.UserService;
+import com.process.sh4re.domain.auth.usecase.UserService;
 
 @Service
 @RequiredArgsConstructor

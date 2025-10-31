@@ -21,7 +21,7 @@ import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsReq;
 import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsRes;
 import com.process.sh4re.dto.assignment.getAssignment.GetAssignmentRes;
 import com.process.sh4re.dto.assignment.updateAssignment.UpdateAssignmentReq;
-import com.process.sh4re.service.tenant.AssignmentService;
+import com.process.sh4re.domain.assignment.usecase.AssignmentService;
 
 import java.net.URI;
 

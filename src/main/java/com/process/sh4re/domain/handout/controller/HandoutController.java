@@ -22,7 +22,7 @@ import com.process.sh4re.dto.handout.getAllHandouts.GetAllHandoutsReq;
 import com.process.sh4re.dto.handout.getAllHandouts.GetAllHandoutsRes;
 import com.process.sh4re.dto.handout.getHandout.GetHandoutRes;
 import com.process.sh4re.dto.handout.updateHandout.UpdateHandoutReq;
-import com.process.sh4re.service.tenant.HandoutService;
+import com.process.sh4re.domain.handout.usecase.HandoutService;
 
 import java.net.URI;
 

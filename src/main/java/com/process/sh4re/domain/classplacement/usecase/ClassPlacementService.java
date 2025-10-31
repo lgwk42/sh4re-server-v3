@@ -1,4 +1,4 @@
-package com.process.sh4re.service.tenant;
+package com.process.sh4re.domain.classplacement.usecase;
 
 import java.util.List;
 import java.util.Optional;

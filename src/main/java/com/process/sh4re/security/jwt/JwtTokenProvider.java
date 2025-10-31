@@ -26,8 +26,8 @@ import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.ApplicationException;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.security.TokenStatus;
-import com.process.sh4re.service.main.RefreshTokenService;
-import com.process.sh4re.service.main.UserService;
+import com.process.sh4re.domain.auth.usecase.RefreshTokenService;
+import com.process.sh4re.domain.auth.usecase.UserService;
 
 @Slf4j
 @Component

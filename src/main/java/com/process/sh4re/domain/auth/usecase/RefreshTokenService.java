@@ -1,4 +1,4 @@
-package com.process.sh4re.service.main;
+package com.process.sh4re.domain.auth.usecase;
 
 import java.util.Date;
 import java.util.Optional;

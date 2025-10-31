@@ -1,7 +1,10 @@
-package com.process.sh4re.service.tenant;
+package com.process.sh4re.domain.handout.usecase;
 
 import java.util.List;
 import java.util.Optional;
+
+import com.process.sh4re.domain.subject.usecase.SubjectService;
+import com.process.sh4re.domain.unit.usecase.UnitService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -23,7 +26,7 @@ import com.process.sh4re.exception.status_code.HandoutStatusCode;
 import com.process.sh4re.exception.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
 import com.process.sh4re.domain.unit.domain.Unit;
-import com.process.sh4re.service.main.UserService;
+import com.process.sh4re.domain.auth.usecase.UserService;
 import com.process.sh4re.security.AuthorizationService;
 
 @Service

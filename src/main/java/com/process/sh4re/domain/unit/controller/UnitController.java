@@ -19,7 +19,7 @@ import com.process.sh4re.dto.unit.deleteUnit.DeleteUnitReq;
 import com.process.sh4re.dto.unit.getAllUnits.GetAllUnitsRes;
 import com.process.sh4re.dto.unit.getUnit.GetUnitRes;
 import com.process.sh4re.dto.unit.updateUnit.UpdateUnitReq;
-import com.process.sh4re.service.tenant.UnitService;
+import com.process.sh4re.domain.unit.usecase.UnitService;
 
 import java.net.URI;
 

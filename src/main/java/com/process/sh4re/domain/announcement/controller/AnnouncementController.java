@@ -19,7 +19,7 @@ import com.process.sh4re.dto.announcement.createAnnouncement.CreateAnnouncementR
 import com.process.sh4re.dto.announcement.getAllAnnouncements.GetAllAnnouncementsRes;
 import com.process.sh4re.dto.announcement.getAnnouncement.GetAnnouncementRes;
 import com.process.sh4re.dto.announcement.updateAnnouncement.UpdateAnnouncementReq;
-import com.process.sh4re.service.tenant.AnnouncementService;
+import com.process.sh4re.domain.announcement.usecase.AnnouncementService;
 
 
 @RestController

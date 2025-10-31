@@ -1,7 +1,10 @@
-package com.process.sh4re.service.tenant;
+package com.process.sh4re.domain.assignment.usecase;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
+
+import com.process.sh4re.domain.subject.usecase.SubjectService;
+import com.process.sh4re.domain.unit.usecase.UnitService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

@@ -20,7 +20,7 @@ import com.process.sh4re.dto.code.getAllCodes.GetAllCodesRes;
 import com.process.sh4re.dto.code.getCode.GetCodeRes;
 import com.process.sh4re.dto.code.toggleLike.ToggleLikeRes;
 import com.process.sh4re.dto.code.updateCode.UpdateCodeReq;
-import com.process.sh4re.service.tenant.CodeService;
+import com.process.sh4re.domain.code.usecase.CodeService;
 
 import java.net.URI;
 

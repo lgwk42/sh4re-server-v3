@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.common.ApiResponse;
 import com.process.sh4re.dto.user.getMyInfo.GetMyInfoRes;
 import com.process.sh4re.dto.user.setTheme.SetThemeReq;
-import com.process.sh4re.service.main.UserService;
+import com.process.sh4re.domain.auth.usecase.UserService;
 
 @RestController
 @RequiredArgsConstructor

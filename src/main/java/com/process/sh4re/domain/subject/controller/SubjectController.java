@@ -16,7 +16,7 @@ import com.process.sh4re.dto.subject.createSubject.CreateSubjectReq;
 import com.process.sh4re.dto.subject.deleteSubject.DeleteSubjectReq;
 import com.process.sh4re.dto.subject.getAllSubjects.GetAllSubjectsRes;
 import com.process.sh4re.dto.subject.updateSubject.UpdateSubjectReq;
-import com.process.sh4re.service.tenant.SubjectService;
+import com.process.sh4re.domain.subject.usecase.SubjectService;
 
 import java.net.URI;
 

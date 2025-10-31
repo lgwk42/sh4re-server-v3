@@ -1,7 +1,11 @@
-package com.process.sh4re.service.tenant;
+package com.process.sh4re.domain.code.usecase;
 
 import java.util.List;
 import java.util.Optional;
+
+import com.process.sh4re.domain.assignment.usecase.AssignmentService;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
+import com.process.sh4re.domain.subject.usecase.SubjectService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -31,9 +35,9 @@ import com.process.sh4re.exception.exception.ClassPlacementException;
 import com.process.sh4re.exception.exception.CodeException;
 import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.code.repository.CodeLikeRepository;
-import com.process.sh4re.service.main.OpenAIService;
+import com.process.sh4re.domain.ai.usecase.OpenAIService;
 import com.process.sh4re.domain.assignment.domain.Assignment;
-import com.process.sh4re.service.main.UserService;
+import com.process.sh4re.domain.auth.usecase.UserService;
 import com.process.sh4re.security.AuthorizationService;
 
 @Service

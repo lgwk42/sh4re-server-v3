@@ -1,4 +1,4 @@
-package com.process.sh4re.service.main;
+package com.process.sh4re.domain.ai.usecase;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

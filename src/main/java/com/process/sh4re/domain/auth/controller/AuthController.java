@@ -20,7 +20,7 @@ import com.process.sh4re.dto.auth.login.LoginRes;
 import com.process.sh4re.dto.auth.refreshToken.RefreshTokenRes;
 import com.process.sh4re.dto.auth.register.RegisterReq;
 import com.process.sh4re.dto.auth.resetPassword.ResetPasswordReq;
-import com.process.sh4re.service.main.AuthService;
+import com.process.sh4re.domain.auth.usecase.AuthService;
 
 
 @RestController

@@ -1,4 +1,4 @@
-package com.process.sh4re.service.main;
+package com.process.sh4re.domain.auth.usecase;
 
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.status_code.UserStatusCode;
 import com.process.sh4re.domain.auth.repository.UserRepository;
-import com.process.sh4re.service.tenant.ClassPlacementService;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service
 @Transactional(transactionManager="mainTransactionManager")

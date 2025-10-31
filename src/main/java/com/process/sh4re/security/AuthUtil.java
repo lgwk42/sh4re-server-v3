@@ -15,7 +15,7 @@ import com.process.sh4re.exception.status_code.SchoolStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.exception.SchoolException;
 import com.process.sh4re.security.jwt.JwtTokenProvider;
-import com.process.sh4re.service.main.SchoolService;
+import com.process.sh4re.domain.school.usecase.SchoolService;
 
 @Component
 @RequiredArgsConstructor

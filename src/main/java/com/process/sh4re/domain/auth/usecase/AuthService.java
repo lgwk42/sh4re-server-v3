@@ -1,5 +1,6 @@
-package com.process.sh4re.service.main;
+package com.process.sh4re.domain.auth.usecase;
 
+import com.process.sh4re.domain.school.usecase.SchoolService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -30,7 +31,7 @@ import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.exception.SchoolException;
 import com.process.sh4re.security.jwt.JwtTokenProvider;
 import com.process.sh4re.security.UserPrincipal;
-import com.process.sh4re.service.tenant.ClassPlacementService;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service
 @Transactional(transactionManager="mainTransactionManager")

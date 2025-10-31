@@ -1,4 +1,4 @@
-package com.process.sh4re.service.main;
+package com.process.sh4re.domain.school.usecase;
 
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;

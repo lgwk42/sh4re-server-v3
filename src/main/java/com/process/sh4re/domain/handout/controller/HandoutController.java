@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
 import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsReq;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsRes;
-import com.process.sh4re.domain.handout.dto.GetHandoutRes;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsRequest;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsResponse;
+import com.process.sh4re.domain.handout.dto.GetHandoutResponse;
 import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
 import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
 
@@ -34,17 +34,17 @@ public class HandoutController {
   private final HandoutUseCase handoutUseCase;
 
   @GetMapping
-  public ResponseEntity<ApiResponse<GetAllHandoutsRes>> getAllHandouts(
+  public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
       @NotNull(message = "과목 ID는 필수 입력 값입니다.") @RequestParam Long subjectId,
-      @Valid @ModelAttribute GetAllHandoutsReq req
+      @Valid @ModelAttribute GetAllHandoutsRequest req
   ) {
-    GetAllHandoutsRes response = handoutUseCase.getAllHandouts(subjectId, req);
+    GetAllHandoutsResponse response = handoutUseCase.getAllHandouts(subjectId, req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{handoutId}")
-  public ResponseEntity<ApiResponse<GetHandoutRes>> getHandout(@PathVariable Long handoutId) {
-    GetHandoutRes response = handoutUseCase.getHandout(handoutId);
+  public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
+    GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 

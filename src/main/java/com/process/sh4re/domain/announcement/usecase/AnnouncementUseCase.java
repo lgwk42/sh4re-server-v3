@@ -13,8 +13,8 @@ import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
 import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
-import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsRes;
-import com.process.sh4re.domain.announcement.dto.GetAnnouncementRes;
+import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsResponse;
+import com.process.sh4re.domain.announcement.dto.GetAnnouncementResponse;
 import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
@@ -44,7 +44,7 @@ public class AnnouncementUseCase {
     announcementRepository.deleteById(id);
   }
 
-  public GetAllAnnouncementsRes getAllAnnouncements() {
+  public GetAllAnnouncementsResponse getAllAnnouncements() {
     User user = holder.current();
     Optional<ClassPlacement> classPlacementOpt = classPlacementService.findLatestClassPlacementByUserId(user.getId());
     if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
@@ -55,7 +55,7 @@ public class AnnouncementUseCase {
             classPlacement.getClassNumber(),
             classPlacement.getSchoolYear()
         );
-    return GetAllAnnouncementsRes.from(announcements);
+    return GetAllAnnouncementsResponse.from(announcements);
   }
 
   public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementReq req) {
@@ -65,10 +65,10 @@ public class AnnouncementUseCase {
     return new CreateAnnouncementResponse(newAnnouncement.getId());
   }
 
-  public GetAnnouncementRes getAnnouncement(Long id) {
+  public GetAnnouncementResponse getAnnouncement(Long id) {
     Announcement announcement = getAnnouncementById(id);
     authorizationUseCase.requireReadAccess(announcement);
-    return GetAnnouncementRes.from(announcement);
+    return GetAnnouncementResponse.from(announcement);
   }
 
   public void updateAnnouncement(Long id, UpdateAnnouncementReq req) {

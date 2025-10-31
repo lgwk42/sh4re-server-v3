@@ -18,9 +18,9 @@ import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
 import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsReq;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsRes;
-import com.process.sh4re.domain.handout.dto.GetHandoutRes;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsRequest;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsResponse;
+import com.process.sh4re.domain.handout.dto.GetHandoutResponse;
 import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
 import com.process.sh4re.global.exception.HandoutException;
@@ -56,14 +56,14 @@ public class HandoutUseCase {
     return handoutRepository.findAllByUnitIdOrderByCreatedAtDesc(unitId);
   }
 
-  public GetAllHandoutsRes getAllHandouts(Long subjectId, GetAllHandoutsReq req) {
+  public GetAllHandoutsResponse getAllHandouts(Long subjectId, GetAllHandoutsRequest req) {
     Subject subject = getSubjectById(subjectId);
     authorizationUseCase.requireReadAccess(subject);
     
     Pageable pageable = createPageable(req);
     Page<Handout> handoutPage = handoutRepository.findAllBySubject(subject, pageable);
     
-    return GetAllHandoutsRes.from(handoutPage);
+    return GetAllHandoutsResponse.from(handoutPage);
   }
 
   public CreateHandoutResponse createHandout(CreateHandoutReq req) {
@@ -82,7 +82,7 @@ public class HandoutUseCase {
     return new CreateHandoutResponse(newHandout.getId());
   }
 
-  public GetHandoutRes getHandout(Long id) {
+  public GetHandoutResponse getHandout(Long id) {
     // handout 조회
     Handout handout = getHandoutById(id);
     authorizationUseCase.requireReadAccess(handout);
@@ -90,7 +90,7 @@ public class HandoutUseCase {
     // 작성자 정보 조회
     User author = userUseCase.getUserOrElseThrow(handout.getAuthorId());
     
-    return GetHandoutRes.from(handout, author);
+    return GetHandoutResponse.from(handout, author);
   }
 
   public void updateHandout(Long handoutId, UpdateHandoutReq req) {
@@ -139,7 +139,7 @@ public class HandoutUseCase {
     return handoutOpt.get();
   }
   
-  private Pageable createPageable(GetAllHandoutsReq req) {
+  private Pageable createPageable(GetAllHandoutsRequest req) {
     Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
     return PageRequest.of(req.page(), req.size(), sort);
   }

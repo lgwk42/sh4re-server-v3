@@ -20,9 +20,9 @@ import com.process.sh4re.domain.code.domain.CodeLike;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.code.dto.CreateCodeReq;
 import com.process.sh4re.domain.code.dto.CreateCodeResponse;
-import com.process.sh4re.domain.code.dto.GetAllCodesReq;
-import com.process.sh4re.domain.code.dto.GetAllCodesRes;
-import com.process.sh4re.domain.code.dto.GetCodeRes;
+import com.process.sh4re.domain.code.dto.GetAllCodesRequest;
+import com.process.sh4re.domain.code.dto.GetAllCodesResponse;
+import com.process.sh4re.domain.code.dto.GetCodeResponse;
 import com.process.sh4re.domain.code.dto.UpdateCodeReq;
 import com.process.sh4re.domain.code.dto.ToggleLikeRes;
 import com.process.sh4re.global.exception.AssignmentException;
@@ -66,7 +66,7 @@ public class CodeUseCase {
     codeRepository.deleteById(id);
   }
 
-  public GetAllCodesRes getAllCodes(GetAllCodesReq req) {
+  public GetAllCodesResponse getAllCodes(GetAllCodesRequest req) {
     User user = holder.current();
     Optional<ClassPlacement> classPlacementOpt = classPlacementService.findLatestClassPlacementByUserId(user.getId());
     if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
@@ -85,12 +85,12 @@ public class CodeUseCase {
     );
     
     // 필요한 데이터를 서비스 레이어에서 미리 조회
-    List<GetAllCodesRes.CodeWithDetails> codeDetails = codePage.getContent().stream()
+    List<GetAllCodesResponse.CodeWithDetails> codeDetails = codePage.getContent().stream()
         .map(code -> {
           Long likeCount = getLikeCount(code.getId());
           User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
           ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
-          return new GetAllCodesRes.CodeWithDetails(
+          return new GetAllCodesResponse.CodeWithDetails(
               code,
               likeCount,
               author,
@@ -100,14 +100,14 @@ public class CodeUseCase {
         .toList();
     
     // 좋아요 순으로 정렬이 필요한 경우 서비스 레이어에서 추가 정렬
-    if (req.getSortTypeEnum() == GetAllCodesReq.SortType.LIKES) {
+    if (req.getSortTypeEnum() == GetAllCodesRequest.SortType.LIKES) {
         codeDetails = codeDetails.stream()
             .sorted((a, b) -> Long.compare(b.likeCount(), a.likeCount()))
             .toList();
     }
     
     // 페이지 정보 생성
-    GetAllCodesRes.PageInfo pageInfo = new GetAllCodesRes.PageInfo(
+    GetAllCodesResponse.PageInfo pageInfo = new GetAllCodesResponse.PageInfo(
         codePage.getNumber(),
         codePage.getTotalPages(),
         codePage.getTotalElements(),
@@ -116,7 +116,7 @@ public class CodeUseCase {
         codePage.hasPrevious()
     );
     
-    return GetAllCodesRes.from(codeDetails, pageInfo);
+    return GetAllCodesResponse.from(codeDetails, pageInfo);
   }
 
   public CreateCodeResponse createCode(CreateCodeReq req) {
@@ -157,7 +157,7 @@ public class CodeUseCase {
     return new CreateCodeResponse(newCode.getId());
   }
 
-  public GetCodeRes getCode(Long id) {
+  public GetCodeResponse getCode(Long id) {
     User user = holder.current();
     Code code = getCodeById(id);
     authorizationUseCase.requireReadAccess(code);
@@ -168,7 +168,7 @@ public class CodeUseCase {
     User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
     ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
     
-    return GetCodeRes.from(code, likeCount, isLikedByUser, author, authorClass);
+    return GetCodeResponse.from(code, likeCount, isLikedByUser, author, authorClass);
   }
 
   public void updateCode(Long codeId, UpdateCodeReq req) {
@@ -224,7 +224,7 @@ public class CodeUseCase {
     return codeOpt.get();
   }
   
-  private Pageable createPageable(GetAllCodesReq req) {
+  private Pageable createPageable(GetAllCodesRequest req) {
     // 좋아요 순 정렬은 서비스 레이어에서 처리하므로 기본 정렬만 적용
     Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
     return PageRequest.of(req.page(), req.size(), sort);

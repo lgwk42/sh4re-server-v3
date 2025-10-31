@@ -20,7 +20,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
   private final JwtTokenProvider jwtTokenProvider;
   private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
-  private final AuthUtil authUtil;
+  private final JwtUtil jwtUtil;
 
   @Override
   protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       @NonNull FilterChain filterChain
   ) throws IOException {
     try {
-      authUtil.authenticateUser(request);
+      jwtUtil.authenticateUser(request);
       filterChain.doFilter(request, response);
     } catch (Exception e) {
       SecurityContextHolder.clearContext();

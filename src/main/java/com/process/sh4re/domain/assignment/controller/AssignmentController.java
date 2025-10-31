@@ -17,8 +17,8 @@ import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.assignment.dto.CreateAssignmentResponse;
 import com.process.sh4re.domain.assignment.dto.CreateAssignmentReq;
 import com.process.sh4re.domain.assignment.dto.DeleteAssignmentReq;
-import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsReq;
-import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsRes;
+import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsRequest;
+import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsResponse;
 import com.process.sh4re.domain.assignment.dto.GetAssignmentRes;
 import com.process.sh4re.domain.assignment.dto.UpdateAssignmentReq;
 import com.process.sh4re.domain.assignment.usecase.AssignmentUseCase;
@@ -32,11 +32,11 @@ public class AssignmentController {
   private final AssignmentUseCase assignmentUseCase;
 
   @GetMapping
-  public ResponseEntity<ApiResponse<GetAllAssignmentsRes>> getAllAssignmentsBySubjectId(
+  public ResponseEntity<ApiResponse<GetAllAssignmentsResponse>> getAllAssignmentsBySubjectId(
       @RequestParam Long subjectId,
-      @Valid @ModelAttribute GetAllAssignmentsReq req
+      @Valid @ModelAttribute GetAllAssignmentsRequest req
   ) {
-    GetAllAssignmentsRes response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, req);
+    GetAllAssignmentsResponse response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 

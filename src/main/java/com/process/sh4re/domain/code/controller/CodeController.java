@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.code.dto.CreateCodeResponse;
 import com.process.sh4re.domain.code.dto.CreateCodeReq;
-import com.process.sh4re.domain.code.dto.GetAllCodesReq;
-import com.process.sh4re.domain.code.dto.GetAllCodesRes;
-import com.process.sh4re.domain.code.dto.GetCodeRes;
+import com.process.sh4re.domain.code.dto.GetAllCodesRequest;
+import com.process.sh4re.domain.code.dto.GetAllCodesResponse;
+import com.process.sh4re.domain.code.dto.GetCodeResponse;
 import com.process.sh4re.domain.code.dto.ToggleLikeRes;
 import com.process.sh4re.domain.code.dto.UpdateCodeReq;
 import com.process.sh4re.domain.code.usecase.CodeUseCase;
@@ -31,16 +31,16 @@ public class CodeController {
   private final CodeUseCase codeUseCase;
 
   @GetMapping
-  public ResponseEntity<ApiResponse<GetAllCodesRes>> getAllCodes(
-      @Valid @ModelAttribute GetAllCodesReq req
+  public ResponseEntity<ApiResponse<GetAllCodesResponse>> getAllCodes(
+      @Valid @ModelAttribute GetAllCodesRequest req
   ) {
-    GetAllCodesRes response = codeUseCase.getAllCodes(req);
+    GetAllCodesResponse response = codeUseCase.getAllCodes(req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{codeId}")
-  public ResponseEntity<ApiResponse<GetCodeRes>> getCode(@PathVariable Long codeId) {
-    GetCodeRes response = codeUseCase.getCode(codeId);
+  public ResponseEntity<ApiResponse<GetCodeResponse>> getCode(@PathVariable Long codeId) {
+    GetCodeResponse response = codeUseCase.getCode(codeId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 

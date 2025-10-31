@@ -16,8 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.net.URI;
 import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
 import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
-import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsRes;
-import com.process.sh4re.domain.announcement.dto.GetAnnouncementRes;
+import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsResponse;
+import com.process.sh4re.domain.announcement.dto.GetAnnouncementResponse;
 import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
 import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
 
@@ -29,14 +29,14 @@ public class AnnouncementController {
   private final AnnouncementUseCase announcementUseCase;
 
   @GetMapping
-  public ResponseEntity<ApiResponse<GetAllAnnouncementsRes>> getAllAnnouncements() {
-    GetAllAnnouncementsRes response = announcementUseCase.getAllAnnouncements();
+  public ResponseEntity<ApiResponse<GetAllAnnouncementsResponse>> getAllAnnouncements() {
+    GetAllAnnouncementsResponse response = announcementUseCase.getAllAnnouncements();
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{announcementId}")
-  public ResponseEntity<ApiResponse<GetAnnouncementRes>> getAnnouncement(@PathVariable Long announcementId) {
-    GetAnnouncementRes response = announcementUseCase.getAnnouncement(announcementId);
+  public ResponseEntity<ApiResponse<GetAnnouncementResponse>> getAnnouncement(@PathVariable Long announcementId) {
+    GetAnnouncementResponse response = announcementUseCase.getAnnouncement(announcementId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 

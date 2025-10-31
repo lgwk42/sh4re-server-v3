@@ -8,7 +8,7 @@ import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.auth.dto.GetMyInfoRes;
+import com.process.sh4re.domain.auth.dto.GetMyInfoResponse;
 import com.process.sh4re.domain.auth.dto.SetThemeReq;
 import com.process.sh4re.global.exception.UserException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
@@ -38,14 +38,14 @@ public class UserUseCase {
     return userRepository.save(user);
   }
 
-  public GetMyInfoRes getMyInfo() {
+  public GetMyInfoResponse getMyInfo() {
     User user = holder.current();
     
     TenantContext.setTenantId(user.getSchool().getTenantId());
     
     Optional<ClassPlacement> classPlacement = classPlacementService.findLatestClassPlacementByUserId(user.getId());
     
-    return GetMyInfoRes.from(user, classPlacement.orElse(null));
+    return GetMyInfoResponse.from(user, classPlacement.orElse(null));
   }
 
   public void setTheme(SetThemeReq setThemeReq) {

@@ -20,7 +20,7 @@ import com.process.sh4re.dto.unit.getAllUnits.GetAllUnitsRes;
 import com.process.sh4re.dto.unit.getUnit.GetUnitRes;
 import com.process.sh4re.dto.unit.updateUnit.UpdateUnitReq;
 import com.process.sh4re.dto.unit.deleteUnit.DeleteUnitReq;
-import com.process.sh4re.security.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")

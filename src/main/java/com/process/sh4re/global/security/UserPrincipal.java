@@ -1,4 +1,4 @@
-package com.process.sh4re.security;
+package com.process.sh4re.global.security;
 
 import java.util.Collection;
 import java.util.Collections;

@@ -1,6 +1,8 @@
-package com.process.sh4re.security;
+package com.process.sh4re.domain.auth.usecase;
 
 import java.util.List;
+
+import com.process.sh4re.domain.auth.domain.Role;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.process.sh4re.common.UserAuthenticationHolder;

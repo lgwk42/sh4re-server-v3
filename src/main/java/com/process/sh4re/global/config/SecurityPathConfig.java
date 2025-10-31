@@ -5,7 +5,7 @@ import java.util.List;
 import lombok.Getter;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import com.process.sh4re.security.Role;
+import com.process.sh4re.domain.auth.domain.Role;
 
 /**
  * Configuration class that defines security path patterns for the application.

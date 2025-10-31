@@ -1,4 +1,4 @@
-package com.process.sh4re.security.jwt;
+package com.process.sh4re.domain.auth.jwt;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -25,7 +25,7 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.ApplicationException;
 import com.process.sh4re.exception.exception.AuthException;
-import com.process.sh4re.security.TokenStatus;
+import com.process.sh4re.domain.auth.domain.TokenStatus;
 import com.process.sh4re.domain.auth.usecase.RefreshTokenService;
 import com.process.sh4re.domain.auth.usecase.UserService;
 

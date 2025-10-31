@@ -27,7 +27,7 @@ import com.process.sh4re.exception.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
 import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.domain.auth.usecase.UserService;
-import com.process.sh4re.security.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")

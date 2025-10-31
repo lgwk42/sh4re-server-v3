@@ -1,6 +1,8 @@
-package com.process.sh4re.security;
+package com.process.sh4re.domain.auth.jwt;
 
 import java.util.function.Supplier;
+
+import com.process.sh4re.domain.auth.domain.Role;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.core.Authentication;

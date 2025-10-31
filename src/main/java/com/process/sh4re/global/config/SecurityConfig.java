@@ -17,10 +17,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.cors.CorsConfigurationSource;
 import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
-import com.process.sh4re.security.AuthorityChecker;
-import com.process.sh4re.security.CustomAccessDeniedHandler;
-import com.process.sh4re.security.jwt.JwtAuthenticationEntryPoint;
-import com.process.sh4re.security.jwt.JwtAuthenticationFilter;
+import com.process.sh4re.domain.auth.jwt.AuthorityChecker;
+import com.process.sh4re.global.security.CustomAccessDeniedHandler;
+import com.process.sh4re.domain.auth.jwt.JwtAuthenticationEntryPoint;
+import com.process.sh4re.domain.auth.jwt.JwtAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity

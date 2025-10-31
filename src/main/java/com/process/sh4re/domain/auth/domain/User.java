@@ -9,7 +9,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import com.process.sh4re.common.Theme;
-import com.process.sh4re.security.Role;
 
 @Entity(name = "users")
 @Getter

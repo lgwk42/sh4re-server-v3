@@ -1,4 +1,4 @@
-package com.process.sh4re.security.jwt;
+package com.process.sh4re.domain.auth.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.JwtException;

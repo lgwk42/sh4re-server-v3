@@ -29,8 +29,8 @@ import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.status_code.SchoolStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.exception.SchoolException;
-import com.process.sh4re.security.jwt.JwtTokenProvider;
-import com.process.sh4re.security.UserPrincipal;
+import com.process.sh4re.domain.auth.jwt.JwtTokenProvider;
+import com.process.sh4re.global.security.UserPrincipal;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service

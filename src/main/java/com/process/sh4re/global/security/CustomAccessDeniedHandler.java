@@ -1,4 +1,4 @@
-package com.process.sh4re.security;
+package com.process.sh4re.global.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;

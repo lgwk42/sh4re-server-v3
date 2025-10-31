@@ -38,7 +38,7 @@ import com.process.sh4re.domain.code.repository.CodeLikeRepository;
 import com.process.sh4re.domain.ai.usecase.OpenAIService;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.auth.usecase.UserService;
-import com.process.sh4re.security.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")

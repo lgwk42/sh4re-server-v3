@@ -1,4 +1,4 @@
-package com.process.sh4re.security.jwt;
+package com.process.sh4re.domain.auth.jwt;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,7 +11,6 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.process.sh4re.security.AuthUtil;
 import com.process.sh4re.context.TenantContext;
 
 @Slf4j

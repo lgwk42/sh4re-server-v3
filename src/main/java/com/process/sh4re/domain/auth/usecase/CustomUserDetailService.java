@@ -1,5 +1,6 @@
-package com.process.sh4re.security;
+package com.process.sh4re.domain.auth.usecase;
 
+import com.process.sh4re.global.security.UserPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -7,7 +8,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.auth.domain.User;
-import com.process.sh4re.domain.auth.usecase.UserService;
 
 @Service
 @RequiredArgsConstructor

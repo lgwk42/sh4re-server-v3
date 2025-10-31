@@ -4,7 +4,7 @@ import com.process.sh4re.common.Theme;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.security.Role;
+import com.process.sh4re.domain.auth.domain.Role;
 
 public record GetMyInfoRes(
     Long id,

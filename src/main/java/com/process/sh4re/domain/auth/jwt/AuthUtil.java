@@ -1,5 +1,7 @@
-package com.process.sh4re.security;
+package com.process.sh4re.domain.auth.jwt;
 
+import com.process.sh4re.domain.auth.usecase.CustomUserDetailService;
+import com.process.sh4re.domain.auth.domain.TokenStatus;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -14,7 +16,6 @@ import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.status_code.SchoolStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.exception.SchoolException;
-import com.process.sh4re.security.jwt.JwtTokenProvider;
 import com.process.sh4re.domain.school.usecase.SchoolService;
 
 @Component

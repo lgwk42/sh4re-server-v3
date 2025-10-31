@@ -1,4 +1,4 @@
-package com.process.sh4re.tenant;
+package com.process.sh4re.global.tenant;
 
 import lombok.Getter;
 

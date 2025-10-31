@@ -17,9 +17,9 @@ import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
-import com.process.sh4re.tenant.SchoolRoutingDataSource;
-import com.process.sh4re.tenant.TenantConnectionInfo;
-import com.process.sh4re.tenant.TenantUtil;
+import com.process.sh4re.global.tenant.SchoolRoutingDataSource;
+import com.process.sh4re.global.tenant.TenantConnectionInfo;
+import com.process.sh4re.global.tenant.TenantUtil;
 
 @Configuration
 @EnableJpaRepositories(

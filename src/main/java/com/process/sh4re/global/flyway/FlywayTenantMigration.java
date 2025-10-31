@@ -9,8 +9,8 @@ import org.flywaydb.core.Flyway;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
-import com.process.sh4re.tenant.TenantUtil;
-import com.process.sh4re.tenant.TenantConnectionInfo;
+import com.process.sh4re.global.tenant.TenantUtil;
+import com.process.sh4re.global.tenant.TenantConnectionInfo;
 
 @Slf4j
 @Component

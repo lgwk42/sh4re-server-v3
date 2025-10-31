@@ -1,7 +1,6 @@
-package com.process.sh4re.tenant;
+package com.process.sh4re.global.tenant;
 
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
-import com.process.sh4re.global.tenant.TenantContext;
 
 public class SchoolRoutingDataSource extends AbstractRoutingDataSource {
   @Override

@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
-import com.process.sh4re.domain1.tenant.Handout;
-import com.process.sh4re.domain1.tenant.Unit;
+import com.process.sh4re.domain.handout.domain.Handout;
+import com.process.sh4re.domain.unit.domain.Unit;
 
 public record GetAllHandoutsRes(
     List<HandoutsByUnit> handouts,

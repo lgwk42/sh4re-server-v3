@@ -2,7 +2,7 @@ package com.process.sh4re.dto.announcement.getAllAnnouncements;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import com.process.sh4re.domain1.tenant.Announcement;
+import com.process.sh4re.domain.announcement.domain.Announcement;
 
 public record GetAllAnnouncementsRes(
     List<AnnouncementDto> announcements

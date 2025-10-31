@@ -1,5 +1,6 @@
-package com.process.sh4re.domain1.tenant;
+package com.process.sh4re.domain.code.domain;
 
+import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;

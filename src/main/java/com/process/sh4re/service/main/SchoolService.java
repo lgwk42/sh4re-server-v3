@@ -4,7 +4,7 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.process.sh4re.domain1.main.School;
+import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.repository.main.SchoolRepository;
 
 @Service

@@ -8,9 +8,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import org.hibernate.validator.constraints.Length;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import com.process.sh4re.domain1.main.School;
-import com.process.sh4re.domain1.main.User;
-import com.process.sh4re.domain1.tenant.ClassPlacement;
+import com.process.sh4re.domain.school.domain.School;
+import com.process.sh4re.domain.auth.domain.User;
+import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.validation.annotation.ValidPassword;
 
 @JsonIgnoreProperties(ignoreUnknown = true)

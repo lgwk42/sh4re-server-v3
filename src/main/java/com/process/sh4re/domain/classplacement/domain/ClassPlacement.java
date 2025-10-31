@@ -1,5 +1,6 @@
-package com.process.sh4re.domain1.tenant;
+package com.process.sh4re.domain.classplacement.domain;
 
+import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;

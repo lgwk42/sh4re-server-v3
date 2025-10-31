@@ -2,7 +2,7 @@ package com.process.sh4re.repository.main;
 
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import com.process.sh4re.domain1.main.UserRefreshToken;
+import com.process.sh4re.domain.auth.domain.UserRefreshToken;
 import org.springframework.stereotype.Repository;
 
 @Repository

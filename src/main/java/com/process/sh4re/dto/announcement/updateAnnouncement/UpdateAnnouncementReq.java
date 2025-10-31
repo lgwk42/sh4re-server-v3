@@ -2,7 +2,7 @@ package com.process.sh4re.dto.announcement.updateAnnouncement;
 
 import jakarta.validation.constraints.NotBlank;
 import org.hibernate.validator.constraints.Length;
-import com.process.sh4re.domain1.tenant.Announcement;
+import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.validation.annotation.ValidEnum;
 
 public record UpdateAnnouncementReq(

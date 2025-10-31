@@ -6,8 +6,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-import com.process.sh4re.domain1.tenant.Assignment;
-import com.process.sh4re.domain1.tenant.Subject;
+import com.process.sh4re.domain.assignment.domain.Assignment;
+import com.process.sh4re.domain.subject.domain.Subject;
 
 @Repository
 public interface AssignmentRepository extends JpaRepository<Assignment, Long> {

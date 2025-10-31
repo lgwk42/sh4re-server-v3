@@ -3,9 +3,9 @@ package com.process.sh4re.dto.code.createCode;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
-import com.process.sh4re.domain1.tenant.Code;
-import com.process.sh4re.domain1.tenant.ClassPlacement;
-import com.process.sh4re.domain1.tenant.Assignment;
+import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
+import com.process.sh4re.domain.assignment.domain.Assignment;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record CreateCodeReq(

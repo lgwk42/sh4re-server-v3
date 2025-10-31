@@ -1,5 +1,6 @@
-package com.process.sh4re.domain1.tenant;
+package com.process.sh4re.domain.subject.domain;
 
+import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

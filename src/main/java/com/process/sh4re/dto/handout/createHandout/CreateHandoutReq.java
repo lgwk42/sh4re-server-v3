@@ -3,9 +3,9 @@ package com.process.sh4re.dto.handout.createHandout;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Length;
-import com.process.sh4re.domain1.tenant.Handout;
-import com.process.sh4re.domain1.tenant.Subject;
-import com.process.sh4re.domain1.tenant.Unit;
+import com.process.sh4re.domain.handout.domain.Handout;
+import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.unit.domain.Unit;
 
 public record CreateHandoutReq(
     @NotBlank(message = "제목은 필수 입력값 입니다.")

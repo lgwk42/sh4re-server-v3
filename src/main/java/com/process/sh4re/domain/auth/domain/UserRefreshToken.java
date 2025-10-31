@@ -1,5 +1,6 @@
-package com.process.sh4re.domain1.main;
+package com.process.sh4re.domain.auth.domain;
 
+import com.process.sh4re.domain1.main.Base;
 import jakarta.persistence.Entity;
 import java.util.Date;
 import lombok.Getter;

@@ -3,9 +3,9 @@ package com.process.sh4re.dto.assignment.getAllAssignments;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
-import com.process.sh4re.domain1.tenant.Assignment;
+import com.process.sh4re.domain.assignment.domain.Assignment;
 import java.util.List;
-import com.process.sh4re.domain1.tenant.Unit;
+import com.process.sh4re.domain.unit.domain.Unit;
 
 public record GetAllAssignmentsRes(
     List<AssignmentsByUnit> assignments,

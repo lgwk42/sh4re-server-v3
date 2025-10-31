@@ -1,6 +1,8 @@
-package com.process.sh4re.domain1.main;
+package com.process.sh4re.domain.auth.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain1.main.Base;
+import com.process.sh4re.domain.school.domain.School;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import lombok.Getter;

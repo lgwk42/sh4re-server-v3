@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Length;
-import com.process.sh4re.domain1.tenant.Subject;
+import com.process.sh4re.domain.subject.domain.Subject;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record UpdateSubjectReq(

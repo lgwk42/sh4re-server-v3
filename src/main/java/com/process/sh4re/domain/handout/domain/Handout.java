@@ -1,6 +1,8 @@
-package com.process.sh4re.domain1.tenant;
+package com.process.sh4re.domain.handout.domain;
 
-import jakarta.persistence.Column;
+import com.process.sh4re.global.domain.Base;
+import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.unit.domain.Unit;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -19,31 +21,24 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Code extends Base {
+public class Handout extends Base {
   @NotBlank
   private String title;
 
   @NotBlank
-  private String language;
-
-  @Column(columnDefinition = "TEXT")
   private String description;
 
   @NotBlank
-  @Column(columnDefinition = "TEXT")
-  private String code;
+  private String fileUrl;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "class_placement_id")
+  @JoinColumn(name = "subject_id")
   @NotNull
-  private ClassPlacement classPlacement;
+  private Subject subject;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "assignment_id")
-  private Assignment assignment;
-
-  @NotNull
-  private Integer schoolYear;
+  @JoinColumn(name = "unit_id")
+  private Unit unit;
 
   @NotNull
   private Long authorId;

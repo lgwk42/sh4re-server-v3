@@ -16,12 +16,12 @@ import com.process.sh4re.domain.subject.dto.CreateSubjectResponse;
 import com.process.sh4re.domain.subject.dto.DeleteSubjectReq;
 import com.process.sh4re.domain.subject.dto.GetAllSubjectsRes;
 import com.process.sh4re.domain.subject.dto.UpdateSubjectReq;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
-import com.process.sh4re.exception.status_code.ClassPlacementStatusCode;
-import com.process.sh4re.exception.status_code.SubjectStatusCode;
-import com.process.sh4re.exception.exception.AuthException;
-import com.process.sh4re.exception.exception.ClassPlacementException;
-import com.process.sh4re.exception.exception.SubjectException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
+import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;
+import com.process.sh4re.global.exception.AuthException;
+import com.process.sh4re.global.exception.ClassPlacementException;
+import com.process.sh4re.global.exception.SubjectException;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 
 @Service

@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.exception.exception.ClassPlacementException;
-import com.process.sh4re.exception.status_code.ClassPlacementStatusCode;
+import com.process.sh4re.global.exception.ClassPlacementException;
+import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.classplacement.repository.ClassPlacementRepository;
 
 @Service

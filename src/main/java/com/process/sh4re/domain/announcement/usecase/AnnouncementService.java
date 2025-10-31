@@ -16,10 +16,10 @@ import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
 import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsRes;
 import com.process.sh4re.domain.announcement.dto.GetAnnouncementRes;
 import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
-import com.process.sh4re.exception.status_code.ClassPlacementStatusCode;
-import com.process.sh4re.exception.status_code.AnnouncementStatusCode;
-import com.process.sh4re.exception.exception.ClassPlacementException;
-import com.process.sh4re.exception.exception.AnnouncementException;
+import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
+import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
+import com.process.sh4re.global.exception.ClassPlacementException;
+import com.process.sh4re.global.exception.AnnouncementException;
 import com.process.sh4re.domain.announcement.repository.AnnouncementRepository;
 import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 

@@ -12,10 +12,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.school.domain.School;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
-import com.process.sh4re.exception.status_code.SchoolStatusCode;
-import com.process.sh4re.exception.exception.AuthException;
-import com.process.sh4re.exception.exception.SchoolException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
+import com.process.sh4re.global.exception.AuthException;
+import com.process.sh4re.global.exception.SchoolException;
 import com.process.sh4re.domain.school.usecase.SchoolService;
 
 @Component

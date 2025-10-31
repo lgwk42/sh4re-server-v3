@@ -7,8 +7,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.auth.domain.UserRefreshToken;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
-import com.process.sh4re.exception.exception.AuthException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.auth.repository.RefreshTokenRepository;
 
 @Service

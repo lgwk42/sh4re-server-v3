@@ -15,9 +15,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.global.dto.ErrorResponse;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
-import com.process.sh4re.exception.status_code.StatusCode;
-import com.process.sh4re.exception.exception.ApplicationException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.global.statuscode.StatusCode;
+import com.process.sh4re.global.exception.ApplicationException;
 
 @Slf4j
 @Component

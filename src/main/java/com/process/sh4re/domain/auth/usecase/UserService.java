@@ -10,10 +10,10 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.dto.GetMyInfoRes;
 import com.process.sh4re.domain.auth.dto.SetThemeReq;
-import com.process.sh4re.exception.exception.UserException;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
-import com.process.sh4re.exception.exception.AuthException;
-import com.process.sh4re.exception.status_code.UserStatusCode;
+import com.process.sh4re.global.exception.UserException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.global.exception.AuthException;
+import com.process.sh4re.domain.assignment.statuscode.UserStatusCode;
 import com.process.sh4re.domain.auth.repository.UserRepository;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 

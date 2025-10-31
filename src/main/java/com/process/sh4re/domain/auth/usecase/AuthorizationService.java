@@ -14,8 +14,8 @@ import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
-import com.process.sh4re.exception.exception.AuthException;
-import com.process.sh4re.exception.status_code.AuthStatusCode;
+import com.process.sh4re.global.exception.AuthException;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service

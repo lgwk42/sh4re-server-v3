@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
+import com.process.sh4re.domain.unit.dto.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,12 +15,6 @@ import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.domain.unit.statuscode.UnitStatusCode;
 import com.process.sh4re.global.exception.UnitException;
 import com.process.sh4re.domain.unit.repository.UnitRepository;
-import com.process.sh4re.domain.unit.dto.CreateUnitResponse;
-import com.process.sh4re.domain.unit.dto.CreateUnitReq;
-import com.process.sh4re.domain.unit.dto.GetAllUnitsRes;
-import com.process.sh4re.domain.unit.dto.GetUnitRes;
-import com.process.sh4re.domain.unit.dto.UpdateUnitReq;
-import com.process.sh4re.domain.unit.dto.DeleteUnitReq;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 
 @Service
@@ -85,40 +80,40 @@ public class UnitUseCase {
     this.deleteById(id);
   }
 
-  public GetAllUnitsRes getAllUnitsBySubjectId(Long subjectId) {
+  public GetAllUnitsResponse getAllUnitsBySubjectId(Long subjectId) {
     Subject subject = getSubjectById(subjectId);
     authorizationUseCase.requireReadAccess(subject);
     List<Unit> units = this.findAllBySubjectId(subject.getId());
-    return new GetAllUnitsRes(units);
+    return new GetAllUnitsResponse(units);
   }
 
-  public GetUnitRes getUnit(Long id) {
+  public GetUnitResponse getUnit(Long id) {
     Unit unit = getUnitById(id);
     authorizationUseCase.requireReadAccess(unit);
-    return new GetUnitRes(unit);
+    return new GetUnitResponse(unit);
   }
 
-  public CreateUnitResponse createUnit(CreateUnitReq req) {
+  public CreateUnitResponse createUnit(CreateUnitRequest request) {
     Unit unit = this.createUnit(
-        req.subjectId(),
-        req.title(),
-        req.description(),
-        req.orderIndex()
+        request.subjectId(),
+        request.title(),
+        request.description(),
+        request.orderIndex()
     );
     return new CreateUnitResponse(unit.getId());
   }
 
-  public void updateUnit(UpdateUnitReq req) {
+  public void updateUnit(UpdateUnitRequest request) {
     this.updateUnit(
-        req.id(),
-        req.title(),
-        req.description(),
-        req.orderIndex()
+        request.id(),
+        request.title(),
+        request.description(),
+        request.orderIndex()
     );
   }
 
-  public void deleteUnit(DeleteUnitReq req) {
-    this.deleteUnit(req.id());
+  public void deleteUnit(DeleteUnitRequest request) {
+    this.deleteUnit(request.id());
   }
 
   public Unit getUnitById(Long unitId) {

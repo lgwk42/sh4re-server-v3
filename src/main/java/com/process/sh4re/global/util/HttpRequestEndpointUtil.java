@@ -1,4 +1,4 @@
-package com.process.sh4re.common;
+package com.process.sh4re.global.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import com.process.sh4re.common.Theme;
+import com.process.sh4re.domain.auth.domain.Theme;
 import com.process.sh4re.validation.annotation.ValidEnum;
 
 import static org.junit.jupiter.api.Assertions.*;

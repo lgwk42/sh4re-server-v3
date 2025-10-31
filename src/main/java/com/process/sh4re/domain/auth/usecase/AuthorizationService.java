@@ -5,7 +5,7 @@ import java.util.List;
 import com.process.sh4re.domain.auth.domain.Role;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.process.sh4re.common.UserAuthenticationHolder;
+import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.assignment.domain.Assignment;

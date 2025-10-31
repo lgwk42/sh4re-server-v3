@@ -14,7 +14,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.process.sh4re.common.UserAuthenticationHolder;
+import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.domain.User;

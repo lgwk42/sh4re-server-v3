@@ -1,4 +1,4 @@
-package com.process.sh4re.common;
+package com.process.sh4re.domain.auth.domain;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

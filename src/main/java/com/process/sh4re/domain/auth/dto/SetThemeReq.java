@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.dto;
 
 import jakarta.validation.constraints.NotNull;
-import com.process.sh4re.common.Theme;
+import com.process.sh4re.domain.auth.domain.Theme;
 import com.process.sh4re.validation.annotation.ValidEnum;
 
 public record SetThemeReq(

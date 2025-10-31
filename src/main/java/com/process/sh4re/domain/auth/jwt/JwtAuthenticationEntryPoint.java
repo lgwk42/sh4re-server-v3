@@ -13,7 +13,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.process.sh4re.common.ApiResponse;
+import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.global.dto.ErrorResponse;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.status_code.StatusCode;

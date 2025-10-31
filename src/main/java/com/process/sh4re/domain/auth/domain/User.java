@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import com.process.sh4re.common.Theme;
 
 @Entity(name = "users")
 @Getter

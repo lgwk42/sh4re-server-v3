@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import com.process.sh4re.common.ApiResponse;
+import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
 import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
 import com.process.sh4re.domain.handout.dto.GetAllHandoutsReq;

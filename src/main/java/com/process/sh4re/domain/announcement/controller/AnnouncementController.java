@@ -3,7 +3,7 @@ package com.process.sh4re.domain.announcement.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import com.process.sh4re.common.ApiResponse;
+import com.process.sh4re.global.dto.ApiResponse;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;

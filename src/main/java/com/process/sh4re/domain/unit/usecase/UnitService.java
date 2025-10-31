@@ -7,7 +7,7 @@ import com.process.sh4re.domain.subject.usecase.SubjectService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.process.sh4re.common.UserAuthenticationHolder;
+import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;

@@ -1,4 +1,4 @@
-package com.process.sh4re.common;
+package com.process.sh4re.global.util;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;

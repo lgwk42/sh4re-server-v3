@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.dto;
 
-import com.process.sh4re.common.Theme;
+import com.process.sh4re.domain.auth.domain.Theme;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;

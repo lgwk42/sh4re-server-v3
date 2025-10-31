@@ -3,7 +3,7 @@ package com.process.sh4re.domain.unit.usecase;
 import java.util.List;
 import java.util.Optional;
 
-import com.process.sh4re.domain.subject.usecase.SubjectService;
+import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,16 +20,16 @@ import com.process.sh4re.domain.unit.dto.GetAllUnitsRes;
 import com.process.sh4re.domain.unit.dto.GetUnitRes;
 import com.process.sh4re.domain.unit.dto.UpdateUnitReq;
 import com.process.sh4re.domain.unit.dto.DeleteUnitReq;
-import com.process.sh4re.domain.auth.usecase.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class UnitService {
+public class UnitUseCase {
   private final UnitRepository unitRepository;
   private final UserAuthenticationHolder holder;
-  private final SubjectService subjectService;
-  private final AuthorizationService authorizationService;
+  private final SubjectUseCase subjectUseCase;
+  private final AuthorizationUseCase authorizationUseCase;
 
   public Unit save(Unit unit) {
     return unitRepository.save(unit);
@@ -55,7 +55,7 @@ public class UnitService {
   public Unit createUnit(Long subjectId, String title, String description, Integer orderIndex) {
     User user = holder.current();
     Subject subject = getSubjectById(subjectId);
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
     
     Unit unit = Unit.builder()
         .title(title)
@@ -70,7 +70,7 @@ public class UnitService {
 
   public Unit updateUnit(Long id, String title, String description, Integer orderIndex) {
     Unit unit = getUnitById(id);
-    authorizationService.requireWriteAccess(unit);
+    authorizationUseCase.requireWriteAccess(unit);
     
     unit.setTitle(title);
     unit.setDescription(description);
@@ -81,20 +81,20 @@ public class UnitService {
 
   public void deleteUnit(Long id) {
     Unit unit = getUnitById(id);
-    authorizationService.requireWriteAccess(unit);
+    authorizationUseCase.requireWriteAccess(unit);
     this.deleteById(id);
   }
 
   public GetAllUnitsRes getAllUnitsBySubjectId(Long subjectId) {
     Subject subject = getSubjectById(subjectId);
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
     List<Unit> units = this.findAllBySubjectId(subject.getId());
     return new GetAllUnitsRes(units);
   }
 
   public GetUnitRes getUnit(Long id) {
     Unit unit = getUnitById(id);
-    authorizationService.requireReadAccess(unit);
+    authorizationUseCase.requireReadAccess(unit);
     return new GetUnitRes(unit);
   }
 
@@ -131,7 +131,7 @@ public class UnitService {
   private Subject getSubjectById(Long subjectId) {
     if(subjectId == null) throw UnitException.of(UnitStatusCode.UNIT_NOT_FOUND);
     
-    Optional<Subject> subjectOpt = subjectService.findById(subjectId);
+    Optional<Subject> subjectOpt = subjectUseCase.findById(subjectId);
     if(subjectOpt.isEmpty()) throw UnitException.of(UnitStatusCode.UNIT_NOT_FOUND);
     
     return subjectOpt.get();

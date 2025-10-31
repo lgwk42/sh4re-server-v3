@@ -19,43 +19,43 @@ import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
 import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsRes;
 import com.process.sh4re.domain.announcement.dto.GetAnnouncementRes;
 import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
-import com.process.sh4re.domain.announcement.usecase.AnnouncementService;
+import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
 
 
 @RestController
 @RequestMapping("/api/v1/announcements")
 @RequiredArgsConstructor
 public class AnnouncementController {
-  private final AnnouncementService announcementService;
+  private final AnnouncementUseCase announcementUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllAnnouncementsRes>> getAllAnnouncements() {
-    GetAllAnnouncementsRes response = announcementService.getAllAnnouncements();
+    GetAllAnnouncementsRes response = announcementUseCase.getAllAnnouncements();
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{announcementId}")
   public ResponseEntity<ApiResponse<GetAnnouncementRes>> getAnnouncement(@PathVariable Long announcementId) {
-    GetAnnouncementRes response = announcementService.getAnnouncement(announcementId);
+    GetAnnouncementRes response = announcementUseCase.getAnnouncement(announcementId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateAnnouncementResponse>> createAnnouncement(@Valid @RequestBody CreateAnnouncementReq req) {
-    CreateAnnouncementResponse response = announcementService.createAnnouncement(req);
+    CreateAnnouncementResponse response = announcementUseCase.createAnnouncement(req);
     return ResponseEntity.created(URI.create("/api/v1/announcements/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping("/{announcementId}")
   public ResponseEntity<ApiResponse<Void>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementReq req) {
-    announcementService.updateAnnouncement(announcementId, req);
+    announcementUseCase.updateAnnouncement(announcementId, req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping("/{announcementId}")
   public ResponseEntity<ApiResponse<Void>> deleteAnnouncement(@PathVariable Long announcementId) {
-    announcementService.deleteAnnouncement(announcementId);
+    announcementUseCase.deleteAnnouncement(announcementId);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

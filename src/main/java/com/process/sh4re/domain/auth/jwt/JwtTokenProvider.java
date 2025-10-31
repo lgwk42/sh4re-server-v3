@@ -27,14 +27,14 @@ import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.auth.domain.TokenStatus;
 import com.process.sh4re.domain.auth.usecase.RefreshTokenService;
-import com.process.sh4re.domain.auth.usecase.UserService;
+import com.process.sh4re.domain.auth.usecase.UserUseCase;
 
 @Slf4j
 @Component
 public class JwtTokenProvider {
 
   private final RefreshTokenService refreshTokenService;
-  private final UserService userService;
+  private final UserUseCase userUseCase;
   @Value("${jwt.secret}")
   private String secretKey;
 
@@ -44,9 +44,9 @@ public class JwtTokenProvider {
   @Value("${jwt.refresh-token-expiration}")
   private long refreshTokenExpiration;
 
-  public JwtTokenProvider(RefreshTokenService refreshTokenService, UserService userService) {
+  public JwtTokenProvider(RefreshTokenService refreshTokenService, UserUseCase userUseCase) {
     this.refreshTokenService = refreshTokenService;
-    this.userService = userService;
+    this.userUseCase = userUseCase;
   }
 
   private Key getSigningKey() {

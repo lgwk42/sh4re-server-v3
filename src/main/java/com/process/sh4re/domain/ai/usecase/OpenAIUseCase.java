@@ -19,7 +19,7 @@ import com.process.sh4re.domain.ai.dto.OpenAIResponse;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class OpenAIService {
+public class OpenAIUseCase {
     
     @Value("${openai.api.key}")
     private String apiKey;

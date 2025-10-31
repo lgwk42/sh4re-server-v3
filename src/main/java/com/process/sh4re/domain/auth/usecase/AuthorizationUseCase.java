@@ -20,7 +20,7 @@ import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 
 @Service
 @RequiredArgsConstructor
-public class AuthorizationService {
+public class AuthorizationUseCase {
     
     private final UserAuthenticationHolder holder;
     private final ClassPlacementService classPlacementService;

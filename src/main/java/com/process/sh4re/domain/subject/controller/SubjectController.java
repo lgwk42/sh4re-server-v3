@@ -16,7 +16,7 @@ import com.process.sh4re.domain.subject.dto.CreateSubjectReq;
 import com.process.sh4re.domain.subject.dto.DeleteSubjectReq;
 import com.process.sh4re.domain.subject.dto.GetAllSubjectsRes;
 import com.process.sh4re.domain.subject.dto.UpdateSubjectReq;
-import com.process.sh4re.domain.subject.usecase.SubjectService;
+import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
 
 import java.net.URI;
 
@@ -24,30 +24,30 @@ import java.net.URI;
 @RequestMapping("/api/v1/subjects")
 @RequiredArgsConstructor
 public class SubjectController {
-  private final SubjectService subjectService;
+  private final SubjectUseCase subjectUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllSubjectsRes>> getAllSubjects() {
-    GetAllSubjectsRes response = subjectService.getAllSubjects();
+    GetAllSubjectsRes response = subjectUseCase.getAllSubjects();
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateSubjectResponse>> createSubject(@Valid @RequestBody CreateSubjectReq req) {
-    CreateSubjectResponse response = subjectService.createSubject(req);
+    CreateSubjectResponse response = subjectUseCase.createSubject(req);
     return ResponseEntity.created(URI.create("/api/v1/subjects/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping
   public ResponseEntity<ApiResponse<Void>> updateSubject(@Valid @RequestBody UpdateSubjectReq req) {
-    subjectService.updateSubject(req);
+    subjectUseCase.updateSubject(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping
   public ResponseEntity<ApiResponse<Void>> deleteSubject(@Valid @RequestBody DeleteSubjectReq req) {
-    subjectService.deleteSubject(req);
+    subjectUseCase.deleteSubject(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

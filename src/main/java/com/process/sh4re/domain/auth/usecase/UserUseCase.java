@@ -20,7 +20,7 @@ import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 @Service
 @Transactional(transactionManager="mainTransactionManager")
 @RequiredArgsConstructor
-public class UserService {
+public class UserUseCase {
 
   private final UserRepository userRepository;
   private final UserAuthenticationHolder holder;

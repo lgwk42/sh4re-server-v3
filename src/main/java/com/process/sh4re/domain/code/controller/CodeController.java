@@ -20,7 +20,7 @@ import com.process.sh4re.domain.code.dto.GetAllCodesRes;
 import com.process.sh4re.domain.code.dto.GetCodeRes;
 import com.process.sh4re.domain.code.dto.ToggleLikeRes;
 import com.process.sh4re.domain.code.dto.UpdateCodeReq;
-import com.process.sh4re.domain.code.usecase.CodeService;
+import com.process.sh4re.domain.code.usecase.CodeUseCase;
 
 import java.net.URI;
 
@@ -28,44 +28,44 @@ import java.net.URI;
 @RequestMapping("/api/v1/codes")
 @RequiredArgsConstructor
 public class CodeController {
-  private final CodeService codeService;
+  private final CodeUseCase codeUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllCodesRes>> getAllCodes(
       @Valid @ModelAttribute GetAllCodesReq req
   ) {
-    GetAllCodesRes response = codeService.getAllCodes(req);
+    GetAllCodesRes response = codeUseCase.getAllCodes(req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{codeId}")
   public ResponseEntity<ApiResponse<GetCodeRes>> getCode(@PathVariable Long codeId) {
-    GetCodeRes response = codeService.getCode(codeId);
+    GetCodeRes response = codeUseCase.getCode(codeId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateCodeResponse>> createCode(@Valid @RequestBody CreateCodeReq req) {
-    CreateCodeResponse response = codeService.createCode(req);
+    CreateCodeResponse response = codeUseCase.createCode(req);
     return ResponseEntity.created(URI.create("/api/v1/codes/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping("/{codeId}")
   public ResponseEntity<ApiResponse<Void>> updateCode(@PathVariable Long codeId, @Valid @RequestBody UpdateCodeReq req) {
-    codeService.updateCode(codeId, req);
+    codeUseCase.updateCode(codeId, req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping("/{codeId}")
   public ResponseEntity<ApiResponse<Void>> deleteCode(@PathVariable Long codeId) {
-    codeService.deleteCode(codeId);
+    codeUseCase.deleteCode(codeId);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @PostMapping("/{codeId}/like")
   public ResponseEntity<ApiResponse<ToggleLikeRes>> toggleLike(@PathVariable Long codeId) {
-    ToggleLikeRes response = codeService.toggleLike(codeId);
+    ToggleLikeRes response = codeUseCase.toggleLike(codeId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 }

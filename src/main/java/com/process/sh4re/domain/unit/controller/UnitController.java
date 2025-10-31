@@ -19,7 +19,7 @@ import com.process.sh4re.domain.unit.dto.DeleteUnitReq;
 import com.process.sh4re.domain.unit.dto.GetAllUnitsRes;
 import com.process.sh4re.domain.unit.dto.GetUnitRes;
 import com.process.sh4re.domain.unit.dto.UpdateUnitReq;
-import com.process.sh4re.domain.unit.usecase.UnitService;
+import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 
 import java.net.URI;
 
@@ -27,36 +27,36 @@ import java.net.URI;
 @RequestMapping("/api/v1/units")
 @RequiredArgsConstructor
 public class UnitController {
-  private final UnitService unitService;
+  private final UnitUseCase unitUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllUnitsRes>> getAllUnitsBySubjectId(@RequestParam(required = true) Long subjectId) {
-    GetAllUnitsRes response = unitService.getAllUnitsBySubjectId(subjectId);
+    GetAllUnitsRes response = unitUseCase.getAllUnitsBySubjectId(subjectId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{id}")
   public ResponseEntity<ApiResponse<GetUnitRes>> getUnit(@PathVariable Long id) {
-    GetUnitRes response = unitService.getUnit(id);
+    GetUnitRes response = unitUseCase.getUnit(id);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateUnitResponse>> createUnit(@Valid @RequestBody CreateUnitReq req) {
-    CreateUnitResponse response = unitService.createUnit(req);
+    CreateUnitResponse response = unitUseCase.createUnit(req);
     return ResponseEntity.created(URI.create("/api/v1/units/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping
   public ResponseEntity<ApiResponse<Void>> updateUnit(@Valid @RequestBody UpdateUnitReq req) {
-    unitService.updateUnit(req);
+    unitUseCase.updateUnit(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping
   public ResponseEntity<ApiResponse<Void>> deleteUnit(@Valid @RequestBody DeleteUnitReq req) {
-    unitService.deleteUnit(req);
+    unitUseCase.deleteUnit(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

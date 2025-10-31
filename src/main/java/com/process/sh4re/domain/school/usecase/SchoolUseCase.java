@@ -10,7 +10,7 @@ import com.process.sh4re.domain.school.repository.SchoolRepository;
 @Service
 @Transactional(transactionManager="mainTransactionManager")
 @RequiredArgsConstructor
-public class  SchoolService {
+public class  SchoolUseCase {
 
   private final SchoolRepository schoolRepository;
 

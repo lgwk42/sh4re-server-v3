@@ -11,23 +11,23 @@ import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.auth.dto.GetMyInfoRes;
 import com.process.sh4re.domain.auth.dto.SetThemeReq;
-import com.process.sh4re.domain.auth.usecase.UserService;
+import com.process.sh4re.domain.auth.usecase.UserUseCase;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/users")
 public class UserController {
-  private final UserService userService;
+  private final UserUseCase userUseCase;
 
   @GetMapping("/me")
   public ResponseEntity<ApiResponse<GetMyInfoRes>> getMyInfo() {
-    GetMyInfoRes response = userService.getMyInfo();
+    GetMyInfoRes response = userUseCase.getMyInfo();
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping("/theme")
   public ResponseEntity<ApiResponse<Void>> setTheme(@Valid @RequestBody SetThemeReq setThemeReq) {
-    userService.setTheme(setThemeReq);
+    userUseCase.setTheme(setThemeReq);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

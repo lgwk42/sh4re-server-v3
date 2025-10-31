@@ -21,16 +21,16 @@ import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
 import com.process.sh4re.global.exception.ClassPlacementException;
 import com.process.sh4re.global.exception.AnnouncementException;
 import com.process.sh4re.domain.announcement.repository.AnnouncementRepository;
-import com.process.sh4re.domain.auth.usecase.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class AnnouncementService {
+public class AnnouncementUseCase {
   private final AnnouncementRepository announcementRepository;
   private final UserAuthenticationHolder holder;
   private final ClassPlacementService classPlacementService;
-  private final AuthorizationService authorizationService;
+  private final AuthorizationUseCase authorizationUseCase;
 
   public Announcement save(Announcement announcement) {
     return announcementRepository.save(announcement);
@@ -67,20 +67,20 @@ public class AnnouncementService {
 
   public GetAnnouncementRes getAnnouncement(Long id) {
     Announcement announcement = getAnnouncementById(id);
-    authorizationService.requireReadAccess(announcement);
+    authorizationUseCase.requireReadAccess(announcement);
     return GetAnnouncementRes.from(announcement);
   }
 
   public void updateAnnouncement(Long id, UpdateAnnouncementReq req) {
     Announcement announcement = getAnnouncementById(id);
-    authorizationService.requireWriteAccess(announcement);
+    authorizationUseCase.requireWriteAccess(announcement);
     Announcement newAnnouncement = req.toEntity(announcement);
     this.save(newAnnouncement);
   }
 
   public void deleteAnnouncement(Long id) {
     Announcement announcement = getAnnouncementById(id);
-    authorizationService.requireWriteAccess(announcement);
+    authorizationUseCase.requireWriteAccess(announcement);
     this.deleteById(id);
   }
   

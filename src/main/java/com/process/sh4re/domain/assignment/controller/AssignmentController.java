@@ -21,7 +21,7 @@ import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsReq;
 import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsRes;
 import com.process.sh4re.domain.assignment.dto.GetAssignmentRes;
 import com.process.sh4re.domain.assignment.dto.UpdateAssignmentReq;
-import com.process.sh4re.domain.assignment.usecase.AssignmentService;
+import com.process.sh4re.domain.assignment.usecase.AssignmentUseCase;
 
 import java.net.URI;
 
@@ -29,39 +29,39 @@ import java.net.URI;
 @RequestMapping("/api/v1/assignments")
 @RequiredArgsConstructor
 public class AssignmentController {
-  private final AssignmentService assignmentService;
+  private final AssignmentUseCase assignmentUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllAssignmentsRes>> getAllAssignmentsBySubjectId(
       @RequestParam Long subjectId,
       @Valid @ModelAttribute GetAllAssignmentsReq req
   ) {
-    GetAllAssignmentsRes response = assignmentService.getAllAssignmentsBySubjectId(subjectId, req);
+    GetAllAssignmentsRes response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{id}")
   public ResponseEntity<ApiResponse<GetAssignmentRes>> getAssignment(@PathVariable Long id) {
-    GetAssignmentRes response = assignmentService.getAssignment(id);
+    GetAssignmentRes response = assignmentUseCase.getAssignment(id);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateAssignmentResponse>> createAssignment(@Valid @RequestBody CreateAssignmentReq req) {
-    CreateAssignmentResponse response = assignmentService.createAssignment(req);
+    CreateAssignmentResponse response = assignmentUseCase.createAssignment(req);
     return ResponseEntity.created(URI.create("/api/v1/assignments/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping
   public ResponseEntity<ApiResponse<Void>> updateAssignment(@Valid @RequestBody UpdateAssignmentReq req) {
-    assignmentService.updateAssignment(req);
+    assignmentUseCase.updateAssignment(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping
   public ResponseEntity<ApiResponse<Void>> deleteAssignment(@Valid @RequestBody DeleteAssignmentReq req) {
-    assignmentService.deleteAssignment(req);
+    assignmentUseCase.deleteAssignment(req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

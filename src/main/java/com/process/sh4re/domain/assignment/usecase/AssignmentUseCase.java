@@ -3,8 +3,8 @@ package com.process.sh4re.domain.assignment.usecase;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-import com.process.sh4re.domain.subject.usecase.SubjectService;
-import com.process.sh4re.domain.unit.usecase.UnitService;
+import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
+import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -18,7 +18,7 @@ import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.assignment.statuscode.AssignmentStatusCode;
 import com.process.sh4re.global.exception.AssignmentException;
-import com.process.sh4re.domain.auth.usecase.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.dto.CreateAssignmentResponse;
 import com.process.sh4re.domain.assignment.dto.CreateAssignmentReq;
@@ -32,12 +32,12 @@ import com.process.sh4re.domain.unit.domain.Unit;
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class AssignmentService {
+public class AssignmentUseCase {
   private final AssignmentRepository assignmentRepository;
   private final UserAuthenticationHolder holder;
-  private final SubjectService subjectService;
-  private final UnitService unitService;
-  private final AuthorizationService authorizationService;
+  private final SubjectUseCase subjectUseCase;
+  private final UnitUseCase unitUseCase;
+  private final AuthorizationUseCase authorizationUseCase;
 
   public Assignment save(Assignment assignment) {
     return assignmentRepository.save(assignment);
@@ -54,11 +54,11 @@ public class AssignmentService {
 
   public void updateAssignment(Long assignmentId, String title, String description, String inputExample, String outputExample, LocalDateTime deadline, Long unitId) {
     Assignment assignment = getAssignmentById(assignmentId);
-    authorizationService.requireWriteAccess(assignment);
+    authorizationUseCase.requireWriteAccess(assignment);
     
     // Unit 조회 (required)
-    Unit unit = unitService.getUnitById(unitId);
-    authorizationService.requireReadAccess(unit);
+    Unit unit = unitUseCase.getUnitById(unitId);
+    authorizationUseCase.requireReadAccess(unit);
     
     // Unit이 해당 Assignment의 Subject에 속하는지 검증
     validateUnitBelongsToSubject(unit, assignment.getSubject());
@@ -75,14 +75,14 @@ public class AssignmentService {
 
   public void deleteAssignment(Long assignmentId) {
     Assignment assignment = getAssignmentById(assignmentId);
-    authorizationService.requireWriteAccess(assignment);
+    authorizationUseCase.requireWriteAccess(assignment);
     
     this.deleteById(assignmentId);
   }
 
   public GetAllAssignmentsRes getAllAssignmentsBySubjectId(Long subjectId, GetAllAssignmentsReq req) {
     Subject subject = getSubjectById(subjectId);
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
     
     Pageable pageable = createPageable(req);
     Page<Assignment> assignmentPage = assignmentRepository.findAllBySubject(subject, pageable);
@@ -92,7 +92,7 @@ public class AssignmentService {
 
   public GetAssignmentRes getAssignment(Long assignmentId) {
     Assignment assignment = getAssignmentById(assignmentId);
-    authorizationService.requireReadAccess(assignment);
+    authorizationUseCase.requireReadAccess(assignment);
     
     return new GetAssignmentRes(assignment);
   }
@@ -102,11 +102,11 @@ public class AssignmentService {
 
     // Subject 조회
     Subject subject = getSubjectById(req.subjectId());
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
 
     // Unit 조회 (required)
-    Unit unit = unitService.getUnitById(req.unitId());
-    authorizationService.requireReadAccess(unit);
+    Unit unit = unitUseCase.getUnitById(req.unitId());
+    authorizationUseCase.requireReadAccess(unit);
     
     // Unit이 해당 Subject에 속하는지 검증
     validateUnitBelongsToSubject(unit, subject);
@@ -154,7 +154,7 @@ public class AssignmentService {
   private Subject getSubjectById(Long subjectId) {
     if(subjectId == null) throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND);
     
-    Optional<Subject> subjectOpt = subjectService.findById(subjectId);
+    Optional<Subject> subjectOpt = subjectUseCase.findById(subjectId);
     if(subjectOpt.isEmpty()) throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND);
     
     return subjectOpt.get();

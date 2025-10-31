@@ -14,7 +14,7 @@ import com.process.sh4re.domain.auth.repository.RefreshTokenRepository;
 @Service
 @RequiredArgsConstructor
 @Transactional(transactionManager="mainTransactionManager")
-public class RefreshTokenService {
+public class RefreshTokenUseCase {
 
   private final RefreshTokenRepository refreshTokenRepository;
 

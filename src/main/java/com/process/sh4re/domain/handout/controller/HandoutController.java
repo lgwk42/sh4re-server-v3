@@ -22,7 +22,7 @@ import com.process.sh4re.domain.handout.dto.GetAllHandoutsReq;
 import com.process.sh4re.domain.handout.dto.GetAllHandoutsRes;
 import com.process.sh4re.domain.handout.dto.GetHandoutRes;
 import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
-import com.process.sh4re.domain.handout.usecase.HandoutService;
+import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
 
 import java.net.URI;
 
@@ -31,39 +31,39 @@ import java.net.URI;
 @RequiredArgsConstructor
 @Validated
 public class HandoutController {
-  private final HandoutService handoutService;
+  private final HandoutUseCase handoutUseCase;
 
   @GetMapping
   public ResponseEntity<ApiResponse<GetAllHandoutsRes>> getAllHandouts(
       @NotNull(message = "과목 ID는 필수 입력 값입니다.") @RequestParam Long subjectId,
       @Valid @ModelAttribute GetAllHandoutsReq req
   ) {
-    GetAllHandoutsRes response = handoutService.getAllHandouts(subjectId, req);
+    GetAllHandoutsRes response = handoutUseCase.getAllHandouts(subjectId, req);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @GetMapping("/{handoutId}")
   public ResponseEntity<ApiResponse<GetHandoutRes>> getHandout(@PathVariable Long handoutId) {
-    GetHandoutRes response = handoutService.getHandout(handoutId);
+    GetHandoutRes response = handoutUseCase.getHandout(handoutId);
     return ResponseEntity.ok(ApiResponse.success(response));
   }
 
   @PostMapping
   public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutReq req) {
-    CreateHandoutResponse response = handoutService.createHandout(req);
+    CreateHandoutResponse response = handoutUseCase.createHandout(req);
     return ResponseEntity.created(URI.create("/api/v1/handouts/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping("/{handoutId}")
   public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutReq req) {
-    handoutService.updateHandout(handoutId, req);
+    handoutUseCase.updateHandout(handoutId, req);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 
   @DeleteMapping("/{handoutId}")
   public ResponseEntity<ApiResponse<Void>> deleteHandout(@PathVariable Long handoutId) {
-    handoutService.deleteHandout(handoutId);
+    handoutUseCase.deleteHandout(handoutId);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 }

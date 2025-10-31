@@ -36,11 +36,11 @@ import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
 @Service
 @Transactional(transactionManager="mainTransactionManager")
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthUseCase {
   private final AuthenticationManager authenticationManager;
   private final PasswordEncoder passwordEncoder;
   private final JwtTokenProvider jwtTokenProvider;
-  private final UserService userService;
+  private final UserUseCase userUseCase;
   private final SchoolService schoolService;
   private final RefreshTokenService refreshTokenService;
   private final ClassPlacementService classPlacementService;
@@ -97,7 +97,7 @@ public class AuthService {
 
   public RegisterResponse registerUser(RegisterReq registerReq) {
     // Check if username already exists
-    userService.validateUsername(registerReq.username());
+    userUseCase.validateUsername(registerReq.username());
 
     // Find School. If it doesn't exist, throw an error.
     School school = schoolService
@@ -108,7 +108,7 @@ public class AuthService {
     User user = registerReq.toUserEntity(passwordEncoder, school);
 
     // Save the user (register)
-    userService.save(user);
+    userUseCase.save(user);
 
     // Create ClassPlacement Entity
     ClassPlacement classPlacement = registerReq.toClassPlacement(
@@ -134,7 +134,7 @@ public class AuthService {
 
     // 3. 유저 추출
     String username = jwtTokenProvider.extractUsername(refreshToken);
-    User user = userService
+    User user = userUseCase
         .findByUsername(username)
         .orElseThrow(() -> AuthException.of(AuthStatusCode.INVALID_JWT));
 
@@ -156,7 +156,7 @@ public class AuthService {
     User user = holder.current();
     if(passwordEncoder.matches(resetPasswordReq.password(), user.getPassword())) {
       user.setPassword(passwordEncoder.encode(resetPasswordReq.newPassword()));
-      userService.save(user);
+      userUseCase.save(user);
     } else {
       throw AuthException.of(AuthStatusCode.WRONG_CURRENT_PASSWORD);
     }

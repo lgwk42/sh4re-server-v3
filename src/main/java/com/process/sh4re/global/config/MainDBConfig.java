@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
     entityManagerFactoryRef = "mainEntityManagerFactory",
     transactionManagerRef = "mainTransactionManager"
 )
-public class MainDbConfig {
+public class MainDBConfig {
 
   @Value("${spring.datasource.main.url}")
   private String mainDbUrl;

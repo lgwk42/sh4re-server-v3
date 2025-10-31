@@ -3,9 +3,9 @@ package com.process.sh4re.domain.code.usecase;
 import java.util.List;
 import java.util.Optional;
 
-import com.process.sh4re.domain.assignment.usecase.AssignmentService;
+import com.process.sh4re.domain.assignment.usecase.AssignmentUseCase;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
-import com.process.sh4re.domain.subject.usecase.SubjectService;
+import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -37,22 +37,22 @@ import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.code.repository.CodeLikeRepository;
 import com.process.sh4re.domain.ai.usecase.OpenAIService;
 import com.process.sh4re.domain.assignment.domain.Assignment;
-import com.process.sh4re.domain.auth.usecase.UserService;
-import com.process.sh4re.domain.auth.usecase.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.UserUseCase;
+import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class CodeService {
+public class CodeUseCase {
   private final CodeRepository codeRepository;
   private final CodeLikeRepository codeLikeRepository;
   private final UserAuthenticationHolder holder;
   private final ClassPlacementService classPlacementService;
   private final OpenAIService openAIService;
-  private final AssignmentService assignmentService;
-  private final UserService userService;
-  private final SubjectService subjectService;
-  private final AuthorizationService authorizationService;
+  private final AssignmentUseCase assignmentUseCase;
+  private final UserUseCase userUseCase;
+  private final SubjectUseCase subjectUseCase;
+  private final AuthorizationUseCase authorizationUseCase;
 
   public Code save(Code code) {
     return codeRepository.save(code);
@@ -88,7 +88,7 @@ public class CodeService {
     List<GetAllCodesRes.CodeWithDetails> codeDetails = codePage.getContent().stream()
         .map(code -> {
           Long likeCount = getLikeCount(code.getId());
-          User author = userService.getUserOrElseThrow(code.getAuthorId());
+          User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
           ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
           return new GetAllCodesRes.CodeWithDetails(
               code,
@@ -128,10 +128,10 @@ public class CodeService {
     Assignment assignment = null;
     if(req.assignmentId() != null){
       // Assignment 조회
-      Optional<Assignment> assignmentOpt = assignmentService.findById(req.assignmentId());
+      Optional<Assignment> assignmentOpt = assignmentUseCase.findById(req.assignmentId());
       if(assignmentOpt.isEmpty()) throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND);
       assignment = assignmentOpt.get();
-      if(!authorizationService.canAccessSubject(assignment.getSubject())) throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
+      if(!authorizationUseCase.canAccessSubject(assignment.getSubject())) throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
     }
     
     String finalDescription = req.description();
@@ -160,12 +160,12 @@ public class CodeService {
   public GetCodeRes getCode(Long id) {
     User user = holder.current();
     Code code = getCodeById(id);
-    authorizationService.requireReadAccess(code);
+    authorizationUseCase.requireReadAccess(code);
     Long likeCount = getLikeCount(id);
     boolean isLikedByUser = isLikedByUser(id, user.getId());
     
     // 작성자 정보 조회
-    User author = userService.getUserOrElseThrow(code.getAuthorId());
+    User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
     ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
     
     return GetCodeRes.from(code, likeCount, isLikedByUser, author, authorClass);
@@ -173,7 +173,7 @@ public class CodeService {
 
   public void updateCode(Long codeId, UpdateCodeReq req) {
     Code code = getCodeById(codeId);
-    authorizationService.requireWriteAccess(code);
+    authorizationUseCase.requireWriteAccess(code);
 
     Code newCode = req.toEntity(code);
     this.save(newCode);
@@ -181,14 +181,14 @@ public class CodeService {
 
   public void deleteCode(Long codeId) {
     Code code = getCodeById(codeId);
-    authorizationService.requireWriteAccess(code);
+    authorizationUseCase.requireWriteAccess(code);
     this.deleteById(codeId);
   }
 
   public ToggleLikeRes toggleLike(Long codeId) {
     User user = holder.current();
     Code code = getCodeById(codeId);
-    authorizationService.requireReadAccess(code);
+    authorizationUseCase.requireReadAccess(code);
     
     Optional<CodeLike> codeLikeOpt = codeLikeRepository.findByCodeIdAndUserId(codeId, user.getId());
     boolean isLiked;

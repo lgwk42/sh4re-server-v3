@@ -27,7 +27,7 @@ import com.process.sh4re.domain.subject.repository.SubjectRepository;
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class SubjectService {
+public class SubjectUseCase {
   private final SubjectRepository subjectRepository;
   private final UserAuthenticationHolder holder;
   private final ClassPlacementService classPlacementService;

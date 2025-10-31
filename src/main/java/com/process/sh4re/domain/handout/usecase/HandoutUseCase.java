@@ -3,8 +3,8 @@ package com.process.sh4re.domain.handout.usecase;
 import java.util.List;
 import java.util.Optional;
 
-import com.process.sh4re.domain.subject.usecase.SubjectService;
-import com.process.sh4re.domain.unit.usecase.UnitService;
+import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
+import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,19 +26,19 @@ import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
 import com.process.sh4re.global.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
 import com.process.sh4re.domain.unit.domain.Unit;
-import com.process.sh4re.domain.auth.usecase.UserService;
-import com.process.sh4re.domain.auth.usecase.AuthorizationService;
+import com.process.sh4re.domain.auth.usecase.UserUseCase;
+import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
-public class HandoutService {
+public class HandoutUseCase {
   private final HandoutRepository handoutRepository;
   private final UserAuthenticationHolder holder;
-  private final SubjectService subjectService;
-  private final UnitService unitService;
-  private final UserService userService;
-  private final AuthorizationService authorizationService;
+  private final SubjectUseCase subjectUseCase;
+  private final UnitUseCase unitUseCase;
+  private final UserUseCase userUseCase;
+  private final AuthorizationUseCase authorizationUseCase;
 
   public Handout save(Handout handout) {
     return handoutRepository.save(handout);
@@ -58,7 +58,7 @@ public class HandoutService {
 
   public GetAllHandoutsRes getAllHandouts(Long subjectId, GetAllHandoutsReq req) {
     Subject subject = getSubjectById(subjectId);
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
     
     Pageable pageable = createPageable(req);
     Page<Handout> handoutPage = handoutRepository.findAllBySubject(subject, pageable);
@@ -71,11 +71,11 @@ public class HandoutService {
     
     // Subject 조회
     Subject subject = getSubjectById(req.subjectId());
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
 
     // Unit 조회
-    Unit unit = unitService.getUnitById(req.unitId());
-    authorizationService.requireReadAccess(unit);
+    Unit unit = unitUseCase.getUnitById(req.unitId());
+    authorizationUseCase.requireReadAccess(unit);
     
     Handout newHandout = req.toEntity(user.getId(), subject, unit);
     this.save(newHandout);
@@ -85,10 +85,10 @@ public class HandoutService {
   public GetHandoutRes getHandout(Long id) {
     // handout 조회
     Handout handout = getHandoutById(id);
-    authorizationService.requireReadAccess(handout);
+    authorizationUseCase.requireReadAccess(handout);
     
     // 작성자 정보 조회
-    User author = userService.getUserOrElseThrow(handout.getAuthorId());
+    User author = userUseCase.getUserOrElseThrow(handout.getAuthorId());
     
     return GetHandoutRes.from(handout, author);
   }
@@ -96,11 +96,11 @@ public class HandoutService {
   public void updateHandout(Long handoutId, UpdateHandoutReq req) {
     // 아래 함수를 통해 존재하는지 확인하고 권한까지 검증
     Handout handout = getHandoutById(handoutId);
-    authorizationService.requireWriteAccess(handout);
+    authorizationUseCase.requireWriteAccess(handout);
     
     // Subject 조회
     Subject subject = getSubjectById(req.subjectId());
-    authorizationService.requireReadAccess(subject);
+    authorizationUseCase.requireReadAccess(subject);
     
     // Unit 조회 (optional)
     Unit unit = getUnitOrNull(req.unitId());
@@ -114,21 +114,21 @@ public class HandoutService {
   public void deleteHandout(Long handoutId) {
     // get하면서 존재하는지 확인, 권한 검증
     Handout handout = getHandoutById(handoutId);
-    authorizationService.requireWriteAccess(handout);
+    authorizationUseCase.requireWriteAccess(handout);
     this.deleteById(handoutId);
   }
   
   private Subject getSubjectById(Long subjectId) {
     if(subjectId == null) throw HandoutException.of(HandoutStatusCode.HANDOUT_NOT_FOUND);
     
-    Optional<Subject> subjectOpt = subjectService.findById(subjectId);
+    Optional<Subject> subjectOpt = subjectUseCase.findById(subjectId);
     if(subjectOpt.isEmpty()) throw HandoutException.of(HandoutStatusCode.HANDOUT_NOT_FOUND);
     
     return subjectOpt.get();
   }
   
   private Unit getUnitOrNull(Long unitId) {
-    return unitId != null ? unitService.findById(unitId).orElse(null) : null;
+    return unitId != null ? unitUseCase.findById(unitId).orElse(null) : null;
   }
 
   private Handout getHandoutById(Long handoutId) {

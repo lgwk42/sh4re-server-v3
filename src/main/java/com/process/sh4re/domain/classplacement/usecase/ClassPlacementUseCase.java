@@ -15,7 +15,7 @@ import com.process.sh4re.domain.classplacement.repository.ClassPlacementReposito
     transactionManager = "tenantTransactionManager"
 )
 @RequiredArgsConstructor
-public class ClassPlacementService {
+public class ClassPlacementUseCase {
   private final ClassPlacementRepository classPlacementRepository;
 
   public ClassPlacement save(ClassPlacement classPlacement) { return classPlacementRepository.save(classPlacement); }

@@ -11,14 +11,14 @@ import com.process.sh4re.domain.auth.domain.User;
 
 @Service
 @RequiredArgsConstructor
-public class CustomUserDetailService implements UserDetailsService {
+public class CustomUserDetailUseCase implements UserDetailsService {
 
-  private final UserService userService;
+  private final UserUseCase userUseCase;
 
   @Override
   @Transactional(readOnly = true, transactionManager="mainTransactionManager")
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-    User user = userService.findByUsername(username)
+    User user = userUseCase.findByUsername(username)
         .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
     return new UserPrincipal(user);
   }
@@ -26,7 +26,7 @@ public class CustomUserDetailService implements UserDetailsService {
   // This method is used by JwtAuthenticationFilter
   @Transactional(readOnly = true, transactionManager="mainTransactionManager")
   public UserDetails loadUserById(Long id) {
-    User user = userService.findById(id)
+    User user = userUseCase.findById(id)
         .orElseThrow(() -> new UsernameNotFoundException("User not found with id: " + id));
 
     return new UserPrincipal(user);

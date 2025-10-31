@@ -1,4 +1,4 @@
-package com.process.sh4re.config;
+package com.process.sh4re.global.config;
 
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.persistence.EntityManagerFactory;

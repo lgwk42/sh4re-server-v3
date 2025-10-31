@@ -7,7 +7,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.stereotype.Component;
-import com.process.sh4re.config.SecurityPathConfig.EndpointConfig;
+import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
 
 @Component
 public class AuthorityChecker {

@@ -1,4 +1,4 @@
-package com.process.sh4re.config;
+package com.process.sh4re.global.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;

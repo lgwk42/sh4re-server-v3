@@ -1,4 +1,4 @@
-package com.process.sh4re.config;
+package com.process.sh4re.global.config;
 
 import java.util.ArrayList;
 import java.util.List;

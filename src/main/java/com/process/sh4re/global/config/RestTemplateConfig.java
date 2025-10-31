@@ -1,4 +1,4 @@
-package com.process.sh4re.config;
+package com.process.sh4re.global.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

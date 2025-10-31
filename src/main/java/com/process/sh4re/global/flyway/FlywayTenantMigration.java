@@ -1,4 +1,4 @@
-package com.process.sh4re.flyway;
+package com.process.sh4re.global.flyway;
 
 import java.sql.SQLException;
 import java.util.Arrays;

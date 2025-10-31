@@ -14,12 +14,12 @@ import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.exception.status_code.UnitStatusCode;
 import com.process.sh4re.exception.exception.UnitException;
 import com.process.sh4re.domain.unit.repository.UnitRepository;
-import com.process.sh4re.dto.unit.CreateUnitResponse;
-import com.process.sh4re.dto.unit.createUnit.CreateUnitReq;
-import com.process.sh4re.dto.unit.getAllUnits.GetAllUnitsRes;
-import com.process.sh4re.dto.unit.getUnit.GetUnitRes;
-import com.process.sh4re.dto.unit.updateUnit.UpdateUnitReq;
-import com.process.sh4re.dto.unit.deleteUnit.DeleteUnitReq;
+import com.process.sh4re.domain.unit.dto.CreateUnitResponse;
+import com.process.sh4re.domain.unit.dto.CreateUnitReq;
+import com.process.sh4re.domain.unit.dto.GetAllUnitsRes;
+import com.process.sh4re.domain.unit.dto.GetUnitRes;
+import com.process.sh4re.domain.unit.dto.UpdateUnitReq;
+import com.process.sh4re.domain.unit.dto.DeleteUnitReq;
 import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 
 @Service

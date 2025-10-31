@@ -1,7 +1,7 @@
 package com.process.sh4re.common;
 
 import java.util.Map;
-import com.process.sh4re.dto.ErrorResponse;
+import com.process.sh4re.global.dto.ErrorResponse;
 
 public record ApiResponse<T>(
     T data,

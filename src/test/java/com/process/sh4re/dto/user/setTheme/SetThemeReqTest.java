@@ -1,5 +1,6 @@
 package com.process.sh4re.dto.user.setTheme;
 
+import com.process.sh4re.domain.auth.dto.SetThemeReq;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;

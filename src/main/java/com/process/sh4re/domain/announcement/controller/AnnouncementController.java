@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
-import com.process.sh4re.dto.announcement.CreateAnnouncementResponse;
-import com.process.sh4re.dto.announcement.createAnnouncement.CreateAnnouncementReq;
-import com.process.sh4re.dto.announcement.getAllAnnouncements.GetAllAnnouncementsRes;
-import com.process.sh4re.dto.announcement.getAnnouncement.GetAnnouncementRes;
-import com.process.sh4re.dto.announcement.updateAnnouncement.UpdateAnnouncementReq;
+import com.process.sh4re.domain.announcement.dto.CreateAnnouncementResponse;
+import com.process.sh4re.domain.announcement.dto.CreateAnnouncementReq;
+import com.process.sh4re.domain.announcement.dto.GetAllAnnouncementsRes;
+import com.process.sh4re.domain.announcement.dto.GetAnnouncementRes;
+import com.process.sh4re.domain.announcement.dto.UpdateAnnouncementReq;
 import com.process.sh4re.domain.announcement.usecase.AnnouncementService;
 
 

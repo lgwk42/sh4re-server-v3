@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.common.ApiResponse;
-import com.process.sh4re.dto.user.getMyInfo.GetMyInfoRes;
-import com.process.sh4re.dto.user.setTheme.SetThemeReq;
+import com.process.sh4re.domain.auth.dto.GetMyInfoRes;
+import com.process.sh4re.domain.auth.dto.SetThemeReq;
 import com.process.sh4re.domain.auth.usecase.UserService;
 
 @RestController

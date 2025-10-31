@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.common.ApiResponse;
-import com.process.sh4re.dto.handout.CreateHandoutResponse;
-import com.process.sh4re.dto.handout.createHandout.CreateHandoutReq;
-import com.process.sh4re.dto.handout.getAllHandouts.GetAllHandoutsReq;
-import com.process.sh4re.dto.handout.getAllHandouts.GetAllHandoutsRes;
-import com.process.sh4re.dto.handout.getHandout.GetHandoutRes;
-import com.process.sh4re.dto.handout.updateHandout.UpdateHandoutReq;
+import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
+import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsReq;
+import com.process.sh4re.domain.handout.dto.GetAllHandoutsRes;
+import com.process.sh4re.domain.handout.dto.GetHandoutRes;
+import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
 import com.process.sh4re.domain.handout.usecase.HandoutService;
 
 import java.net.URI;

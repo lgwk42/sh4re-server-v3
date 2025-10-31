@@ -14,12 +14,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
-import com.process.sh4re.dto.auth.RegisterResponse;
-import com.process.sh4re.dto.auth.login.LoginReq;
-import com.process.sh4re.dto.auth.login.LoginRes;
-import com.process.sh4re.dto.auth.refreshToken.RefreshTokenRes;
-import com.process.sh4re.dto.auth.register.RegisterReq;
-import com.process.sh4re.dto.auth.resetPassword.ResetPasswordReq;
+import com.process.sh4re.domain.auth.dto.RegisterResponse;
+import com.process.sh4re.domain.auth.dto.LoginReq;
+import com.process.sh4re.domain.auth.dto.LoginRes;
+import com.process.sh4re.domain.auth.dto.RefreshTokenRes;
+import com.process.sh4re.domain.auth.dto.RegisterReq;
+import com.process.sh4re.domain.auth.dto.ResetPasswordReq;
 import com.process.sh4re.domain.auth.usecase.AuthService;
 
 

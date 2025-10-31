@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.common.ApiResponse;
-import com.process.sh4re.dto.subject.CreateSubjectResponse;
-import com.process.sh4re.dto.subject.createSubject.CreateSubjectReq;
-import com.process.sh4re.dto.subject.deleteSubject.DeleteSubjectReq;
-import com.process.sh4re.dto.subject.getAllSubjects.GetAllSubjectsRes;
-import com.process.sh4re.dto.subject.updateSubject.UpdateSubjectReq;
+import com.process.sh4re.domain.subject.dto.CreateSubjectResponse;
+import com.process.sh4re.domain.subject.dto.CreateSubjectReq;
+import com.process.sh4re.domain.subject.dto.DeleteSubjectReq;
+import com.process.sh4re.domain.subject.dto.GetAllSubjectsRes;
+import com.process.sh4re.domain.subject.dto.UpdateSubjectReq;
 import com.process.sh4re.domain.subject.usecase.SubjectService;
 
 import java.net.URI;

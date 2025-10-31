@@ -12,9 +12,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import com.process.sh4re.dto.openai.Message;
-import com.process.sh4re.dto.openai.OpenAIRequest;
-import com.process.sh4re.dto.openai.OpenAIResponse;
+import com.process.sh4re.domain.ai.domain.Message;
+import com.process.sh4re.domain.ai.dto.OpenAIRequest;
+import com.process.sh4re.domain.ai.dto.OpenAIResponse;
 
 @Slf4j
 @Service

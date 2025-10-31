@@ -20,13 +20,13 @@ import com.process.sh4re.exception.status_code.AssignmentStatusCode;
 import com.process.sh4re.exception.exception.AssignmentException;
 import com.process.sh4re.domain.auth.usecase.AuthorizationService;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
-import com.process.sh4re.dto.assignment.CreateAssignmentResponse;
-import com.process.sh4re.dto.assignment.createAssignment.CreateAssignmentReq;
-import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsReq;
-import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsRes;
-import com.process.sh4re.dto.assignment.getAssignment.GetAssignmentRes;
-import com.process.sh4re.dto.assignment.updateAssignment.UpdateAssignmentReq;
-import com.process.sh4re.dto.assignment.deleteAssignment.DeleteAssignmentReq;
+import com.process.sh4re.domain.assignment.dto.CreateAssignmentResponse;
+import com.process.sh4re.domain.assignment.dto.CreateAssignmentReq;
+import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsReq;
+import com.process.sh4re.domain.assignment.dto.GetAllAssignmentsRes;
+import com.process.sh4re.domain.assignment.dto.GetAssignmentRes;
+import com.process.sh4re.domain.assignment.dto.UpdateAssignmentReq;
+import com.process.sh4re.domain.assignment.dto.DeleteAssignmentReq;
 import com.process.sh4re.domain.unit.domain.Unit;
 
 @Service

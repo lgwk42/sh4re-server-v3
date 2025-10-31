@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.common.ApiResponse;
-import com.process.sh4re.dto.unit.CreateUnitResponse;
-import com.process.sh4re.dto.unit.createUnit.CreateUnitReq;
-import com.process.sh4re.dto.unit.deleteUnit.DeleteUnitReq;
-import com.process.sh4re.dto.unit.getAllUnits.GetAllUnitsRes;
-import com.process.sh4re.dto.unit.getUnit.GetUnitRes;
-import com.process.sh4re.dto.unit.updateUnit.UpdateUnitReq;
+import com.process.sh4re.domain.unit.dto.CreateUnitResponse;
+import com.process.sh4re.domain.unit.dto.CreateUnitReq;
+import com.process.sh4re.domain.unit.dto.DeleteUnitReq;
+import com.process.sh4re.domain.unit.dto.GetAllUnitsRes;
+import com.process.sh4re.domain.unit.dto.GetUnitRes;
+import com.process.sh4re.domain.unit.dto.UpdateUnitReq;
 import com.process.sh4re.domain.unit.usecase.UnitService;
 
 import java.net.URI;

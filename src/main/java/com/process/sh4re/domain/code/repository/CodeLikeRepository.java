@@ -1,4 +1,4 @@
-package com.process.sh4re.repository.tenant;
+package com.process.sh4re.domain.code.repository;
 
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

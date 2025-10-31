@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.exception.exception.ClassPlacementException;
 import com.process.sh4re.exception.status_code.ClassPlacementStatusCode;
-import com.process.sh4re.repository.tenant.ClassPlacementRepository;
+import com.process.sh4re.domain.classplacement.repository.ClassPlacementRepository;
 
 @Service
 @Transactional(

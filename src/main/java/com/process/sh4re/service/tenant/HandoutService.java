@@ -21,7 +21,7 @@ import com.process.sh4re.dto.handout.getHandout.GetHandoutRes;
 import com.process.sh4re.dto.handout.updateHandout.UpdateHandoutReq;
 import com.process.sh4re.exception.status_code.HandoutStatusCode;
 import com.process.sh4re.exception.exception.HandoutException;
-import com.process.sh4re.repository.tenant.HandoutRepository;
+import com.process.sh4re.domain.handout.repository.HandoutRepository;
 import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.service.main.UserService;
 import com.process.sh4re.security.AuthorizationService;

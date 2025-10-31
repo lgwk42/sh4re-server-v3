@@ -1,4 +1,4 @@
-package com.process.sh4re.repository.main;
+package com.process.sh4re.domain.auth.repository;
 
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -14,7 +14,7 @@ import com.process.sh4re.exception.exception.UserException;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.status_code.UserStatusCode;
-import com.process.sh4re.repository.main.UserRepository;
+import com.process.sh4re.domain.auth.repository.UserRepository;
 import com.process.sh4re.service.tenant.ClassPlacementService;
 
 @Service

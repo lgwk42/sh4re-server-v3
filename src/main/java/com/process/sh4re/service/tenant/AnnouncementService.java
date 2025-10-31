@@ -18,7 +18,7 @@ import com.process.sh4re.exception.status_code.ClassPlacementStatusCode;
 import com.process.sh4re.exception.status_code.AnnouncementStatusCode;
 import com.process.sh4re.exception.exception.ClassPlacementException;
 import com.process.sh4re.exception.exception.AnnouncementException;
-import com.process.sh4re.repository.tenant.AnnouncementRepository;
+import com.process.sh4re.domain.announcement.repository.AnnouncementRepository;
 import com.process.sh4re.security.AuthorizationService;
 
 @Service

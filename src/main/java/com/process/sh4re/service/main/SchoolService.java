@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.school.domain.School;
-import com.process.sh4re.repository.main.SchoolRepository;
+import com.process.sh4re.domain.school.repository.SchoolRepository;
 
 @Service
 @Transactional(transactionManager="mainTransactionManager")

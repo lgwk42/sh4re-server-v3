@@ -1,4 +1,4 @@
-package com.process.sh4re.repository.tenant;
+package com.process.sh4re.domain.handout.repository;
 
 import java.util.List;
 import org.springframework.data.domain.Page;

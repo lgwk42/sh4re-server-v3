@@ -16,7 +16,7 @@ import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.exception.status_code.AssignmentStatusCode;
 import com.process.sh4re.exception.exception.AssignmentException;
 import com.process.sh4re.security.AuthorizationService;
-import com.process.sh4re.repository.tenant.AssignmentRepository;
+import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.dto.assignment.CreateAssignmentResponse;
 import com.process.sh4re.dto.assignment.createAssignment.CreateAssignmentReq;
 import com.process.sh4re.dto.assignment.getAllAssignments.GetAllAssignmentsReq;

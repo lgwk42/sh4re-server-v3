@@ -11,7 +11,7 @@ import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.exception.status_code.UnitStatusCode;
 import com.process.sh4re.exception.exception.UnitException;
-import com.process.sh4re.repository.tenant.UnitRepository;
+import com.process.sh4re.domain.unit.repository.UnitRepository;
 import com.process.sh4re.dto.unit.CreateUnitResponse;
 import com.process.sh4re.dto.unit.createUnit.CreateUnitReq;
 import com.process.sh4re.dto.unit.getAllUnits.GetAllUnitsRes;

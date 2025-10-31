@@ -20,7 +20,7 @@ import com.process.sh4re.exception.status_code.SubjectStatusCode;
 import com.process.sh4re.exception.exception.AuthException;
 import com.process.sh4re.exception.exception.ClassPlacementException;
 import com.process.sh4re.exception.exception.SubjectException;
-import com.process.sh4re.repository.tenant.SubjectRepository;
+import com.process.sh4re.domain.subject.repository.SubjectRepository;
 
 @Service
 @Transactional(transactionManager = "tenantTransactionManager")

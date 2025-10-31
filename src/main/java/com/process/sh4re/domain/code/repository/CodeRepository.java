@@ -1,4 +1,4 @@
-package com.process.sh4re.repository.tenant;
+package com.process.sh4re.domain.code.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;

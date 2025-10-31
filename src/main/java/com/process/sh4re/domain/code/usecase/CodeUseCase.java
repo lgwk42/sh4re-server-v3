@@ -3,8 +3,10 @@ package com.process.sh4re.domain.code.usecase;
 import java.util.List;
 import java.util.Optional;
 
+import com.process.sh4re.domain.ai.usecase.OpenAIUseCase;
 import com.process.sh4re.domain.assignment.usecase.AssignmentUseCase;
-import com.process.sh4re.domain.classplacement.usecase.ClassPlacementService;
+import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
+import com.process.sh4re.domain.code.dto.*;
 import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,13 +20,6 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.code.domain.CodeLike;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.code.dto.CreateCodeReq;
-import com.process.sh4re.domain.code.dto.CreateCodeResponse;
-import com.process.sh4re.domain.code.dto.GetAllCodesRequest;
-import com.process.sh4re.domain.code.dto.GetAllCodesResponse;
-import com.process.sh4re.domain.code.dto.GetCodeResponse;
-import com.process.sh4re.domain.code.dto.UpdateCodeReq;
-import com.process.sh4re.domain.code.dto.ToggleLikeRes;
 import com.process.sh4re.global.exception.AssignmentException;
 import com.process.sh4re.domain.assignment.statuscode.AssignmentStatusCode;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
@@ -35,7 +30,6 @@ import com.process.sh4re.global.exception.ClassPlacementException;
 import com.process.sh4re.global.exception.CodeException;
 import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.code.repository.CodeLikeRepository;
-import com.process.sh4re.domain.ai.usecase.OpenAIService;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
@@ -47,8 +41,8 @@ public class CodeUseCase {
   private final CodeRepository codeRepository;
   private final CodeLikeRepository codeLikeRepository;
   private final UserAuthenticationHolder holder;
-  private final ClassPlacementService classPlacementService;
-  private final OpenAIService openAIService;
+  private final ClassPlacementUseCase classPlacementUseCase;
+  private final OpenAIUseCase openAIUseCase;
   private final AssignmentUseCase assignmentUseCase;
   private final UserUseCase userUseCase;
   private final SubjectUseCase subjectUseCase;
@@ -66,14 +60,14 @@ public class CodeUseCase {
     codeRepository.deleteById(id);
   }
 
-  public GetAllCodesResponse getAllCodes(GetAllCodesRequest req) {
+  public GetAllCodesResponse getAllCodes(GetAllCodesRequest request) {
     User user = holder.current();
-    Optional<ClassPlacement> classPlacementOpt = classPlacementService.findLatestClassPlacementByUserId(user.getId());
+    Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
     if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
     ClassPlacement classPlacement = classPlacementOpt.get();
     
     // 페이지네이션 설정
-    Pageable pageable = createPageable(req);
+    Pageable pageable = createPageable(request);
     
     // 같은 반의 마감 기한이 지난 과제의 코드만 페이지네이션으로 조회
     Page<Code> codePage = codeRepository.findAllBySchoolYearAndGradeAndClassNumberWithExpiredAssignments(
@@ -89,7 +83,7 @@ public class CodeUseCase {
         .map(code -> {
           Long likeCount = getLikeCount(code.getId());
           User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
-          ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
+          ClassPlacement authorClass = classPlacementUseCase.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
           return new GetAllCodesResponse.CodeWithDetails(
               code,
               likeCount,
@@ -100,7 +94,7 @@ public class CodeUseCase {
         .toList();
     
     // 좋아요 순으로 정렬이 필요한 경우 서비스 레이어에서 추가 정렬
-    if (req.getSortTypeEnum() == GetAllCodesRequest.SortType.LIKES) {
+    if (request.getSortTypeEnum() == GetAllCodesRequest.SortType.LIKES) {
         codeDetails = codeDetails.stream()
             .sorted((a, b) -> Long.compare(b.likeCount(), a.likeCount()))
             .toList();
@@ -119,40 +113,40 @@ public class CodeUseCase {
     return GetAllCodesResponse.from(codeDetails, pageInfo);
   }
 
-  public CreateCodeResponse createCode(CreateCodeReq req) {
+  public CreateCodeResponse createCode(CreateCodeRequest request) {
     User user = holder.current();
     
     // ClassPlacement 조회
-    ClassPlacement classPlacement = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(user.getId());
+    ClassPlacement classPlacement = classPlacementUseCase.findLatestClassPlacementByUserIdOrElseThrow(user.getId());
 
     Assignment assignment = null;
-    if(req.assignmentId() != null){
+    if(request.assignmentId() != null){
       // Assignment 조회
-      Optional<Assignment> assignmentOpt = assignmentUseCase.findById(req.assignmentId());
+      Optional<Assignment> assignmentOpt = assignmentUseCase.findById(request.assignmentId());
       if(assignmentOpt.isEmpty()) throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND);
       assignment = assignmentOpt.get();
       if(!authorizationUseCase.canAccessSubject(assignment.getSubject())) throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
     }
     
-    String finalDescription = req.description();
+    String finalDescription = request.description();
     
     // AI 자동 생성 옵션이 true인 경우 OpenAI로 설명 생성
-    if (Boolean.TRUE.equals(req.useAiDescription())) {
+    if (Boolean.TRUE.equals(request.useAiDescription())) {
       try {
         String assignmentTitle = assignment != null ? assignment.getTitle() : "";
-        finalDescription = openAIService.generateCodeDescription(
-            req.code(),
-            req.language(),
+        finalDescription = openAIUseCase.generateCodeDescription(
+            request.code(),
+            request.language(),
             assignmentTitle
         );
       } catch (Exception e) {
         // AI 생성 실패시 기존 description 사용 (fallback은 OpenAIService에서 처리)
-        finalDescription = req.description();
+        finalDescription = request.description();
       }
     }
     
     // 수정된 toEntity 메서드 호출
-    Code newCode = req.toEntityWithDescription(user.getId(), classPlacement, assignment, finalDescription);
+    Code newCode = request.toEntityWithDescription(user.getId(), classPlacement, assignment, finalDescription);
     this.save(newCode);
     return new CreateCodeResponse(newCode.getId());
   }
@@ -166,16 +160,16 @@ public class CodeUseCase {
     
     // 작성자 정보 조회
     User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
-    ClassPlacement authorClass = classPlacementService.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
+    ClassPlacement authorClass = classPlacementUseCase.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
     
     return GetCodeResponse.from(code, likeCount, isLikedByUser, author, authorClass);
   }
 
-  public void updateCode(Long codeId, UpdateCodeReq req) {
+  public void updateCode(Long codeId, UpdateCodeRequest request) {
     Code code = getCodeById(codeId);
     authorizationUseCase.requireWriteAccess(code);
 
-    Code newCode = req.toEntity(code);
+    Code newCode = request.toEntity(code);
     this.save(newCode);
   }
 
@@ -185,7 +179,7 @@ public class CodeUseCase {
     this.deleteById(codeId);
   }
 
-  public ToggleLikeRes toggleLike(Long codeId) {
+  public ToggleLikeResponse toggleLike(Long codeId) {
     User user = holder.current();
     Code code = getCodeById(codeId);
     authorizationUseCase.requireReadAccess(code);
@@ -206,7 +200,7 @@ public class CodeUseCase {
     }
     
     Long likeCount = codeLikeRepository.countByCodeId(codeId);
-    return new ToggleLikeRes(isLiked, likeCount);
+    return new ToggleLikeResponse(isLiked, likeCount);
   }
 
   public Long getLikeCount(Long codeId) {
@@ -224,11 +218,9 @@ public class CodeUseCase {
     return codeOpt.get();
   }
   
-  private Pageable createPageable(GetAllCodesRequest req) {
+  private Pageable createPageable(GetAllCodesRequest request) {
     // 좋아요 순 정렬은 서비스 레이어에서 처리하므로 기본 정렬만 적용
     Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
-    return PageRequest.of(req.page(), req.size(), sort);
+    return PageRequest.of(request.page(), request.size(), sort);
   }
-
-
 }

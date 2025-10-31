@@ -10,7 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.process.sh4re.context.TenantContext;
+import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.exception.status_code.AuthStatusCode;
 import com.process.sh4re.exception.status_code.SchoolStatusCode;

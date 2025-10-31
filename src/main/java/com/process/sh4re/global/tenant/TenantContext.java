@@ -1,4 +1,4 @@
-package com.process.sh4re.context;
+package com.process.sh4re.global.tenant;
 
 public class TenantContext {
   private static final ThreadLocal<String> CONTEXT = new ThreadLocal<>();

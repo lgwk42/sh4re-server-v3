@@ -3,6 +3,7 @@ package com.process.sh4re.domain.handout.usecase;
 import java.util.List;
 import java.util.Optional;
 
+import com.process.sh4re.domain.handout.dto.*;
 import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
 import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 import lombok.RequiredArgsConstructor;
@@ -16,12 +17,6 @@ import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
-import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
-import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsRequest;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsResponse;
-import com.process.sh4re.domain.handout.dto.GetHandoutResponse;
-import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
 import com.process.sh4re.global.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
@@ -56,28 +51,28 @@ public class HandoutUseCase {
     return handoutRepository.findAllByUnitIdOrderByCreatedAtDesc(unitId);
   }
 
-  public GetAllHandoutsResponse getAllHandouts(Long subjectId, GetAllHandoutsRequest req) {
+  public GetAllHandoutsResponse getAllHandouts(Long subjectId, GetAllHandoutsRequest request) {
     Subject subject = getSubjectById(subjectId);
     authorizationUseCase.requireReadAccess(subject);
     
-    Pageable pageable = createPageable(req);
+    Pageable pageable = createPageable(request);
     Page<Handout> handoutPage = handoutRepository.findAllBySubject(subject, pageable);
     
     return GetAllHandoutsResponse.from(handoutPage);
   }
 
-  public CreateHandoutResponse createHandout(CreateHandoutReq req) {
+  public CreateHandoutResponse createHandout(CreateHandoutRequest request) {
     User user = holder.current();
     
     // Subject 조회
-    Subject subject = getSubjectById(req.subjectId());
+    Subject subject = getSubjectById(request.subjectId());
     authorizationUseCase.requireReadAccess(subject);
 
     // Unit 조회
-    Unit unit = unitUseCase.getUnitById(req.unitId());
+    Unit unit = unitUseCase.getUnitById(request.unitId());
     authorizationUseCase.requireReadAccess(unit);
     
-    Handout newHandout = req.toEntity(user.getId(), subject, unit);
+    Handout newHandout = request.toEntity(user.getId(), subject, unit);
     this.save(newHandout);
     return new CreateHandoutResponse(newHandout.getId());
   }
@@ -93,19 +88,19 @@ public class HandoutUseCase {
     return GetHandoutResponse.from(handout, author);
   }
 
-  public void updateHandout(Long handoutId, UpdateHandoutReq req) {
+  public void updateHandout(Long handoutId, UpdateHandoutRequest request) {
     // 아래 함수를 통해 존재하는지 확인하고 권한까지 검증
     Handout handout = getHandoutById(handoutId);
     authorizationUseCase.requireWriteAccess(handout);
     
     // Subject 조회
-    Subject subject = getSubjectById(req.subjectId());
+    Subject subject = getSubjectById(request.subjectId());
     authorizationUseCase.requireReadAccess(subject);
     
     // Unit 조회 (optional)
-    Unit unit = getUnitOrNull(req.unitId());
+    Unit unit = getUnitOrNull(request.unitId());
     
-    Handout updatedHandout = req.toEntity(handout);
+    Handout updatedHandout = request.toEntity(handout);
     updatedHandout.setSubject(subject);
     updatedHandout.setUnit(unit);
     this.save(updatedHandout);

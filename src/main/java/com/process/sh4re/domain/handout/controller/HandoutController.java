@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.handout.controller;
 
+import com.process.sh4re.domain.handout.dto.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
@@ -16,12 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
-import com.process.sh4re.domain.handout.dto.CreateHandoutResponse;
-import com.process.sh4re.domain.handout.dto.CreateHandoutReq;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsRequest;
-import com.process.sh4re.domain.handout.dto.GetAllHandoutsResponse;
-import com.process.sh4re.domain.handout.dto.GetHandoutResponse;
-import com.process.sh4re.domain.handout.dto.UpdateHandoutReq;
 import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
 
 import java.net.URI;
@@ -49,15 +44,15 @@ public class HandoutController {
   }
 
   @PostMapping
-  public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutReq req) {
-    CreateHandoutResponse response = handoutUseCase.createHandout(req);
+  public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutRequest request) {
+    CreateHandoutResponse response = handoutUseCase.createHandout(request);
     return ResponseEntity.created(URI.create("/api/v1/handouts/" + response.id()))
         .body(ApiResponse.success(response));
   }
 
   @PatchMapping("/{handoutId}")
-  public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutReq req) {
-    handoutUseCase.updateHandout(handoutId, req);
+  public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutRequest request) {
+    handoutUseCase.updateHandout(handoutId, request);
     return ResponseEntity.ok(ApiResponse.success(null));
   }
 

@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.code.dto;
 
 import jakarta.validation.constraints.Min;
-import com.process.sh4re.validation.annotation.ValidEnum;
+import com.process.sh4re.global.annotation.ValidEnum;
 
 public record GetAllCodesReq(
     @Min(value = 0, message = "페이지 번호는 0 이상이어야 합니다.")

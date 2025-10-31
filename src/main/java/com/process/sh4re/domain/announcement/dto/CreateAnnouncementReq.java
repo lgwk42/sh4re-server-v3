@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Length;
 import com.process.sh4re.domain.announcement.domain.Announcement;
-import com.process.sh4re.validation.annotation.ValidEnum;
+import com.process.sh4re.global.annotation.ValidEnum;
 
 public record CreateAnnouncementReq(
     @NotBlank(message = "라벨은 필수 입력값 입니다.")

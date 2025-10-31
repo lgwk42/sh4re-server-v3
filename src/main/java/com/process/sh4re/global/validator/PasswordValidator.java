@@ -1,9 +1,9 @@
-package com.process.sh4re.validation.validator;
+package com.process.sh4re.global.validator;
 
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import com.process.sh4re.validation.annotation.ValidPassword;
+import com.process.sh4re.global.annotation.ValidPassword;
 
 public class PasswordValidator implements ConstraintValidator<ValidPassword, String> {
 

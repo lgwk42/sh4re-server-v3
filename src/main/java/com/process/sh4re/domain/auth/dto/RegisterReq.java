@@ -11,7 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.validation.annotation.ValidPassword;
+import com.process.sh4re.global.annotation.ValidPassword;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record RegisterReq(

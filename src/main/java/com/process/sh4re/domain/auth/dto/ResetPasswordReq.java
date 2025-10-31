@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import com.process.sh4re.validation.annotation.ValidPassword;
+import com.process.sh4re.global.annotation.ValidPassword;
 
 public record ResetPasswordReq(
     @NotBlank(message = "비밀번호는 필수 입력 항목입니다.")

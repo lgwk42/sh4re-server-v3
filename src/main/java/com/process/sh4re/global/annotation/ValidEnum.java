@@ -1,4 +1,4 @@
-package com.process.sh4re.validation.annotation;
+package com.process.sh4re.global.annotation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -6,7 +6,7 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import com.process.sh4re.validation.validator.EnumValidator;
+import com.process.sh4re.global.validator.EnumValidator;
 
 @Constraint(validatedBy = EnumValidator.class)
 @Target({ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER})

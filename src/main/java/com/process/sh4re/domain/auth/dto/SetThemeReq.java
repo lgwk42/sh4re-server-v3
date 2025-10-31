@@ -2,7 +2,7 @@ package com.process.sh4re.domain.auth.dto;
 
 import jakarta.validation.constraints.NotNull;
 import com.process.sh4re.domain.auth.domain.Theme;
-import com.process.sh4re.validation.annotation.ValidEnum;
+import com.process.sh4re.global.annotation.ValidEnum;
 
 public record SetThemeReq(
     @NotNull(message = "테마 이름은 필수 입력 값입니다.")

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import org.hibernate.validator.constraints.Length;
-import com.process.sh4re.validation.annotation.ValidPassword;
+import com.process.sh4re.global.annotation.ValidPassword;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record LoginReq(

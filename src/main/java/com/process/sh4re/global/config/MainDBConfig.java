@@ -18,27 +18,30 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
-    basePackages = "com.process.sh4re.repository.main",
-    entityManagerFactoryRef = "mainEntityManagerFactory",
-    transactionManagerRef = "mainTransactionManager"
+        basePackages = {
+                "com.process.sh4re.domain.auth.repository",
+                "com.process.sh4re.domain.school.repository"
+        },
+        entityManagerFactoryRef = "mainEntityManagerFactory",
+        transactionManagerRef = "mainTransactionManager"
 )
 public class MainDBConfig {
 
   @Value("${spring.datasource.main.url}")
-  private String mainDbUrl;
+  private String mainDBUrl;
 
   @Value("${spring.datasource.main.username}")
-  private String mainDbUsername;
+  private String mainDBUsername;
 
   @Value("${spring.datasource.main.password}")
-  private String mainDbPassword;
+  private String mainDBPassword;
 
   @Bean
   public DataSource mainDataSource() {
     return DataSourceBuilder.create()
-        .url(mainDbUrl)
-        .username(mainDbUsername)
-        .password(mainDbPassword)
+        .url(mainDBUrl)
+        .username(mainDBUsername)
+        .password(mainDBPassword)
         .build();
   }
 

@@ -1,12 +1,13 @@
 package com.process.sh4re.dto.user.setTheme;
 
+import com.process.sh4re.domain.auth.dto.SetThemeReq;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import com.process.sh4re.common.Theme;
+import com.process.sh4re.domain.auth.domain.Theme;
 
 import java.util.Set;
 

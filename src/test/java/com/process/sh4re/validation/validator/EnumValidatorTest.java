@@ -1,12 +1,13 @@
 package com.process.sh4re.validation.validator;
 
+import com.process.sh4re.global.validator.EnumValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import com.process.sh4re.common.Theme;
-import com.process.sh4re.validation.annotation.ValidEnum;
+import com.process.sh4re.domain.auth.domain.Theme;
+import com.process.sh4re.global.annotation.ValidEnum;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;

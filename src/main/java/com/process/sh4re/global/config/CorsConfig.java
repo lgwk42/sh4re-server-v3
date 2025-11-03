@@ -9,19 +9,19 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class CorsConfig {
-  @Bean
-  public CorsConfigurationSource corsConfigurationSource() {
-    CorsConfiguration config = new CorsConfiguration();
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
 
-    config.setAllowCredentials(true);
-    config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:4173", "https://sh4re2.chaeyn.com"));
-    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-    config.setExposedHeaders(List.of("Authorization","Content-Type", "Accept", "Set-Cookie"));
-    config.setAllowedHeaders(List.of("Authorization","Content-Type", "Accept", "Cookie"));
+        config.setAllowCredentials(true);
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:4173", "https://sh4re2.chaeyn.com"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+        config.setExposedHeaders(List.of("Authorization","Content-Type", "Accept", "Set-Cookie"));
+        config.setAllowedHeaders(List.of("Authorization","Content-Type", "Accept", "Cookie"));
 
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/**", config);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
 
-    return source;
-  }
+        return source;
+    }
 }

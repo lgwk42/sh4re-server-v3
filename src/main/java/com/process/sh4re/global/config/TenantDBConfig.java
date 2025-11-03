@@ -23,12 +23,20 @@ import com.process.sh4re.global.tenant.TenantUtil;
 
 @Configuration
 @EnableJpaRepositories(
-    basePackages = "com.process.sh4re.repository.tenant",
+    basePackages = {
+        "com.process.sh4re.domain.announcement.repository",
+        "com.process.sh4re.domain.assignment.repository",
+        "com.process.sh4re.domain.classplacement.repository",
+        "com.process.sh4re.domain.code.repository",
+        "com.process.sh4re.domain.handout.repository",
+        "com.process.sh4re.domain.subject.repository",
+        "com.process.sh4re.domain.unit.repository"
+    },
     entityManagerFactoryRef = "tenantEntityManagerFactory",
     transactionManagerRef = "tenantTransactionManager"
 )
 @RequiredArgsConstructor
-public class TenantDbConfig {
+public class TenantDBConfig {
   private final TenantUtil tenantUtil;
 
   @Bean

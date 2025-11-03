@@ -18,54 +18,54 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
-        basePackages = {
-                "com.process.sh4re.domain.auth.repository",
-                "com.process.sh4re.domain.school.repository"
-        },
-        entityManagerFactoryRef = "mainEntityManagerFactory",
-        transactionManagerRef = "mainTransactionManager"
+    basePackages = {
+        "com.process.sh4re.domain.auth.repository",
+        "com.process.sh4re.domain.school.repository"
+    },
+    entityManagerFactoryRef = "mainEntityManagerFactory",
+    transactionManagerRef = "mainTransactionManager"
 )
 public class MainDBConfig {
 
-  @Value("${spring.datasource.main.url}")
-  private String mainDBUrl;
+    @Value("${spring.datasource.main.url}")
+    private String mainDBUrl;
 
-  @Value("${spring.datasource.main.username}")
-  private String mainDBUsername;
+    @Value("${spring.datasource.main.username}")
+    private String mainDBUsername;
 
-  @Value("${spring.datasource.main.password}")
-  private String mainDBPassword;
+    @Value("${spring.datasource.main.password}")
+    private String mainDBPassword;
 
-  @Bean
-  public DataSource mainDataSource() {
-    return DataSourceBuilder.create()
-        .url(mainDBUrl)
-        .username(mainDBUsername)
-        .password(mainDBPassword)
-        .build();
-  }
+    @Bean
+    public DataSource mainDataSource() {
+        return DataSourceBuilder.create()
+            .url(mainDBUrl)
+            .username(mainDBUsername)
+            .password(mainDBPassword)
+            .build();
+    }
 
-  @Bean
-  public LocalContainerEntityManagerFactoryBean mainEntityManagerFactory(
-      @Qualifier("mainDataSource") DataSource ds) {
-    return createEntityManagerFactory(ds, "com.process.sh4re.domain.main");
-  }
+    @Bean
+    public LocalContainerEntityManagerFactoryBean mainEntityManagerFactory(
+        @Qualifier("mainDataSource") DataSource ds) {
+        return createEntityManagerFactory(ds, "com.process.sh4re.domain.main");
+    }
 
-  @Bean
-  public PlatformTransactionManager mainTransactionManager(
-      @Qualifier("mainEntityManagerFactory") EntityManagerFactory emf) {
-    return new JpaTransactionManager(emf);
-  }
+    @Bean
+    public PlatformTransactionManager mainTransactionManager(
+        @Qualifier("mainEntityManagerFactory") EntityManagerFactory emf) {
+        return new JpaTransactionManager(emf);
+    }
 
-  private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String pkg) {
-    LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
-    emf.setDataSource(ds);
-    emf.setPackagesToScan(pkg);
-    emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
-    emf.setJpaPropertyMap(Map.of(
-        "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"
-    ));
+    private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String pkg) {
+        LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
+        emf.setDataSource(ds);
+        emf.setPackagesToScan(pkg);
+        emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+        emf.setJpaPropertyMap(Map.of(
+            "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"
+        ));
 
-    return emf;
-  }
+        return emf;
+    }
 }

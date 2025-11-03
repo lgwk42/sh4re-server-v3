@@ -7,7 +7,7 @@ import lombok.Data;
 public class Choice {
     private Integer index;
     private Message message;
-    
+
     @JsonProperty("finish_reason")
     private String finishReason;
 }

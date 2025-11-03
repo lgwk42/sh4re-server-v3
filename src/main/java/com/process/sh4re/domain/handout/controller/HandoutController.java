@@ -26,39 +26,39 @@ import java.net.URI;
 @RequiredArgsConstructor
 @Validated
 public class HandoutController {
-  private final HandoutUseCase handoutUseCase;
+    private final HandoutUseCase handoutUseCase;
 
-  @GetMapping
-  public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
-      @NotNull(message = "과목 ID는 필수 입력 값입니다.") @RequestParam Long subjectId,
-      @Valid @ModelAttribute GetAllHandoutsRequest req
-  ) {
-    GetAllHandoutsResponse response = handoutUseCase.getAllHandouts(subjectId, req);
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping
+    public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
+            @NotNull(message = "과목 ID는 필수 입력 값입니다.") @RequestParam Long subjectId,
+            @Valid @ModelAttribute GetAllHandoutsRequest req
+    ) {
+        GetAllHandoutsResponse response = handoutUseCase.getAllHandouts(subjectId, req);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @GetMapping("/{handoutId}")
-  public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
-    GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping("/{handoutId}")
+    public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
+        GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @PostMapping
-  public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutRequest request) {
-    CreateHandoutResponse response = handoutUseCase.createHandout(request);
-    return ResponseEntity.created(URI.create("/api/v1/handouts/" + response.id()))
-        .body(ApiResponse.success(response));
-  }
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutRequest request) {
+        CreateHandoutResponse response = handoutUseCase.createHandout(request);
+        return ResponseEntity.created(URI.create("/api/v1/handouts/" + response.id()))
+                .body(ApiResponse.success(response));
+    }
 
-  @PatchMapping("/{handoutId}")
-  public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutRequest request) {
-    handoutUseCase.updateHandout(handoutId, request);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @PatchMapping("/{handoutId}")
+    public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutRequest request) {
+        handoutUseCase.updateHandout(handoutId, request);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 
-  @DeleteMapping("/{handoutId}")
-  public ResponseEntity<ApiResponse<Void>> deleteHandout(@PathVariable Long handoutId) {
-    handoutUseCase.deleteHandout(handoutId);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @DeleteMapping("/{handoutId}")
+    public ResponseEntity<ApiResponse<Void>> deleteHandout(@PathVariable Long handoutId) {
+        handoutUseCase.deleteHandout(handoutId);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 }

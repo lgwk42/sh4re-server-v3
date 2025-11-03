@@ -22,24 +22,24 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Handout extends Base {
-  @NotBlank
-  private String title;
+    @NotBlank
+    private String title;
 
-  @NotBlank
-  private String description;
+    @NotBlank
+    private String description;
 
-  @NotBlank
-  private String fileUrl;
+    @NotBlank
+    private String fileUrl;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "subject_id")
-  @NotNull
-  private Subject subject;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id")
+    @NotNull
+    private Subject subject;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "unit_id")
-  private Unit unit;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "unit_id")
+    private Unit unit;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 }

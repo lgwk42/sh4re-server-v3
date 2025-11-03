@@ -8,9 +8,10 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum SubjectStatusCode implements StatusCode {
-  SUBJECT_NOT_FOUND("SUBJECT_NOT_FOUND", "존재하지 않는 과목입니다.", HttpStatus.NOT_FOUND),;
+    SUBJECT_NOT_FOUND("SUBJECT_NOT_FOUND", "존재하지 않는 과목입니다.", HttpStatus.NOT_FOUND),
+    ;
 
-  private final String code;
-  private final String message;
-  private final HttpStatus httpStatus;
+    private final String code;
+    private final String message;
+    private final HttpStatus httpStatus;
 }

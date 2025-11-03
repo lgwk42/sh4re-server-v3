@@ -23,31 +23,31 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Code extends Base {
-  @NotBlank
-  private String title;
+    @NotBlank
+    private String title;
 
-  @NotBlank
-  private String language;
+    @NotBlank
+    private String language;
 
-  @Column(columnDefinition = "TEXT")
-  private String description;
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-  @NotBlank
-  @Column(columnDefinition = "TEXT")
-  private String code;
+    @NotBlank
+    @Column(columnDefinition = "TEXT")
+    private String code;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "class_placement_id")
-  @NotNull
-  private ClassPlacement classPlacement;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "class_placement_id")
+    @NotNull
+    private ClassPlacement classPlacement;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "assignment_id")
-  private Assignment assignment;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignment_id")
+    private Assignment assignment;
 
-  @NotNull
-  private Integer schoolYear;
+    @NotNull
+    private Integer schoolYear;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 }

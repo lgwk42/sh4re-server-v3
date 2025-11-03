@@ -3,11 +3,11 @@ package com.process.sh4re.domain.handout.dto;
 import jakarta.validation.constraints.Min;
 
 public record GetAllHandoutsRequest(
-    @Min(value = 0, message = "페이지 번호는 0 이상이어야 합니다.")
-    Integer page,
-    
-    @Min(value = 1, message = "페이지 크기는 1 이상이어야 합니다.")
-    Integer size
+        @Min(value = 0, message = "페이지 번호는 0 이상이어야 합니다.")
+        Integer page,
+
+        @Min(value = 1, message = "페이지 크기는 1 이상이어야 합니다.")
+        Integer size
 ) {
     public GetAllHandoutsRequest {
         // 기본값 설정

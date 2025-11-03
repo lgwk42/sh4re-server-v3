@@ -1,3 +1,4 @@
 package com.process.sh4re.domain.announcement.dto;
 
-public record CreateAnnouncementResponse(Long id) {}
+public record CreateAnnouncementResponse(Long id) {
+}

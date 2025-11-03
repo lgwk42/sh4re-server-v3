@@ -13,7 +13,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "code_like", uniqueConstraints = {
-    @UniqueConstraint(columnNames = {"code_id", "user_id"})
+        @UniqueConstraint(columnNames = {"code_id", "user_id"})
 })
 @Getter
 @Setter
@@ -21,9 +21,9 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CodeLike extends Base {
-  @NotNull
-  private Long codeId;
+    @NotNull
+    private Long codeId;
 
-  @NotNull
-  private Long userId;
+    @NotNull
+    private Long userId;
 }

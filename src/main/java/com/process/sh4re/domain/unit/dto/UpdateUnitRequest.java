@@ -4,14 +4,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record UpdateUnitRequest(
-    @NotNull(message = "단원 ID는 필수 입력값입니다.")
-    Long id,
+        @NotNull(message = "단원 ID는 필수 입력값입니다.")
+        Long id,
 
-    @NotBlank(message = "단원 제목은 필수 입력값입니다.")
-    String title,
+        @NotBlank(message = "단원 제목은 필수 입력값입니다.")
+        String title,
 
-    String description,
+        String description,
 
-    @NotNull(message = "순서는 필수 입력값입니다.")
-    Integer orderIndex
-) {}
+        @NotNull(message = "순서는 필수 입력값입니다.")
+        Integer orderIndex
+) {
+}

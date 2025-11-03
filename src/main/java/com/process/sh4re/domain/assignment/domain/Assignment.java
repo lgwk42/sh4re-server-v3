@@ -26,37 +26,37 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Assignment extends Base {
-  @NotBlank
-  private String title;
+    @NotBlank
+    private String title;
 
-  @NotBlank
-  @Column(columnDefinition = "TEXT")
-  private String description;
+    @NotBlank
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-  @Column(columnDefinition = "TEXT")
-  private String inputExample;
+    @Column(columnDefinition = "TEXT")
+    private String inputExample;
 
-  @Column(columnDefinition = "TEXT")
-  private String outputExample;
+    @Column(columnDefinition = "TEXT")
+    private String outputExample;
 
-  @NotNull
-  private LocalDateTime deadline;
+    @NotNull
+    private LocalDateTime deadline;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "subject_id")
-  @NotNull
-  private Subject subject;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id")
+    @NotNull
+    private Subject subject;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "unit_id")
-  @NotNull
-  private Unit unit;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "unit_id")
+    @NotNull
+    private Unit unit;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 
-  @Transient
-  public boolean isOverdue() {
-    return deadline != null && deadline.isBefore(LocalDateTime.now());
-  }
+    @Transient
+    public boolean isOverdue() {
+        return deadline != null && deadline.isBefore(LocalDateTime.now());
+    }
 }

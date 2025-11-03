@@ -35,36 +35,36 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource))
-            .csrf(AbstractHttpConfigurer::disable)
-            .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(jwtAuthenticationEntryPoint)
-                .accessDeniedHandler(accessDeniedHandler)
-            )
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
-            // Add JWT filter
-            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-            .authorizeHttpRequests(authorize -> {
-                for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
-                    var matcher = endpoint.getMethod() != null
-                        ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
-                        : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
-                    authorize.requestMatchers(matcher).access(
-                        (auth, context) ->
-                            AuthorityChecker.check(auth, context, endpoint)
-                    );
-                }
-              authorize.anyRequest().denyAll();
-            });
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
+                .csrf(AbstractHttpConfigurer::disable)
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler)
+                )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                // Add JWT filter
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .authorizeHttpRequests(authorize -> {
+                    for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
+                        var matcher = endpoint.getMethod() != null
+                                ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
+                                : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
+                        authorize.requestMatchers(matcher).access(
+                                (auth, context) ->
+                                        AuthorityChecker.check(auth, context, endpoint)
+                        );
+                    }
+                    authorize.anyRequest().denyAll();
+                });
 
         return http.build();
     }
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
-      return authConfig.getAuthenticationManager();
+        return authConfig.getAuthenticationManager();
     }
 
     @Bean

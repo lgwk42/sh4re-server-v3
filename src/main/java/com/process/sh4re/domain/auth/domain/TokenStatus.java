@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Getter
 public enum TokenStatus {
-  AUTHENTICATED,
-  EXPIRED,
-  INVALID
+    AUTHENTICATED,
+    EXPIRED,
+    INVALID
 }

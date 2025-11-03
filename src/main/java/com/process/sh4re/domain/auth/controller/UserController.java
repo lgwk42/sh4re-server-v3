@@ -17,17 +17,17 @@ import com.process.sh4re.domain.auth.usecase.UserUseCase;
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/users")
 public class UserController {
-  private final UserUseCase userUseCase;
+    private final UserUseCase userUseCase;
 
-  @GetMapping("/me")
-  public ResponseEntity<ApiResponse<GetMyInfoResponse>> getMyInfo() {
-    GetMyInfoResponse response = userUseCase.getMyInfo();
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping("/me")
+    public ResponseEntity<ApiResponse<GetMyInfoResponse>> getMyInfo() {
+        GetMyInfoResponse response = userUseCase.getMyInfo();
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @PostMapping("/theme")
-  public ResponseEntity<ApiResponse<Void>> setTheme(@Valid @RequestBody SetThemeReq setThemeReq) {
-    userUseCase.setTheme(setThemeReq);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @PostMapping("/theme")
+    public ResponseEntity<ApiResponse<Void>> setTheme(@Valid @RequestBody SetThemeReq setThemeReq) {
+        userUseCase.setTheme(setThemeReq);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 }

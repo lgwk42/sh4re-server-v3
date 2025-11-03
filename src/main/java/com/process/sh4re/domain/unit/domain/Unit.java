@@ -22,20 +22,20 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Unit extends Base {
-  @NotBlank
-  private String title;
+    @NotBlank
+    private String title;
 
-  @Column(columnDefinition = "TEXT")
-  private String description;
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-  @NotNull
-  private Integer orderIndex;
+    @NotNull
+    private Integer orderIndex;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "subject_id")
-  @NotNull
-  private Subject subject;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id")
+    @NotNull
+    private Subject subject;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 }

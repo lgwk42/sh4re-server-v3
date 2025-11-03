@@ -7,7 +7,7 @@ import com.process.sh4re.global.security.UserPrincipal;
 
 @Component
 public class UserAuthenticationHolder {
-  public User current() {
-    return ((UserPrincipal)SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUser();
-  }
+    public User current() {
+        return ((UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUser();
+    }
 }

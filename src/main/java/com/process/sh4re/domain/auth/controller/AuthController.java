@@ -35,7 +35,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<RegisterResponse>> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
         RegisterResponse response = authUseCase.registerUser(registerRequest);
         return ResponseEntity.created(URI.create("/api/v1/users/" + response.userId()))
-            .body(ApiResponse.success(response));
+                .body(ApiResponse.success(response));
     }
 
     @PostMapping("/reset-password")

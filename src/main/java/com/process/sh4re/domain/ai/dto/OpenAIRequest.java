@@ -12,9 +12,9 @@ import java.util.List;
 public class OpenAIRequest {
     private String model;
     private List<Message> messages;
-    
+
     @JsonProperty("max_tokens")
     private Integer maxTokens;
-    
+
     private Double temperature;
 }

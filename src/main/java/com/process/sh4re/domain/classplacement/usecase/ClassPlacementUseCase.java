@@ -2,6 +2,7 @@ package com.process.sh4re.domain.classplacement.usecase;
 
 import java.util.List;
 import java.util.Optional;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,32 +13,35 @@ import com.process.sh4re.domain.classplacement.repository.ClassPlacementReposito
 
 @Service
 @Transactional(
-    transactionManager = "tenantTransactionManager"
+        transactionManager = "tenantTransactionManager"
 )
 @RequiredArgsConstructor
 public class ClassPlacementUseCase {
-  private final ClassPlacementRepository classPlacementRepository;
+    private final ClassPlacementRepository classPlacementRepository;
 
-  public ClassPlacement save(ClassPlacement classPlacement) { return classPlacementRepository.save(classPlacement); }
+    public ClassPlacement save(ClassPlacement classPlacement) {
+        return classPlacementRepository.save(classPlacement);
+    }
 
-  public Optional<ClassPlacement> findLatestClassPlacementByUserId(Long userId) {
-    return classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
-  }
+    public Optional<ClassPlacement> findLatestClassPlacementByUserId(Long userId) {
+        return classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
+    }
 
-  public ClassPlacement findLatestClassPlacementByUserIdOrElseThrow(Long userId) {
-    if(userId == null) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+    public ClassPlacement findLatestClassPlacementByUserIdOrElseThrow(Long userId) {
+        if (userId == null) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
 
-    Optional<ClassPlacement> classPlacementOpt = classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
-    if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+        Optional<ClassPlacement> classPlacementOpt = classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
+        if (classPlacementOpt.isEmpty())
+            throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
 
-    return classPlacementOpt.get();
-  }
+        return classPlacementOpt.get();
+    }
 
-  public List<ClassPlacement> findAllByUserId(Long userId) {
-    return classPlacementRepository.findAllByUserId(userId);
-  }
+    public List<ClassPlacement> findAllByUserId(Long userId) {
+        return classPlacementRepository.findAllByUserId(userId);
+    }
 
-  public Optional<ClassPlacement> findById(Long id) {
-    return classPlacementRepository.findById(id);
-  }
+    public Optional<ClassPlacement> findById(Long id) {
+        return classPlacementRepository.findById(id);
+    }
 }

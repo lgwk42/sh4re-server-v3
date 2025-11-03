@@ -22,36 +22,36 @@ import java.net.URI;
 @RequestMapping("/api/v1/units")
 @RequiredArgsConstructor
 public class UnitController {
-  private final UnitUseCase unitUseCase;
+    private final UnitUseCase unitUseCase;
 
-  @GetMapping
-  public ResponseEntity<ApiResponse<GetAllUnitsResponse>> getAllUnitsBySubjectId(@RequestParam(required = true) Long subjectId) {
-    GetAllUnitsResponse response = unitUseCase.getAllUnitsBySubjectId(subjectId);
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping
+    public ResponseEntity<ApiResponse<GetAllUnitsResponse>> getAllUnitsBySubjectId(@RequestParam(required = true) Long subjectId) {
+        GetAllUnitsResponse response = unitUseCase.getAllUnitsBySubjectId(subjectId);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<GetUnitResponse>> getUnit(@PathVariable Long id) {
-    GetUnitResponse response = unitUseCase.getUnit(id);
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<GetUnitResponse>> getUnit(@PathVariable Long id) {
+        GetUnitResponse response = unitUseCase.getUnit(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @PostMapping
-  public ResponseEntity<ApiResponse<CreateUnitResponse>> createUnit(@Valid @RequestBody CreateUnitRequest request) {
-    CreateUnitResponse response = unitUseCase.createUnit(request);
-    return ResponseEntity.created(URI.create("/api/v1/units/" + response.id()))
-        .body(ApiResponse.success(response));
-  }
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateUnitResponse>> createUnit(@Valid @RequestBody CreateUnitRequest request) {
+        CreateUnitResponse response = unitUseCase.createUnit(request);
+        return ResponseEntity.created(URI.create("/api/v1/units/" + response.id()))
+                .body(ApiResponse.success(response));
+    }
 
-  @PatchMapping
-  public ResponseEntity<ApiResponse<Void>> updateUnit(@Valid @RequestBody UpdateUnitRequest request) {
-    unitUseCase.updateUnit(request);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @PatchMapping
+    public ResponseEntity<ApiResponse<Void>> updateUnit(@Valid @RequestBody UpdateUnitRequest request) {
+        unitUseCase.updateUnit(request);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 
-  @DeleteMapping
-  public ResponseEntity<ApiResponse<Void>> deleteUnit(@Valid @RequestBody DeleteUnitRequest request) {
-    unitUseCase.deleteUnit(request);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @DeleteMapping
+    public ResponseEntity<ApiResponse<Void>> deleteUnit(@Valid @RequestBody DeleteUnitRequest request) {
+        unitUseCase.deleteUnit(request);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 }

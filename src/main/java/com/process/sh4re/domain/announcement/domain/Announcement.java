@@ -17,27 +17,27 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Announcement extends Base {
-  @NotBlank
-  private String label;
+    @NotBlank
+    private String label;
 
-  @NotBlank
-  private String title;
+    @NotBlank
+    private String title;
 
-  @NotBlank
-  private String author;
+    @NotBlank
+    private String author;
 
-  @NotBlank
-  private String content;
+    @NotBlank
+    private String content;
 
-  @NotNull
-  private Integer schoolYear;
+    @NotNull
+    private Integer schoolYear;
 
-  @NotNull
-  private Integer grade;
+    @NotNull
+    private Integer grade;
 
-  @NotNull
-  private Integer classNumber;
+    @NotNull
+    private Integer classNumber;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 }

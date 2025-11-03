@@ -20,30 +20,30 @@ import java.net.URI;
 @RequestMapping("/api/v1/subjects")
 @RequiredArgsConstructor
 public class SubjectController {
-  private final SubjectUseCase subjectUseCase;
+    private final SubjectUseCase subjectUseCase;
 
-  @GetMapping
-  public ResponseEntity<ApiResponse<GetAllSubjectsResponse>> getAllSubjects() {
-    GetAllSubjectsResponse response = subjectUseCase.getAllSubjects();
-    return ResponseEntity.ok(ApiResponse.success(response));
-  }
+    @GetMapping
+    public ResponseEntity<ApiResponse<GetAllSubjectsResponse>> getAllSubjects() {
+        GetAllSubjectsResponse response = subjectUseCase.getAllSubjects();
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
 
-  @PostMapping
-  public ResponseEntity<ApiResponse<CreateSubjectResponse>> createSubject(@Valid @RequestBody CreateSubjectRequest request) {
-    CreateSubjectResponse response = subjectUseCase.createSubject(request);
-    return ResponseEntity.created(URI.create("/api/v1/subjects/" + response.id()))
-        .body(ApiResponse.success(response));
-  }
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateSubjectResponse>> createSubject(@Valid @RequestBody CreateSubjectRequest request) {
+        CreateSubjectResponse response = subjectUseCase.createSubject(request);
+        return ResponseEntity.created(URI.create("/api/v1/subjects/" + response.id()))
+                .body(ApiResponse.success(response));
+    }
 
-  @PatchMapping
-  public ResponseEntity<ApiResponse<Void>> updateSubject(@Valid @RequestBody UpdateSubjectRequest request) {
-    subjectUseCase.updateSubject(request);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @PatchMapping
+    public ResponseEntity<ApiResponse<Void>> updateSubject(@Valid @RequestBody UpdateSubjectRequest request) {
+        subjectUseCase.updateSubject(request);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 
-  @DeleteMapping
-  public ResponseEntity<ApiResponse<Void>> deleteSubject(@Valid @RequestBody DeleteSubjectRequest request) {
-    subjectUseCase.deleteSubject(request);
-    return ResponseEntity.ok(ApiResponse.success(null));
-  }
+    @DeleteMapping
+    public ResponseEntity<ApiResponse<Void>> deleteSubject(@Valid @RequestBody DeleteSubjectRequest request) {
+        subjectUseCase.deleteSubject(request);
+        return ResponseEntity.ok(ApiResponse.success(null));
+    }
 }

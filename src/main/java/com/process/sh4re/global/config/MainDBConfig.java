@@ -1,8 +1,10 @@
 package com.process.sh4re.global.config;
 
 import jakarta.persistence.EntityManagerFactory;
+
 import java.util.Map;
 import javax.sql.DataSource;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.jdbc.DataSourceBuilder;
@@ -18,12 +20,12 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
-    basePackages = {
-        "com.process.sh4re.domain.auth.repository",
-        "com.process.sh4re.domain.school.repository"
-    },
-    entityManagerFactoryRef = "mainEntityManagerFactory",
-    transactionManagerRef = "mainTransactionManager"
+        basePackages = {
+                "com.process.sh4re.domain.auth.repository",
+                "com.process.sh4re.domain.school.repository"
+        },
+        entityManagerFactoryRef = "mainEntityManagerFactory",
+        transactionManagerRef = "mainTransactionManager"
 )
 public class MainDBConfig {
 
@@ -39,21 +41,21 @@ public class MainDBConfig {
     @Bean
     public DataSource mainDataSource() {
         return DataSourceBuilder.create()
-            .url(mainDBUrl)
-            .username(mainDBUsername)
-            .password(mainDBPassword)
-            .build();
+                .url(mainDBUrl)
+                .username(mainDBUsername)
+                .password(mainDBPassword)
+                .build();
     }
 
     @Bean
     public LocalContainerEntityManagerFactoryBean mainEntityManagerFactory(
-        @Qualifier("mainDataSource") DataSource ds) {
+            @Qualifier("mainDataSource") DataSource ds) {
         return createEntityManagerFactory(ds, "com.process.sh4re.domain.main");
     }
 
     @Bean
     public PlatformTransactionManager mainTransactionManager(
-        @Qualifier("mainEntityManagerFactory") EntityManagerFactory emf) {
+            @Qualifier("mainEntityManagerFactory") EntityManagerFactory emf) {
         return new JpaTransactionManager(emf);
     }
 
@@ -63,7 +65,7 @@ public class MainDBConfig {
         emf.setPackagesToScan(pkg);
         emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         emf.setJpaPropertyMap(Map.of(
-            "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"
+                "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"
         ));
 
         return emf;

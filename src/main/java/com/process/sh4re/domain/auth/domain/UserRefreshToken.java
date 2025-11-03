@@ -2,7 +2,9 @@ package com.process.sh4re.domain.auth.domain;
 
 import com.process.sh4re.domain1.main.Base;
 import jakarta.persistence.Entity;
+
 import java.util.Date;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,13 +14,13 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class UserRefreshToken extends Base {
-  private String username;
-  private String refreshToken;
-  private Date expiryDate;
+    private String username;
+    private String refreshToken;
+    private Date expiryDate;
 
-  public UserRefreshToken(String username, String refreshToken, Date expiryDate) {
-    this.username = username;
-    this.refreshToken = refreshToken;
-    this.expiryDate = expiryDate;
-  }
+    public UserRefreshToken(String username, String refreshToken, Date expiryDate) {
+        this.username = username;
+        this.refreshToken = refreshToken;
+        this.expiryDate = expiryDate;
+    }
 }

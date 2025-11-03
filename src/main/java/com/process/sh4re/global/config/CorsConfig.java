@@ -1,6 +1,7 @@
 package com.process.sh4re.global.config;
 
 import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
@@ -16,8 +17,8 @@ public class CorsConfig {
         config.setAllowCredentials(true);
         config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:4173", "https://sh4re2.chaeyn.com"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        config.setExposedHeaders(List.of("Authorization","Content-Type", "Accept", "Set-Cookie"));
-        config.setAllowedHeaders(List.of("Authorization","Content-Type", "Accept", "Cookie"));
+        config.setExposedHeaders(List.of("Authorization", "Content-Type", "Accept", "Set-Cookie"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Cookie"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

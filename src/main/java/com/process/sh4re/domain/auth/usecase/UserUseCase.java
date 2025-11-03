@@ -19,50 +19,50 @@ import com.process.sh4re.domain.assignment.statuscode.UserStatusCode;
 import com.process.sh4re.domain.auth.repository.UserRepository;
 
 @Service
-@Transactional(transactionManager="mainTransactionManager")
+@Transactional(transactionManager = "mainTransactionManager")
 @RequiredArgsConstructor
 public class UserUseCase {
 
-  private final UserRepository userRepository;
-  private final UserAuthenticationHolder holder;
-  private final ClassPlacementUseCase classPlacementUseCase;
+    private final UserRepository userRepository;
+    private final UserAuthenticationHolder holder;
+    private final ClassPlacementUseCase classPlacementUseCase;
 
-  public Optional<User> findByUsername(String username) {
-    return userRepository.findByUsername(username);
-  }
+    public Optional<User> findByUsername(String username) {
+        return userRepository.findByUsername(username);
+    }
 
-  public Optional<User> findById(Long id) {
-    return userRepository.findById(id);
-  }
+    public Optional<User> findById(Long id) {
+        return userRepository.findById(id);
+    }
 
-  public User save(User user) {
-    return userRepository.save(user);
-  }
+    public User save(User user) {
+        return userRepository.save(user);
+    }
 
-  public GetMyInfoResponse getMyInfo() {
-    User user = holder.current();
-    
-    TenantContext.setTenantId(user.getSchool().getTenantId());
-    
-    Optional<ClassPlacement> classPlacement = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
-    
-    return GetMyInfoResponse.from(user, classPlacement.orElse(null));
-  }
+    public GetMyInfoResponse getMyInfo() {
+        User user = holder.current();
 
-  public void setTheme(SetThemeRequest setThemeRequest) {
-    User user = holder.current();
-    user.setTheme(setThemeRequest.getThemeEnum());
-    this.save(user);
-  }
+        TenantContext.setTenantId(user.getSchool().getTenantId());
 
-  public void validateUsername(String username) {
-    boolean isUsernameExist = findByUsername(username).isPresent();
-    if(isUsernameExist) throw AuthException.of(AuthStatusCode.ALREADY_EXISTS_USERNAME);
-  }
+        Optional<ClassPlacement> classPlacement = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
 
-  public User getUserOrElseThrow(Long userId) {
-    Optional<User> authorOpt = this.findById(userId);
-    if(authorOpt.isEmpty()) throw UserException.of(UserStatusCode.USER_NOT_FOUND);
-    return authorOpt.get();
-  }
+        return GetMyInfoResponse.from(user, classPlacement.orElse(null));
+    }
+
+    public void setTheme(SetThemeRequest setThemeRequest) {
+        User user = holder.current();
+        user.setTheme(setThemeRequest.getThemeEnum());
+        this.save(user);
+    }
+
+    public void validateUsername(String username) {
+        boolean isUsernameExist = findByUsername(username).isPresent();
+        if (isUsernameExist) throw AuthException.of(AuthStatusCode.ALREADY_EXISTS_USERNAME);
+    }
+
+    public User getUserOrElseThrow(Long userId) {
+        Optional<User> authorOpt = this.findById(userId);
+        if (authorOpt.isEmpty()) throw UserException.of(UserStatusCode.USER_NOT_FOUND);
+        return authorOpt.get();
+    }
 }

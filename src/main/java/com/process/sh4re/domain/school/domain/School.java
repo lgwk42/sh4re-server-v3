@@ -13,25 +13,25 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class School extends Base {
-  @NotBlank
-  String name;
+    @NotBlank
+    String name;
 
-  @NotBlank
-  String code;
+    @NotBlank
+    String code;
 
-  @NotBlank
-  @JsonIgnore
-  String dbUrl;
+    @NotBlank
+    @JsonIgnore
+    String dbUrl;
 
-  @NotBlank
-  @JsonIgnore
-  String dbUsername;
+    @NotBlank
+    @JsonIgnore
+    String dbUsername;
 
-  @NotBlank
-  @JsonIgnore
-  String dbPassword;
+    @NotBlank
+    @JsonIgnore
+    String dbPassword;
 
-  @NotBlank
-  @JsonIgnore
-  String tenantId;
+    @NotBlank
+    @JsonIgnore
+    String tenantId;
 }

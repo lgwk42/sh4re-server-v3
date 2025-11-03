@@ -23,66 +23,67 @@ import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 @Transactional(transactionManager = "tenantTransactionManager")
 @RequiredArgsConstructor
 public class AnnouncementUseCase {
-  private final AnnouncementRepository announcementRepository;
-  private final UserAuthenticationHolder holder;
-  private final ClassPlacementUseCase classPlacementUseCase;
-  private final AuthorizationUseCase authorizationUseCase;
+    private final AnnouncementRepository announcementRepository;
+    private final UserAuthenticationHolder holder;
+    private final ClassPlacementUseCase classPlacementUseCase;
+    private final AuthorizationUseCase authorizationUseCase;
 
-  public Announcement save(Announcement announcement) {
-    return announcementRepository.save(announcement);
-  }
+    public Announcement save(Announcement announcement) {
+        return announcementRepository.save(announcement);
+    }
 
-  public Optional<Announcement> findById(Long id) {
-    return announcementRepository.findById(id);
-  }
+    public Optional<Announcement> findById(Long id) {
+        return announcementRepository.findById(id);
+    }
 
-  public void deleteById(Long id) {
-    announcementRepository.deleteById(id);
-  }
+    public void deleteById(Long id) {
+        announcementRepository.deleteById(id);
+    }
 
-  public GetAllAnnouncementsResponse getAllAnnouncements() {
-    User user = holder.current();
-    Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
-    if(classPlacementOpt.isEmpty()) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
-    ClassPlacement classPlacement = classPlacementOpt.get();
-    List<Announcement> announcements = announcementRepository
-        .findAllByGradeAndClassNumberAndSchoolYear(
-            classPlacement.getGrade(),
-            classPlacement.getClassNumber(),
-            classPlacement.getSchoolYear()
-        );
-    return GetAllAnnouncementsResponse.from(announcements);
-  }
+    public GetAllAnnouncementsResponse getAllAnnouncements() {
+        User user = holder.current();
+        Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
+        if (classPlacementOpt.isEmpty())
+            throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+        ClassPlacement classPlacement = classPlacementOpt.get();
+        List<Announcement> announcements = announcementRepository
+                .findAllByGradeAndClassNumberAndSchoolYear(
+                        classPlacement.getGrade(),
+                        classPlacement.getClassNumber(),
+                        classPlacement.getSchoolYear()
+                );
+        return GetAllAnnouncementsResponse.from(announcements);
+    }
 
-  public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementRequest request) {
-    User user = holder.current();
-    Announcement newAnnouncement = request.toEntity(user.getId());
-    this.save(newAnnouncement);
-    return new CreateAnnouncementResponse(newAnnouncement.getId());
-  }
+    public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementRequest request) {
+        User user = holder.current();
+        Announcement newAnnouncement = request.toEntity(user.getId());
+        this.save(newAnnouncement);
+        return new CreateAnnouncementResponse(newAnnouncement.getId());
+    }
 
-  public GetAnnouncementResponse getAnnouncement(Long id) {
-    Announcement announcement = getAnnouncementById(id);
-    authorizationUseCase.requireReadAccess(announcement);
-    return GetAnnouncementResponse.from(announcement);
-  }
+    public GetAnnouncementResponse getAnnouncement(Long id) {
+        Announcement announcement = getAnnouncementById(id);
+        authorizationUseCase.requireReadAccess(announcement);
+        return GetAnnouncementResponse.from(announcement);
+    }
 
-  public void updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
-    Announcement announcement = getAnnouncementById(id);
-    authorizationUseCase.requireWriteAccess(announcement);
-    Announcement newAnnouncement = request.toEntity(announcement);
-    this.save(newAnnouncement);
-  }
+    public void updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
+        Announcement announcement = getAnnouncementById(id);
+        authorizationUseCase.requireWriteAccess(announcement);
+        Announcement newAnnouncement = request.toEntity(announcement);
+        this.save(newAnnouncement);
+    }
 
-  public void deleteAnnouncement(Long id) {
-    Announcement announcement = getAnnouncementById(id);
-    authorizationUseCase.requireWriteAccess(announcement);
-    this.deleteById(id);
-  }
-  
-  private Announcement getAnnouncementById(Long id) {
-    Optional<Announcement> announcementOpt = this.findById(id);
-    if(announcementOpt.isEmpty()) throw AnnouncementException.of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
-    return announcementOpt.get();
-  }
+    public void deleteAnnouncement(Long id) {
+        Announcement announcement = getAnnouncementById(id);
+        authorizationUseCase.requireWriteAccess(announcement);
+        this.deleteById(id);
+    }
+
+    private Announcement getAnnouncementById(Long id) {
+        Optional<Announcement> announcementOpt = this.findById(id);
+        if (announcementOpt.isEmpty()) throw AnnouncementException.of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
+        return announcementOpt.get();
+    }
 }

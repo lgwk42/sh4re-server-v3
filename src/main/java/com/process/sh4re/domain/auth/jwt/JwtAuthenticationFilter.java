@@ -3,7 +3,9 @@ package com.process.sh4re.domain.auth.jwt;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
@@ -18,31 +20,31 @@ import com.process.sh4re.global.tenant.TenantContext;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-  private final JwtTokenProvider jwtTokenProvider;
-  private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
-  private final JwtUtil jwtUtil;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+    private final JwtUtil jwtUtil;
 
-  @Override
-  protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
-    String token = jwtTokenProvider.getJwtFromRequest(request);
-    return token == null;
-  }
-
-  @Override
-  protected void doFilterInternal(
-      @NonNull HttpServletRequest request,
-      @NonNull HttpServletResponse response,
-      @NonNull FilterChain filterChain
-  ) throws IOException {
-    try {
-      jwtUtil.authenticateUser(request);
-      filterChain.doFilter(request, response);
-    } catch (Exception e) {
-      SecurityContextHolder.clearContext();
-      jwtAuthenticationEntryPoint.commence(request, response,
-          new BadCredentialsException("Invalid token", e));
-    } finally {
-      TenantContext.clear();
+    @Override
+    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
+        String token = jwtTokenProvider.getJwtFromRequest(request);
+        return token == null;
     }
-  }
+
+    @Override
+    protected void doFilterInternal(
+            @NonNull HttpServletRequest request,
+            @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain
+    ) throws IOException {
+        try {
+            jwtUtil.authenticateUser(request);
+            filterChain.doFilter(request, response);
+        } catch (Exception e) {
+            SecurityContextHolder.clearContext();
+            jwtAuthenticationEntryPoint.commence(request, response,
+                    new BadCredentialsException("Invalid token", e));
+        } finally {
+            TenantContext.clear();
+        }
+    }
 }

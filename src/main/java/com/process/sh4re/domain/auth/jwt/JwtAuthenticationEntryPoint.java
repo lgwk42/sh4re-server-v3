@@ -4,7 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -24,59 +26,59 @@ import com.process.sh4re.global.exception.ApplicationException;
 @RequiredArgsConstructor
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
-  private final ObjectMapper objectMapper;
-  private final JwtTokenProvider jwtTokenProvider;
+    private final ObjectMapper objectMapper;
+    private final JwtTokenProvider jwtTokenProvider;
 
-  @Override
-  public void commence(HttpServletRequest request, HttpServletResponse response,
-      AuthenticationException authException) throws IOException {
-    // 만약 토큰이 없어서 에러가 발생했다면 응답을 설정하고 return
-    if(isEmptyJwtThenSetResponse(request, response)) return;
+    @Override
+    public void commence(HttpServletRequest request, HttpServletResponse response,
+                         AuthenticationException authException) throws IOException {
+        // 만약 토큰이 없어서 에러가 발생했다면 응답을 설정하고 return
+        if (isEmptyJwtThenSetResponse(request, response)) return;
 
-    // 반환 타입 설정
-    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        // 반환 타입 설정
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
-    // body 생성
-    Throwable exception = authException.getCause() != null ? authException.getCause() : authException;
-    ErrorResponse body = getBody(exception);
+        // body 생성
+        Throwable exception = authException.getCause() != null ? authException.getCause() : authException;
+        ErrorResponse body = getBody(exception);
 
-    // response에 생성한 body를 직렬화하여 저장한다.
-    objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
-  }
-
-  private static ErrorResponse getBody(Throwable exception) {
-    StatusCode statusCode;
-    if (exception instanceof ApplicationException) {
-      statusCode = ((ApplicationException) exception).getStatusCode();
-    } else if (
-        exception instanceof JwtException ||
-        exception instanceof BadCredentialsException ||
-        exception instanceof IllegalArgumentException
-    ) {
-      statusCode = AuthStatusCode.INVALID_JWT;
-    } else {
-      statusCode = AuthStatusCode.AUTHENTICATION_FAILED;
+        // response에 생성한 body를 직렬화하여 저장한다.
+        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
     }
 
-    ApplicationException ex = new ApplicationException(statusCode, exception);
-    return ErrorResponse.of(
-        statusCode.getCode(),
-        ex.getMessage() == null ? statusCode.getMessage() : ex.getMessage()
-    );
-  }
+    private static ErrorResponse getBody(Throwable exception) {
+        StatusCode statusCode;
+        if (exception instanceof ApplicationException) {
+            statusCode = ((ApplicationException) exception).getStatusCode();
+        } else if (
+                exception instanceof JwtException ||
+                        exception instanceof BadCredentialsException ||
+                        exception instanceof IllegalArgumentException
+        ) {
+            statusCode = AuthStatusCode.INVALID_JWT;
+        } else {
+            statusCode = AuthStatusCode.AUTHENTICATION_FAILED;
+        }
 
-  private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    String token = jwtTokenProvider.getJwtFromRequest(request);
-    if (!StringUtils.hasText(token)) {
-      response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-      response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-      ErrorResponse body = ErrorResponse.of(
-          AuthStatusCode.LOGIN_REQUIRED.getCode(),
-          AuthStatusCode.LOGIN_REQUIRED.getMessage());
-      objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
-      return true;
+        ApplicationException ex = new ApplicationException(statusCode, exception);
+        return ErrorResponse.of(
+                statusCode.getCode(),
+                ex.getMessage() == null ? statusCode.getMessage() : ex.getMessage()
+        );
     }
-    return false;
-  }
+
+    private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String token = jwtTokenProvider.getJwtFromRequest(request);
+        if (!StringUtils.hasText(token)) {
+            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            ErrorResponse body = ErrorResponse.of(
+                    AuthStatusCode.LOGIN_REQUIRED.getCode(),
+                    AuthStatusCode.LOGIN_REQUIRED.getMessage());
+            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
+            return true;
+        }
+        return false;
+    }
 }

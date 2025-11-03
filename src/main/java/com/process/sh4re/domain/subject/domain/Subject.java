@@ -17,21 +17,21 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Subject extends Base {
-  @NotBlank
-  private String name;
+    @NotBlank
+    private String name;
 
-  @NotBlank
-  private String description;
+    @NotBlank
+    private String description;
 
-  @NotNull
-  private Integer schoolYear;
+    @NotNull
+    private Integer schoolYear;
 
-  @NotNull
-  private Integer grade;
+    @NotNull
+    private Integer grade;
 
-  @NotNull
-  private Integer classNumber;
+    @NotNull
+    private Integer classNumber;
 
-  @NotNull
-  private Long authorId;
+    @NotNull
+    private Long authorId;
 }

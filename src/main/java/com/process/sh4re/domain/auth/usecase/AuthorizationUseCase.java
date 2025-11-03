@@ -21,10 +21,10 @@ import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 @Service
 @RequiredArgsConstructor
 public class AuthorizationUseCase {
-    
+
     private final UserAuthenticationHolder holder;
     private final ClassPlacementUseCase classPlacementUseCase;
-    
+
     // =============== Subject 권한 검사 ===============
     public void requireReadAccess(Subject subject) {
         User user = holder.current();
@@ -32,7 +32,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Subject subject) {
         requireReadAccess(subject);
         User user = holder.current();
@@ -40,7 +40,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== Assignment 권한 검사 ===============
     public void requireReadAccess(Assignment assignment) {
         User user = holder.current();
@@ -48,7 +48,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Assignment assignment) {
         requireReadAccess(assignment);
         User user = holder.current();
@@ -56,7 +56,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== Unit 권한 검사 ===============
     public void requireReadAccess(Unit unit) {
         User user = holder.current();
@@ -64,7 +64,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Unit unit) {
         requireReadAccess(unit);
         User user = holder.current();
@@ -72,7 +72,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== Code 권한 검사 ===============
     public void requireReadAccess(Code code) {
         User user = holder.current();
@@ -80,7 +80,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Code code) {
         requireReadAccess(code);
         User user = holder.current();
@@ -88,7 +88,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== Handout 권한 검사 ===============
     public void requireReadAccess(Handout handout) {
         User user = holder.current();
@@ -96,7 +96,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Handout handout) {
         requireReadAccess(handout);
         User user = holder.current();
@@ -104,7 +104,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== ClassPlacement 권한 검사 ===============
     public void requireAccess(ClassPlacement classPlacement) {
         User user = holder.current();
@@ -112,7 +112,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== Announcement 권한 검사 ===============
     public void requireReadAccess(Announcement announcement) {
         User user = holder.current();
@@ -120,7 +120,7 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     public void requireWriteAccess(Announcement announcement) {
         requireReadAccess(announcement);
         User user = holder.current();
@@ -128,88 +128,88 @@ public class AuthorizationUseCase {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
-    
+
     // =============== 내부 권한 검사 로직 ===============
     private boolean isAdminOrTeacher(User user) {
         return user.getRole() == Role.ADMIN || user.getRole() == Role.TEACHER;
     }
-    
+
     private boolean canAccessSubject(Subject subject, User user) {
         if (isAdminOrTeacher(user)) return true;
         if (subject.getAuthorId().equals(user.getId())) return true;
-        
+
         List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
-                .anyMatch(cp -> 
-                    subject.getGrade().equals(cp.getGrade()) && 
-                    subject.getClassNumber().equals(cp.getClassNumber()) && 
-                    subject.getSchoolYear().equals(cp.getSchoolYear())
+                .anyMatch(cp ->
+                        subject.getGrade().equals(cp.getGrade()) &&
+                                subject.getClassNumber().equals(cp.getClassNumber()) &&
+                                subject.getSchoolYear().equals(cp.getSchoolYear())
                 );
     }
-    
+
     private boolean canAccessAssignment(Assignment assignment, User user) {
         if (isAdminOrTeacher(user)) return true;
         return canAccessSubject(assignment.getSubject(), user);
     }
-    
+
     private boolean canAccessUnit(Unit unit, User user) {
         if (isAdminOrTeacher(user)) return true;
         if (unit.getAuthorId().equals(user.getId())) return true;
         return canAccessSubject(unit.getSubject(), user);
     }
-    
+
     private boolean canAccessCode(Code code, User user) {
         if (isAdminOrTeacher(user)) return true;
         if (code.getAuthorId().equals(user.getId())) return true;
         if (code.getAssignment() != null && code.getAssignment().isOverdue()) return true;
         return false;
     }
-    
+
     private boolean canAccessHandout(Handout handout, User user) {
         if (isAdminOrTeacher(user)) return true;
         return canAccessSubject(handout.getSubject(), user);
     }
-    
+
     private boolean canAccessClassPlacement(ClassPlacement classPlacement, User user) {
         if (isAdminOrTeacher(user)) return true;
         return classPlacement.getUserId().equals(user.getId());
     }
-    
+
     private boolean canAccessAnnouncement(Announcement announcement, User user) {
         if (isAdminOrTeacher(user)) return true;
         if (announcement.getAuthorId().equals(user.getId())) return true;
-        
+
         // 같은 학년/반 학생들은 공지사항 읽기 가능
         List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
-                .anyMatch(cp -> 
-                    announcement.getGrade().equals(cp.getGrade()) && 
-                    announcement.getClassNumber().equals(cp.getClassNumber()) && 
-                    announcement.getSchoolYear().equals(cp.getSchoolYear())
+                .anyMatch(cp ->
+                        announcement.getGrade().equals(cp.getGrade()) &&
+                                announcement.getClassNumber().equals(cp.getClassNumber()) &&
+                                announcement.getSchoolYear().equals(cp.getSchoolYear())
                 );
     }
-    
+
     // =============== Public 권한 체크 메소드들 ===============
     public boolean canAccessSubject(Subject subject) {
         return canAccessSubject(subject, holder.current());
     }
-    
+
     public boolean canAccessAssignment(Assignment assignment) {
         return canAccessAssignment(assignment, holder.current());
     }
-    
+
     public boolean canAccessUnit(Unit unit) {
         return canAccessUnit(unit, holder.current());
     }
-    
+
     public boolean canAccessCode(Code code) {
         return canAccessCode(code, holder.current());
     }
-    
+
     public boolean canAccessHandout(Handout handout) {
         return canAccessHandout(handout, holder.current());
     }
-    
+
     public boolean canAccessAnnouncement(Announcement announcement) {
         return canAccessAnnouncement(announcement, holder.current());
     }

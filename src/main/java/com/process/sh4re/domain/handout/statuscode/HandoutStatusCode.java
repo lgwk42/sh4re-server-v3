@@ -8,9 +8,9 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum HandoutStatusCode implements StatusCode {
-  HANDOUT_NOT_FOUND("H001", "수업 자료를 찾을 수 없습니다.", HttpStatus.NOT_FOUND);
+    HANDOUT_NOT_FOUND("H001", "수업 자료를 찾을 수 없습니다.", HttpStatus.NOT_FOUND);
 
-  private final String code;
-  private final String message;
-  private final HttpStatus httpStatus;
+    private final String code;
+    private final String message;
+    private final HttpStatus httpStatus;
 }

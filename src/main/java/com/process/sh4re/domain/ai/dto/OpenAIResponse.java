@@ -3,8 +3,8 @@ package com.process.sh4re.domain.ai.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.ai.domain.Choice;
 import com.process.sh4re.domain.ai.domain.Usage;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.util.List;

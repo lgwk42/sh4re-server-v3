@@ -11,17 +11,17 @@ import java.util.List;
 
 @Data
 public class OpenAIResponse {
-    @NotBlank(message = "공백을 반환할 수 없습니다.")
+    @NotBlank(message = "아이디는 필수 반환값입니다.")
     private String id;
-    @NotBlank(message = "공백을 반환할 수 없습니다.")
+    @NotBlank(message = "내용은 필수 반환값입니다.")
     private String object;
-    @NotNull(message = "Null을 반환할 수 없습니다.")
+    @NotNull(message = "생성 정보는 필수 반환값입니다.")
     private Long created;
-    @NotBlank(message = "공백을 반환할 수 없습니다.")
+    @NotBlank(message = "모델 정보는 필수 반환값입니다.")
     private String model;
-    @NotNull(message = "Null을 반환할 수 없습니다.")
+    @NotNull(message = "선택 정보는 필수 반환값입니다.")
     private List<Choice> choices;
-    @NotNull(message = "Null을 반환할 수 없습니다.")
+    @NotNull(message = "사용정보는 필수 반환값입니다.")
     private Usage usage;
 
     @JsonProperty("system_fingerprint")

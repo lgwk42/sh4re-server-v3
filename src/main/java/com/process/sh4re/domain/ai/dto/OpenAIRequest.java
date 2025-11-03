@@ -14,12 +14,12 @@ import java.util.List;
 public class OpenAIRequest {
     @NotBlank(message = "공백을 입력할 수 없습니다.")
     private String model;
-    @NotNull(message = "Null을 입력할 수 없습니다.")
+    @NotNull(message = "메세지는 필수 입력값입니다.")
     private List<Message> messages;
 
     @JsonProperty("max_tokens")
     private Integer maxTokens;
 
-    @NotNull(message = "Null을 입력할 수 없습니다.")
+    @NotNull(message = "온도는 필수 입력값입니다.")
     private Double temperature;
 }

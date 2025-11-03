@@ -7,17 +7,17 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record GetAnnouncementResponse(
-        @NotNull(message = "Null을 반환할 수 없습니다.")
+        @NotNull(message = "아이디는 필수 반환값입니다.")
         Long id,
-        @NotBlank(message = "공백을 반환할 수 없습니다.")
+        @NotBlank(message = "레이블을 비워서 반환할 수 없습니다.")
         String label,
-        @NotBlank(message = "공백을 반환할 수 없습니다.")
+        @NotBlank(message = "제목을 비워서 반환할 수 없습니다.")
         String title,
-        @NotBlank(message = "공백을 반환할 수 없습니다.")
+        @NotBlank(message = "저자를 비워서 반환할 수 없습니다.")
         String author,
-        @NotBlank(message = "공백을 반환할 수 없습니다.")
+        @NotBlank(message = "내용을 비워서 반환할 수 없습니다.")
         String content,
-        @NotBlank(message = "공백을 반환할 수 없습니다.")
+        @NotBlank(message = "생성일자를 비워서 반환할 수 없습니다.")
         String createdAt
 ) {
     public static GetAnnouncementResponse from(Announcement announcement) {

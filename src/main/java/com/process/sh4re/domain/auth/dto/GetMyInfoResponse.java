@@ -7,7 +7,9 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.domain.Role;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 
+@Builder
 public record GetMyInfoResponse(
         @NotNull(message = "아이디는 필수 반환값입니다.")
         Long id,
@@ -33,18 +35,18 @@ public record GetMyInfoResponse(
         School school
 ) {
     public static GetMyInfoResponse from(User user, ClassPlacement classPlacement) {
-        return new GetMyInfoResponse(
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getName(),
-                user.getAdmissionYear(),
-                user.getRole(),
-                user.getTheme(),
-                classPlacement != null ? classPlacement.getGrade() : null,
-                classPlacement != null ? classPlacement.getClassNumber() : null,
-                classPlacement != null ? classPlacement.getStudentNumber() : null,
-                user.getSchool()
-        );
+        return GetMyInfoResponse.builder()
+                .id(user.getId())
+                .username(user.getUsername())
+                .email(user.getEmail())
+                .name(user.getName())
+                .admissionYear(user.getAdmissionYear())
+                .role(user.getRole())
+                .theme(user.getTheme())
+                .grade(classPlacement != null ? classPlacement.getGrade() : null)
+                .classNumber(classPlacement != null ? classPlacement.getClassNumber() : null)
+                .studentNumber(classPlacement != null ? classPlacement.getStudentNumber() : null)
+                .school(user.getSchool())
+                .build();
     }
 }

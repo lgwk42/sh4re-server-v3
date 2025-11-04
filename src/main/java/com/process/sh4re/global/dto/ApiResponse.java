@@ -1,9 +1,14 @@
 package com.process.sh4re.global.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.Map;
 
 public record ApiResponse<T>(
+        @NotNull(message = "해당 정보는 필수 반환값입니다.")
         T data,
+        @NotNull(message = "예외 정보는 필수 반환값입니다.")
         ErrorResponse error
 ) {
     public static <T> ApiResponse<T> success(T data) {

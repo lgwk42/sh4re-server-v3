@@ -10,6 +10,7 @@ public record CreateUnitRequest(
         @NotBlank(message = "단원 제목은 필수 입력값입니다.")
         String title,
 
+        @NotBlank(message = "설명은 필수 입력값입니다.")
         String description,
 
         @NotNull(message = "순서는 필수 입력값입니다.")

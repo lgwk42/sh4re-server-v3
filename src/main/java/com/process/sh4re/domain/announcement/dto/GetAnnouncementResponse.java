@@ -5,7 +5,9 @@ import java.time.format.DateTimeFormatter;
 import com.process.sh4re.domain.announcement.domain.Announcement;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 
+@Builder
 public record GetAnnouncementResponse(
         @NotNull(message = "아이디는 필수 반환값입니다.")
         Long id,
@@ -21,13 +23,13 @@ public record GetAnnouncementResponse(
         String createdAt
 ) {
     public static GetAnnouncementResponse from(Announcement announcement) {
-        return new GetAnnouncementResponse(
-                announcement.getId(),
-                announcement.getLabel(),
-                announcement.getTitle(),
-                announcement.getAuthor(),
-                announcement.getContent(),
-                announcement.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
-        );
+        return GetAnnouncementResponse.builder()
+                .id(announcement.getId())
+                .label(announcement.getLabel())
+                .title(announcement.getTitle())
+                .author(announcement.getAuthor())
+                .content(announcement.getContent())
+                .createdAt(announcement.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .build();
     }
 }

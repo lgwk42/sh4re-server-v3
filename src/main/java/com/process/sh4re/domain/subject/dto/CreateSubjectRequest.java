@@ -18,15 +18,15 @@ public record CreateSubjectRequest(
         @NotNull(message = "학년은 필수 입력값 입니다.")
         @Max(value = 3, message = "학년은 1~3학년만 입력할 수 있습니다.")
         @Min(value = 1, message = "학년은 1~3학년만 입력할 수 있습니다.")
-        int grade,
+        Integer grade,
 
         @NotNull(message = "반은 필수 입력값 입니다.")
         @Max(value = 100, message = "반은 1~100학년만 입력할 수 있습니다.")
         @Min(value = 1, message = "반은 1~100반만 입력할 수 있습니다.")
-        int classNumber,
+        Integer classNumber,
 
         @NotNull(message = "연도는 필수 입력값 입니다.")
-        int year
+        Integer year
 ) {
     public Subject toEntity(Long authorId) {
         return Subject

@@ -18,7 +18,7 @@ public record GetMyInfoResponse(
         @NotBlank(message = "이름을 비워둘 수 없습니다.")
         String name,
         @NotNull(message = "등록년도는 필수 반환값입니다.")
-        int admissionYear,
+        Integer admissionYear,
         @NotNull(message = "역할 및 권한은 필수 반환값입니다.")
         Role role,
         @NotNull(message = "UI 테마는 필수 반환값입니다.")

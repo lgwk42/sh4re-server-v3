@@ -8,7 +8,10 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.domain.User;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+import org.springframework.data.domain.Page;
 
+@Builder
 public record GetAllCodesResponse(
         @NotNull(message = "코드 리스트는 필수 반환값입니다.")
         List<CodeDto> codes,
@@ -16,9 +19,13 @@ public record GetAllCodesResponse(
         PageInfo pageInfo
 ) {
     public static GetAllCodesResponse from(List<CodeWithDetails> codeDetails, PageInfo pageInfo) {
-        return new GetAllCodesResponse(codeDetails.stream().map(CodeDto::from).toList(), pageInfo);
+        return GetAllCodesResponse.builder()
+                .codes(codeDetails.stream().map(CodeDto::from).toList())
+                .pageInfo(pageInfo)
+                .build();
     }
 
+    @Builder
     public record PageInfo(
             @NotNull(message = "현재 페이지는 필수 반환값입니다.")
             Integer currentPage,
@@ -33,8 +40,19 @@ public record GetAllCodesResponse(
             @NotNull(message = "이전 페이지의 존재 유무 정보는 필수 반환값입니다.")
             Boolean hasPrevious
     ) {
+        public static PageInfo from(Page<Code> codePage) {
+            return PageInfo.builder()
+                    .currentPage(codePage.getNumber())
+                    .totalPages(codePage.getTotalPages())
+                    .totalElements(codePage.getTotalElements())
+                    .size(codePage.getSize())
+                    .hasNext(codePage.hasNext())
+                    .hasPrevious(codePage.hasPrevious())
+                    .build();
+        }
     }
 
+    @Builder
     public record CodeWithDetails(
             @NotNull(message = "코드 정보는 필수 반환값입니다.")
             Code code,
@@ -45,9 +63,18 @@ public record GetAllCodesResponse(
             @NotNull(message = "반 정보는 필수 반환값입니다.")
             ClassPlacement classInfo
     ) {
+        public static CodeWithDetails from(Code code, Long likeCount, User author, ClassPlacement classInfo) {
+            return CodeWithDetails.builder()
+                    .code(code)
+                    .likeCount(likeCount)
+                    .author(author)
+                    .classInfo(classInfo)
+                    .build();
+        }
     }
 }
 
+@Builder
 record CodeDto(
         @NotNull(message = "코드 아이디는 필수 반환값입니다.")
         Long id,
@@ -76,17 +103,17 @@ record CodeDto(
                 ? code.getAssignment().getTitle()
                 : "";
 
-        return new CodeDto(
-                code.getId(),
-                code.getTitle(),
-                details.author(),
-                details.classInfo(),
-                code.getLanguage(),
-                code.getCode(),
-                details.likeCount(),
-                assignmentTitle,
-                code.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-                code.getUpdatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
-        );
+        return CodeDto.builder()
+                .id(code.getId())
+                .title(code.getTitle())
+                .author(details.author())
+                .classInfo(details.classInfo())
+                .assignmentTitle(assignmentTitle)
+                .code(code.getCode())
+                .likeCount(details.likeCount())
+                .assignmentTitle(assignmentTitle)
+                .createdAt(code.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .updatedAt(code.getUpdatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .build();
     }
 }

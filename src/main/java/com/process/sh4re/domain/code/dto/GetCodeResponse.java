@@ -7,7 +7,9 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.domain.User;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 
+@Builder
 public record GetCodeResponse(
         @NotNull(message = "아이디는 필수 반환값입니다.")
         Long id,
@@ -34,24 +36,22 @@ public record GetCodeResponse(
         @NotBlank(message = "수정 일자는 필수 입력값입니다.")
         String updatedAt
 ) {
-    public static GetCodeResponse from(Code code, Long likeCount, boolean isLikedByUser, User author, ClassPlacement classInfo) {
+    public static GetCodeResponse from(Code code, Long likeCount, Boolean isLikedByUser, User author, ClassPlacement classInfo) {
         String assignmentTitle = code.getAssignment() != null
                 ? code.getAssignment().getTitle()
                 : "";
 
-        return new GetCodeResponse(
-                code.getId(),
-                code.getTitle(),
-                author,
-                code.getLanguage(),
-                code.getDescription(),
-                code.getCode(),
-                likeCount,
-                isLikedByUser,
-                classInfo,
-                assignmentTitle,
-                code.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-                code.getUpdatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
-        );
+        return GetCodeResponse.builder()
+                .id(code.getId())
+                .title(code.getTitle())
+                .author(author)
+                .classInfo(classInfo)
+                .assignmentTitle(assignmentTitle)
+                .code(code.getCode())
+                .likeCount(likeCount)
+                .assignmentTitle(assignmentTitle)
+                .createdAt(code.getCreatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .updatedAt(code.getUpdatedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .build();
     }
 }

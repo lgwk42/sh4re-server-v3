@@ -59,7 +59,15 @@ public class TenantDBConfig {
     @Bean
     public LocalContainerEntityManagerFactoryBean tenantEntityManagerFactory(
             @Qualifier("tenantDataSource") DataSource ds) {
-        return createEntityManagerFactory(ds, "com.process.sh4re.domain.tenant");
+        return createEntityManagerFactory(ds,
+            "com.process.sh4re.domain.announcement.domain",
+            "com.process.sh4re.domain.assignment.domain",
+            "com.process.sh4re.domain.classplacement.domain",
+            "com.process.sh4re.domain.code.domain",
+            "com.process.sh4re.domain.handout.domain",
+            "com.process.sh4re.domain.subject.domain",
+            "com.process.sh4re.domain.unit.domain"
+        );
     }
 
     @Bean
@@ -76,10 +84,10 @@ public class TenantDBConfig {
         return ds;
     }
 
-    private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String pkg) {
+    private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String ...pkgs) {
         LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
         emf.setDataSource(ds);
-        emf.setPackagesToScan(pkg);
+        emf.setPackagesToScan(pkgs);
         emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         emf.setJpaPropertyMap(Map.of(
                 "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"

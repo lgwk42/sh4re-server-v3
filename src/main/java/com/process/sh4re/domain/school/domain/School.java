@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.school.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain1.main.Base;
+import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;

@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.jwt;
 
+import com.process.sh4re.domain.auth.usecase.RefreshTokenUseCase;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -28,14 +29,13 @@ import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.auth.domain.TokenStatus;
-import com.process.sh4re.domain.auth.usecase.RefreshTokenService;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;
 
 @Slf4j
 @Component
 public class JwtTokenProvider {
 
-    private final RefreshTokenService refreshTokenService;
+    private final RefreshTokenUseCase refreshTokenService;
     private final UserUseCase userUseCase;
     @Value("${jwt.secret}")
     private String secretKey;
@@ -46,7 +46,7 @@ public class JwtTokenProvider {
     @Value("${jwt.refresh-token-expiration}")
     private long refreshTokenExpiration;
 
-    public JwtTokenProvider(RefreshTokenService refreshTokenService, UserUseCase userUseCase) {
+    public JwtTokenProvider(RefreshTokenUseCase refreshTokenService, UserUseCase userUseCase) {
         this.refreshTokenService = refreshTokenService;
         this.userUseCase = userUseCase;
     }

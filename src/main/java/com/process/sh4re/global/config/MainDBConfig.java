@@ -50,7 +50,10 @@ public class MainDBConfig {
     @Bean
     public LocalContainerEntityManagerFactoryBean mainEntityManagerFactory(
             @Qualifier("mainDataSource") DataSource ds) {
-        return createEntityManagerFactory(ds, "com.process.sh4re.domain.main");
+        return createEntityManagerFactory(ds,
+            "com.process.sh4re.domain.auth.domain",
+            "com.process.sh4re.domain.school.domain"
+        );
     }
 
     @Bean
@@ -59,10 +62,10 @@ public class MainDBConfig {
         return new JpaTransactionManager(emf);
     }
 
-    private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String pkg) {
+    private LocalContainerEntityManagerFactoryBean createEntityManagerFactory(DataSource ds, String ...pkgs) {
         LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
         emf.setDataSource(ds);
-        emf.setPackagesToScan(pkg);
+        emf.setPackagesToScan(pkgs);
         emf.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         emf.setJpaPropertyMap(Map.of(
                 "hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"

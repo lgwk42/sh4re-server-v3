@@ -1,6 +1,5 @@
 package com.process.sh4re.global.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.Map;
@@ -27,4 +26,3 @@ public record ApiResponse<T>(
         return new ApiResponse<>(null, error);
     }
 }
-

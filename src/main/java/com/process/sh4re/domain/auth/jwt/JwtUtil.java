@@ -1,7 +1,8 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import com.process.sh4re.domain.auth.usecase.CustomUserDetailService;
 import com.process.sh4re.domain.auth.domain.TokenStatus;
+import com.process.sh4re.domain.auth.usecase.CustomUserDetailUseCase;
+import com.process.sh4re.domain.school.usecase.SchoolUseCase;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -16,14 +17,13 @@ import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.global.exception.SchoolException;
-import com.process.sh4re.domain.school.usecase.SchoolService;
 
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {
-    private final CustomUserDetailService customUserDetailService;
+    private final CustomUserDetailUseCase customUserDetailService;
     private final JwtTokenProvider jwtTokenProvider;
-    private final SchoolService schoolService;
+    private final SchoolUseCase schoolService;
 
     public void authenticateUser(HttpServletRequest request) {
         String jwt = extractTokenOrThrow(request);

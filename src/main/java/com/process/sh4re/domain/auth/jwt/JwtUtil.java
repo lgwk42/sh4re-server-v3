@@ -30,7 +30,7 @@ public class JwtUtil {
         validateTokenStatus(jwtTokenProvider.validateToken(jwt));
 
         setAuthentication(request, jwt);
-        setTenantDB(jwt);
+        setTenantDb(jwt);
     }
 
     private void setAuthentication(HttpServletRequest request, String jwt) {
@@ -42,7 +42,7 @@ public class JwtUtil {
         SecurityContextHolder.getContext().setAuthentication(auth);
     }
 
-    private void setTenantDB(String jwt) {
+    private void setTenantDb(String jwt) {
         Long schoolId = jwtTokenProvider.extractSchoolId(jwt);
         School school = schoolUseCase.findById(schoolId)
                 .orElseThrow(() -> SchoolException.of(SchoolStatusCode.SCHOOL_NOT_FOUND));

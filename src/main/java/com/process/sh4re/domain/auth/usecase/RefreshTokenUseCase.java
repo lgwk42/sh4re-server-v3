@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.usecase;
 
+import com.process.sh4re.domain.auth.repository.RefreshTokenRepository;
 import java.util.Date;
 import java.util.Optional;
 
@@ -10,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.auth.domain.UserRefreshToken;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.exception.AuthException;
-import com.process.sh4re.domain.auth.repository.RefreshTokenRepository;
 
 @Service
 @RequiredArgsConstructor

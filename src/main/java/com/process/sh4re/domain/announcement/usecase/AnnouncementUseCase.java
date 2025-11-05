@@ -40,45 +40,46 @@ public class AnnouncementUseCase {
         announcementRepository.deleteById(id);
     }
 
-    public GetAllAnnouncementsResponse getAllAnnouncements() {
+    public List<Announcement> getAllAnnouncements() {
         User user = holder.current();
         Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
         if (classPlacementOpt.isEmpty())
             throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
         ClassPlacement classPlacement = classPlacementOpt.get();
-        List<Announcement> announcements = announcementRepository
+        return announcementRepository
                 .findAllByGradeAndClassNumberAndSchoolYear(
                         classPlacement.getGrade(),
                         classPlacement.getClassNumber(),
                         classPlacement.getSchoolYear()
                 );
-        return GetAllAnnouncementsResponse.from(announcements);
     }
 
-    public CreateAnnouncementResponse createAnnouncement(CreateAnnouncementRequest request) {
+    public Long createAnnouncement(CreateAnnouncementRequest request) {
         User user = holder.current();
         Announcement newAnnouncement = request.toEntity(user.getId());
         this.save(newAnnouncement);
-        return new CreateAnnouncementResponse(newAnnouncement.getId());
+        return newAnnouncement.getId();
     }
 
-    public GetAnnouncementResponse getAnnouncement(Long id) {
+    public Announcement getAnnouncement(Long id) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireReadAccess(announcement);
-        return GetAnnouncementResponse.from(announcement);
+        return announcement;
     }
 
-    public void updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
+    public Long updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         Announcement newAnnouncement = request.toEntity(announcement);
         this.save(newAnnouncement);
+        return newAnnouncement.getId();
     }
 
-    public void deleteAnnouncement(Long id) {
+    public Long deleteAnnouncement(Long id) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         this.deleteById(id);
+        return announcement.getId();
     }
 
     private Announcement getAnnouncementById(Long id) {

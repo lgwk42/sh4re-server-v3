@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.announcement.controller;
 
+import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.announcement.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.util.List;
 
 import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
 
@@ -27,32 +29,32 @@ public class AnnouncementController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllAnnouncementsResponse>> getAllAnnouncements() {
-        GetAllAnnouncementsResponse response = announcementUseCase.getAllAnnouncements();
-        return ResponseEntity.ok(ApiResponse.success(response));
+        List<Announcement> response = announcementUseCase.getAllAnnouncements();
+        return ResponseEntity.ok(ApiResponse.success(GetAllAnnouncementsResponse.from(response)));
     }
 
     @GetMapping("/{announcementId}")
     public ResponseEntity<ApiResponse<GetAnnouncementResponse>> getAnnouncement(@PathVariable Long announcementId) {
-        GetAnnouncementResponse response = announcementUseCase.getAnnouncement(announcementId);
-        return ResponseEntity.ok(ApiResponse.success(response));
+        Announcement response = announcementUseCase.getAnnouncement(announcementId);
+        return ResponseEntity.ok(ApiResponse.success(GetAnnouncementResponse.from(response)));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CreateAnnouncementResponse>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
-        CreateAnnouncementResponse response = announcementUseCase.createAnnouncement(request);
-        return ResponseEntity.created(URI.create("/api/v1/announcements/" + response.id()))
+    public ResponseEntity<ApiResponse<Long>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
+        Long response = announcementUseCase.createAnnouncement(request);
+        return ResponseEntity.created(URI.create("/api/v1/announcements/" + response))
                 .body(ApiResponse.success(response));
     }
 
     @PatchMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<Void>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
-        announcementUseCase.updateAnnouncement(announcementId, request);
-        return ResponseEntity.ok(ApiResponse.success(null));
+    public ResponseEntity<ApiResponse<Long>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
+        Long response = announcementUseCase.updateAnnouncement(announcementId, request);
+        return ResponseEntity.ok(ApiResponse.success(response));
     }
 
     @DeleteMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<Void>> deleteAnnouncement(@PathVariable Long announcementId) {
-        announcementUseCase.deleteAnnouncement(announcementId);
-        return ResponseEntity.ok(ApiResponse.success(null));
+    public ResponseEntity<ApiResponse<Long>> deleteAnnouncement(@PathVariable Long announcementId) {
+        Long response = announcementUseCase.deleteAnnouncement(announcementId);
+        return ResponseEntity.ok(ApiResponse.success(response));
     }
 }

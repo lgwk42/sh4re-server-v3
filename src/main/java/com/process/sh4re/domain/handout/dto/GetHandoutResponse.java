@@ -7,7 +7,9 @@ import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 
+@Builder
 public record GetHandoutResponse(
         @NotNull(message = "아이디는 필수 반환값입니다.")
         Long id,
@@ -27,15 +29,15 @@ public record GetHandoutResponse(
         LocalDateTime updatedAt
 ) {
     public static GetHandoutResponse from(Handout handout, User author) {
-        return new GetHandoutResponse(
-                handout.getId(),
-                handout.getTitle(),
-                handout.getDescription(),
-                author,
-                handout.getFileUrl(),
-                handout.getSubject(),
-                handout.getCreatedAt(),
-                handout.getUpdatedAt()
-        );
+        return GetHandoutResponse.builder()
+                .id(handout.getId())
+                .title(handout.getTitle())
+                .description(handout.getDescription())
+                .author(author)
+                .fileUrl(handout.getFileUrl())
+                .subject(handout.getSubject())
+                .createdAt(handout.getCreatedAt())
+                .updatedAt(handout.getUpdatedAt())
+                .build();
     }
 }

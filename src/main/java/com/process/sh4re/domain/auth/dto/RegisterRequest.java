@@ -40,17 +40,17 @@ public record RegisterRequest(
         @NotNull(message = "학년는 필수 입력 항목입니다.")
         @Min(value = 1, message = "학년은 1 이상이어야 합니다.")
         @Max(value = 3, message = "학년은 3 이하여야 합니다.")
-        int grade,
+        Integer grade,
 
         @NotNull(message = "반 번호는 필수 입력 항목입니다.")
         @Min(value = 1, message = "반 번호는 1 이상이어야 합니다.")
         @Max(value = 99, message = "반 번호는 99 이하여야 합니다.")
-        int classNumber,
+        Integer classNumber,
 
         @NotNull(message = "번호는 필수 입력 항목입니다.")
         @Min(value = 1, message = "번호는 1 이상이어야 합니다.")
         @Max(value = 99, message = "번호는 99 이하여야 합니다.")
-        int studentNumber,
+        Integer studentNumber,
 
         @NotBlank(message = "학교 코드는 필수 입력값입니다.")
         String schoolCode

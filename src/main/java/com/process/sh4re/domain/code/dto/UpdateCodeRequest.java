@@ -4,10 +4,14 @@ import jakarta.validation.constraints.NotBlank;
 import com.process.sh4re.domain.code.domain.Code;
 
 public record UpdateCodeRequest(
-        @NotBlank String title,
-        @NotBlank String language,
+        @NotBlank(message = "제목은 필수 입력값입니다.")
+        String title,
+        @NotBlank(message = "언어는 필수 입력값입니다.")
+        String language,
+        @NotBlank(message = "설명은 필수 입력값입니다.")
         String description,
-        @NotBlank String code
+        @NotBlank(message = "코드는 필수 입력값입니다.")
+        String code
 ) {
     public Code toEntity(Code existingCode) {
         existingCode.setTitle(title);

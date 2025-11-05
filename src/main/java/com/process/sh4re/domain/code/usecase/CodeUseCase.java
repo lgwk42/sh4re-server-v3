@@ -85,12 +85,7 @@ public class CodeUseCase {
                     Long likeCount = getLikeCount(code.getId());
                     User author = userUseCase.getUserOrElseThrow(code.getAuthorId());
                     ClassPlacement authorClass = classPlacementUseCase.findLatestClassPlacementByUserIdOrElseThrow(code.getAuthorId());
-                    return new GetAllCodesResponse.CodeWithDetails(
-                            code,
-                            likeCount,
-                            author,
-                            authorClass
-                    );
+                    return GetAllCodesResponse.CodeWithDetails.from(code, likeCount, author, authorClass);
                 })
                 .toList();
 
@@ -133,7 +128,7 @@ public class CodeUseCase {
         String finalDescription = request.description();
 
         // AI 자동 생성 옵션이 true인 경우 OpenAI로 설명 생성
-        if (Boolean.TRUE.equals(request.useAiDescription())) {
+        if (Boolean.TRUE.equals(request.useAIDescription())) {
             try {
                 String assignmentTitle = assignment != null ? assignment.getTitle() : "";
                 finalDescription = openAIUseCase.generateCodeDescription(

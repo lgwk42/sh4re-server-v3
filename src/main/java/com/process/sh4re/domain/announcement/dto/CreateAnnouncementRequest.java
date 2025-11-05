@@ -41,6 +41,6 @@ public record CreateAnnouncementRequest(
     }
 
     public enum AnnouncementLabel {
-        공지, 과제
+        ANNOUNCEMENT, ASSIGNMENT
     }
 }

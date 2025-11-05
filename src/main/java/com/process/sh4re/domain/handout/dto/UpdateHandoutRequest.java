@@ -22,6 +22,7 @@ public record UpdateHandoutRequest(
         @NotNull(message = "과목 ID는 필수 입력값 입니다.")
         Long subjectId,
 
+        @NotNull(message = "단원 ID는 필수 입력값 입니다.")
         Long unitId
 ) {
     public Handout toEntity(Handout existingHandout) {

@@ -6,8 +6,6 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Theme {
-    DARK("dark"),
-    LIGHT("light");
-
-    private final String name;
+    DARK,
+    LIGHT
 }

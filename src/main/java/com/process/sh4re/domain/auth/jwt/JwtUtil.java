@@ -21,30 +21,30 @@ import com.process.sh4re.global.exception.SchoolException;
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {
-    private final CustomUserDetailUseCase customUserDetailUseCase;
+    private final CustomUserDetailUseCase customUserDetailService;
     private final JwtTokenProvider jwtTokenProvider;
-    private final SchoolUseCase schoolUseCase;
+    private final SchoolUseCase schoolService;
 
     public void authenticateUser(HttpServletRequest request) {
         String jwt = extractTokenOrThrow(request);
         validateTokenStatus(jwtTokenProvider.validateToken(jwt));
 
         setAuthentication(request, jwt);
-        setTenantDB(jwt);
+        setTenantDb(jwt);
     }
 
     private void setAuthentication(HttpServletRequest request, String jwt) {
         String username = jwtTokenProvider.extractUsername(jwt);
-        UserDetails userDetails = customUserDetailUseCase.loadUserByUsername(username);
+        UserDetails userDetails = customUserDetailService.loadUserByUsername(username);
         UsernamePasswordAuthenticationToken auth =
                 new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
         auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
         SecurityContextHolder.getContext().setAuthentication(auth);
     }
 
-    private void setTenantDB(String jwt) {
+    private void setTenantDb(String jwt) {
         Long schoolId = jwtTokenProvider.extractSchoolId(jwt);
-        School school = schoolUseCase.findById(schoolId)
+        School school = schoolService.findById(schoolId)
                 .orElseThrow(() -> SchoolException.of(SchoolStatusCode.SCHOOL_NOT_FOUND));
         TenantContext.setTenantId(school.getTenantId());
     }

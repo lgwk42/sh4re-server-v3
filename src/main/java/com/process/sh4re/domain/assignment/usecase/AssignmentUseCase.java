@@ -1,6 +1,10 @@
 package com.process.sh4re.domain.assignment.usecase;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.assignment.dto.*;
@@ -74,21 +78,19 @@ public class AssignmentUseCase {
         this.deleteById(assignmentId);
     }
 
-    public GetAllAssignmentsResponse getAllAssignmentsBySubjectId(Long subjectId, GetAllAssignmentsRequest request) {
+    public Page<Assignment> getAllAssignmentsBySubjectId(Long subjectId, GetAllAssignmentsRequest request) {
         Subject subject = getSubjectById(subjectId);
         authorizationUseCase.requireReadAccess(subject);
 
         Pageable pageable = createPageable(request);
-        Page<Assignment> assignmentPage = assignmentRepository.findAllBySubject(subject, pageable);
-
-        return GetAllAssignmentsResponse.from(assignmentPage);
+        return assignmentRepository.findAllBySubject(subject, pageable);
     }
 
-    public GetAssignmentResponse getAssignment(Long assignmentId) {
+    public Map<Assignment, LocalDate> getAssignment(Long assignmentId, LocalDate deadline) {
         Assignment assignment = getAssignmentById(assignmentId);
         authorizationUseCase.requireReadAccess(assignment);
 
-        return new GetAssignmentResponse(assignment);
+        return Map.of(assignment, deadline);
     }
 
     public CreateAssignmentResponse createAssignment(CreateAssignmentRequest request) {

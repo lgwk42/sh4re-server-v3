@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.announcement.controller;
 
 import com.process.sh4re.domain.announcement.domain.Announcement;
+import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
 import com.process.sh4re.domain.announcement.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,9 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
-
-import com.process.sh4re.domain.announcement.usecase.AnnouncementUseCase;
-
 
 @RestController
 @RequestMapping("/api/v1/announcements")

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/announcements")
@@ -45,9 +46,9 @@ public class AnnouncementController {
     }
 
     @PatchMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<Long>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
-        Long response = announcementUseCase.updateAnnouncement(announcementId, request);
-        return ResponseEntity.ok(ApiResponse.success(response));
+    public ResponseEntity<ApiResponse<UpdateAnnouncementResponse>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
+        Map<String, String> response = announcementUseCase.updateAnnouncement(announcementId, request);
+        return ResponseEntity.ok(ApiResponse.success(UpdateAnnouncementResponse.from(response), "공지가 수정되었습니다."));
     }
 
     @DeleteMapping("/{announcementId}")

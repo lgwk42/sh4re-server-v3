@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.announcement.usecase;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.announcement.dto.*;
@@ -67,12 +68,12 @@ public class AnnouncementUseCase {
         return announcement;
     }
 
-    public Long updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
+    public Map<String, String> updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         Announcement newAnnouncement = request.toEntity(announcement);
         this.save(newAnnouncement);
-        return newAnnouncement.getId();
+        return Map.of(newAnnouncement.getTitle(), announcement.getTitle());
     }
 
     public Long deleteAnnouncement(Long id) {

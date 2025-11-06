@@ -41,7 +41,7 @@ public class AnnouncementController {
     public ResponseEntity<ApiResponse<Long>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
         Long response = announcementUseCase.createAnnouncement(request);
         return ResponseEntity.created(URI.create("/api/v1/announcements/" + response))
-                .body(ApiResponse.success(response));
+                .body(ApiResponse.success(response, "공지사항이 추가되었습니다."));
     }
 
     @PatchMapping("/{announcementId}")

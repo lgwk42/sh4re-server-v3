@@ -42,18 +42,27 @@ public class AnnouncementController {
     public ResponseEntity<ApiResponse<Long>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
         Long response = announcementUseCase.createAnnouncement(request);
         return ResponseEntity.created(URI.create("/api/v1/announcements/" + response))
-                .body(ApiResponse.success(response, "공지사항이 추가되었습니다."));
+                .body(ApiResponse.success(
+                        response,
+                        "공지사항이 추가되었습니다."
+                ));
     }
 
     @PatchMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<UpdateAnnouncementResponse>> updateAnnouncement(@PathVariable Long announcementId, @Valid @RequestBody UpdateAnnouncementRequest request) {
+    public ResponseEntity<ApiResponse<UpdateAnnouncementResponse>> updateAnnouncement(
+            @PathVariable Long announcementId,
+            @Valid @RequestBody UpdateAnnouncementRequest request
+    ) {
         Map<String, String> response = announcementUseCase.updateAnnouncement(announcementId, request);
-        return ResponseEntity.ok(ApiResponse.success(UpdateAnnouncementResponse.from(response), "공지가 수정되었습니다."));
+        return ResponseEntity.ok(ApiResponse.success(
+                UpdateAnnouncementResponse.from(response),
+                "공지가 수정되었습니다."
+        ));
     }
 
     @DeleteMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<Long>> deleteAnnouncement(@PathVariable Long announcementId) {
-        Long response = announcementUseCase.deleteAnnouncement(announcementId);
-        return ResponseEntity.ok(ApiResponse.success(response));
+    public ResponseEntity<ApiResponse<String>> deleteAnnouncement(@PathVariable Long announcementId) {
+        announcementUseCase.deleteAnnouncement(announcementId);
+        return ResponseEntity.ok(ApiResponse.success("공지가 삭제되었습니다."));
     }
 }

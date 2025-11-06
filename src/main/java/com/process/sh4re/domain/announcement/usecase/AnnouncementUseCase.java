@@ -76,11 +76,10 @@ public class AnnouncementUseCase {
         return Map.of(newAnnouncement.getTitle(), announcement.getTitle());
     }
 
-    public Long deleteAnnouncement(Long id) {
+    public void deleteAnnouncement(Long id) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         this.deleteById(id);
-        return announcement.getId();
     }
 
     private Announcement getAnnouncementById(Long id) {

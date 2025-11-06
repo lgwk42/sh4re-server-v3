@@ -23,6 +23,15 @@ public record ApiResponse<T>(
                 .build();
     }
 
+    public static <T> ApiResponse<T> success(String message) {
+        return ApiResponse.<T>builder()
+                .data(null)
+                .success(true)
+                .message(message)
+                .error(null)
+                .build();
+    }
+
     public static <T> ApiResponse<T> success(T data, String message) {
         return ApiResponse.<T>builder()
                 .data(data)

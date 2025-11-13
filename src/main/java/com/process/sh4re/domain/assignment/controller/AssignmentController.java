@@ -24,7 +24,7 @@ import java.time.LocalDate;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/v1/assignments")
+@RequestMapping("/api/assignments")
 @RequiredArgsConstructor
 public class AssignmentController {
     private final AssignmentUseCase assignmentUseCase;
@@ -32,9 +32,9 @@ public class AssignmentController {
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllAssignmentsResponse>> getAllAssignmentsBySubjectId(
             @RequestParam Long subjectId,
-            @Valid @ModelAttribute GetAllAssignmentsRequest req
+            @Valid @ModelAttribute GetAllAssignmentsRequest request
     ) {
-        Page<Assignment> response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, req);
+        Page<Assignment> response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, request);
         return ResponseEntity.ok(ApiResponse.success(GetAllAssignmentsResponse.from(response)));
     }
 

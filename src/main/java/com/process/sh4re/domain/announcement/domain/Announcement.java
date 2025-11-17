@@ -1,9 +1,7 @@
 package com.process.sh4re.domain.announcement.domain;
 
 import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Entity;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -16,28 +14,33 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "announcements")
 public class Announcement extends Base {
-    @NotBlank
-    private String label;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "an_id", nullable = false)
+    private Long announcementId;
 
-    @NotBlank
-    private String title;
+    @Column(name = "an_label", nullable = false)
+    private String announcementLabel;
 
-    @NotBlank
-    private String author;
+    @Column(name = "an_title", nullable = false)
+    private String announcementTitle;
 
-    @NotBlank
-    private String content;
+    @Column(name = "an_author", nullable = false)
+    private String announcementAuthor;
 
-    @NotNull
-    private Integer schoolYear;
+    @Column(name = "an_content", nullable = false)
+    private String announcementContent;
 
-    @NotNull
-    private Integer grade;
+    @Column(name = "an_school_year", nullable = false)
+    private Integer announcementSchoolYear;
 
-    @NotNull
-    private Integer classNumber;
+    @Column(name = "an_grade", nullable = false)
+    private Integer announcementGrade;
 
-    @NotNull
+    @Column(name = "an_class_number", nullable = false)
+    private Integer announcementClassNumber;
+
     private Long authorId;
 }

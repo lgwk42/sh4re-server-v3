@@ -60,7 +60,7 @@ public class User {
     private Theme userTheme = Theme.LIGHT;
 
     @Column(name = "fk_sch_id", nullable = false, insertable = false, updatable = false)
-    private Long schoolId;
+    private Long userSchoolId;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)

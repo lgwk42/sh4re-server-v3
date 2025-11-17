@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.announcement.domain;
 
+import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -42,5 +43,10 @@ public class Announcement extends Base {
     @Column(name = "an_class_number", nullable = false)
     private Integer announcementClassNumber;
 
-    private Long authorId;
+    @Column(name = "fk_u_id", nullable = false, insertable = false, updatable = false)
+    private Long announcementAuthorId;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    private User user;
 }

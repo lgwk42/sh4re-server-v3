@@ -20,7 +20,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "u_id", nullable = false)
+    @Column(name = "u_id", unique = true, nullable = false)
     private Long userId;
 
     @CreationTimestamp

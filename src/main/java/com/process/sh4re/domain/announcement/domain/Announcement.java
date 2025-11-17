@@ -19,7 +19,7 @@ import lombok.Setter;
 public class Announcement extends Base {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "an_id", nullable = false)
+    @Column(name = "an_id", unique = true, nullable = false)
     private Long announcementId;
 
     @Column(name = "an_label", nullable = false)

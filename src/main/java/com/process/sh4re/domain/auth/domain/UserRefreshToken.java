@@ -1,27 +1,48 @@
 package com.process.sh4re.domain.auth.domain;
 
-import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-@Entity(name = "user_refresh_token")
+@Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserRefreshToken extends Base {
-    private String username;
-    private String refreshToken;
-    private Date expiryDate;
+@AllArgsConstructor
+@Builder
+@Table(name = "user_refresh_tokens")
+public class UserRefreshToken {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "u_r_t_id", unique = true, nullable = false)
+    private Long userRefreshTokenId;
 
-    public UserRefreshToken(String username, String refreshToken, Date expiryDate) {
-        this.username = username;
-        this.refreshToken = refreshToken;
-        this.expiryDate = expiryDate;
-    }
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "u_r_t_created_at", nullable = false)
+    private LocalDateTime userRefreshTokenCreatedAt;
+
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "u_r_t_updated_at", nullable = false)
+    private LocalDateTime userRefreshTokenUpdatedAt;
+
+    @Column(name = "fk_u_username", nullable = false)
+    private String username;
+
+    @Column(name = "u_r_t_refresh_token", nullable = false)
+    private String userRefreshToken;
+
+    @Column(name = "u_r_t_expiry_date", nullable = false)
+    private Date userRefreshyTokenExpiryDate;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "fk_u_username", referencedColumnName = "u_username", updatable = false, insertable = false)
+    private User user;
 }

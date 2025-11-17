@@ -59,7 +59,7 @@ public class User {
     @Builder.Default
     private Theme userTheme = Theme.LIGHT;
 
-    @Column(name = "fk_sch_id", nullable = false)
+    @Column(name = "fk_sch_id", nullable = false, insertable = false, updatable = false)
     private Long schoolId;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)

@@ -1,12 +1,9 @@
 package com.process.sh4re.domain.handout.domain;
 
-import com.process.sh4re.global.domain.Base;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -14,6 +11,12 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -21,25 +24,39 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Handout extends Base {
-    @NotBlank
-    private String title;
+@Table(name = "handouts")
+public class Handout {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ho_id", unique = true, nullable = false)
+    private Long handOutId;
 
-    @NotBlank
-    private String description;
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "ho_created_at", nullable = false)
+    private LocalDateTime handOutCreatedAt;
 
-    @NotBlank
-    private String fileUrl;
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "ho_updated_at", nullable = false)
+    private LocalDateTime handOutUpdatedAt;
+
+    @Column(name = "ho_title", nullable = false)
+    private String handOutTitle;
+
+    @Column(name = "ho_description", nullable = false)
+    private String handOutDescription;
+
+    @Column(name = "ho_file_url")
+    private String handOutFileUrl;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id")
-    @NotNull
+    @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "unit_id")
+    @JoinColumn(name = "fk_un_id", referencedColumnName = "un_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Unit unit;
-
-    @NotNull
-    private Long authorId;
 }

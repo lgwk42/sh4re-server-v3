@@ -4,8 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -54,17 +52,12 @@ public class Code {
     private String codeBodyCode;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", nullable = false, insertable = false, updatable = false)
+    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private ClassPlacement classPlacement;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "assignment_id")
+    @JoinColumn(name = "fk_as_id", referencedColumnName = "as_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Assignment assignment;
-
-    @NotNull
-    private Integer schoolYear;
-
-    @NotNull
-    private Long authorId;
 }

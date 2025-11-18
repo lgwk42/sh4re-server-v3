@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 // 임시 코드
 @Service
 @RequiredArgsConstructor
-public class DefaultAssignmentUseCase {
+public class AssignmentValidationUseCase {
     // Jpa 함수 호출
     private final AssignmentRepository assignmentRepository;
 

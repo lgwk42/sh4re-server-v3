@@ -20,26 +20,26 @@ import org.hibernate.annotations.UpdateTimestamp;
 public class UserRefreshToken {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "u_r_t_id", unique = true, nullable = false)
+    @Column(name = "urt_id", unique = true, nullable = false)
     private Long userRefreshTokenId;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "u_r_t_created_at", nullable = false)
+    @Column(name = "urt_created_at", nullable = false)
     private LocalDateTime userRefreshTokenCreatedAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "u_r_t_updated_at", nullable = false)
+    @Column(name = "urt_updated_at", nullable = false)
     private LocalDateTime userRefreshTokenUpdatedAt;
 
     @Column(name = "fk_u_username", nullable = false)
     private String username;
 
-    @Column(name = "u_r_t_refresh_token", nullable = false)
+    @Column(name = "urt_refresh_token", nullable = false)
     private String userRefreshToken;
 
-    @Column(name = "u_r_t_expiry_date", nullable = false)
+    @Column(name = "urt_expiry_date", nullable = false)
     private Date userRefreshyTokenExpiryDate;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)

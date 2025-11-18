@@ -2,12 +2,9 @@ package com.process.sh4re.domain.assignment.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.auth.domain.User;
-import com.process.sh4re.global.domain.Base;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

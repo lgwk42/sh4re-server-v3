@@ -1,17 +1,17 @@
 package com.process.sh4re.domain.subject.domain;
 
-import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.auth.domain.User;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -19,25 +19,30 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Subject extends Base {
+@Table(name = "subjects")
+public class Subject {
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "sub_id", unique = true, nullable = false)
+    private Long subjectId;
 
-    @NotBlank
-    private String name;
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "sub_created_at", nullable = false)
+    private LocalDateTime subjectCreatedAt;
 
-    @NotBlank
-    private String description;
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "sub_updated_at", nullable = false)
+    private LocalDateTime subjectUpdatedAt;
 
-    @NotNull
-    private Integer schoolYear;
+    @Column(name = "sub_name", nullable = false)
+    private String subjectName;
 
-    @NotNull
-    private Integer grade;
+    @Column(name = "sub_description", nullable = false)
+    private String subjectDescription;
 
-    @NotNull
-    private Integer classNumber;
-
-    @NotNull
-    private Long authorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    private User user;
 }

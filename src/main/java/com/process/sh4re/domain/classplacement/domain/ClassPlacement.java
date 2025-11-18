@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
@@ -50,5 +52,6 @@ public class ClassPlacement {
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private User user;
 }

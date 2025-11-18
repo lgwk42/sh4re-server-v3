@@ -8,6 +8,8 @@ import java.util.Date;
 
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
@@ -33,9 +35,6 @@ public class UserRefreshToken {
     @Column(name = "urt_updated_at", nullable = false)
     private LocalDateTime userRefreshTokenUpdatedAt;
 
-    @Column(name = "fk_u_username", nullable = false)
-    private String username;
-
     @Column(name = "urt_refresh_token", nullable = false)
     private String userRefreshToken;
 
@@ -44,5 +43,6 @@ public class UserRefreshToken {
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_u_username", referencedColumnName = "u_username", updatable = false, insertable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 }

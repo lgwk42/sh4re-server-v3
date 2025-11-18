@@ -8,6 +8,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Getter
@@ -43,10 +45,8 @@ public class Announcement extends Base {
     @Column(name = "an_class_number", nullable = false)
     private Integer announcementClassNumber;
 
-    @Column(name = "fk_u_id", nullable = false, insertable = false, updatable = false)
-    private Long announcementAuthorId;
-
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private User user;
 }

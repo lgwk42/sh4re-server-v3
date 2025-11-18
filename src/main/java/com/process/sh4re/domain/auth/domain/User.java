@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
@@ -59,10 +61,8 @@ public class User {
     @Builder.Default
     private Theme userTheme = Theme.LIGHT;
 
-    @Column(name = "fk_sch_id", nullable = false, insertable = false, updatable = false)
-    private Long userSchoolId;
-
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private School school;
 }

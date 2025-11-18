@@ -2,36 +2,56 @@ package com.process.sh4re.domain.school.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class School extends Base {
-    @NotBlank
-    String name;
+@AllArgsConstructor
+@Builder
+@Table(name = "schools")
+public class School {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "sch_id", unique = true, nullable = false)
+    private Long schoolId;
 
-    @NotBlank
-    String code;
-
-    @NotBlank
+    @CreationTimestamp
     @JsonIgnore
-    String dbUrl;
+    @Column(name = "sch_created_at", nullable = false)
+    private LocalDateTime schoolCreatedAt;
 
-    @NotBlank
+    @UpdateTimestamp
     @JsonIgnore
-    String dbUsername;
+    @Column(name = "sch_updated_at", nullable = false)
+    private LocalDateTime schoolUpdatedAt;
 
-    @NotBlank
-    @JsonIgnore
-    String dbPassword;
+    @Column(name = "sch_name", nullable = false)
+    private String schoolName;
 
-    @NotBlank
+    @Column(name = "sch_code", nullable = false)
+    private String schoolCode;
+
     @JsonIgnore
-    String tenantId;
+    @Column(name = "sch_db_url", nullable = false)
+    private String schoolDBUrl;
+
+    @JsonIgnore
+    @Column(name = "sch_db_username", nullable = false)
+    private String schoolDBUsername;
+
+    @JsonIgnore
+    @Column(name = "sch_db_password", nullable = false)
+    private String schoolDBPassword;
+
+    @JsonIgnore
+    @Column(name = "sch_tenant_id", nullable = false)
+    private String schoolTenantId;
 }

@@ -5,13 +5,12 @@ import com.process.sh4re.domain.announcement.domain.Announcement;
 
 public record UpdateAnnouncementRequest(
         @NotBlank(message = "작성자는 필수 입력값 입니다.")
-        String author,
+        String announcementAuthor,
         @NotBlank(message = "내용은 필수 입력값 입니다.")
-        String content
+        String announcementContent
 ) {
     public Announcement toEntity(Announcement existing) {
-        existing.setAuthor(this.author);
-        existing.setContent(this.content);
+        existing.setAnnouncementContent(this.announcementContent);
         return existing;
     }
 }

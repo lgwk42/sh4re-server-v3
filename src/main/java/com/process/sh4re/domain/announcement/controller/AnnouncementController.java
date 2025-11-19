@@ -33,13 +33,17 @@ public class AnnouncementController {
     }
 
     @GetMapping("/{announcementId}")
-    public ResponseEntity<ApiResponse<GetAnnouncementResponse>> getAnnouncement(@PathVariable Long announcementId) {
+    public ResponseEntity<ApiResponse<GetAnnouncementResponse>> getAnnouncement(
+            @PathVariable Long announcementId
+    ) {
         Announcement response = announcementUseCase.getAnnouncement(announcementId);
         return ResponseEntity.ok(ApiResponse.success(GetAnnouncementResponse.from(response)));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Long>> createAnnouncement(@Valid @RequestBody CreateAnnouncementRequest request) {
+    public ResponseEntity<ApiResponse<Long>> createAnnouncement(
+            @Valid @RequestBody CreateAnnouncementRequest request
+    ) {
         Long response = announcementUseCase.createAnnouncement(request);
         return ResponseEntity.created(URI.create("/api/v1/announcements/" + response))
                 .body(ApiResponse.success(

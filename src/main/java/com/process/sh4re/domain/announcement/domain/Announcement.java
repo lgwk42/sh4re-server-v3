@@ -2,20 +2,16 @@ package com.process.sh4re.domain.announcement.domain;
 
 import com.process.sh4re.domain.auth.domain.User;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Table(name = "announcements")
 public class Announcement {
     @Id
@@ -29,9 +25,6 @@ public class Announcement {
     @Column(name = "an_title", nullable = false)
     private String announcementTitle;
 
-    @Column(name = "an_author", nullable = false)
-    private String announcementAuthor;
-
     @Column(name = "an_content", nullable = false)
     private String announcementContent;
 
@@ -44,8 +37,8 @@ public class Announcement {
     @Column(name = "an_class_number", nullable = false)
     private Integer announcementClassNumber;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private User announcementAuthor;
 }

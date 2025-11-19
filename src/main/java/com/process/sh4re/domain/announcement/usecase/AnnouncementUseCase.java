@@ -58,9 +58,9 @@ public class AnnouncementUseCase {
 
     public Long createAnnouncement(CreateAnnouncementRequest request) {
         User user = holder.current();
-        Announcement newAnnouncement = request.toEntity(user.getUserId());
+        Announcement newAnnouncement = request.toEntity(user);
         this.save(newAnnouncement);
-        return newAnnouncement.getUser().getUserId();
+        return newAnnouncement.getAnnouncementAuthor().getUserId();
     }
 
     public Announcement getAnnouncement(Long id) {

@@ -11,9 +11,9 @@ import java.util.Map;
 public record UpdateAnnouncementResponse(
         @NotBlank(message = "제목은 필수 입력값 입니다.")
         @Length(min = 3, message = "제목은 3자 이상이여야 합니다.")
-        String title,
+        String announcementTitle,
         @NotBlank(message = "내용은 필수 입력값 입니다.")
-        String content
+        String announcementContent
 ) {
     public static UpdateAnnouncementResponse from(Map<String, String> request) {
         Map.Entry<String, String> entry = request.entrySet().iterator().next();
@@ -22,8 +22,8 @@ public record UpdateAnnouncementResponse(
 
         return UpdateAnnouncementResponse
                 .builder()
-                .title(title)
-                .content(content)
+                .announcementTitle(title)
+                .announcementContent(content)
                 .build();
     }
 }

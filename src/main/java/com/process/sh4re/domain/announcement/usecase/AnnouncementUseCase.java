@@ -43,7 +43,8 @@ public class AnnouncementUseCase {
 
     public List<Announcement> getAllAnnouncements() {
         User user = holder.current();
-        Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
+        Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase
+                .findLatestClassPlacementByUserId(user.getUserId());
         if (classPlacementOpt.isEmpty())
             throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
         ClassPlacement classPlacement = classPlacementOpt.get();
@@ -57,9 +58,9 @@ public class AnnouncementUseCase {
 
     public Long createAnnouncement(CreateAnnouncementRequest request) {
         User user = holder.current();
-        Announcement newAnnouncement = request.toEntity(user.getId());
+        Announcement newAnnouncement = request.toEntity(user.getUserId());
         this.save(newAnnouncement);
-        return newAnnouncement.getId();
+        return newAnnouncement.getUser().getUserId();
     }
 
     public Announcement getAnnouncement(Long id) {
@@ -73,7 +74,7 @@ public class AnnouncementUseCase {
         authorizationUseCase.requireWriteAccess(announcement);
         Announcement newAnnouncement = request.toEntity(announcement);
         this.save(newAnnouncement);
-        return Map.of(newAnnouncement.getTitle(), announcement.getTitle());
+        return Map.of(newAnnouncement.getAnnouncementTitle(), announcement.getAnnouncementTitle());
     }
 
     public void deleteAnnouncement(Long id) {
@@ -84,7 +85,8 @@ public class AnnouncementUseCase {
 
     private Announcement getAnnouncementById(Long id) {
         Optional<Announcement> announcementOpt = this.findById(id);
-        if (announcementOpt.isEmpty()) throw AnnouncementException.of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
+        if (announcementOpt.isEmpty()) throw AnnouncementException
+                .of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
         return announcementOpt.get();
     }
 }

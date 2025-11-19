@@ -57,7 +57,7 @@ public class AssignmentUseCase {
         authorizationUseCase.requireReadAccess(unit);
 
         // Unit이 해당 Assignment의 Subject에 속하는지 검증
-        validateUnitBelongsToSubject(unit, assignment.getSubject());
+        validateUnitBelongsToSubject(unit, assignment.getAssignmentSubject());
 
         assignment.setAssignmentTitle(title);
         assignment.setAssignmentDescription(description);
@@ -91,7 +91,7 @@ public class AssignmentUseCase {
         return Map.of(assignment, deadline);
     }
 
-    public CreateAssignmentResponse createAssignment(CreateAssignmentRequest request) {
+    public Assignment createAssignment(CreateAssignmentRequest request) {
         User user = holder.current();
 
         // Subject 조회
@@ -108,16 +108,15 @@ public class AssignmentUseCase {
         Assignment assignment = Assignment.builder()
                 .assignmentTitle(request.assignmentTitle())
                 .assignmentDescription(request.assignmentDescription())
-                .assignmentInputExample(request.inputExample())
-                .outputExample(request.outputExample())
-                .deadline(request.deadline())
-                .subject(subject)
-                .unit(unit)
-                .authorId(user.getId())
+                .assignmentInputExample(request.assignmentInputExample())
+                .assignmentOutputExample(request.assignmentOutputExample())
+                .assignmentDeadline(request.assignmentDeadline())
+                .assignmentSubject(subject)
+                .assignmentUnit(unit)
+                .assignmentAuthor(user)
                 .build();
 
-        Assignment savedAssignment = this.save(assignment);
-        return new CreateAssignmentResponse(savedAssignment.getId());
+        return this.save(assignment);
     }
 
     public void updateAssignment(UpdateAssignmentRequest request) {
@@ -155,7 +154,7 @@ public class AssignmentUseCase {
     }
 
     private void validateUnitBelongsToSubject(Unit unit, Subject subject) {
-        if (!unit.getSubject().getId().equals(subject.getId())) {
+        if (!unit.getSubject().getSubjectId().equals(subject.getSubjectId())) {
             throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND); // 적절한 상태 코드로 변경 필요
         }
     }

@@ -50,9 +50,9 @@ public class AssignmentController {
     // here
     @PostMapping
     public ResponseEntity<ApiResponse<CreateAssignmentResponse>> createAssignment(@Valid @RequestBody CreateAssignmentRequest request) {
-        CreateAssignmentResponse response = assignmentUseCase.createAssignment(request);
-        return ResponseEntity.created(URI.create("/api/v1/assignments/" + response.id()))
-                .body(ApiResponse.success(response));
+        Assignment response = assignmentUseCase.createAssignment(request);
+        return ResponseEntity.created(URI.create("/api/v1/assignments/" + response.getAssignmentId()))
+                .body(ApiResponse.success(CreateAssignmentResponse.from(response)));
     }
 
     @PatchMapping

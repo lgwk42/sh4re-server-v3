@@ -58,12 +58,12 @@ public class Assignment {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
+    private User assignmentAuthor;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Subject subject;
+    private Subject assignmentSubject;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_un_id", referencedColumnName = "un_id", insertable = false, updatable = false)

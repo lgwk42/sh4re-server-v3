@@ -14,8 +14,6 @@ import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
-import com.process.sh4re.global.exception.ClassPlacementException;
-import com.process.sh4re.global.exception.AnnouncementException;
 import com.process.sh4re.domain.announcement.repository.AnnouncementRepository;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 

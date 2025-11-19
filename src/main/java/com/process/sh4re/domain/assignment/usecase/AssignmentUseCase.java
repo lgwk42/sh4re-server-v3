@@ -18,7 +18,6 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.assignment.statuscode.AssignmentStatusCode;
-import com.process.sh4re.global.exception.AssignmentException;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.unit.domain.Unit;

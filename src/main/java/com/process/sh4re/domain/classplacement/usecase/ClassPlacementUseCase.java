@@ -1,13 +1,14 @@
 package com.process.sh4re.domain.classplacement.usecase;
 
+import com.process.sh4re.domain.subject.exception.ClassPlacementNotFound;
 import java.util.List;
 import java.util.Optional;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.global.exception.ClassPlacementException;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.classplacement.repository.ClassPlacementRepository;
 
@@ -28,7 +29,7 @@ public class ClassPlacementUseCase {
     }
 
     public ClassPlacement findLatestClassPlacementByUserIdOrElseThrow(Long userId) {
-        if (userId == null) throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+        if (userId == null) throw new ClassPlacementNotFound();
 
         Optional<ClassPlacement> classPlacementOpt = classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
         if (classPlacementOpt.isEmpty())

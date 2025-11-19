@@ -13,7 +13,6 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.unit.domain.Unit;
 import com.process.sh4re.domain.unit.statuscode.UnitStatusCode;
-import com.process.sh4re.global.exception.UnitException;
 import com.process.sh4re.domain.unit.repository.UnitRepository;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 

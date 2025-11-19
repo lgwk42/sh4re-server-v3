@@ -1,36 +1,40 @@
 package com.process.sh4re.global.exception;
 
 import lombok.Getter;
-import com.process.sh4re.global.statuscode.StatusCode;
+import org.springframework.http.HttpStatusCode;
 
 @Getter
 public class ApplicationException extends RuntimeException {
-    private final StatusCode statusCode;
+    private HttpStatusCode httpStatusCode;
 
-    public ApplicationException(StatusCode statusCode) {
-        super(statusCode.getMessage());
-        this.statusCode = statusCode;
-    }
-
-    public ApplicationException(StatusCode statusCode, Throwable cause) {
-        super(statusCode.getMessage(), cause);
-        this.statusCode = statusCode;
-    }
-
-    public ApplicationException(StatusCode statusCode, String message) {
+    public ApplicationException(String message) {
         super(message);
-        this.statusCode = statusCode;
     }
 
-    public static ApplicationException of(StatusCode statusCode) {
+    public ApplicationException(HttpStatusCode statusCode) {
+        super(statusCode.toString());
+        this.httpStatusCode = statusCode;
+    }
+
+    public ApplicationException(String message, HttpStatusCode statusCode) {
+        super(message);
+        this.httpStatusCode = statusCode;
+    }
+
+    public ApplicationException(HttpStatusCode statusCode, Throwable cause) {
+        super(cause);
+        this.httpStatusCode = statusCode;
+    }
+
+    public static ApplicationException of(HttpStatusCode statusCode) {
         return new ApplicationException(statusCode);
     }
 
-    public static ApplicationException of(StatusCode statusCode, Throwable cause) {
-        return new ApplicationException(statusCode, cause);
+    public static ApplicationException of(HttpStatusCode statusCode, String message) {
+        return new ApplicationException(message, statusCode);
     }
 
-    public static ApplicationException of(StatusCode statusCode, String customMessage) {
-        return new ApplicationException(statusCode, customMessage);
+    public static ApplicationException of(HttpStatusCode statusCode, Throwable cause) {
+        return new ApplicationException(statusCode, cause);
     }
 }

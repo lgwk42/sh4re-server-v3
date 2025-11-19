@@ -1,5 +1,8 @@
 package com.process.sh4re.domain.subject.usecase;
 
+import com.process.sh4re.domain.subject.exception.ClassPlacementNotFound;
+import com.process.sh4re.domain.subject.exception.SubjectException;
+import com.process.sh4re.global.exception.NotFoundException;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,10 +17,7 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
-import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;
-import com.process.sh4re.global.exception.AuthException;
-import com.process.sh4re.global.exception.ClassPlacementException;
-import com.process.sh4re.global.exception.SubjectException;
+import com.process.sh4re.domain.subject.exception.SubjectStatusCode;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 
 @Service
@@ -45,7 +45,7 @@ public class SubjectUseCase {
         User user = holder.current();
         Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
         if (classPlacementOpt.isEmpty())
-            throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+            throw ClassPlacementNotFound.of();
         ClassPlacement classPlacement = classPlacementOpt.get();
         List<Subject> subjects = subjectRepository
                 .findAllByGradeAndClassNumberAndSchoolYear(

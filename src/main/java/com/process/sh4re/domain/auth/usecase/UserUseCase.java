@@ -12,9 +12,7 @@ import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.dto.GetMyInfoResponse;
-import com.process.sh4re.global.exception.UserException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.assignment.statuscode.UserStatusCode;
 import com.process.sh4re.domain.auth.repository.UserRepository;
 

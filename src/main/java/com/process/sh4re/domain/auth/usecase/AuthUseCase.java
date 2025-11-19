@@ -23,8 +23,6 @@ import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
-import com.process.sh4re.global.exception.AuthException;
-import com.process.sh4re.global.exception.SchoolException;
 import com.process.sh4re.domain.auth.jwt.JwtTokenProvider;
 import com.process.sh4re.global.security.UserPrincipal;
 

@@ -1,9 +1,7 @@
 package com.process.sh4re.domain.assignment.usecase;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -61,12 +59,12 @@ public class AssignmentUseCase {
         // Unit이 해당 Assignment의 Subject에 속하는지 검증
         validateUnitBelongsToSubject(unit, assignment.getSubject());
 
-        assignment.setTitle(title);
-        assignment.setDescription(description);
-        assignment.setInputExample(inputExample);
-        assignment.setOutputExample(outputExample);
-        assignment.setDeadline(deadline);
-        assignment.setUnit(unit);
+        assignment.setAssignmentTitle(title);
+        assignment.setAssignmentDescription(description);
+        assignment.setAssignmentInputExample(inputExample);
+        assignment.setAssignmentOutputExample(outputExample);
+        assignment.setAssignmentDeadline(deadline);
+        assignment.setAssignmentUnit(unit);
 
         this.save(assignment);
     }
@@ -108,9 +106,9 @@ public class AssignmentUseCase {
         validateUnitBelongsToSubject(unit, subject);
 
         Assignment assignment = Assignment.builder()
-                .title(request.title())
-                .description(request.description())
-                .inputExample(request.inputExample())
+                .assignmentTitle(request.assignmentTitle())
+                .assignmentDescription(request.assignmentDescription())
+                .assignmentInputExample(request.inputExample())
                 .outputExample(request.outputExample())
                 .deadline(request.deadline())
                 .subject(subject)

@@ -68,5 +68,5 @@ public class Assignment {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_un_id", referencedColumnName = "un_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Unit unit;
+    private Unit assignmentUnit;
 }

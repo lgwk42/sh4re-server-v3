@@ -46,8 +46,8 @@ public class AuthController {
 
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<RefreshTokenResponse>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
-//        UserRefreshToken response = authUseCase.refreshToken(request, response);
-//        return ResponseEntity.ok(ApiResponse.success(RegisterResponse.from(response)));
+//        UserRefreshToken token = authUseCase.refreshToken(request, response);
+//        return ResponseEntity.ok(ApiResponse.success(RegisterResponse.from(token)));
         return null;
     }
 

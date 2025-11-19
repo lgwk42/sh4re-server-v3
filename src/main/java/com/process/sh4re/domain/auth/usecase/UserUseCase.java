@@ -1,10 +1,14 @@
 package com.process.sh4re.domain.auth.usecase;
 
+import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.auth.dto.SetThemeRequest;
+import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
+import com.process.sh4re.global.exception.ClassPlacementException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
@@ -39,19 +43,20 @@ public class UserUseCase {
         return userRepository.save(user);
     }
 
-    public GetMyInfoResponse getMyInfo() {
+    public Map<User, ClassPlacement> getMyInfo() {
         User user = holder.current();
 
-        TenantContext.setTenantId(user.getSchool().getTenantId());
+        TenantContext.setTenantId(user.getUserSchool().getSchoolTenantId());
 
-        Optional<ClassPlacement> classPlacement = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
+        ClassPlacement classPlacement = classPlacementUseCase.findLatestClassPlacementByUserId(user.getUserId())
+                .orElseThrow(() -> new ClassPlacementException(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND));
 
-        return GetMyInfoResponse.from(user, classPlacement.orElse(null));
+        return Map.of(user, classPlacement);
     }
 
-    public void setTheme(SetThemeRequest setThemeRequest) {
+    public void setUserTheme(SetThemeRequest setThemeRequest) {
         User user = holder.current();
-        user.setTheme(setThemeRequest.getThemeEnum());
+        user.setUserTheme(setThemeRequest.getThemeEnum());
         this.save(user);
     }
 

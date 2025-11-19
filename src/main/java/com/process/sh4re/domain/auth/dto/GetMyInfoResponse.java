@@ -9,6 +9,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
+import java.util.Map;
+
 @Builder
 public record GetMyInfoResponse(
         @NotNull(message = "아이디는 필수 반환값입니다.")
@@ -34,19 +36,23 @@ public record GetMyInfoResponse(
         @NotNull(message = "학교정보는 필수 반환값입니다.")
         School school
 ) {
-    public static GetMyInfoResponse from(User user, ClassPlacement classPlacement) {
+    public static GetMyInfoResponse from(Map<User, ClassPlacement> response) {
+        Map.Entry<User, ClassPlacement> entry = response.entrySet().iterator().next();
+        User user = entry.getKey();
+        ClassPlacement classPlacement = entry.getValue();
+
         return GetMyInfoResponse.builder()
-                .id(user.getId())
-                .username(user.getUsername())
-                .email(user.getEmail())
-                .name(user.getName())
-                .admissionYear(user.getAdmissionYear())
-                .role(user.getRole())
-                .theme(user.getTheme())
-                .grade(classPlacement != null ? classPlacement.getGrade() : null)
-                .classNumber(classPlacement != null ? classPlacement.getClassNumber() : null)
-                .studentNumber(classPlacement != null ? classPlacement.getStudentNumber() : null)
-                .school(user.getSchool())
+                .id(user.getUserId())
+                .username(user.getUserUsername())
+                .email(user.getUserEmail())
+                .name(user.getUserName())
+                .admissionYear(user.getUserAdmissionYear())
+                .role(user.getUserRole())
+                .theme(user.getUserTheme())
+                .grade(classPlacement != null ? classPlacement.getClassPlacementUserGrade() : null)
+                .classNumber(classPlacement != null ? classPlacement.getClassPlacementUserClassNumber() : null)
+                .studentNumber(classPlacement != null ? classPlacement.getClassPlacementUserStudentNumber() : null)
+                .school(user.getUserSchool())
                 .build();
     }
 }

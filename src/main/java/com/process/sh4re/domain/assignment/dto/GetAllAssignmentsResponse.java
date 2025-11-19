@@ -16,11 +16,11 @@ public record GetAllAssignmentsResponse(
 ) {
     public static GetAllAssignmentsResponse from(List<Assignment> assignments) {
         Map<Unit, List<Assignment>> groupedByUnit = assignments.stream()
-                .collect(Collectors.groupingBy(Assignment::getUnit));
+                .collect(Collectors.groupingBy(Assignment::getAssignmentUnit));
 
         List<AssignmentsByUnit> assignmentsPerUnit = groupedByUnit.entrySet().stream()
                 .map(entry -> new AssignmentsByUnit(entry.getKey(), entry.getValue()))
-                .sorted(java.util.Comparator.comparing(a -> a.unit().getOrderIndex()))
+                .sorted(java.util.Comparator.comparing(a -> a.unit().getUnitOrderIndex()))
                 .toList();
         return new GetAllAssignmentsResponse(assignmentsPerUnit, null);
     }
@@ -28,11 +28,11 @@ public record GetAllAssignmentsResponse(
     public static GetAllAssignmentsResponse from(Page<Assignment> assignmentPage) {
         List<Assignment> assignments = assignmentPage.getContent();
         Map<Unit, List<Assignment>> groupedByUnit = assignments.stream()
-                .collect(Collectors.groupingBy(Assignment::getUnit));
+                .collect(Collectors.groupingBy(Assignment::getAssignmentUnit));
 
         List<AssignmentsByUnit> assignmentsPerUnit = groupedByUnit.entrySet().stream()
                 .map(entry -> new AssignmentsByUnit(entry.getKey(), entry.getValue()))
-                .sorted(java.util.Comparator.comparing(a -> a.unit().getOrderIndex()))
+                .sorted(java.util.Comparator.comparing(a -> a.unit().getUnitOrderIndex()))
                 .toList();
 
         PageInfo pageInfo = new PageInfo(

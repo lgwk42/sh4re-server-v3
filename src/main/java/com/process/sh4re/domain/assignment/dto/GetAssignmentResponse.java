@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.Map;
 
@@ -14,15 +13,15 @@ public record GetAssignmentResponse(
     @NotNull(message = "과목 아이디은 필수 반환값입니다.")
     Long subjectId,
     @NotBlank(message = "제목은 필수 반환값입니다.")
-    String title,
+    String assignmentTitle,
     @NotBlank(message = "설명은 필수 반환값입니다.")
-    String description,
+    String assignmentDescription,
     @NotBlank(message = "입력 예제은 필수 반환값입니다.")
-    String inputExample,
+    String assignmentInputExample,
     @NotBlank(message = "출력 예제은 필수 반환값입니다.")
-    String outputExample,
+    String assignmentOutputExample,
     @NotNull(message = "마감기한은 필수 반환값입니다.")
-    LocalDate deadline,
+    LocalDate assignmentDeadline,
     @NotNull(message = "단원 아이디은 필수 반환값입니다.")
     Long unitId
 ) {
@@ -32,13 +31,13 @@ public record GetAssignmentResponse(
         LocalDate deadline = entry.getValue();
 
         return GetAssignmentResponse.builder()
-                .subjectId(assignment.getSubject().getId())
-                .title(assignment.getTitle())
-                .description(assignment.getDescription())
-                .inputExample(assignment.getInputExample())
-                .outputExample(assignment.getOutputExample())
-                .deadline(deadline)
-                .unitId(assignment.getUnit().getId())
+                .subjectId(assignment.getAssignmentSubject().getSubjectId())
+                .assignmentTitle(assignment.getAssignmentTitle())
+                .assignmentDescription(assignment.getAssignmentDescription())
+                .assignmentInputExample(assignment.getAssignmentInputExample())
+                .assignmentOutputExample(assignment.getAssignmentOutputExample())
+                .assignmentDeadline(deadline)
+                .unitId(assignment.getAssignmentUnit().getUnitId())
                 .build();
     }
 }

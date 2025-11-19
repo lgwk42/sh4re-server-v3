@@ -48,10 +48,10 @@ public class AnnouncementUseCase {
             throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
         ClassPlacement classPlacement = classPlacementOpt.get();
         return announcementRepository
-                .findAllByGradeAndClassNumberAndSchoolYear(
-                        classPlacement.getGrade(),
-                        classPlacement.getClassNumber(),
-                        classPlacement.getSchoolYear()
+                .findAllByAnnouncementInfo(
+                        classPlacement.getClassPlacementUserGrade(),
+                        classPlacement.getClassPlacementUserClassNumber(),
+                        classPlacement.getClassPlacementUserSchoolYear()
                 );
     }
 

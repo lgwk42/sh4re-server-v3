@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.announcement.domain;
 
 import com.process.sh4re.domain.auth.domain.User;
-import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,7 +17,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "announcements")
-public class Announcement extends Base {
+public class Announcement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "an_id", unique = true, nullable = false)

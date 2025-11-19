@@ -64,5 +64,5 @@ public class User {
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private School school;
+    private School userSchool;
 }

@@ -121,18 +121,18 @@ public class AssignmentUseCase {
 
     public void updateAssignment(UpdateAssignmentRequest request) {
         this.updateAssignment(
-                request.id(),
-                request.title(),
-                request.description(),
-                request.inputExample(),
-                request.outputExample(),
-                request.deadline(),
+                request.assignmentId(),
+                request.assignmentTitle(),
+                request.assignmentDescription(),
+                request.assignmentInputExample(),
+                request.assignmentOutputExample(),
+                request.assignmentDeadline(),
                 request.unitId()
         );
     }
 
     public void deleteAssignment(DeleteAssignmentRequest request) {
-        this.deleteAssignment(request.id());
+        this.deleteAssignment(request.assignmentId());
     }
 
     private Assignment getAssignmentById(Long assignmentId) {

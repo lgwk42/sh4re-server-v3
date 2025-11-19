@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.controller;
 
+import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.auth.dto.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -18,7 +19,6 @@ import java.net.URI;
 
 import com.process.sh4re.domain.auth.usecase.AuthUseCase;
 
-
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
@@ -33,9 +33,9 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<RegisterResponse>> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
-        RegisterResponse response = authUseCase.registerUser(registerRequest);
-        return ResponseEntity.created(URI.create("/api/v1/users/" + response.userId()))
-                .body(ApiResponse.success(response));
+        User response = authUseCase.registerUser(registerRequest);
+        return ResponseEntity.created(URI.create("/api/v1/users/" + response.getUserId()))
+                .body(ApiResponse.success(RegisterResponse.from(response)));
     }
 
     @PostMapping("/reset-password")
@@ -46,8 +46,9 @@ public class AuthController {
 
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<RefreshTokenResponse>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
-        RefreshTokenResponse refreshResponse = authUseCase.refreshToken(request, response);
-        return ResponseEntity.ok(ApiResponse.success(refreshResponse));
+//        UserRefreshToken response = authUseCase.refreshToken(request, response);
+//        return ResponseEntity.ok(ApiResponse.success(RegisterResponse.from(response)));
+        return null;
     }
 
     @PostMapping("/logout")

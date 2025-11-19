@@ -2,6 +2,7 @@ package com.process.sh4re.domain.subject.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.auth.domain.User;
+import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -42,7 +43,15 @@ public class Subject {
     @Column(name = "sub_description", nullable = false)
     private String subjectDescription;
 
+    @Column(name = "sub_grade", nullable = false)
+    @Builder.Default
+    private Integer subjectGrade = 0;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
     private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
+    private ClassPlacement classPlacement;
 }

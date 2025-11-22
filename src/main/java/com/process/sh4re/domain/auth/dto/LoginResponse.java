@@ -12,7 +12,10 @@ import lombok.Builder;
 @Builder
 public record LoginResponse(
         @NotNull(message = "액세스 토큰은 필수 반환값입니다.")
-        String accessToken
+        String accessToken,
+
+        @NotNull(message = "리프레시 토큰은 필수 반환값입니다.")
+        String refreshToken
 ) {
 
 //        public static LoginResponse from(User user) {

@@ -12,59 +12,67 @@ public record ApiResponse<T>(
         @NotNull(message = "해당 정보는 필수 반환값입니다.")
         Boolean success,
         String message,
-        ErrorResponse error
+        ErrorResponse error,
+        @NotNull(message = "상태 코드는 필수 반환값입니다.")
+        Integer status
 ) {
-    public static <T> ApiResponse<T> success(T data) {
+    public static <T> ApiResponse<T> success(T data, Integer status) {
         return ApiResponse.<T>builder()
                 .data(data)
                 .success(true)
                 .message(null)
                 .error(null)
+                .status(status)
                 .build();
     }
 
-    public static <T> ApiResponse<T> success(String message) {
+    public static <T> ApiResponse<T> success(String message, Integer status) {
         return ApiResponse.<T>builder()
                 .data(null)
                 .success(true)
                 .message(message)
                 .error(null)
+                .status(status)
                 .build();
     }
 
-    public static <T> ApiResponse<T> success(T data, String message) {
+    public static <T> ApiResponse<T> success(T data, String message, Integer status) {
         return ApiResponse.<T>builder()
                 .data(data)
                 .success(true)
                 .message(message)
                 .error(null)
+                .status(status)
                 .build();
     }
 
-    public static ApiResponse<Void> error(String code, String message) {
+    public static ApiResponse<Void> error(String code, String message, Integer status) {
         return ApiResponse.<Void>builder()
                 .data(null)
                 .success(false)
                 .message(null)
                 .error(ErrorResponse.of(code, message))
+                .status(status)
                 .build();
     }
 
-    public static ApiResponse<Void> error(String code, String message, Map<String, String> details) {
+    public static ApiResponse<Void> error(String code, String message, Map<String, String> details, Integer status) {
         return ApiResponse.<Void>builder()
                 .data(null)
                 .success(false)
                 .message(null)
                 .error(ErrorResponse.of(code, message, details))
+                .status(status)
                 .build();
     }
 
-    public static ApiResponse<Void> error(ErrorResponse error) {
+    public static ApiResponse<Void> error(ErrorResponse error, Integer status) {
         return ApiResponse.<Void>builder()
                 .data(null)
                 .success(false)
                 .message(null)
                 .error(error)
+                .status(status)
                 .build();
     }
 }

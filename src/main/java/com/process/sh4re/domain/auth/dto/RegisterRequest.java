@@ -56,24 +56,21 @@ public record RegisterRequest(
         String schoolCode
 ) {
     public User toUserEntity(PasswordEncoder passwordEncoder, School school) {
-
-        return new User(
-                username(),
-                passwordEncoder.encode(password()),
-                email(),
-                name(),
-                school
-        );
+        return User.builder()
+                .userUsername(username)
+                .userPassword(passwordEncoder.encode(password))
+                .userEmail(email)
+                .userName(name)
+                .userSchool(school)
+                .build();
     }
 
-    public ClassPlacement toClassPlacement(
-            Long userId
-    ) {
-        return new ClassPlacement(
-                userId,
-                grade(),
-                classNumber(),
-                studentNumber()
-        );
+    public ClassPlacement toClassPlacement(Long userId) {
+        return ClassPlacement.builder()
+                .classPlacementUserId(userId)
+                .classPlacementUserGrade(grade)
+                .classPlacementUserClassNumber(classNumber)
+                .classPlacementUserStudentNumber(studentNumber)
+                .build();
     }
 }

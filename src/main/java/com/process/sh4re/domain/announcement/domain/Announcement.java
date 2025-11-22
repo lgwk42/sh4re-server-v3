@@ -17,7 +17,7 @@ public class Announcement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "an_id", unique = true, nullable = false)
-    private Long announcementId;
+    private Long ant9tId;
 
     @Column(name = "an_label", nullable = false)
     private String announcementLabel;

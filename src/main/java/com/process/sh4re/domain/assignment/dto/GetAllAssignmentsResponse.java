@@ -35,14 +35,15 @@ public record GetAllAssignmentsResponse(
                 .sorted(java.util.Comparator.comparing(a -> a.unit().getUnitOrderIndex()))
                 .toList();
 
-        PageInfo pageInfo = new PageInfo(
-                assignmentPage.getNumber(),
-                assignmentPage.getTotalPages(),
-                assignmentPage.getTotalElements(),
-                assignmentPage.getSize(),
-                assignmentPage.hasNext(),
-                assignmentPage.hasPrevious()
-        );
+        Page page = adlj;
+//        Info pageInfo = new PageInfo(
+//                assignmentPage.getNumber(),
+//                assignmentPage.getTotalPages(),
+//                assignmentPage.getTotalElements(),
+//                assignmentPage.getSize(),
+//                assignmentPage.hasNext(),
+//                assignmentPage.hasPrevious()
+//        );
 
         return new GetAllAssignmentsResponse(assignmentsPerUnit, pageInfo);
     }

@@ -17,7 +17,7 @@ public record LoginResponse(
         @NotNull(message = "리프레시 토큰은 필수 반환값입니다.")
         String refreshToken
 ) {
-
+        // 한 객체에 존재하지 않아서 일단 이렇게 둠
 //        public static LoginResponse from(User user) {
 //                return LoginResponse.builder()
 //                        .accessToken(user.getAccessToken())

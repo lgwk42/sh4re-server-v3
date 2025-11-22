@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.auth.controller;
 
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.auth.dto.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.process.sh4re.domain.auth.usecase.AuthUseCase;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -35,10 +36,10 @@ public class AuthController {
 
     // 로그인
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) {
+    public ResponseEntity<ApiResponse<ReturnTokens>> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) {
 //        Map<String, String> response = authUseCase.login(loginRequest, response);
 //        return ResponseEntity.ok(ApiResponse.success(
-//                LoginResponse.from(response),
+//                ReturnTokens.from(response),
 //                "로그인을 성공했습니다.",
 //                HttpStatus.OK
 //        ));
@@ -115,8 +116,12 @@ public class AuthController {
 
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<RefreshTokenResponse>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
-//        UserRefreshToken token = authUseCase.refreshToken(request, response);
-//        return ResponseEntity.ok(ApiResponse.success(RegisterResponse.from(token)));
+//        Map<String, String> tokens = authUseCase.refreshToken(request, response);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                ReturnTokens.from(tokens),
+//                "message": "토큰 재발급을 성공했습니다.",
+//                HttpStatus.OK
+//        ));
         return null;
     }
 }

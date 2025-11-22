@@ -59,7 +59,7 @@ public class AuthUseCase {
         return cookie;
     }
 
-    public LoginResponse login(LoginRequest loginRequest, HttpServletResponse response) {
+    public ReturnTokens login(LoginRequest loginRequest, HttpServletResponse response) {
         // 인증 시도
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(

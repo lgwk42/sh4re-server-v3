@@ -61,7 +61,7 @@ public class HandoutController {
         return null;
     }
 
-    // 과제 제출 조회
+    // 전체 과제 제출 조회
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
             @Valid @ModelAttribute GetAllHandoutsRequest request
@@ -75,10 +75,16 @@ public class HandoutController {
         return null;
     }
 
-    @GetMapping("/{handoutId}")
-    public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
-        GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
-        return ResponseEntity.ok(ApiResponse.success(response));
+    // 과제 제출 조회 - id
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<HandoutInfoResponse>> getHandout(@PathVariable Long id) {
+//        Handout handout = handoutUseCase.getHandout(id);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                HandoutInfoResponse.from(handout),
+//                "수업자료 상세 조회를 성공했습니다.",
+//                HttpStatus.OK
+//        ));
+        return null;
     }
 
     @DeleteMapping("/{handoutId}")

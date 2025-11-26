@@ -87,9 +87,14 @@ public class HandoutController {
         return null;
     }
 
-    @DeleteMapping("/{handoutId}")
-    public ResponseEntity<ApiResponse<Void>> deleteHandout(@PathVariable Long handoutId) {
-        handoutUseCase.deleteHandout(handoutId);
-        return ResponseEntity.ok(ApiResponse.success(null));
+    // 과제 제출 취소
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteHandout(@PathVariable Long id) {
+//        handoutUseCase.deleteHandout(id);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                "수업자료 삭제를 성공했습니다.",
+//                HttpStatus.OK
+//        ));
+        return null;
     }
 }

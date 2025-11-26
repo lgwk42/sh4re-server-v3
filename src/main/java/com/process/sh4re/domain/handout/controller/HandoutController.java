@@ -16,12 +16,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
 
 import java.net.URI;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/handouts")
@@ -31,6 +32,7 @@ public class HandoutController {
     // 관련함수 호출
     private final HandoutUseCase handoutUseCase;
 
+    // 과제 제출 생성
     @PostMapping
     public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(
             @Valid @RequestBody CreateHandoutRequest request
@@ -45,6 +47,7 @@ public class HandoutController {
         return null;
     }
 
+    // 과제 제출 수정
     @PatchMapping("/{id}")
     public ResponseEntity<ApiResponse<UpdateHandoutResponse>> updateHandout(
             @PathVariable Long id, @Valid @RequestBody UpdateHandoutRequest request
@@ -58,13 +61,18 @@ public class HandoutController {
         return null;
     }
 
+    // 과제 제출 조회
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
-            @RequestParam Long subjectId,
-            @Valid @ModelAttribute GetAllHandoutsRequest req
+            @Valid @ModelAttribute GetAllHandoutsRequest request
     ) {
-        GetAllHandoutsResponse response = handoutUseCase.getAllHandouts(subjectId, req);
-        return ResponseEntity.ok(ApiResponse.success(response));
+//        Map<List<Handout>, Integer> response = handoutUseCase.getAllHandouts(request);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                GetAllHandoutsResponse.from(response),
+//                "수업자료 목록 조회를 성공했습니다.",
+//                HttpStatus.OK
+//        ));
+        return null;
     }
 
     @GetMapping("/{handoutId}")

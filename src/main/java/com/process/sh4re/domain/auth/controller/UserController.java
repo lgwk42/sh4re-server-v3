@@ -20,8 +20,10 @@ import java.util.Map;
 @RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
+    // 해당 함수 호출
     private final UserUseCase userUseCase;
 
+    // 유저 테마 변경
     @PatchMapping("/theme")
     public ResponseEntity<ApiResponse<ThemeResponse>> changeTheme(@RequestBody ThemeRequest request) {
 //        User user = userUseCase.changeUserTheme(request);
@@ -33,12 +35,24 @@ public class UserController {
         return null;
     }
 
-    @PostMapping("/me")
+    // 현재 유저 정보 조회
+    @GetMapping("/me")
     public ResponseEntity<ApiResponse<GetMyInfoResponse>> getUserInfo () {
 //        Map<User, ClassPlacement> response = userUseCase.getMyInfo();
 //        return ResponseEntity.ok(ApiResponse.success(
 //                GetMyInfoResponse.from(response),
 //                "본인 조회를 성공했습니다.",
+//                HttpStatus.OK
+//        ));
+        return null;
+    }
+
+    // 회원 탈퇴
+    @DeleteMapping("/me")
+    public ResponseEntity<ApiResponse<Void>> removeUserInfo () {
+//        userUseCase.resignUser();
+//        return ResponseEntity.ok(ApiResponse.success(
+//                "회원 탈퇴를 성공했습니다.",
 //                HttpStatus.OK
 //        ));
         return null;

@@ -21,6 +21,7 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
+    // 관련 함수 호출
     private final AuthUseCase authUseCase;
 
     // 회원가입
@@ -114,6 +115,7 @@ public class AuthController {
         return null;
     }
 
+    // 토큰 리프레쉬
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<RefreshTokenResponse>> refreshToken(HttpServletRequest request, HttpServletResponse response) {
 //        Map<String, String> tokens = authUseCase.refreshToken(request, response);

@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.handout.controller;
 
+import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.handout.dto.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -22,15 +23,26 @@ import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/api/v1/handouts")
+@RequestMapping("/api/handouts")
 @RequiredArgsConstructor
 @Validated
 public class HandoutController {
+    // 관련함수 호출
     private final HandoutUseCase handoutUseCase;
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(
+            @Valid @RequestBody CreateHandoutRequest request
+    ) {
+//        Handout handout = handoutUseCase.createHandout(request);
+//        return ResponseEntity.created(URI.create("/api/v1/handouts/" + handout.getHandOutId()))
+//                .body(ApiResponse.success(CreateHandoutResponse.from(handout)));
+        return null;
+    }
 
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllHandoutsResponse>> getAllHandouts(
-            @NotNull(message = "과목 ID는 필수 입력 값입니다.") @RequestParam Long subjectId,
+            @RequestParam Long subjectId,
             @Valid @ModelAttribute GetAllHandoutsRequest req
     ) {
         GetAllHandoutsResponse response = handoutUseCase.getAllHandouts(subjectId, req);
@@ -41,13 +53,6 @@ public class HandoutController {
     public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
         GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
         return ResponseEntity.ok(ApiResponse.success(response));
-    }
-
-    @PostMapping
-    public ResponseEntity<ApiResponse<CreateHandoutResponse>> createHandout(@Valid @RequestBody CreateHandoutRequest request) {
-        CreateHandoutResponse response = handoutUseCase.createHandout(request);
-        return ResponseEntity.created(URI.create("/api/v1/handouts/" + response.id()))
-                .body(ApiResponse.success(response));
     }
 
     @PatchMapping("/{handoutId}")

@@ -1,4 +1,21 @@
 package com.process.sh4re.domain.handout.dto;
 
-public record CreateHandoutResponse(Long id) {
+import com.process.sh4re.domain.handout.domain.Handout;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+
+@Builder
+public record CreateHandoutResponse(
+        @NotNull(message = "과제 아이디는 필수 반환값입니다.")
+        Long id,
+        @NotBlank(message = "과제 제목은 필수 반환값입니다.")
+        String title
+) {
+    public static CreateHandoutResponse from(Handout handout) {
+        return CreateHandoutResponse.builder()
+                .id(handout.getHandOutId())
+                .title(handout.getHandOutTitle())
+                .build();
+    }
 }

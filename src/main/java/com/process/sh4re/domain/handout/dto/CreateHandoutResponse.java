@@ -7,9 +7,9 @@ import lombok.Builder;
 
 @Builder
 public record CreateHandoutResponse(
-        @NotNull(message = "과제 아이디는 필수 반환값입니다.")
+        @NotNull(message = "제출 아이디는 필수 반환값입니다.")
         Long id,
-        @NotBlank(message = "과제 제목은 필수 반환값입니다.")
+        @NotBlank(message = "제출 제목은 필수 반환값입니다.")
         String title
 ) {
     public static CreateHandoutResponse from(Handout handout) {

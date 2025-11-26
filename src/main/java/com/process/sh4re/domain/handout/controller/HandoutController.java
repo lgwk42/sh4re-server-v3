@@ -5,6 +5,7 @@ import com.process.sh4re.domain.handout.dto.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -36,7 +37,24 @@ public class HandoutController {
     ) {
 //        Handout handout = handoutUseCase.createHandout(request);
 //        return ResponseEntity.created(URI.create("/api/v1/handouts/" + handout.getHandOutId()))
-//                .body(ApiResponse.success(CreateHandoutResponse.from(handout)));
+//                .body(ApiResponse.success(
+//                        CreateHandoutResponse.from(handout),
+//                        "수업자료 생성을 성공했습니다.",
+//                        HttpStatus.CREATED
+//                ));
+        return null;
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<UpdateHandoutResponse>> updateHandout(
+            @PathVariable Long id, @Valid @RequestBody UpdateHandoutRequest request
+    ) {
+//        Handout handout = handoutUseCase.updateHandout(id, request);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                UpdateHandoutResponse.from(handout),
+//                "수업자료 수정을 성공했습니다.",
+//                HttpStatus.OK
+//        ));
         return null;
     }
 
@@ -53,12 +71,6 @@ public class HandoutController {
     public ResponseEntity<ApiResponse<GetHandoutResponse>> getHandout(@PathVariable Long handoutId) {
         GetHandoutResponse response = handoutUseCase.getHandout(handoutId);
         return ResponseEntity.ok(ApiResponse.success(response));
-    }
-
-    @PatchMapping("/{handoutId}")
-    public ResponseEntity<ApiResponse<Void>> updateHandout(@PathVariable Long handoutId, @Valid @RequestBody UpdateHandoutRequest request) {
-        handoutUseCase.updateHandout(handoutId, request);
-        return ResponseEntity.ok(ApiResponse.success(null));
     }
 
     @DeleteMapping("/{handoutId}")

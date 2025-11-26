@@ -47,6 +47,18 @@ public class UserController {
         return null;
     }
 
+    // 다른 유저 조회
+    @GetMapping("/others/{id}")
+    public ResponseEntity<ApiResponse<GetMyInfoResponse>> getOtherUserInfo (@PathVariable Long id) {
+//        Map<User, ClassPlacement> response = userUseCase.getUserInfo(id);
+//        return ResponseEntity.ok(ApiResponse.success(
+//                GetMyInfoResponse.from(response),
+//                "사용자 프로필 조회를 성공했습니다.",
+//                HttpStatus.OK
+//        ));
+        return null;
+    }
+
     // 회원 탈퇴
     @DeleteMapping("/me")
     public ResponseEntity<ApiResponse<Void>> removeUserInfo () {

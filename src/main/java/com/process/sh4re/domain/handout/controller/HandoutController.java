@@ -1,11 +1,8 @@
 package com.process.sh4re.domain.handout.controller;
 
-import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.handout.dto.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,10 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.handout.usecase.HandoutUseCase;
-
-import java.net.URI;
-import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/handouts")

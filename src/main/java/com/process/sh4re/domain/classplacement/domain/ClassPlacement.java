@@ -35,12 +35,6 @@ public class ClassPlacement {
     @Column(name = "cp_updated_at", nullable = false)
     private LocalDateTime classPlacementUpdatedAt;
 
-    @Column(name = "fk_u_id", nullable = false)
-    private Long classPlacementUserId;
-
-    @Column(name = "fk_u_admission_year", nullable = false)
-    private Integer classPlacementUserSchoolYear;
-
     @Column(name = "cp_grade", nullable = false)
     private Integer classPlacementUserGrade;
 

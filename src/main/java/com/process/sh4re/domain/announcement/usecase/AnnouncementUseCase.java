@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.announcement.usecase;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.announcement.dto.*;
@@ -43,24 +42,23 @@ public class AnnouncementUseCase {
 
     public List<Announcement> getAllAnnouncements() {
         User user = holder.current();
-        Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase
-                .findLatestClassPlacementByUserId(user.getUserId());
+        Optional<ClassPlacement> classPlacementOpt = classPlacementUseCase.findLatestClassPlacementByUserId(user.getId());
         if (classPlacementOpt.isEmpty())
             throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
         ClassPlacement classPlacement = classPlacementOpt.get();
         return announcementRepository
-                .findAllByAnnouncementInfo(
-                        classPlacement.getClassPlacementUserGrade(),
-                        classPlacement.getClassPlacementUserClassNumber(),
-                        classPlacement.getClassPlacementUserSchoolYear()
+                .findAllByGradeAndClassNumberAndSchoolYear(
+                        classPlacement.getGrade(),
+                        classPlacement.getClassNumber(),
+                        classPlacement.getSchoolYear()
                 );
     }
 
     public Long createAnnouncement(CreateAnnouncementRequest request) {
         User user = holder.current();
-        Announcement newAnnouncement = request.toEntity(user);
+        Announcement newAnnouncement = request.toEntity(user.getId());
         this.save(newAnnouncement);
-        return newAnnouncement.getAnnouncementAuthor().getUserId();
+        return newAnnouncement.getId();
     }
 
     public Announcement getAnnouncement(Long id) {
@@ -69,24 +67,24 @@ public class AnnouncementUseCase {
         return announcement;
     }
 
-    public Map<String, String> updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
+    public Long updateAnnouncement(Long id, UpdateAnnouncementRequest request) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         Announcement newAnnouncement = request.toEntity(announcement);
         this.save(newAnnouncement);
-        return Map.of(newAnnouncement.getAnnouncementTitle(), announcement.getAnnouncementTitle());
+        return newAnnouncement.getId();
     }
 
-    public void deleteAnnouncement(Long id) {
+    public Long deleteAnnouncement(Long id) {
         Announcement announcement = getAnnouncementById(id);
         authorizationUseCase.requireWriteAccess(announcement);
         this.deleteById(id);
+        return announcement.getId();
     }
 
     private Announcement getAnnouncementById(Long id) {
         Optional<Announcement> announcementOpt = this.findById(id);
-        if (announcementOpt.isEmpty()) throw AnnouncementException
-                .of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
+        if (announcementOpt.isEmpty()) throw AnnouncementException.of(AnnouncementStatusCode.ANNOUNCEMENT_NOT_FOUND);
         return announcementOpt.get();
     }
 }

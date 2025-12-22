@@ -59,7 +59,7 @@ public class AuthUseCase {
         return cookie;
     }
 
-    public ReturnTokens login(LoginRequest loginRequest, HttpServletResponse response) {
+    public LoginResponse login(LoginRequest loginRequest, HttpServletResponse response) {
         // 인증 시도
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -80,7 +80,7 @@ public class AuthUseCase {
         String refreshToken = jwtTokenProvider.generateRefreshToken(user);
 
         // refreshToken 저장
-        refreshTokenUseCase.saveOrUpdateRefreshToken(user.getUserUsername(), refreshToken);
+        refreshTokenUseCase.saveOrUpdateRefreshToken(user.getUsername(), refreshToken);
 
         // 쿠키 설정
         Cookie refreshCookie = createCookie("refreshToken", refreshToken);
@@ -90,7 +90,7 @@ public class AuthUseCase {
         return new LoginResponse(accessToken);
     }
 
-    public User registerUser(RegisterRequest registerRequest) {
+    public RegisterResponse registerUser(RegisterRequest registerRequest) {
         // Check if username already exists
         userUseCase.validateUsername(registerRequest.username());
 
@@ -107,17 +107,17 @@ public class AuthUseCase {
 
         // Create ClassPlacement Entity
         ClassPlacement classPlacement = registerRequest.toClassPlacement(
-                user.getUserId()
+                user.getId()
         );
 
         // Set Tenant ID
-        TenantContext.setTenantId(user.getUserSchool().getSchoolTenantId());
+        TenantContext.setTenantId(user.getSchool().getTenantId());
 
         // Save the classPlacement
         classPlacementUseCase.save(classPlacement);
 
         // return response
-        return user;
+        return new RegisterResponse(user.getId());
     }
 
     public RefreshTokenResponse refreshToken(HttpServletRequest request, HttpServletResponse response) {
@@ -149,8 +149,8 @@ public class AuthUseCase {
 
     public void resetPassword(ResetPasswordRequest resetPasswordReq) {
         User user = holder.current();
-        if (passwordEncoder.matches(resetPasswordReq.password(), user.getUserPassword())) {
-            user.setUserPassword(passwordEncoder.encode(resetPasswordReq.newPassword()));
+        if (passwordEncoder.matches(resetPasswordReq.password(), user.getPassword())) {
+            user.setPassword(passwordEncoder.encode(resetPasswordReq.newPassword()));
             userUseCase.save(user);
         } else {
             throw AuthException.of(AuthStatusCode.WRONG_CURRENT_PASSWORD);

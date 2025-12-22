@@ -1,8 +1,6 @@
 package com.process.sh4re.domain.assignment.usecase;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.assignment.dto.*;
@@ -57,14 +55,14 @@ public class AssignmentUseCase {
         authorizationUseCase.requireReadAccess(unit);
 
         // Unit이 해당 Assignment의 Subject에 속하는지 검증
-        validateUnitBelongsToSubject(unit, assignment.getAssignmentSubject());
+        validateUnitBelongsToSubject(unit, assignment.getSubject());
 
-        assignment.setAssignmentTitle(title);
-        assignment.setAssignmentDescription(description);
-        assignment.setAssignmentInputExample(inputExample);
-        assignment.setAssignmentOutputExample(outputExample);
-        assignment.setAssignmentDeadline(deadline);
-        assignment.setAssignmentUnit(unit);
+        assignment.setTitle(title);
+        assignment.setDescription(description);
+        assignment.setInputExample(inputExample);
+        assignment.setOutputExample(outputExample);
+        assignment.setDeadline(deadline);
+        assignment.setUnit(unit);
 
         this.save(assignment);
     }
@@ -76,22 +74,24 @@ public class AssignmentUseCase {
         this.deleteById(assignmentId);
     }
 
-    public Page<Assignment> getAllAssignmentsBySubjectId(Long subjectId, GetAllAssignmentsRequest request) {
+    public GetAllAssignmentsResponse getAllAssignmentsBySubjectId(Long subjectId, GetAllAssignmentsRequest request) {
         Subject subject = getSubjectById(subjectId);
         authorizationUseCase.requireReadAccess(subject);
 
         Pageable pageable = createPageable(request);
-        return assignmentRepository.findAllBySubject(subject, pageable);
+        Page<Assignment> assignmentPage = assignmentRepository.findAllBySubject(subject, pageable);
+
+        return GetAllAssignmentsResponse.from(assignmentPage);
     }
 
-    public Map<Assignment, LocalDate> getAssignment(Long assignmentId, LocalDate deadline) {
+    public GetAssignmentResponse getAssignment(Long assignmentId) {
         Assignment assignment = getAssignmentById(assignmentId);
         authorizationUseCase.requireReadAccess(assignment);
 
-        return Map.of(assignment, deadline);
+        return new GetAssignmentResponse(assignment);
     }
 
-    public Assignment createAssignment(CreateAssignmentRequest request) {
+    public CreateAssignmentResponse createAssignment(CreateAssignmentRequest request) {
         User user = holder.current();
 
         // Subject 조회
@@ -106,33 +106,34 @@ public class AssignmentUseCase {
         validateUnitBelongsToSubject(unit, subject);
 
         Assignment assignment = Assignment.builder()
-                .assignmentTitle(request.assignmentTitle())
-                .assignmentDescription(request.assignmentDescription())
-                .assignmentInputExample(request.assignmentInputExample())
-                .assignmentOutputExample(request.assignmentOutputExample())
-                .assignmentDeadline(request.assignmentDeadline())
-                .assignmentSubject(subject)
-                .assignmentUnit(unit)
-                .assignmentAuthor(user)
+                .title(request.title())
+                .description(request.description())
+                .inputExample(request.inputExample())
+                .outputExample(request.outputExample())
+                .deadline(request.deadline())
+                .subject(subject)
+                .unit(unit)
+                .authorId(user.getId())
                 .build();
 
-        return this.save(assignment);
+        Assignment savedAssignment = this.save(assignment);
+        return new CreateAssignmentResponse(savedAssignment.getId());
     }
 
     public void updateAssignment(UpdateAssignmentRequest request) {
         this.updateAssignment(
-                request.assignmentId(),
-                request.assignmentTitle(),
-                request.assignmentDescription(),
-                request.assignmentInputExample(),
-                request.assignmentOutputExample(),
-                request.assignmentDeadline(),
+                request.id(),
+                request.title(),
+                request.description(),
+                request.inputExample(),
+                request.outputExample(),
+                request.deadline(),
                 request.unitId()
         );
     }
 
     public void deleteAssignment(DeleteAssignmentRequest request) {
-        this.deleteAssignment(request.assignmentId());
+        this.deleteAssignment(request.id());
     }
 
     private Assignment getAssignmentById(Long assignmentId) {
@@ -154,7 +155,7 @@ public class AssignmentUseCase {
     }
 
     private void validateUnitBelongsToSubject(Unit unit, Subject subject) {
-        if (!unit.getSubject().getSubjectId().equals(subject.getSubjectId())) {
+        if (!unit.getSubject().getId().equals(subject.getId())) {
             throw AssignmentException.of(AssignmentStatusCode.ASSIGNMENT_NOT_FOUND); // 적절한 상태 코드로 변경 필요
         }
     }

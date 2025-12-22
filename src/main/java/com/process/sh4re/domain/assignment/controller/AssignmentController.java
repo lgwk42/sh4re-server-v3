@@ -1,10 +1,8 @@
 package com.process.sh4re.domain.assignment.controller;
 
-import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.assignment.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +18,9 @@ import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.domain.assignment.usecase.AssignmentUseCase;
 
 import java.net.URI;
-import java.time.LocalDate;
-import java.util.Map;
 
 @RestController
-@RequestMapping("/api/assignments")
+@RequestMapping("/api/v1/assignments")
 @RequiredArgsConstructor
 public class AssignmentController {
     private final AssignmentUseCase assignmentUseCase;
@@ -32,27 +28,23 @@ public class AssignmentController {
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllAssignmentsResponse>> getAllAssignmentsBySubjectId(
             @RequestParam Long subjectId,
-            @Valid @ModelAttribute GetAllAssignmentsRequest request
+            @Valid @ModelAttribute GetAllAssignmentsRequest req
     ) {
-        Page<Assignment> response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, request);
-        return ResponseEntity.ok(ApiResponse.success(GetAllAssignmentsResponse.from(response)));
+        GetAllAssignmentsResponse response = assignmentUseCase.getAllAssignmentsBySubjectId(subjectId, req);
+        return ResponseEntity.ok(ApiResponse.success(response));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<GetAssignmentResponse>> getAssignment(
-            @PathVariable Long id,
-            @RequestParam LocalDate deadline
-    ) {
-        Map<Assignment, LocalDate> response = assignmentUseCase.getAssignment(id, deadline);
-        return ResponseEntity.ok(ApiResponse.success(GetAssignmentResponse.from(response)));
+    public ResponseEntity<ApiResponse<GetAssignmentResponse>> getAssignment(@PathVariable Long id) {
+        GetAssignmentResponse response = assignmentUseCase.getAssignment(id);
+        return ResponseEntity.ok(ApiResponse.success(response));
     }
 
-    // here
     @PostMapping
     public ResponseEntity<ApiResponse<CreateAssignmentResponse>> createAssignment(@Valid @RequestBody CreateAssignmentRequest request) {
-        Assignment response = assignmentUseCase.createAssignment(request);
-        return ResponseEntity.created(URI.create("/api/v1/assignments/" + response.getAssignmentId()))
-                .body(ApiResponse.success(CreateAssignmentResponse.from(response)));
+        CreateAssignmentResponse response = assignmentUseCase.createAssignment(request);
+        return ResponseEntity.created(URI.create("/api/v1/assignments/" + response.id()))
+                .body(ApiResponse.success(response));
     }
 
     @PatchMapping

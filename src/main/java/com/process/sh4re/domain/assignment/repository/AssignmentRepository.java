@@ -25,4 +25,6 @@ public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
             "JOIN FETCH a.subject " +
             "WHERE a.subject = :subject")
     Page<Assignment> findAllBySubject(Subject subject, Pageable pageable);
+
+    List<Assignment> findAllByUnitIdOrderByCreatedAtDesc(Long unitId);
 }

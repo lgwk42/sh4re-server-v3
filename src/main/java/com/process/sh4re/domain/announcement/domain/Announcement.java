@@ -1,59 +1,43 @@
 package com.process.sh4re.domain.announcement.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.auth.domain.User;
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.annotations.UpdateTimestamp;
-
-import java.time.LocalDateTime;
+import com.process.sh4re.global.domain.Base;
+import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
-@Table(name = "announcements")
-public class Announcement {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "an_id", unique = true, nullable = false)
-    private Long announcementId;
+public class Announcement extends Base {
+    @NotBlank
+    private String label;
 
-    @CreationTimestamp
-    @JsonIgnore
-    @Column(name = "an_created_at", nullable = false)
-    private LocalDateTime announcementCreatedAt;
+    @NotBlank
+    private String title;
 
-    @UpdateTimestamp
-    @JsonIgnore
-    @Column(name = "an_updated_at", nullable = false)
-    private LocalDateTime announcementUpdatedAt;
+    @NotBlank
+    private String author;
 
-    @Column(name = "an_label", nullable = false)
-    private String announcementLabel;
+    @NotBlank
+    private String content;
 
-    @Column(name = "an_title", nullable = false)
-    private String announcementTitle;
+    @NotNull
+    private Integer schoolYear;
 
-    @Column(name = "an_content", nullable = false)
-    private String announcementContent;
+    @NotNull
+    private Integer grade;
 
-    @Column(name = "an_school_year", nullable = false)
-    private Integer announcementSchoolYear;
+    @NotNull
+    private Integer classNumber;
 
-    @Column(name = "an_grade", nullable = false)
-    private Integer announcementGrade;
-
-    @Column(name = "an_class_number", nullable = false)
-    private Integer announcementClassNumber;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
-    private User announcementAuthor;
+    @NotNull
+    private Long authorId;
 }

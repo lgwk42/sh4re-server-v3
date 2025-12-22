@@ -1,21 +1,20 @@
 package com.process.sh4re.domain.code.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.assignment.domain.Assignment;
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import jakarta.persistence.*;
+import com.process.sh4re.global.domain.Base;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.annotations.UpdateTimestamp;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -23,47 +22,32 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "codes")
-public class Code {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "co_id", nullable = false)
-    private Long codeId;
+public class Code extends Base {
+    @NotBlank
+    private String title;
 
-    @CreationTimestamp
-    @JsonIgnore
-    @Column(name = "co_created_at", nullable = false)
-    private LocalDateTime codeCreatedAt;
+    @NotBlank
+    private String language;
 
-    @UpdateTimestamp
-    @JsonIgnore
-    @Column(name = "co_updated_at", nullable = false)
-    private LocalDateTime codeUpdatedAt;
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-    @Column(name = "co_title", nullable = false)
-    private String codeTitle;
-
-    @Column(name = "co_language", nullable = false)
-    private String codeLanguage;
-
-    @Column(columnDefinition = "TEXT", name = "co_desciption", nullable = false)
-    private String codeDescription;
-
-    @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
-    private String codeBodyCode;
+    @NotBlank
+    @Column(columnDefinition = "TEXT")
+    private String code;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @JoinColumn(name = "class_placement_id")
+    @NotNull
     private ClassPlacement classPlacement;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_as_id", referencedColumnName = "as_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @JoinColumn(name = "assignment_id")
     private Assignment assignment;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
+    @NotNull
+    private Integer schoolYear;
+
+    @NotNull
+    private Long authorId;
 }

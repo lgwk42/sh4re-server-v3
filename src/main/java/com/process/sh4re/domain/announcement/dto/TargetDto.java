@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
-public record Target(
+public record TargetDto(
         @NotNull(message = "연도는 필수 입력값 입니다.")
         Integer year,
 

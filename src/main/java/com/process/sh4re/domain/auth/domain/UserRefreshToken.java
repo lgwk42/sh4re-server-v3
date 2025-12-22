@@ -1,27 +1,48 @@
 package com.process.sh4re.domain.auth.domain;
 
-import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UpdateTimestamp;
 
-@Entity(name = "user_refresh_token")
+@Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserRefreshToken extends Base {
-    private String username;
-    private String refreshToken;
-    private Date expiryDate;
+@AllArgsConstructor
+@Builder
+@Table(name = "user_refresh_tokens")
+public class UserRefreshToken {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "urt_id", unique = true, nullable = false)
+    private Long userRefreshTokenId;
 
-    public UserRefreshToken(String username, String refreshToken, Date expiryDate) {
-        this.username = username;
-        this.refreshToken = refreshToken;
-        this.expiryDate = expiryDate;
-    }
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "urt_created_at", nullable = false)
+    private LocalDateTime userRefreshTokenCreatedAt;
+
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "urt_updated_at", nullable = false)
+    private LocalDateTime userRefreshTokenUpdatedAt;
+
+    @Column(name = "urt_refresh_token", nullable = false)
+    private String userRefreshToken;
+
+    @Column(name = "urt_expiry_date", nullable = false)
+    private Date userRefreshyTokenExpiryDate;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", updatable = false, insertable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private User user;
 }

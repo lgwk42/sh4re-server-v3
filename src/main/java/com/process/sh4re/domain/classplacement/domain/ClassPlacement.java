@@ -1,45 +1,51 @@
 package com.process.sh4re.domain.classplacement.domain;
 
-import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Entity;
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.auth.domain.User;
+import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class ClassPlacement extends Base {
-    @NotNull
-    Long userId;
+@AllArgsConstructor
+@Builder
+@Table(name = "classplacements")
+public class ClassPlacement {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "cp_id", unique = true, nullable = false)
+    private Long classPlacementId;
 
-    @NotNull
-    Integer schoolYear;
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "cp_created_at", nullable = false)
+    private LocalDateTime classPlacementCreatedAt;
 
-    @NotNull
-    int grade;
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "cp_updated_at", nullable = false)
+    private LocalDateTime classPlacementUpdatedAt;
 
-    @NotNull
-    int classNumber;
+    @Column(name = "cp_grade", nullable = false)
+    private Integer classPlacementUserGrade;
 
-    @NotNull
-    int studentNumber;
+    @Column(name = "cp_class_number", nullable = false)
+    private Integer classPlacementUserClassNumber;
 
-    public ClassPlacement(
-            Long userId,
-            int grade,
-            int classNumber,
-            int studentNumber
-    ) {
-        this.userId = userId;
-        this.schoolYear = LocalDate.now().getYear();
-        this.grade = grade;
-        this.classNumber = classNumber;
-        this.studentNumber = studentNumber;
-    }
+    @Column(name = "cp_student_number", nullable = false)
+    private Integer classPlacementUserStudentNumber;
+
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private User user;
 }

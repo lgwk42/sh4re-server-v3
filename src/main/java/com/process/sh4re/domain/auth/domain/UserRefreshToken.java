@@ -42,7 +42,7 @@ public class UserRefreshToken {
     private Date userRefreshyTokenExpiryDate;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "fk_u_username", referencedColumnName = "u_username", updatable = false, insertable = false)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", updatable = false, insertable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 }

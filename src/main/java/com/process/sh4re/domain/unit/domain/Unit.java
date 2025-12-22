@@ -1,19 +1,20 @@
 package com.process.sh4re.domain.unit.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.subject.domain.Subject;
-import com.process.sh4re.global.domain.Base;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -21,21 +22,39 @@ import lombok.Setter;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Unit extends Base {
-    @NotBlank
-    private String title;
+@Table(name = "units")
+public class Unit {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "un_id", unique = true, nullable = false)
+    private Long unitId;
 
-    @Column(columnDefinition = "TEXT")
-    private String description;
+    @CreationTimestamp
+    @JsonIgnore
+    @Column(name = "un_created_at", nullable = false)
+    private LocalDateTime unitCreatedAt;
 
-    @NotNull
-    private Integer orderIndex;
+    @UpdateTimestamp
+    @JsonIgnore
+    @Column(name = "un_updated_at", nullable = false)
+    private LocalDateTime unitUpdatedAt;
+
+    @Column(name = "un_title", nullable = false)
+    private String unitTitle;
+
+    @Column(columnDefinition = "TEXT", name = "un_description", nullable = false)
+    private String unitDescription;
+
+    @Column(name = "un_order_index", nullable = false)
+    private Integer unitOrderIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id")
-    @NotNull
+    @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
-    @NotNull
-    private Long authorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private User user;
 }

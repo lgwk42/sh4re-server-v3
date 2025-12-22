@@ -11,7 +11,7 @@ public record RefreshTokenResponse(
 ) {
         public static RefreshTokenResponse from(UserRefreshToken userRefreshToken) {
                 return RefreshTokenResponse.builder()
-                        .refreshToken(userRefreshToken.getRefreshToken())
-                        .build()
-;        }
+                        .refreshToken(userRefreshToken.getUserRefreshToken())
+                        .build();
+        }
 }

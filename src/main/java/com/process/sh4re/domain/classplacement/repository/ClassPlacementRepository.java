@@ -9,7 +9,7 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 
 @Repository
 public interface ClassPlacementRepository extends JpaRepository<ClassPlacement, Long> {
-    Optional<ClassPlacement> findTop1ByUser_UserIdOrderByClassPlacementUserSchoolYearDesc(long userId);
+    Optional<ClassPlacement> findTop1ByUserIdOrderBySchoolYearDesc(long userId);
 
     List<ClassPlacement> findAllByUserId(Long userId);
 }

@@ -10,17 +10,17 @@ public record CreateAssignmentRequest(
         Long subjectId,
 
         @NotBlank(message = "과제 제목은 필수 입력값입니다.")
-        String assignmentTitle,
+        String title,
 
         @NotBlank(message = "과제 설명은 필수 입력값입니다.")
-        String assignmentDescription,
+        String description,
 
-        String assignmentInputExample,
+        String inputExample,
 
-        String assignmentOutputExample,
+        String outputExample,
 
         @NotNull(message = "마감 기한은 필수 입력값입니다.")
-        LocalDateTime assignmentDeadline,
+        LocalDateTime deadline,
 
         @NotNull(message = "단원 ID는 필수 입력값입니다.")
         Long unitId

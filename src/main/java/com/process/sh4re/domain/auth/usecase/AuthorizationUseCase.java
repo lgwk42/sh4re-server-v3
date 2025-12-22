@@ -2,7 +2,6 @@ package com.process.sh4re.domain.auth.usecase;
 
 import java.util.List;
 
-import com.process.sh4re.domain.assignment.usecase.AssignmentValidationUseCase;
 import com.process.sh4re.domain.auth.domain.Role;
 import com.process.sh4re.domain.classplacement.usecase.ClassPlacementUseCase;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +24,6 @@ public class AuthorizationUseCase {
 
     private final UserAuthenticationHolder holder;
     private final ClassPlacementUseCase classPlacementUseCase;
-    private final AssignmentValidationUseCase assignmentValidationUseCase;
 
     // =============== Subject 권한 검사 ===============
     public void requireReadAccess(Subject subject) {
@@ -38,7 +36,7 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Subject subject) {
         requireReadAccess(subject);
         User user = holder.current();
-        if (!subject.getUser().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!subject.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
@@ -54,7 +52,7 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Assignment assignment) {
         requireReadAccess(assignment);
         User user = holder.current();
-        if (!assignment.getAssignmentAuthor().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!assignment.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
@@ -70,7 +68,7 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Unit unit) {
         requireReadAccess(unit);
         User user = holder.current();
-        if (!unit.getUser().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!unit.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
@@ -86,7 +84,7 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Code code) {
         requireReadAccess(code);
         User user = holder.current();
-        if (!code.getUser().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!code.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
@@ -102,7 +100,7 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Handout handout) {
         requireReadAccess(handout);
         User user = holder.current();
-        if (!handout.getUser().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!handout.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
@@ -126,48 +124,44 @@ public class AuthorizationUseCase {
     public void requireWriteAccess(Announcement announcement) {
         requireReadAccess(announcement);
         User user = holder.current();
-        if (!announcement.getAnnouncementAuthor().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
+        if (!announcement.getAuthorId().equals(user.getId()) && !isAdminOrTeacher(user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
 
     // =============== 내부 권한 검사 로직 ===============
     private boolean isAdminOrTeacher(User user) {
-        return user.getUserRole() == Role.ADMIN || user.getUserRole() == Role.TEACHER;
+        return user.getRole() == Role.ADMIN || user.getRole() == Role.TEACHER;
     }
 
     private boolean canAccessSubject(Subject subject, User user) {
         if (isAdminOrTeacher(user)) return true;
-        if (subject.getUser().getUserId().equals(user.getUserId())) return true;
+        if (subject.getAuthorId().equals(user.getId())) return true;
 
-        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getUserId());
+        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
                 .anyMatch(cp ->
-                        subject.getSubjectGrade().equals(cp.getClassPlacementUserGrade()) &&
-                                subject.getClassPlacement().getClassPlacementUserClassNumber()
-                                        .equals(cp.getClassPlacementUserClassNumber()) &&
-                                subject.getClassPlacement().getClassPlacementUserSchoolYear()
-                                        .equals(cp.getClassPlacementUserSchoolYear())
+                        subject.getGrade().equals(cp.getGrade()) &&
+                                subject.getClassNumber().equals(cp.getClassNumber()) &&
+                                subject.getSchoolYear().equals(cp.getSchoolYear())
                 );
     }
 
     private boolean canAccessAssignment(Assignment assignment, User user) {
         if (isAdminOrTeacher(user)) return true;
-        return canAccessSubject(assignment.getAssignmentSubject(), user);
+        return canAccessSubject(assignment.getSubject(), user);
     }
 
     private boolean canAccessUnit(Unit unit, User user) {
         if (isAdminOrTeacher(user)) return true;
-        if (unit.getUser().getUserId().equals(user.getUserId())) return true;
+        if (unit.getAuthorId().equals(user.getId())) return true;
         return canAccessSubject(unit.getSubject(), user);
     }
 
     private boolean canAccessCode(Code code, User user) {
         if (isAdminOrTeacher(user)) return true;
-        if (code.getUser().getUserId().equals(user.getUserId())) return true;
-        if (code.getAssignment() != null
-                && assignmentValidationUseCase.isOverdue(code.getAssignment().getAssignmentId()))
-            return true;
+        if (code.getAuthorId().equals(user.getId())) return true;
+        if (code.getAssignment() != null && code.getAssignment().isOverdue()) return true;
         return false;
     }
 
@@ -178,18 +172,18 @@ public class AuthorizationUseCase {
 
     private boolean canAccessClassPlacement(ClassPlacement classPlacement, User user) {
         if (isAdminOrTeacher(user)) return true;
-        return classPlacement.getUser().getUserId().equals(user.getUserId());
+        return classPlacement.getUserId().equals(user.getId());
     }
 
     private boolean canAccessAnnouncement(Announcement announcement, User user) {
         if (isAdminOrTeacher(user)) return true;
-        if (announcement.getAnnouncementAuthor().getUserId().equals(user.getUserId())) return true;
+        if (announcement.getAuthorId().equals(user.getId())) return true;
 
         // 같은 학년/반 학생들은 공지사항 읽기 가능
-        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getUserId());
+        List<ClassPlacement> classPlacements = classPlacementUseCase.findAllByUserId(user.getId());
         return classPlacements.stream()
                 .anyMatch(cp ->
-                        announcement.getAnnouncementGrade().equals(cp.getClassPlacementUserGrade()) &&
+                        announcement.getGrade().equals(cp.getGrade()) &&
                                 announcement.getClassNumber().equals(cp.getClassNumber()) &&
                                 announcement.getSchoolYear().equals(cp.getSchoolYear())
                 );

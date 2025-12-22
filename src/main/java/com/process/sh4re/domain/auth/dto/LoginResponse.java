@@ -1,0 +1,23 @@
+package com.process.sh4re.domain.auth.dto;
+
+import com.process.sh4re.domain.auth.domain.User;
+import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+
+//
+// 사라질 DTO
+//
+
+
+@Builder
+public record LoginResponse(
+        @NotNull(message = "액세스 토큰은 필수 반환값입니다.")
+        String accessToken
+) {
+
+//        public static LoginResponse from(User user) {
+//                return LoginResponse.builder()
+//                        .accessToken(user.getAccessToken())
+//                        .build();
+//        }
+}

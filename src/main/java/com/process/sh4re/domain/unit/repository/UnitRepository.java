@@ -11,4 +11,6 @@ public interface UnitRepository extends JpaRepository<Unit, Long> {
     List<Unit> findAllBySubjectIdOrderByOrderIndex(Long subjectId);
 
     List<Unit> findAllByAuthorId(Long authorId);
+
+    List<Unit> findAllBySubjectIdAndAuthorId(Long subjectId, Long authorId);
 }

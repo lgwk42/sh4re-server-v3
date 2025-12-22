@@ -2,67 +2,60 @@ package com.process.sh4re.domain.auth.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.school.domain.School;
+import com.process.sh4re.global.domain.Base;
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Entity
+@Entity(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder
-@AllArgsConstructor
-@Table(name = "users")
-public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "u_id", unique = true, nullable = false)
-    private Long userId;
+public class User extends Base {
 
-    @CreationTimestamp
-    @JsonIgnore
-    @Column(name = "u_created_at", nullable = false)
-    private LocalDateTime userCreatedAt;
-
-    @UpdateTimestamp
-    @JsonIgnore
-    @Column(name = "u_updated_at", nullable = false)
-    private LocalDateTime userUpdatedAt;
-
-    @Column(name = "u_username", nullable = false, length = 12, unique = true)
-    private String userUsername;
+    @Column(nullable = false, length = 12, unique = true)
+    private String username;
 
     @JsonIgnore
-    @Column(name = "u_password", nullable = false, length = 255)
-    private String userPassword;
+    @Column(nullable = false, length = 255)
+    private String password;
 
-    @Column(name = "u_email", nullable = false, length = 255, unique = true)
-    private String userEmail;
+    @Column(nullable = false, length = 255, unique = true)
+    private String email;
 
-    @Column(name = "u_name", nullable = false, length = 10)
-    private String userName;
+    @Column(nullable = false, length = 10)
+    private String name;
 
-    @Column(name = "u_admission_year", nullable = false)
-    private Integer userAdmissionYear;
+    @Column(nullable = false)
+    private int admissionYear;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "u_role", nullable = false)
-    @Builder.Default
-    private Role userRole = Role.STUDENT;
+    @Column(nullable = false)
+    private Role role = Role.STUDENT; // Default role
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "u_theme", nullable = false)
-    @Builder.Default
-    private Theme userTheme = Theme.LIGHT;
+    @Column(nullable = false)
+    private Theme theme = Theme.LIGHT;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private School userSchool;
+    private School school;
+
+    public User(
+            String username,
+            String password,
+            String email,
+            String name,
+            School school
+    ) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.name = name;
+        this.school = school;
+        this.admissionYear = LocalDate.now().getYear();
+    }
 }

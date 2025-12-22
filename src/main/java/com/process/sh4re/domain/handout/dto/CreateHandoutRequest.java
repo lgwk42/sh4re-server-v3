@@ -3,6 +3,9 @@ package com.process.sh4re.domain.handout.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.Length;
+import com.process.sh4re.domain.handout.domain.Handout;
+import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.unit.domain.Unit;
 
 public record CreateHandoutRequest(
         @NotBlank(message = "제목은 필수 입력값 입니다.")
@@ -21,4 +24,15 @@ public record CreateHandoutRequest(
         @NotNull(message = "단원 ID는 필수 입력값 입니다.")
         Long unitId
 ) {
+    public Handout toEntity(Long authorId, Subject subject, Unit unit) {
+        return Handout
+                .builder()
+                .title(this.title)
+                .description(this.description)
+                .fileUrl(this.fileUrl)
+                .subject(subject)
+                .unit(unit)
+                .authorId(authorId)
+                .build();
+    }
 }

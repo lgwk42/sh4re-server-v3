@@ -24,6 +24,7 @@ public class AssignmentController {
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixTestCaseUseCase fixTestCaseUseCase;
+    private final DeleteTestCaseUseCase deleteTestCaseUseCase;
 
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<UploadAssignmentDto.Response>> uploadAssignment(
@@ -89,5 +90,16 @@ public class AssignmentController {
         FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK));
+    }
+
+    @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        DeleteTestCaseData.Result result = deleteTestCaseUseCase.deleteTestCase(assignmentsId, testcaseId);
+        DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK));
     }
 }

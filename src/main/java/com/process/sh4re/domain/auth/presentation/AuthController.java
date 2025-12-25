@@ -1,8 +1,9 @@
 package com.process.sh4re.domain.auth.presentation;
 
-import com.process.sh4re.domain.auth.application.data.SendEmailFromResetPasswordData;
+import com.process.sh4re.domain.auth.application.data.SendEmailForResetPasswordData;
 import com.process.sh4re.domain.auth.application.data.SignInData;
 import com.process.sh4re.domain.auth.application.data.SignUpData;
+import com.process.sh4re.domain.auth.application.data.VerifyTokenForResetPasswordData;
 import com.process.sh4re.domain.auth.application.usecase.LogOutUseCase;
 import com.process.sh4re.domain.auth.application.usecase.ResetPasswordUseCase;
 import com.process.sh4re.domain.auth.application.usecase.SignInUseCase;
@@ -10,6 +11,7 @@ import com.process.sh4re.domain.auth.application.usecase.SignUpUseCase;
 import com.process.sh4re.domain.auth.presentation.dto.SendEmailForResetPasswordDto;
 import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
 import com.process.sh4re.domain.auth.presentation.dto.SignUpDto;
+import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForResetPasswordDto;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -67,10 +69,21 @@ public class AuthController {
     public ResponseEntity<ApiResponse<Void>> sendEmailForResetPassword(
             @Valid @RequestBody SendEmailForResetPasswordDto.Request request
     ) {
-        SendEmailFromResetPasswordData.Command command = request.toCommand();
+        SendEmailForResetPasswordData.Command command = request.toCommand();
 
         resetPasswordUseCase.sendEmailForResetPassword(command);
 
         return ResponseEntity.ok(ApiResponse.success("비밀번호 변경 URL을 이메일로 발송했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/reset-password/token/verify")
+    public ResponseEntity<ApiResponse<Void>> verifyTokenForResetPassword(
+            @Valid @RequestBody VerifyTokenForResetPasswordDto.Request request
+    ) {
+        VerifyTokenForResetPasswordData.Command command = request.toCommand();
+
+        resetPasswordUseCase.verifyTokenForResetPassword(command);
+
+        return ResponseEntity.ok(ApiResponse.success("비밀번호 변경에 성공했습니다.", HttpStatus.OK));
     }
 }

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.announcement.domain.Announcement;
-import com.process.sh4re.domain.assignment.domain.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.handout.domain.Handout;

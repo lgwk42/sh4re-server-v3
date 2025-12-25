@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.code.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.assignment.domain.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import jakarta.persistence.*;

@@ -30,7 +30,7 @@ import com.process.sh4re.global.exception.ClassPlacementException;
 import com.process.sh4re.global.exception.CodeException;
 import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.code.repository.CodeLikeRepository;
-import com.process.sh4re.domain.assignment.domain.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 

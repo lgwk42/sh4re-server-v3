@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.assignment.domain.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import jakarta.validation.constraints.NotNull;
 
 @JsonIgnoreProperties(ignoreUnknown = true)

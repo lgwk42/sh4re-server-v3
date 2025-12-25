@@ -1,10 +1,10 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
-import com.process.sh4re.domain.auth.application.data.SignupData;
+import com.process.sh4re.domain.auth.application.data.SignUpData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public class SignupDto {
+public class SignUpDto {
     public record Request(
         @NotBlank(message = "유저 아이디는 필수 입력값입니다.")
         String username,
@@ -23,8 +23,8 @@ public class SignupDto {
         @NotBlank(message = "학교 코드 필수 입력값입니다.")
         String schoolCode
     ) {
-        public SignupData.Command toCommand() {
-            return SignupData.Command.builder()
+        public SignUpData.Command toCommand() {
+            return SignUpData.Command.builder()
                     .username(username)
                     .password(password)
                     .email(email)

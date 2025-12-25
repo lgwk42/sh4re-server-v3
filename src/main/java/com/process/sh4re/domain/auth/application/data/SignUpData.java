@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
-public class SignupData {
+public class SignUpData {
     @Builder
     public record Command(
             @NotBlank(message = "유저 아이디는 필수 입력값입니다.")

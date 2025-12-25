@@ -98,6 +98,17 @@ public class AuthController {
 
         findIdUseCase.verifyCodeForFindId(command);
 
-        return ResponseEntity.ok(ApiResponse.success("아이디 찾기 인증 코드를 이메일로 발송했습니다.", HttpStatus.OK));
+        return ResponseEntity.ok(ApiResponse.success("아이디 찾기 인증 코드가 일치합니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/find-id/token/verify")
+    public ResponseEntity<ApiResponse<Void>> verifyTokenForFindId(
+            @Valid @RequestBody VerifyTokenForFindIdDto.Request request
+    ) {
+        VerifyTokenForFindIdData.Command command = request.toCommand();
+
+        findIdUseCase.verifyTokenForFindId(command);
+
+        return ResponseEntity.ok(ApiResponse.success("아아디 찾기 인증 토큰이 일치합니다.", HttpStatus.OK));
     }
 }

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.domain;
+package com.process.sh4re.domain.auth.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;

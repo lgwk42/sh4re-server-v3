@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.announcement.dto;
 
-import com.process.sh4re.domain.auth.domain.User;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

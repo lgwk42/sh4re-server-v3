@@ -4,7 +4,6 @@ import java.time.format.DateTimeFormatter;
 
 import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-import com.process.sh4re.domain.auth.domain.User;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

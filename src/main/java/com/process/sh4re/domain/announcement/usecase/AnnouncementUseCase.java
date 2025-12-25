@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.announcement.domain.Announcement;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;

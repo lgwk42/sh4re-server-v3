@@ -2,6 +2,7 @@ package com.process.sh4re.domain.auth.presentation;
 
 import com.process.sh4re.domain.auth.application.data.SignInData;
 import com.process.sh4re.domain.auth.application.data.SignUpData;
+import com.process.sh4re.domain.auth.application.usecase.LogOutUseCase;
 import com.process.sh4re.domain.auth.application.usecase.SignInUseCase;
 import com.process.sh4re.domain.auth.application.usecase.SignUpUseCase;
 import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
@@ -25,6 +26,7 @@ import java.net.URI;
 public class AuthController {
     private final SignUpUseCase signUpUseCase;
     private final SignInUseCase signInUseCase;
+    private final LogOutUseCase logOutUseCase;
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<Void>> signUp(
@@ -47,6 +49,13 @@ public class AuthController {
         SignInData.Result result = signInUseCase.signIn(command);
         SignInDto.Response response = SignInDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, HttpStatus.OK));
+        return ResponseEntity.ok(ApiResponse.success(response, "로그인을 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("logout")
+    public ResponseEntity<ApiResponse<Void>> logOut() {
+        logOutUseCase.logOut();
+
+        return ResponseEntity.ok(ApiResponse.success("로그아웃에 성공했습니다.", HttpStatus.OK));
     }
 }

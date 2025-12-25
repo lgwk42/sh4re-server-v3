@@ -1,12 +1,16 @@
 package com.process.sh4re.domain.assignment.presentation;
 
 import com.process.sh4re.domain.assignment.application.data.FindAttachedFilesData;
+import com.process.sh4re.domain.assignment.application.data.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.UploadAssignmentData;
 import com.process.sh4re.domain.assignment.application.usecase.FindAttachedFilesUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.FindUnitAssignmentsUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.UploadAssignmentUseCase;
 import com.process.sh4re.domain.assignment.presentation.dto.FindAttachedFilesDto;
+import com.process.sh4re.domain.assignment.presentation.dto.FindUnitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.dto.UploadAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.FindAttachedFilesDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.FindUnitAssignmentsDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.UploadAssignmentDtoMapper;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -23,6 +27,7 @@ import java.net.URI;
 public class AssignmentController {
     private final UploadAssignmentUseCase uploadAssignmentUseCase;
     private final FindAttachedFilesUseCase findAttachedFilesUseCase;
+    private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
 
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<UploadAssignmentDto.Response>> uploadAssignment(
@@ -46,5 +51,13 @@ public class AssignmentController {
         FindAttachedFilesDto.Response response = FindAttachedFilesDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "첨부 파일 조히에 성공했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments() {
+        FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
+        FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
     }
 }

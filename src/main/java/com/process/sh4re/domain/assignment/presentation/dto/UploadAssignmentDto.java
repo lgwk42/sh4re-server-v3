@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.assignment.presentation.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.UploadAssignmentData;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
@@ -24,6 +25,7 @@ public class UploadAssignmentDto {
     public record Response(
             String id,
             String title,
+            @JsonProperty("file_url")
             String fileUrl
     ) {
     }

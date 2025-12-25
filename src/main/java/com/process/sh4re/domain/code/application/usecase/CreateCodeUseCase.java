@@ -1,8 +1,8 @@
 package com.process.sh4re.domain.code.application.usecase;
 
-import com.process.sh4re.domain.code.application.dto.CreateCodeCommand;
+import com.process.sh4re.domain.code.application.data.CreateCodeData;
+import com.process.sh4re.domain.code.application.mapper.CreateCodeDataMapper;
 import com.process.sh4re.domain.code.domain.Code;
-import com.process.sh4re.domain.code.repository.CodeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -10,11 +10,12 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CreateCodeUseCase {
 
-    private final CodeRepository codeRepository;
+    private final CreateCodeDataMapper createCodeDataMapper;
 
-    public Code CreateCode(CreateCodeCommand command) {
+    public CreateCodeData.CreateCodeResult CreateCode(CreateCodeData.CreateCodeCommand command) {
         // logic
-        return new Code();
+        Code savedCode = new Code();
+        return createCodeDataMapper.toResult(savedCode);
     }
 
 }

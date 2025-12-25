@@ -1,14 +1,8 @@
 package com.process.sh4re.domain.auth.presentation;
 
-import com.process.sh4re.domain.auth.application.data.SendEmailData;
-import com.process.sh4re.domain.auth.application.data.SignInData;
-import com.process.sh4re.domain.auth.application.data.SignUpData;
-import com.process.sh4re.domain.auth.application.data.VerifyTokenForResetPasswordData;
+import com.process.sh4re.domain.auth.application.data.*;
 import com.process.sh4re.domain.auth.application.usecase.*;
-import com.process.sh4re.domain.auth.presentation.dto.SendEmailDto;
-import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
-import com.process.sh4re.domain.auth.presentation.dto.SignUpDto;
-import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForResetPasswordDto;
+import com.process.sh4re.domain.auth.presentation.dto.*;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -92,6 +86,17 @@ public class AuthController {
         SendEmailData.Command command = request.toCommand();
 
         findIdUseCase.sendEmailForFindId(command);
+
+        return ResponseEntity.ok(ApiResponse.success("아이디 찾기 인증 코드를 이메일로 발송했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/find-id/code/verify")
+    public ResponseEntity<ApiResponse<Void>> verifyCodeForFindId(
+            @Valid @RequestBody VerifyCodeForFindIdDto.Request request
+    ) {
+        VerifyCodeForFindIdData.Command command = request.toCommand();
+
+        findIdUseCase.verifyCodeForFindId(command);
 
         return ResponseEntity.ok(ApiResponse.success("아이디 찾기 인증 코드를 이메일로 발송했습니다.", HttpStatus.OK));
     }

@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
 import com.process.sh4re.domain.auth.application.data.SendEmailData;
+import com.process.sh4re.domain.auth.application.data.VerifyCodeForFindIdData;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,11 @@ public class FindIdUseCase {
 
     // 이메일 전송
     public void sendEmailForFindId(SendEmailData.Command command) {
+
+    }
+
+    // 코드 인증
+    public void verifyCodeForFindId(VerifyCodeForFindIdData.Command command) {
 
     }
 }

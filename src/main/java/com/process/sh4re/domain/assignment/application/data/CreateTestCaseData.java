@@ -5,6 +5,7 @@ import lombok.Builder;
 public class CreateTestCaseData {
     @Builder
     public record Result(
+            Long id,
             String input,
             String output,
             Boolean isPublic

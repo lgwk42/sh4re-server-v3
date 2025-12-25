@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.assignment.presentation;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.*;
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.presentation.dto.*;
@@ -22,6 +23,7 @@ public class AssignmentController {
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
+    private final FixTestCaseUseCase fixTestCaseUseCase;
 
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<UploadAssignmentDto.Response>> uploadAssignment(
@@ -76,5 +78,16 @@ public class AssignmentController {
                 .created(URI.create("/api/assignments/" + id + "/testcases"))
                 .body(ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED)
         );
+    }
+
+    @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        FixTestCaseData.Result result = fixTestCaseUseCase.fixTestCase(assignmentsId, testcaseId);
+        FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK));
     }
 }

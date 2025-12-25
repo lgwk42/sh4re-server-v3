@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.user.presentation.dto;
 
+import com.process.sh4re.domain.user.presentation.vo.SchoolResponse;
 import java.time.Instant;
 import lombok.Builder;
 
@@ -7,6 +8,7 @@ public class GetMyProfileDto {
 
   @Builder
   public record Response (
+      Long id,
       String username,
       String email,
       String name,
@@ -17,12 +19,5 @@ public class GetMyProfileDto {
       String theme,
       SchoolResponse school,
       Instant createdAt
-  ) {};
-
-  @Builder
-  public record SchoolResponse (
-      Long id,
-      String name,
-      String code
   ) {};
 }

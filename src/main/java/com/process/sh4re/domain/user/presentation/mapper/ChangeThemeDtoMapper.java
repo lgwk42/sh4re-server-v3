@@ -3,9 +3,9 @@ package com.process.sh4re.domain.user.presentation.mapper;
 import com.process.sh4re.domain.user.application.data.ChangeThemeData;
 import com.process.sh4re.domain.user.presentation.dto.ChangeThemeDto;
 
-public class ChangeThemeMapper {
+public class ChangeThemeDtoMapper {
 
-  private ChangeThemeMapper() {}
+  private ChangeThemeDtoMapper() {}
 
   public static ChangeThemeDto.Response toResponse(ChangeThemeData.Result result) {
     return ChangeThemeDto.Response.builder()

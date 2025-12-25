@@ -9,11 +9,11 @@ public class ChangeThemeData {
   public record Command (
     Long userId,
     Theme theme
-  ) {};
+  ) {}
 
   @Builder
   public record Result (
       Long userId,
       Theme theme
-  ) {};
+  ) {}
 }

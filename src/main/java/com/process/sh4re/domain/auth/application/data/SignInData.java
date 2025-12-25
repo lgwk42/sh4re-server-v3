@@ -9,9 +9,7 @@ import lombok.Builder;
 public class SignInData {
     @Builder
     public record Command(
-            @NotBlank(message = "유저 아이디는 필수 입력값입니다.")
             String username,
-            @NotBlank(message = "비밀번호는 필수 입력값입니다.")
             String password
     ) {
     }

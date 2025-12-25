@@ -1,10 +1,13 @@
 package com.process.sh4re.domain.auth.presentation;
 
+import com.process.sh4re.domain.auth.application.data.SendEmailFromResetPasswordData;
 import com.process.sh4re.domain.auth.application.data.SignInData;
 import com.process.sh4re.domain.auth.application.data.SignUpData;
 import com.process.sh4re.domain.auth.application.usecase.LogOutUseCase;
+import com.process.sh4re.domain.auth.application.usecase.ResetPasswordUseCase;
 import com.process.sh4re.domain.auth.application.usecase.SignInUseCase;
 import com.process.sh4re.domain.auth.application.usecase.SignUpUseCase;
+import com.process.sh4re.domain.auth.presentation.dto.SendEmailForResetPasswordDto;
 import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
 import com.process.sh4re.domain.auth.presentation.dto.SignUpDto;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
@@ -27,6 +30,7 @@ public class AuthController {
     private final SignUpUseCase signUpUseCase;
     private final SignInUseCase signInUseCase;
     private final LogOutUseCase logOutUseCase;
+    private final ResetPasswordUseCase resetPasswordUseCase;
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<Void>> signUp(
@@ -52,10 +56,21 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success(response, "로그인을 성공했습니다.", HttpStatus.OK));
     }
 
-    @PostMapping("logout")
+    @PostMapping("/logout")
     public ResponseEntity<ApiResponse<Void>> logOut() {
         logOutUseCase.logOut();
 
         return ResponseEntity.ok(ApiResponse.success("로그아웃에 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/reset-password/email")
+    public ResponseEntity<ApiResponse<Void>> sendEmailForResetPassword(
+            @Valid @RequestBody SendEmailForResetPasswordDto.Request request
+    ) {
+        SendEmailFromResetPasswordData.Command command = request.toCommand();
+
+        resetPasswordUseCase.sendEmailForResetPassword(command);
+
+        return ResponseEntity.ok(ApiResponse.success("비밀번호 변경 URL을 이메일로 발송했습니다.", HttpStatus.OK));
     }
 }

@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
 import com.process.sh4re.domain.auth.application.data.SignInData;
-import com.process.sh4re.domain.auth.repository.UserRepository;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.repository;
+package com.process.sh4re.domain.user.repository;
 
 import java.util.Optional;
 

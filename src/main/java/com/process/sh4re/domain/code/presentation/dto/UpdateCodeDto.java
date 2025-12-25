@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
+import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
@@ -15,7 +16,17 @@ public class UpdateCodeDto {
             String description,
             @NotBlank(message = "코드는 필수 입력값입니다.")
             String code
-    ) {}
+    ) {
+        public UpdateCodeData.UpdateCodeCommand toCommand(Long codeId) {
+            return UpdateCodeData.UpdateCodeCommand.builder()
+                    .codeId(codeId)
+                    .title(this.title())
+                    .language(this.language())
+                    .description(this.description())
+                    .code(this.code())
+                    .build();
+        }
+    }
 
     @Builder
     public record Response(

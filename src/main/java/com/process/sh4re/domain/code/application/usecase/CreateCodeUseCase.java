@@ -12,7 +12,7 @@ public class CreateCodeUseCase {
 
     private final CreateCodeDataMapper createCodeDataMapper;
 
-    public CreateCodeData.CreateCodeResult CreateCode(CreateCodeData.CreateCodeCommand command) {
+    public CreateCodeData.CreateCodeResult createCode(CreateCodeData.CreateCodeCommand command) {
         // logic
         Code savedCode = new Code();
         return createCodeDataMapper.toResult(savedCode);

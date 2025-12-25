@@ -1,21 +1,9 @@
 package com.process.sh4re.domain.assignment.presentation;
 
-import com.process.sh4re.domain.assignment.application.data.CancelAssignmentsData;
-import com.process.sh4re.domain.assignment.application.data.FindAttachedFilesData;
-import com.process.sh4re.domain.assignment.application.data.FindUnitAssignmentsData;
-import com.process.sh4re.domain.assignment.application.data.UploadAssignmentData;
-import com.process.sh4re.domain.assignment.application.usecase.CancelAssignmentUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindAttachedFilesUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindUnitAssignmentsUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.UploadAssignmentUseCase;
-import com.process.sh4re.domain.assignment.presentation.dto.CancelAssignmentsDto;
-import com.process.sh4re.domain.assignment.presentation.dto.FindAttachedFilesDto;
-import com.process.sh4re.domain.assignment.presentation.dto.FindUnitAssignmentsDto;
-import com.process.sh4re.domain.assignment.presentation.dto.UploadAssignmentDto;
-import com.process.sh4re.domain.assignment.presentation.mapper.CancelAssignmentsDtoMapper;
-import com.process.sh4re.domain.assignment.presentation.mapper.FindAttachedFilesDtoMapper;
-import com.process.sh4re.domain.assignment.presentation.mapper.FindUnitAssignmentsDtoMapper;
-import com.process.sh4re.domain.assignment.presentation.mapper.UploadAssignmentDtoMapper;
+import com.process.sh4re.domain.assignment.application.data.*;
+import com.process.sh4re.domain.assignment.application.usecase.*;
+import com.process.sh4re.domain.assignment.presentation.dto.*;
+import com.process.sh4re.domain.assignment.presentation.mapper.*;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +21,7 @@ public class AssignmentController {
     private final FindAttachedFilesUseCase findAttachedFilesUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
+    private final CreateTestCaseUseCase createTestCaseUseCase;
 
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<UploadAssignmentDto.Response>> uploadAssignment(
@@ -74,5 +63,18 @@ public class AssignmentController {
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/{id}/testcases")
+    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
+            @PathVariable Long id
+    ) {
+        CreateTestCaseData.Result result = createTestCaseUseCase.createTestCase(id);
+        CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
+
+        return ResponseEntity
+                .created(URI.create("/api/assignments/" + id + "/testcases"))
+                .body(ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED)
+        );
     }
 }

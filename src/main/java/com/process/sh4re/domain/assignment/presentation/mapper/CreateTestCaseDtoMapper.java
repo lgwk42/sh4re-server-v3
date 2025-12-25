@@ -1,0 +1,14 @@
+package com.process.sh4re.domain.assignment.presentation.mapper;
+
+import com.process.sh4re.domain.assignment.application.data.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.presentation.dto.CreateTestCaseDto;
+
+public class CreateTestCaseDtoMapper {
+    public static CreateTestCaseDto.Response toResponse(CreateTestCaseData.Result result) {
+        return CreateTestCaseDto.Response.builder()
+                .input(result.input())
+                .output(result.output())
+                .isPublic(result.isPublic())
+                .build();
+    }
+}

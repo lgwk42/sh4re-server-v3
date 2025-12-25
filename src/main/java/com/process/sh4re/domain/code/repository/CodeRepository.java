@@ -12,15 +12,14 @@ import java.time.LocalDateTime;
 
 @Repository
 public interface CodeRepository extends JpaRepository<Code, Long> {
+
     @Query("SELECT c FROM Code c " +
             "JOIN FETCH c.assignment a " +
             "JOIN FETCH c.classPlacement cp " +
-            "WHERE cp.schoolYear = :schoolYear " +
-            "AND cp.grade = :grade " +
-            "AND cp.classNumber = :classNumber " +
-            "AND a.deadline < :currentTime")
-    Page<Code> findAllBySchoolYearAndGradeAndClassNumberWithExpiredAssignments(
-            @Param("schoolYear") Integer schoolYear,
+            "WHERE cp.classPlacementUserGrade = :grade " +
+            "AND cp.classPlacementUserClassNumber = :classNumber " +
+            "AND a.assignmentDeadline < :currentTime")
+    Page<Code> findAllByGradeAndClassNumberWithExpiredAssignments(
             @Param("grade") Integer grade,
             @Param("classNumber") Integer classNumber,
             @Param("currentTime") LocalDateTime currentTime,

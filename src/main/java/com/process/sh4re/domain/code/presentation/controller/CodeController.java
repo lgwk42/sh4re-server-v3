@@ -2,18 +2,22 @@ package com.process.sh4re.domain.code.presentation.controller;
 
 import com.process.sh4re.domain.code.application.data.CreateCodeData;
 import com.process.sh4re.domain.code.application.data.DeleteCodeData;
+import com.process.sh4re.domain.code.application.data.GetCodeDetailData;
 import com.process.sh4re.domain.code.application.data.LikeCodeData;
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import com.process.sh4re.domain.code.application.usecase.CreateCodeUseCase;
 import com.process.sh4re.domain.code.application.usecase.DeleteCodeUseCase;
+import com.process.sh4re.domain.code.application.usecase.GetCodeDetailUseCase;
 import com.process.sh4re.domain.code.application.usecase.LikeCodeUseCase;
 import com.process.sh4re.domain.code.application.usecase.UpdateCodeUseCase;
 import com.process.sh4re.domain.code.presentation.dto.CreateCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCodeDto;
+import com.process.sh4re.domain.code.presentation.dto.GetCodeDetailDto;
 import com.process.sh4re.domain.code.presentation.dto.LikeCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.UpdateCodeDto;
 import com.process.sh4re.domain.code.presentation.mapper.CreateCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCodeDtoMapper;
+import com.process.sh4re.domain.code.presentation.mapper.GetCodeDetailDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.LikeCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.UpdateCodeDtoMapper;
 import com.process.sh4re.global.dto.ApiResponse;
@@ -34,10 +38,12 @@ public class CodeController {
     private final UpdateCodeUseCase updateCodeUseCase;
     private final LikeCodeUseCase likeCodeUseCase;
     private final DeleteCodeUseCase deleteCodeUseCase;
+    private final GetCodeDetailUseCase getCodeDetailUseCase;
     private final CreateCodeDtoMapper createCodeMapper;
     private final UpdateCodeDtoMapper updateCodeDtoMapper;
     private final LikeCodeDtoMapper likeCodeDtoMapper;
     private final DeleteCodeDtoMapper deleteCodeDtoMapper;
+    private final GetCodeDetailDtoMapper getCodeDetailDtoMapper;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(@Valid @RequestBody CreateCodeDto.Request request) {
@@ -50,6 +56,18 @@ public class CodeController {
                 .created(URI.create("/api/codes/" + result.codeId()))
                 .body(ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED));
 
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<GetCodeDetailDto.Response>> getCodeDetail(@PathVariable Long id) {
+
+        GetCodeDetailData.GetCodeDetailCommand command = GetCodeDetailData.GetCodeDetailCommand.from(id);
+        GetCodeDetailData.GetCodeDetailResult result = getCodeDetailUseCase.getCodeDetail(command);
+        GetCodeDetailDto.Response response = getCodeDetailDtoMapper.toResponse(result);
+
+        return ResponseEntity
+                .ok()
+                .body(ApiResponse.success(response, "코드 상세 조회를 성공했습니다.", HttpStatus.OK));
     }
 
     @PatchMapping("/{id}")

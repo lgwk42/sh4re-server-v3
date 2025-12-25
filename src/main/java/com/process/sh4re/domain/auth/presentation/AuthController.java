@@ -25,6 +25,7 @@ public class AuthController {
     private final LogOutUseCase logOutUseCase;
     private final ResetPasswordUseCase resetPasswordUseCase;
     private final FindIdUseCase findIdUseCase;
+    private final RefreshUseCase refreshUseCase;
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<Void>> signUp(
@@ -110,5 +111,12 @@ public class AuthController {
         findIdUseCase.verifyTokenForFindId(command);
 
         return ResponseEntity.ok(ApiResponse.success("아아디 찾기 인증 토큰이 일치합니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<ApiResponse<Void>> refresh() {
+        refreshUseCase.refresh();
+
+        return ResponseEntity.ok(ApiResponse.success("토큰 재발급을 성공했습니다.", HttpStatus.OK));
     }
 }

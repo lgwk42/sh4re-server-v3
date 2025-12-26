@@ -1,13 +1,15 @@
 package com.process.sh4re.domain.assignment.presentation.vo;
 
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Builder;
 
 import java.util.List;
 
 @Builder
 public record AttachedFiles(
-        @NotNull(message = "첨부 파일들은 값이 있어야합니다.")
+        @JsonProperty("attached_files")
+        @NotEmpty
         List<AttachedFile> attachedFiles
 ) {
 }

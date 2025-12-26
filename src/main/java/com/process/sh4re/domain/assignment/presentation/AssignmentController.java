@@ -21,6 +21,7 @@ public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
     private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
+    private final FindAssignmentDetailedUseCase findAssignmentDetailedUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
@@ -55,6 +56,16 @@ public class AssignmentController {
     public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments() {
         FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<FindAssignmentDetailedDto.Response>> findAssignmentDetailed(
+            @PathVariable Long id
+    ) {
+        FindAssignmentDetailedData.Result result = findAssignmentDetailedUseCase.findAssignmentDetailed(id);
+        FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
     }

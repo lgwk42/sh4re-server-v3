@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.presentation.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Builder;
 
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.List;
 @Builder
 public record CodePieces(
         @JsonProperty("code_pieces")
-        @NotNull(message = "코드 조각들은 값이 있어야합니다.")
+        @NotEmpty
         List<CodePiece> codePieces
 ) {
 }

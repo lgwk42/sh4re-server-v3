@@ -3,6 +3,7 @@ package com.process.sh4re.domain.unit.presentation;
 import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.application.data.FixUnitData;
 import com.process.sh4re.domain.unit.application.usecase.CreateUnitUseCase;
+import com.process.sh4re.domain.unit.application.usecase.DeleteUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FixUnitUseCase;
 import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
@@ -23,6 +24,7 @@ import java.net.URI;
 public class UnitController {
     private final CreateUnitUseCase createUnitUseCase;
     private final FixUnitUseCase fixUnitUseCase;
+    private final DeleteUnitUseCase deleteUnitUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateUnitDto.Response>> createUnit(
@@ -48,5 +50,14 @@ public class UnitController {
         FixUnitDto.Response response = FixUnitDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "소단원 수정을 성공했습니다.", HttpStatus.OK));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteUnit(
+            @PathVariable Long id
+    ) {
+        deleteUnitUseCase.deleteUnit(id);
+
+        return ResponseEntity.ok(ApiResponse.success("소단원 삭제를 성공했습니다.", HttpStatus.OK));
     }
 }

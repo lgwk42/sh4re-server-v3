@@ -20,7 +20,7 @@ import java.net.URI;
 public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
-    private final FindAttachedFilesUseCase findAttachedFilesUseCase;
+    private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
@@ -51,22 +51,24 @@ public class AssignmentController {
         return ResponseEntity.ok(ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK));
     }
 
-    @GetMapping("/files/{id}")
-    public ResponseEntity<ApiResponse<FindAttachedFilesDto.Response>> findAttachedFiles(
-            @PathVariable Long id
-    ) {
-        FindAttachedFilesData.Result result = findAttachedFilesUseCase.findAttachedFiles(id);
-        FindAttachedFilesDto.Response response = FindAttachedFilesDtoMapper.toResponse(result);
-
-        return ResponseEntity.ok(ApiResponse.success(response, "첨부 파일 조히에 성공했습니다.", HttpStatus.OK));
-    }
-
     @GetMapping
     public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments() {
         FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/{id}/submit")
+    public ResponseEntity<ApiResponse<SubmitAssignmentsDto.Response>> submitAssignments(
+            @PathVariable Long id,
+            @Valid @RequestBody SubmitAssignmentsDto.Request request
+    ) {
+        SubmitAssignmentsData.Command command = request.toCommand();
+        SubmitAssignmentsData.Result result = submitAssignmentsUseCase.submitAssignments(id, command);
+        SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK));
     }
 
     @DeleteMapping("/{id}/cancel")

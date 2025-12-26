@@ -1,15 +1,17 @@
 package com.process.sh4re.domain.notice.presentation.mapper;
 
 import com.process.sh4re.domain.notice.application.data.GetNoticeFileAccessData;
+import com.process.sh4re.domain.notice.application.data.IssueNoticeFilePresignData;
 import com.process.sh4re.domain.notice.presentation.dto.GetNoticeFileAccessDto;
+import com.process.sh4re.domain.notice.presentation.dto.IssueNoticeFilePresignDto;
 
-public class GetNoticeFileAccessMapper {
+public class IssueNoticeFilePresignMapper {
 
-  private GetNoticeFileAccessMapper() {}
+  private IssueNoticeFilePresignMapper() {}
 
-  public static GetNoticeFileAccessDto.Response toResponse(GetNoticeFileAccessData.Result result) {
-    return GetNoticeFileAccessDto.Response.builder()
-        .url(result.url())
+  public static IssueNoticeFilePresignDto.Response toResponse(IssueNoticeFilePresignData.Result result) {
+    return IssueNoticeFilePresignDto.Response.builder()
+        .uploadUrl(result.url())
         .build();
   }
 }

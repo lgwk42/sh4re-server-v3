@@ -5,7 +5,7 @@ import java.time.Instant;
 import java.util.List;
 import lombok.Builder;
 
-public class GetAllNoticeData {
+public class GetAllNoticesData {
 
   @Builder
   public record Command (

@@ -19,6 +19,7 @@ import java.net.URI;
 @RequiredArgsConstructor
 public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
+    private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
     private final FindAttachedFilesUseCase findAttachedFilesUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
@@ -26,7 +27,7 @@ public class AssignmentController {
     private final FixTestCaseUseCase fixTestCaseUseCase;
     private final DeleteTestCaseUseCase deleteTestCaseUseCase;
 
-    @PostMapping("/upload")
+    @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
             @Valid @RequestBody PresignAssignmentDto.Request request
     ) {
@@ -38,6 +39,16 @@ public class AssignmentController {
                 .created(URI.create("/api/assignments/upload"))
                 .body(ApiResponse.success(response, "첨부 파일이 성공적으로 업로드됐습니다.", HttpStatus.CREATED)
         );
+    }
+
+    @GetMapping("files/{id}/access")
+    public ResponseEntity<ApiResponse<MakeFileAccessUrlDto.Response>> makeFileAccessUrl(
+            @PathVariable Long id
+    ) {
+        MakeFileAccessUrlData.Result result = makeFileAccessUrlUseCase.makeFileAccessUrl(id);
+        MakeFileAccessUrlDto.Response response = MakeFileAccessUrlDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK));
     }
 
     @GetMapping("/files/{id}")

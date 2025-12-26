@@ -1,22 +1,21 @@
 package com.process.sh4re.domain.assignment.application.data;
 
+import com.process.sh4re.domain.assignment.domain.enums.ContentType;
 import lombok.Builder;
-
-import java.io.File;
 
 public class PresignAssignmentData {
     @Builder
     public record Command(
             String title,
-            File file
+            String filename,
+            ContentType contentType,
+            Integer size
     ) {
     }
 
     @Builder
     public record Result(
-            String id,
-            String title,
-            String fileUrl
+            String uploadUrl
     ) {
     }
 }

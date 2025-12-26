@@ -18,8 +18,8 @@ public class CreateSubjectDto {
             @NotNull(message = "학년은 필수 입력값입니다.")
             Integer grade
     ) {
-        public CreateSubjectData.CreateSubjectCommand toCommand() {
-            return CreateSubjectData.CreateSubjectCommand.builder()
+        public CreateSubjectData.Command toCommand() {
+            return CreateSubjectData.Command.builder()
                     .name(this.name())
                     .description(this.description())
                     .year(this.year())

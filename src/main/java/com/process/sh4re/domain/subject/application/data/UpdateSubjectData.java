@@ -5,7 +5,7 @@ import lombok.Builder;
 public class UpdateSubjectData {
 
     @Builder
-    public record UpdateSubjectCommand(
+    public record Command(
             Long subjectId,
             String name,
             String description,
@@ -14,7 +14,7 @@ public class UpdateSubjectData {
     ) {}
 
     @Builder
-    public record UpdateSubjectResult(
+    public record Result(
             Long id,
             String name,
             String description,

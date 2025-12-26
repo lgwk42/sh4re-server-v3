@@ -18,8 +18,8 @@ public class UpdateSubjectDto {
             @NotNull(message = "학년은 필수 입력값입니다.")
             Integer grade
     ) {
-        public UpdateSubjectData.UpdateSubjectCommand toCommand(Long subjectId) {
-            return UpdateSubjectData.UpdateSubjectCommand.builder()
+        public UpdateSubjectData.Command toCommand(Long subjectId) {
+            return UpdateSubjectData.Command.builder()
                     .subjectId(subjectId)
                     .name(this.name())
                     .description(this.description())

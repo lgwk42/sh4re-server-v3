@@ -7,11 +7,11 @@ import java.util.List;
 public class GetSubjectsListData {
 
     @Builder
-    public record GetSubjectsListCommand() {
+    public record Command() {
     }
 
     @Builder
-    public record GetSubjectsListResult(
+    public record Result(
             List<SubjectResult> subjects
     ) {
     }

@@ -14,7 +14,7 @@ public class DeleteSubjectUseCase {
     private final SubjectRepository subjectRepository;
     private final DeleteSubjectDataMapper deleteSubjectDataMapper;
 
-    public DeleteSubjectData.DeleteSubjectResult deleteSubject(DeleteSubjectData.DeleteSubjectCommand command) {
+    public DeleteSubjectData.Result deleteSubject(DeleteSubjectData.Command command) {
         // logic
         Subject deletedSubject = new Subject();
         return deleteSubjectDataMapper.toResult(deletedSubject);

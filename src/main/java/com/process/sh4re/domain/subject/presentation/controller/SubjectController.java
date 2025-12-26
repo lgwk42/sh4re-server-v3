@@ -22,8 +22,8 @@ public class SubjectController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<GetSubjectsListDto.Response>> getSubjectsList() {
-        GetSubjectsListData.GetSubjectsListCommand command = GetSubjectsListData.GetSubjectsListCommand.builder().build();
-        GetSubjectsListData.GetSubjectsListResult result = getSubjectsListUseCase.getSubjectsList(command);
+        GetSubjectsListData.Command command = GetSubjectsListData.Command.builder().build();
+        GetSubjectsListData.Result result = getSubjectsListUseCase.getSubjectsList(command);
         GetSubjectsListDto.Response response = getSubjectsListDtoMapper.toResponse(result);
 
         return ResponseEntity

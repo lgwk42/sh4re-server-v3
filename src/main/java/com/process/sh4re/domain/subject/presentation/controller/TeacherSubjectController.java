@@ -35,8 +35,8 @@ public class TeacherSubjectController {
     public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
             @Valid @RequestBody CreateSubjectDto.Request request) {
         
-        CreateSubjectData.CreateSubjectCommand command = request.toCommand();
-        CreateSubjectData.CreateSubjectResult result = createSubjectUseCase.createSubject(command);
+        CreateSubjectData.Command command = request.toCommand();
+        CreateSubjectData.Result result = createSubjectUseCase.createSubject(command);
         CreateSubjectDto.Response response = createSubjectDtoMapper.toResponse(result);
 
         return ResponseEntity
@@ -49,8 +49,8 @@ public class TeacherSubjectController {
             @PathVariable Long id,
             @Valid @RequestBody UpdateSubjectDto.Request request) {
         
-        UpdateSubjectData.UpdateSubjectCommand command = request.toCommand(id);
-        UpdateSubjectData.UpdateSubjectResult result = updateSubjectUseCase.updateSubject(command);
+        UpdateSubjectData.Command command = request.toCommand(id);
+        UpdateSubjectData.Result result = updateSubjectUseCase.updateSubject(command);
         UpdateSubjectDto.Response response = updateSubjectDtoMapper.toResponse(result);
 
         return ResponseEntity
@@ -61,8 +61,8 @@ public class TeacherSubjectController {
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<DeleteSubjectDto.Response>> deleteSubject(@PathVariable Long id) {
         
-        DeleteSubjectData.DeleteSubjectCommand command = DeleteSubjectData.DeleteSubjectCommand.from(id);
-        DeleteSubjectData.DeleteSubjectResult result = deleteSubjectUseCase.deleteSubject(command);
+        DeleteSubjectData.Command command = DeleteSubjectData.Command.from(id);
+        DeleteSubjectData.Result result = deleteSubjectUseCase.deleteSubject(command);
         DeleteSubjectDto.Response response = deleteSubjectDtoMapper.toResponse(result);
 
         return ResponseEntity

@@ -22,7 +22,7 @@ public class GetSubjectsListUseCase {
     private final UserAuthenticationHolder userAuthenticationHolder;
     private final GetSubjectsListDataMapper getSubjectsListDataMapper;
 
-    public GetSubjectsListData.GetSubjectsListResult getSubjectsList(GetSubjectsListData.GetSubjectsListCommand command) {
+    public GetSubjectsListData.Result getSubjectsList(GetSubjectsListData.Command command) {
         User currentUser = userAuthenticationHolder.current();
         
         List<Subject> subjects = List.of(new Subject());

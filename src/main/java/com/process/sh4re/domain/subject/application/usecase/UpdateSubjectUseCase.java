@@ -14,7 +14,7 @@ public class UpdateSubjectUseCase {
     private final SubjectRepository subjectRepository;
     private final UpdateSubjectDataMapper updateSubjectDataMapper;
 
-    public UpdateSubjectData.UpdateSubjectResult updateSubject(UpdateSubjectData.UpdateSubjectCommand command) {
+    public UpdateSubjectData.Result updateSubject(UpdateSubjectData.Command command) {
         // logic
         Subject updatedSubject = new Subject();
         return updateSubjectDataMapper.toResult(updatedSubject);

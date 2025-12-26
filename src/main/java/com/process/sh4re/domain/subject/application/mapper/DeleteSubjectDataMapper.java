@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeleteSubjectDataMapper {
 
-    public DeleteSubjectData.DeleteSubjectResult toResult(Subject subject) {
-        return DeleteSubjectData.DeleteSubjectResult.builder()
+    public DeleteSubjectData.Result toResult(Subject subject) {
+        return DeleteSubjectData.Result.builder()
                 .id(subject.getSubjectId())
                 .build();
     }

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class DeleteSubjectDtoMapper {
 
-    public DeleteSubjectDto.Response toResponse(DeleteSubjectData.DeleteSubjectResult result) {
+    public DeleteSubjectDto.Response toResponse(DeleteSubjectData.Result result) {
         return DeleteSubjectDto.Response.builder()
                 .id(result.id())
                 .build();

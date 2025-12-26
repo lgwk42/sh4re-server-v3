@@ -12,7 +12,7 @@ public class CreateSubjectUseCase {
 
     private final CreateSubjectDataMapper createSubjectDataMapper;
 
-    public CreateSubjectData.CreateSubjectResult createSubject(CreateSubjectData.CreateSubjectCommand command) {
+    public CreateSubjectData.Result createSubject(CreateSubjectData.Command command) {
         // logic
         Subject savedSubject = new Subject();
         return createSubjectDataMapper.toResult(savedSubject);

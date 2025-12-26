@@ -5,7 +5,7 @@ import lombok.Builder;
 public class CreateSubjectData {
 
     @Builder
-    public record CreateSubjectCommand(
+    public record Command(
             String name,
             String description,
             Integer year,
@@ -13,7 +13,7 @@ public class CreateSubjectData {
     ) {}
 
     @Builder
-    public record CreateSubjectResult(
+    public record Result(
             Long id,
             String name,
             String description,

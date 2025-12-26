@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.announcement.domain;
+package com.process.sh4re.domain.notice.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.auth.domain.User;
@@ -17,8 +17,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "announcements")
-public class Announcement {
+@Table(name = "notice")
+public class Notice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "an_id", unique = true, nullable = false)

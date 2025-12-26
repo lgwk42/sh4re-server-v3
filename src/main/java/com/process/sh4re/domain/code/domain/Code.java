@@ -48,6 +48,10 @@ public class Code {
     @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
     private String codeBodyCode;
 
+    @Column(name = "co_is_hidden", nullable = false)
+    @Builder.Default
+    private Boolean isHidden = false;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)

@@ -26,6 +26,7 @@ public class AssignmentController {
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
+    private final FixAssignmentUseCase fixAssignmentUseCase;
     private final FixTestCaseUseCase fixTestCaseUseCase;
     private final DeleteTestCaseUseCase deleteTestCaseUseCase;
 
@@ -137,5 +138,17 @@ public class AssignmentController {
         CreateAssignmentDto.Response response = CreateAssignmentDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<FixAssignmentDto.Response>> fixAssignment(
+            @PathVariable Long id,
+            @Valid @RequestBody FixAssignmentDto.Request request
+    ) {
+        FixAssignmentData.Command command = request.toCommand();
+        FixAssignmentData.Result result = fixAssignmentUseCase.fixAssignment(id, command);
+        FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK));
     }
 }

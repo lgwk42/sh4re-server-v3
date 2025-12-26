@@ -1,0 +1,17 @@
+package com.process.sh4re.domain.assignment.presentation.mapper;
+
+import com.process.sh4re.domain.assignment.application.data.FixAssignmentData;
+import com.process.sh4re.domain.assignment.presentation.dto.FixAssignmentDto;
+
+public class FixAssignmentDtoMapper {
+    public static FixAssignmentDto.Response toResponse(FixAssignmentData.Result result) {
+        return FixAssignmentDto.Response.builder()
+                .id(result.id())
+                .title(result.title())
+                .description(result.description())
+                .unitId(result.unitId())
+                .attachedFiles(result.attachedFiles())
+                .testCases(result.testCases())
+                .build();
+    }
+}

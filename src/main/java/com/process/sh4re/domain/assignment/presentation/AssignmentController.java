@@ -18,7 +18,7 @@ import java.net.URI;
 @RequestMapping("/api/assignments")
 @RequiredArgsConstructor
 public class AssignmentController {
-    private final UploadAssignmentUseCase uploadAssignmentUseCase;
+    private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final FindAttachedFilesUseCase findAttachedFilesUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
@@ -27,12 +27,12 @@ public class AssignmentController {
     private final DeleteTestCaseUseCase deleteTestCaseUseCase;
 
     @PostMapping("/upload")
-    public ResponseEntity<ApiResponse<UploadAssignmentDto.Response>> uploadAssignment(
-            @Valid @RequestBody UploadAssignmentDto.Request request
+    public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
+            @Valid @RequestBody PresignAssignmentDto.Request request
     ) {
-        UploadAssignmentData.Command command = request.toCommand();
-        UploadAssignmentData.Result result = uploadAssignmentUseCase.uploadAssignment(command);
-        UploadAssignmentDto.Response response = UploadAssignmentDtoMapper.toResponse(result);
+        PresignAssignmentData.Command command = request.toCommand();
+        PresignAssignmentData.Result result = presignAssignmentUseCase.presignAssignment(command);
+        PresignAssignmentDto.Response response = PresignAssignmentDtoMapper.toResponse(result);
 
         return ResponseEntity
                 .created(URI.create("/api/assignments/upload"))

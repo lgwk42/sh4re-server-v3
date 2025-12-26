@@ -4,7 +4,7 @@ import lombok.Builder;
 
 import java.io.File;
 
-public class UploadAssignmentData {
+public class PresignAssignmentData {
     @Builder
     public record Command(
             String title,

@@ -1,33 +1,47 @@
 package com.process.sh4re.domain.code.presentation.controller;
 
+import java.net.URI;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.process.sh4re.domain.code.application.data.CreateCodeData;
 import com.process.sh4re.domain.code.application.data.DeleteCodeData;
 import com.process.sh4re.domain.code.application.data.GetCodeDetailData;
+import com.process.sh4re.domain.code.application.data.GetCodesListData;
 import com.process.sh4re.domain.code.application.data.LikeCodeData;
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import com.process.sh4re.domain.code.application.usecase.CreateCodeUseCase;
 import com.process.sh4re.domain.code.application.usecase.DeleteCodeUseCase;
 import com.process.sh4re.domain.code.application.usecase.GetCodeDetailUseCase;
+import com.process.sh4re.domain.code.application.usecase.GetCodesListUseCase;
 import com.process.sh4re.domain.code.application.usecase.LikeCodeUseCase;
 import com.process.sh4re.domain.code.application.usecase.UpdateCodeUseCase;
 import com.process.sh4re.domain.code.presentation.dto.CreateCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.GetCodeDetailDto;
+import com.process.sh4re.domain.code.presentation.dto.GetCodesListDto;
 import com.process.sh4re.domain.code.presentation.dto.LikeCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.UpdateCodeDto;
 import com.process.sh4re.domain.code.presentation.mapper.CreateCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.GetCodeDetailDtoMapper;
+import com.process.sh4re.domain.code.presentation.mapper.GetCodesListDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.LikeCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.UpdateCodeDtoMapper;
 import com.process.sh4re.global.dto.ApiResponse;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/codes")
@@ -39,23 +53,28 @@ public class CodeController {
     private final LikeCodeUseCase likeCodeUseCase;
     private final DeleteCodeUseCase deleteCodeUseCase;
     private final GetCodeDetailUseCase getCodeDetailUseCase;
+    private final GetCodesListUseCase getCodesListUseCase;
     private final CreateCodeDtoMapper createCodeMapper;
     private final UpdateCodeDtoMapper updateCodeDtoMapper;
     private final LikeCodeDtoMapper likeCodeDtoMapper;
     private final DeleteCodeDtoMapper deleteCodeDtoMapper;
     private final GetCodeDetailDtoMapper getCodeDetailDtoMapper;
+    private final GetCodesListDtoMapper getCodesListDtoMapper;
 
-    @PostMapping
-    public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(@Valid @RequestBody CreateCodeDto.Request request) {
+    @GetMapping
+    public ResponseEntity<ApiResponse<GetCodesListDto.Response>> getCodesList(
+            @RequestParam(name = "subject_id") Long subjectId,
+            @RequestParam(name = "author_id", required = false) Long authorId,
+            @RequestParam(name = "sort", required = false, defaultValue = "POPULAR") String sort) {
 
-        CreateCodeData.CreateCodeCommand command = request.toCommand();
-        CreateCodeData.CreateCodeResult result = createCodeUseCase.createCode(command);
-        CreateCodeDto.Response response = createCodeMapper.toResponse(result);
+        GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort);
+        GetCodesListData.GetCodesListCommand command = request.toCommand();
+        GetCodesListData.GetCodesListResult result = getCodesListUseCase.getCodesList(command);
+        GetCodesListDto.Response response = getCodesListDtoMapper.toResponse(result);
 
         return ResponseEntity
-                .created(URI.create("/api/codes/" + result.codeId()))
-                .body(ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED));
-
+                .ok()
+                .body(ApiResponse.success(response, "코드 목록 조회를 성공했습니다.", HttpStatus.OK));
     }
 
     @GetMapping("/{id}")
@@ -68,6 +87,19 @@ public class CodeController {
         return ResponseEntity
                 .ok()
                 .body(ApiResponse.success(response, "코드 상세 조회를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(@Valid @RequestBody CreateCodeDto.Request request) {
+
+        CreateCodeData.CreateCodeCommand command = request.toCommand();
+        CreateCodeData.CreateCodeResult result = createCodeUseCase.createCode(command);
+        CreateCodeDto.Response response = createCodeMapper.toResponse(result);
+
+        return ResponseEntity
+                .created(URI.create("/api/codes/" + result.codeId()))
+                .body(ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED));
+
     }
 
     @PatchMapping("/{id}")

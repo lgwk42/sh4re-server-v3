@@ -10,6 +10,7 @@ import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
 import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
+import com.process.sh4re.domain.unit.presentation.vo.Unit;
 import com.process.sh4re.domain.unit.presentation.vo.Units;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
@@ -69,5 +70,14 @@ public class UnitController {
         Units units = findUnitUseCase.findAllUnits();
 
         return ResponseEntity.ok(ApiResponse.success(units, "소단원 조회를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Unit>> findUnit(
+            @PathVariable Long id
+    ) {
+        Unit unit = findUnitUseCase.findUnit(id);
+
+        return ResponseEntity.ok(ApiResponse.success(unit, "소단원 조회를 성공했습니다.", HttpStatus.OK));
     }
 }

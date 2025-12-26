@@ -4,11 +4,13 @@ import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.application.data.FixUnitData;
 import com.process.sh4re.domain.unit.application.usecase.CreateUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.DeleteUnitUseCase;
+import com.process.sh4re.domain.unit.application.usecase.FindUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FixUnitUseCase;
 import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
 import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
+import com.process.sh4re.domain.unit.presentation.vo.Units;
 import com.process.sh4re.global.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,7 @@ public class UnitController {
     private final CreateUnitUseCase createUnitUseCase;
     private final FixUnitUseCase fixUnitUseCase;
     private final DeleteUnitUseCase deleteUnitUseCase;
+    private final FindUnitUseCase findUnitUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateUnitDto.Response>> createUnit(
@@ -59,5 +62,12 @@ public class UnitController {
         deleteUnitUseCase.deleteUnit(id);
 
         return ResponseEntity.ok(ApiResponse.success("소단원 삭제를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<Units>> findAllUnits() {
+        Units units = findUnitUseCase.findAllUnits();
+
+        return ResponseEntity.ok(ApiResponse.success(units, "소단원 조회를 성공했습니다.", HttpStatus.OK));
     }
 }

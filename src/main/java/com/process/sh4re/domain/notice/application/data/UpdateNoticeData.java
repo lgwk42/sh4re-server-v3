@@ -7,11 +7,11 @@ import java.time.Instant;
 import java.util.List;
 import lombok.Builder;
 
-public class CreateNoticeData {
+public class UpdateNoticeData {
 
   @Builder
   public record Command(
-      Long subjectId,
+      Long noticeId,
       Long userId,
       String label,
       String title,

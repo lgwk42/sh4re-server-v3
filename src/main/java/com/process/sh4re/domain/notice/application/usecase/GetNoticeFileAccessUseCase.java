@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.notice.application.usecase;
 
-import com.process.sh4re.domain.notice.application.data.DownloadNoticeFileData;
+import com.process.sh4re.domain.notice.application.data.GetNoticeFileAccessData;
 import com.process.sh4re.domain.notice.repository.NoticeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -9,11 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
-public class DownloadNoticeFileUseCase {
+public class GetNoticeFileAccessUseCase {
 
   private NoticeRepository noticeRepository;
 
-  public DownloadNoticeFileData.Result execute(DownloadNoticeFileData.Command command) {
+  public GetNoticeFileAccessData.Result execute(GetNoticeFileAccessData.Command command) {
     return null;
   }
 }

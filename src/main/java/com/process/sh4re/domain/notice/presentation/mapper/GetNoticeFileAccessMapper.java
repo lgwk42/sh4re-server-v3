@@ -1,14 +1,14 @@
 package com.process.sh4re.domain.notice.presentation.mapper;
 
-import com.process.sh4re.domain.notice.application.data.DownloadNoticeFileData;
-import com.process.sh4re.domain.notice.presentation.dto.DownloadNoticeFileDto;
+import com.process.sh4re.domain.notice.application.data.GetNoticeFileAccessData;
+import com.process.sh4re.domain.notice.presentation.dto.GetNoticeFileAccessDto;
 
-public class DownloadNoticeFileMapper {
+public class GetNoticeFileAccessMapper {
 
-  private DownloadNoticeFileMapper() {}
+  private GetNoticeFileAccessMapper() {}
 
-  public static DownloadNoticeFileDto.Response toResponse(DownloadNoticeFileData.Result result) {
-    return DownloadNoticeFileDto.Response.builder()
+  public static GetNoticeFileAccessDto.Response toResponse(GetNoticeFileAccessData.Result result) {
+    return GetNoticeFileAccessDto.Response.builder()
         .url(result.url())
         .build();
   }

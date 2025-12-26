@@ -8,7 +8,7 @@ import com.process.sh4re.domain.assignment.domain.Assignment;
 
 import java.util.List;
 
-import com.process.sh4re.domain.unit.domain.Unit;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 
 public record GetAllAssignmentsResponse(
         List<AssignmentsByUnit> assignments,

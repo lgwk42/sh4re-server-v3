@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.handout.dto;
 
-import com.process.sh4re.domain.unit.domain.Unit;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

@@ -15,7 +15,7 @@ import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.code.domain.Code;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
-import com.process.sh4re.domain.unit.domain.Unit;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.global.exception.AuthException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 

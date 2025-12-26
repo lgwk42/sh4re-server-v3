@@ -30,6 +30,7 @@ public class AssignmentController {
     private final FixTestCaseUseCase fixTestCaseUseCase;
     private final DeleteTestCaseUseCase deleteTestCaseUseCase;
     private final DeleteAssignmentUseCase deleteAssignmentUseCase;
+    private final AssignAssignmentUseCase assignAssignmentUseCase;
 
     @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
@@ -160,5 +161,16 @@ public class AssignmentController {
         deleteAssignmentUseCase.deleteAssignment(id);
 
         return ResponseEntity.ok(ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping("/{assignmentId}/assign")
+    public ResponseEntity<ApiResponse<Void>> assignAssignment(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
+            @RequestBody AssignAssignmentDto.Request request
+    ) {
+        AssignAssignmentData.Command command = request.toCommand();
+        assignAssignmentUseCase.assignAssignment(assignmentId, command);
+
+        return ResponseEntity.ok(ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK));
     }
 }

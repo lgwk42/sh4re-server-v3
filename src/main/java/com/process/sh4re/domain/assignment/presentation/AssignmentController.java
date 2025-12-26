@@ -29,6 +29,7 @@ public class AssignmentController {
     private final FixAssignmentUseCase fixAssignmentUseCase;
     private final FixTestCaseUseCase fixTestCaseUseCase;
     private final DeleteTestCaseUseCase deleteTestCaseUseCase;
+    private final DeleteAssignmentUseCase deleteAssignmentUseCase;
 
     @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
@@ -150,5 +151,14 @@ public class AssignmentController {
         FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteAssignment(
+            @PathVariable Long id
+    ) {
+        deleteAssignmentUseCase.deleteAssignment(id);
+
+        return ResponseEntity.ok(ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK));
     }
 }

@@ -26,7 +26,7 @@ import com.process.sh4re.global.tenant.TenantUtil;
 @Configuration
 @EnableJpaRepositories(
         basePackages = {
-                "com.process.sh4re.domain.announcement.repository",
+            "com.process.sh4re.domain.notice.repository",
                 "com.process.sh4re.domain.assignment.repository",
                 "com.process.sh4re.domain.classplacement.repository",
                 "com.process.sh4re.domain.code.repository",

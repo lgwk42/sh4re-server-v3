@@ -5,19 +5,15 @@ import java.time.Instant;
 import java.util.List;
 import lombok.Builder;
 
-public class GetAllNoticeData {
+public class GetNoticeData {
 
   @Builder
   public record Command (
-      Long subjectId
-  ) {}
-
-  public record Result (
-      List<NoticeResult> notices
+      Long id
   ) {}
 
   @Builder
-  public record NoticeResult(
+  public record Result(
       Long id,
       String label,
       String title,

@@ -1,26 +1,20 @@
 package com.process.sh4re.domain.notice.presentation.mapper;
 
-import com.process.sh4re.domain.notice.application.data.GetAllNoticesData;
-import com.process.sh4re.domain.notice.presentation.dto.GetAllNoticesDto;
-import com.process.sh4re.domain.notice.presentation.dto.GetAllNoticesDto.NoticeResponse;
-import java.util.List;
+import com.process.sh4re.domain.notice.application.data.GetNoticeData;
+import com.process.sh4re.domain.notice.presentation.dto.GetNoticeDto;
 
-public class GetNoticesDtoMapper {
+public class GetNoticeDtoMapper {
 
-  private GetNoticesDtoMapper() {}
+  private GetNoticeDtoMapper() {}
 
-  public static GetAllNoticesDto.Response toResponse(GetAllNoticesData.Result result) {
-    List<NoticeResponse> noticeResponses = result.notices().stream()
-        .map(notice ->
-            NoticeResponse.builder()
-              .id(notice.id())
-              .title(notice.title())
-              .author(notice.author())
-              .attachedFiles(notice.attachedFiles())
-              .createdAt(notice.createdAt())
-              .build()
-        ).toList();
-
-    return new GetAllNoticesDto.Response(noticeResponses);
+  public static GetNoticeDto.Response toResponse(GetNoticeData.Result result) {
+    return GetNoticeDto.Response.builder()
+        .id(result.id())
+        .title(result.title())
+        .content(result.content())
+        .author(result.author())
+        .attachedFiles(result.attachedFiles())
+        .createdAt(result.createdAt())
+        .build();
   }
 }

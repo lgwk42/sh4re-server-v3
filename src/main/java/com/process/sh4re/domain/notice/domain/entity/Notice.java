@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.notice.domain;
+package com.process.sh4re.domain.notice.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.auth.domain.User;
@@ -42,15 +42,6 @@ public class Notice {
 
     @Column(name = "an_content", nullable = false)
     private String announcementContent;
-
-    @Column(name = "an_school_year", nullable = false)
-    private Integer announcementSchoolYear;
-
-    @Column(name = "an_grade", nullable = false)
-    private Integer announcementGrade;
-
-    @Column(name = "an_class_number", nullable = false)
-    private Integer announcementClassNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", nullable = false)

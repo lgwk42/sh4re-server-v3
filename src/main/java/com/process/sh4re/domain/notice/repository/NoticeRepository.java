@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.process.sh4re.domain.notice.domain.entity.Notice;
 
 @Repository
-public interface AnnouncementRepository extends JpaRepository<Notice, Long> {
+public interface NoticeRepository extends JpaRepository<Notice, Long> {
     @Query("""
         select an
         from Notice an

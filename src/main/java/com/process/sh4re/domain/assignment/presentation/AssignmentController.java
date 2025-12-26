@@ -21,6 +21,7 @@ public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
     private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
+    private final CreateAssignmentUseCase createAssignmentUseCase;
     private final FindAssignmentDetailedUseCase findAssignmentDetailedUseCase;
     private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
@@ -125,5 +126,16 @@ public class AssignmentController {
         DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK));
+    }
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
+            @Valid @RequestBody CreateAssignmentDto.Request request
+    ) {
+        CreateAssignmentData.Command command = request.toCommand();
+        CreateAssignmentData.Result result = createAssignmentUseCase.createAssignment(command);
+        CreateAssignmentDto.Response response = CreateAssignmentDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK));
     }
 }

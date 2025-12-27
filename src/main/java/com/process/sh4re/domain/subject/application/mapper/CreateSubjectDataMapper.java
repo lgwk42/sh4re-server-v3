@@ -1,0 +1,27 @@
+package com.process.sh4re.domain.subject.application.mapper;
+
+import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
+import com.process.sh4re.domain.subject.domain.Subject;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CreateSubjectDataMapper {
+
+    public CreateSubjectData.Result toResult(Subject subject) {
+        return CreateSubjectData.Result.builder()
+                .id(subject.getSubjectId())
+                .name(subject.getSubjectName())
+                .description(subject.getSubjectDescription())
+                .year(getYearFromSubject(subject))
+                .grade(subject.getSubjectGrade())
+                .build();
+    }
+
+    private Integer getYearFromSubject(Subject subject) {
+        if (subject.getClassPlacement() == null) {
+            return null;
+        }
+        // TODO: ClassPlacement에서 year 필드 추가 필요
+        return null;
+    }
+}

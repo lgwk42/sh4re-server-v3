@@ -9,8 +9,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
@@ -23,7 +21,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.exception.ApplicationException;
@@ -139,31 +136,6 @@ public class JwtTokenProvider {
         }
     }
 
-    public String getJwtFromRequest(HttpServletRequest request) {
-        String bearerToken = request.getHeader("Authorization");
-        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
-            return bearerToken.substring(7);
-        }
-        return null;
-    }
-
-    public String getRefreshTokenFromRequest(HttpServletRequest request) {
-        String refreshToken = null;
-        Cookie[] cookies = request.getCookies();
-
-        if (cookies != null) {
-            for (Cookie cookie : cookies) {
-                if (cookie.getName().equals("refreshToken")) {
-                    refreshToken = cookie.getValue();
-                    break;
-                }
-            }
-        }
-
-        if (refreshToken == null) throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        return refreshToken;
-    }
-
     public TokenStatus validateToken(String token) {
         try {
             Jwts.parserBuilder()
@@ -176,23 +148,5 @@ public class JwtTokenProvider {
         } catch (UnsupportedJwtException | MalformedJwtException | SignatureException | IllegalArgumentException e) {
             return TokenStatus.INVALID;
         }
-    }
-
-    public void validateRefreshToken(String refreshToken) {
-        if (validateToken(refreshToken) != TokenStatus.AUTHENTICATED) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        }
-
-        String username = extractUsername(refreshToken);
-//        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
-        if(true) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        }
-    }
-
-    public String generateNewRefreshToken(User user) {
-        String newRefreshToken = generateRefreshToken(user);
-//        refreshTokenService.saveOrUpdateRefreshToken(user.getUserUsername(), newRefreshToken);
-        return newRefreshToken;
     }
 }

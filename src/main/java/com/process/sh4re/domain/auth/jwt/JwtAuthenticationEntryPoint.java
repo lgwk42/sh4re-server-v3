@@ -29,8 +29,9 @@ import com.process.sh4re.global.exception.ApplicationException;
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     private final ObjectMapper objectMapper;
-    private final JwtTokenProvider jwtTokenProvider;
+    private final JwtUtil jwtUtil;
 
+    // jwt 인증 실패 시 클라이언트에 보낼 에러 응답을 만듬
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException authException) throws IOException {
@@ -71,7 +72,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     }
 
     private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String token = jwtTokenProvider.getJwtFromRequest(request);
+        String token = jwtUtil.getJwtFromRequest(request);
         if (!StringUtils.hasText(token)) {
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

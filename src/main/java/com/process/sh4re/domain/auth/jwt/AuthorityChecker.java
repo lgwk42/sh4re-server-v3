@@ -11,7 +11,6 @@ import org.springframework.security.web.access.intercept.RequestAuthorizationCon
 import org.springframework.stereotype.Component;
 import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
 
-@Component
 public class AuthorityChecker {
     public static AuthorizationDecision check(
             Supplier<Authentication> auth,

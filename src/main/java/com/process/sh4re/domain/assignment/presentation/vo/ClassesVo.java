@@ -6,7 +6,7 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record Classes(
+public record ClassesVo(
         @NotNull(message = "클래스는 비워있을 수 없습니다.")
-        List<Class> classes
+        List<ClassVo> classes
 ) {}

@@ -7,9 +7,9 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record AttachedFiles(
-        @JsonProperty("attached_files")
+public record TestCasesVo(
+        @JsonProperty("test_cases")
         @NotEmpty
-        List<AttachedFile> attachedFiles
+        List<TestCaseVo> testCases
 ) {
 }

@@ -1,28 +1,39 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassesUseCase;
-import com.process.sh4re.domain.assignment.presentation.vo.Classes;
+import com.process.sh4re.domain.assignment.presentation.vo.AssignmentVo;
+import com.process.sh4re.domain.assignment.presentation.vo.ClassesVo;
 import com.process.sh4re.global.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/dashboard")
 @RequiredArgsConstructor
 public class DashBoardController {
     private final FindDashboardClassesUseCase findDashboardClassesUseCase;
+    private final FindDashboardClassUseCase findDashboardClassUseCase;
 
     @GetMapping("/classes")
-    public ResponseEntity<ApiResponse<Classes>> findDashboardClasses(
+    public ResponseEntity<ApiResponse<ClassesVo>> findDashboardClasses(
             @ModelAttribute Long subjectId
     ) {
-        Classes classes = findDashboardClassesUseCase.findDashboardClasses(subjectId);
+        ClassesVo classes = findDashboardClassesUseCase.findDashboardClasses(subjectId);
 
         return ResponseEntity.ok(ApiResponse.success(classes, "반별 종홥 과제 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping("/classes/{classNumber}")
+    public ResponseEntity<ApiResponse<AssignmentVo>> findDashboardClass(
+            @JsonProperty("class_number") @PathVariable Integer classNumber,
+            @JsonProperty("subject_id") @ModelAttribute Long subjectId
+    ) {
+        AssignmentVo assignment = findDashboardClassUseCase.findDashboardClassUseCase(classNumber, subjectId);
+
+        return ResponseEntity.ok(ApiResponse.success(assignment, "특정 반의 과제 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
     }
 }

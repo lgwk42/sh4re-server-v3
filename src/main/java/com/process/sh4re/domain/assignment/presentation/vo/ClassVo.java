@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 @Builder
-public record Class(
+public record ClassVo(
         @JsonProperty("class_number")
         @NotNull(message = "반 번호는 필수입니다.")
         Integer classNumber,

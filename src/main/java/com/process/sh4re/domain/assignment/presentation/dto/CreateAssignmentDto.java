@@ -2,8 +2,8 @@ package com.process.sh4re.domain.assignment.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.CreateAssignmentData;
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCases;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -23,10 +23,10 @@ public class CreateAssignmentDto {
             String description,
             @Valid
             @JsonProperty("attached_files")
-            List<AttachedFiles> attachedFiles,
+            List<AttachedFilesVo> attachedFiles,
             @Valid
             @JsonProperty("test_cases")
-            TestCases testCases,
+            TestCasesVo testCases,
             @NotNull(message = "마감일은 필수입니다.")
             Date deadline,
             @JsonProperty("unit_id")
@@ -54,9 +54,9 @@ public class CreateAssignmentDto {
             String title,
             String description,
             @JsonProperty("attached_files")
-            List<AttachedFiles> attachedFiles,
+            List<AttachedFilesVo> attachedFiles,
             @JsonProperty("test_cases")
-            TestCases testCases,
+            TestCasesVo testCases,
             Date deadline,
             @JsonProperty("unit_id")
             Long unitId

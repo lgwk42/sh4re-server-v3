@@ -1,8 +1,8 @@
 package com.process.sh4re.domain.code.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.assignment.domain.Assignment;
-import com.process.sh4re.domain.auth.domain.User;
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
+import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -51,6 +51,10 @@ public class Code {
 
     @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
     private String codeBodyCode;
+
+    @Column(name = "co_is_hidden", nullable = false)
+    @Builder.Default
+    private Boolean isHidden = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)

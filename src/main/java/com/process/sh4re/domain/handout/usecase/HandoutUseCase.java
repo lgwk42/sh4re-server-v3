@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.process.sh4re.domain.handout.dto.*;
-import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
+import com.process.sh4re.domain.subject.legacy.usecase.SubjectUseCase;
 import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -14,7 +14,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;

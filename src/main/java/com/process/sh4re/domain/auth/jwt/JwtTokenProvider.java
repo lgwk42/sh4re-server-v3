@@ -24,11 +24,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.AuthException;
-import com.process.sh4re.domain.auth.domain.TokenStatus;
+import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;
 
 @Slf4j

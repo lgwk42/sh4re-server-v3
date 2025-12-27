@@ -2,7 +2,6 @@ package com.process.sh4re.domain.handout.dto;
 
 import java.time.LocalDateTime;
 
-import com.process.sh4re.domain.auth.domain.User;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import jakarta.validation.constraints.NotBlank;

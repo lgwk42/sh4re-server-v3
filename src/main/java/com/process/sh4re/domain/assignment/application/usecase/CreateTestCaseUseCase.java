@@ -1,0 +1,17 @@
+package com.process.sh4re.domain.assignment.application.usecase;
+
+import com.process.sh4re.domain.assignment.application.data.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class CreateTestCaseUseCase {
+    private final AssignmentRepository assignmentRepository;
+
+    // 테스트 케이스 생성
+    public CreateTestCaseData.Result createTestCase(Long id) {
+        return CreateTestCaseData.Result.builder().build();
+    }
+}

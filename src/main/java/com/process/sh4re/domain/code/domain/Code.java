@@ -4,11 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -50,6 +46,10 @@ public class Code {
 
     @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
     private String codeBodyCode;
+
+    @Column(name = "co_is_hidden", nullable = false)
+    @Builder.Default
+    private Boolean isHidden = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)

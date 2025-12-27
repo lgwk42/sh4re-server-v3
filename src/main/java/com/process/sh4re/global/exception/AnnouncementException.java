@@ -1,6 +1,6 @@
 package com.process.sh4re.global.exception;
 
-import com.process.sh4re.domain.announcement.statuscode.AnnouncementStatusCode;
+import com.process.sh4re.domain.notice.statuscode.AnnouncementStatusCode;
 
 public class AnnouncementException extends ApplicationException {
     private AnnouncementException(AnnouncementStatusCode statusCode) {

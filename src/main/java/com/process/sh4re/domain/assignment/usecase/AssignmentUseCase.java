@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import com.process.sh4re.domain.assignment.dto.*;
-import com.process.sh4re.domain.subject.usecase.SubjectUseCase;
+import com.process.sh4re.domain.subject.legacy.usecase.SubjectUseCase;
 import com.process.sh4re.domain.unit.usecase.UnitUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

@@ -19,7 +19,7 @@ import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
 import com.process.sh4re.global.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
-import com.process.sh4re.domain.unit.domain.Unit;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;
 import com.process.sh4re.domain.auth.usecase.AuthorizationUseCase;
 

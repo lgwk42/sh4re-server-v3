@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.unit.dto;
 
-import com.process.sh4re.domain.unit.domain.Unit;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 
 import java.util.List;
 

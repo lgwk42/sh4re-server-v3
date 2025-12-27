@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableJpaRepositories(
         basePackages = {
                 "com.process.sh4re.domain.auth.repository",
+                "com.process.sh4re.domain.user.repository",
                 "com.process.sh4re.domain.school.repository"
         },
         entityManagerFactoryRef = "mainEntityManagerFactory",
@@ -52,6 +53,7 @@ public class MainDBConfig {
             @Qualifier("mainDataSource") DataSource ds) {
         return createEntityManagerFactory(ds,
             "com.process.sh4re.domain.auth.domain",
+            "com.process.sh4re.domain.user.domain",
             "com.process.sh4re.domain.school.domain"
         );
     }

@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.classplacement.usecase;
 
 import com.process.sh4re.domain.subject.exception.ClassPlacementNotFound;
+import com.process.sh4re.global.exception.ApplicationException;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,15 +26,15 @@ public class ClassPlacementUseCase {
     }
 
     public Optional<ClassPlacement> findLatestClassPlacementByUserId(Long userId) {
-        return classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
+        return classPlacementRepository.findTop1ByUserIdOrderByClassPlacementCreatedAtDesc(userId);
     }
 
     public ClassPlacement findLatestClassPlacementByUserIdOrElseThrow(Long userId) {
         if (userId == null) throw new ClassPlacementNotFound();
 
-        Optional<ClassPlacement> classPlacementOpt = classPlacementRepository.findTop1ByUserIdOrderBySchoolYearDesc(userId);
+        Optional<ClassPlacement> classPlacementOpt = classPlacementRepository.findTop1ByUserIdOrderByClassPlacementCreatedAtDesc(userId);
         if (classPlacementOpt.isEmpty())
-            throw ClassPlacementException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND);
+            throw ApplicationException.of(ClassPlacementStatusCode.CLASS_PLACEMENT_NOT_FOUND.getHttpStatus());
 
         return classPlacementOpt.get();
     }

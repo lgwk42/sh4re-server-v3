@@ -12,8 +12,8 @@ import com.process.sh4re.domain.subject.domain.Subject;
 
 @Repository
 public interface HandoutRepository extends JpaRepository<Handout, Long> {
-    @Query("SELECT h FROM Handout h JOIN FETCH h.unit WHERE h.subject = :subject")
-    Page<Handout> findAllBySubject(Subject subject, Pageable pageable);
-
-    List<Handout> findAllByUnitIdOrderByCreatedAtDesc(Long unitId);
+//    @Query("SELECT h FROM Handout h JOIN FETCH h.unit WHERE h.subject = :subject")
+//    Page<Handout> findAllBySubject(Subject subject, Pageable pageable);
+//
+//    List<Handout> findAllByUnitIdOrderByCreatedAtDesc(Long unitId);
 }

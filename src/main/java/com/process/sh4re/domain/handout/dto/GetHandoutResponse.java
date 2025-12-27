@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.handout.dto;
 
+import com.process.sh4re.domain.user.domain.entity.User;
 import java.time.LocalDateTime;
 
 import com.process.sh4re.domain.handout.domain.Handout;
@@ -29,14 +30,14 @@ public record GetHandoutResponse(
 ) {
     public static GetHandoutResponse from(Handout handout, User author) {
         return GetHandoutResponse.builder()
-                .id(handout.getId())
-                .title(handout.getTitle())
-                .description(handout.getDescription())
+                .id(handout.getHandOutId())
+                .title(handout.getHandOutTitle())
+                .description(handout.getHandOutDescription())
                 .author(author)
-                .fileUrl(handout.getFileUrl())
+                .fileUrl(handout.getHandOutFileUrl())
                 .subject(handout.getSubject())
-                .createdAt(handout.getCreatedAt())
-                .updatedAt(handout.getUpdatedAt())
+                .createdAt(handout.getHandOutCreatedAt())
+                .updatedAt(handout.getHandOutUpdatedAt())
                 .build();
     }
 }

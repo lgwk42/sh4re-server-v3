@@ -20,7 +20,7 @@ public class GetCodeDetailDataMapper {
                 .likeCount(1)
                 .isLiked(true)
                 .author(GetCodeDetailData.AuthorInfo.builder()
-                        .name(code.getUser().getUserName())
+                        .name(code.getUserId().toString())
                         .profileUrl("https://profile") // TODO: edit user entity
                         .build())
                 .language(code.getCodeLanguage())

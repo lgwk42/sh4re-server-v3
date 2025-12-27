@@ -5,6 +5,7 @@ import com.process.sh4re.domain.subject.application.data.CreateSubjectUnitData;
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectUnitData;
 import com.process.sh4re.domain.subject.application.usecase.CreateSubjectUnitUseCase;
+import com.process.sh4re.domain.subject.application.usecase.DeleteSubjectUnitUseCase;
 import com.process.sh4re.domain.subject.application.usecase.GetSubjectsListUseCase;
 import com.process.sh4re.domain.subject.application.usecase.UpdateSubjectUnitUseCase;
 import com.process.sh4re.domain.subject.presentation.dto.CreateSubjectUnitDto;
@@ -31,6 +32,7 @@ public class SubjectController {
     private final GetSubjectsListDtoMapper getSubjectsListDtoMapper;
     private final CreateSubjectUnitUseCase createSubjectUnitUseCase;
     private final UpdateSubjectUnitUseCase updateSubjectUnitUseCase;
+    private final DeleteSubjectUnitUseCase deleteSubjectUnitUseCase;
 
     @GetMapping
     public ResponseEntity<ApiResponse<GetSubjectsListDto.Response>> getSubjectsList() {
@@ -69,5 +71,15 @@ public class SubjectController {
         UpdateSubjectUnitDto.Response response = UpdateSubjectUnitDtoMapper.toResponse(result);
 
         return ResponseEntity.ok(ApiResponse.success(response, "단원 정보를 성공적으로 수정했습니다.", HttpStatus.OK));
+    }
+
+    @DeleteMapping("/{subjectId}/units/{unitId}")
+    public ResponseEntity<ApiResponse<Void>> deleteSubjectUnit(
+            @JsonProperty("subject_id") @PathVariable Long subjectId,
+            @JsonProperty("unit_id") @PathVariable Long unitId
+    ) {
+        deleteSubjectUnitUseCase.deleteSubjectUnit(subjectId, unitId);
+
+        return ResponseEntity.ok(ApiResponse.success("단원 정보를 성공적으로 삭제했습니다.", HttpStatus.OK));
     }
 }

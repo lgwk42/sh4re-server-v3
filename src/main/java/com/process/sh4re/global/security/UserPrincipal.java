@@ -1,5 +1,6 @@
 package com.process.sh4re.global.security;
 
+import com.process.sh4re.domain.user.domain.entity.User;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -19,12 +20,12 @@ public class UserPrincipal implements UserDetails {
 
     public UserPrincipal(User user) {
         this.user = user;
-        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getRole().getAuthority()));
+        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getUserRole().name()));
     }
 
     public UserPrincipal(User user, Map<String, Object> attributes, String nameAttributeKey) {
         this.user = user;
-        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getRole().getAuthority()));
+        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getUserRole().name()));
         this.attributes = attributes;
         this.nameAttributeKey = nameAttributeKey;
     }
@@ -42,12 +43,12 @@ public class UserPrincipal implements UserDetails {
      */
     @Override
     public String getPassword() {
-        return user.getPassword();
+        return user.getUserPassword();
     }
 
     @Override
     public String getUsername() {
-        return user.getUsername();
+        return user.getUserUsername();
     }
 
     @Override
@@ -71,6 +72,6 @@ public class UserPrincipal implements UserDetails {
     }
 
     public Long getId() {
-        return user.getId();
+        return user.getUserId();
     }
 }

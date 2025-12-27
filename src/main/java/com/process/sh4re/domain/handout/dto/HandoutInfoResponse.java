@@ -26,7 +26,7 @@ public record HandoutInfoResponse(
                 .title(handout.getHandOutTitle())
                 .description(handout.getHandOutDescription())
                 .fileUrl(handout.getHandOutFileUrl())
-                .authorId(handout.getUser().getUserId())
+                .authorId(handout.getUserId())
                 .unit(UnitResponse.from(handout.getUnit()))
                 .build();
     }

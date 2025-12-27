@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.code.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.auth.domain.User;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -42,15 +42,12 @@ public class Comment {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User author;
+    private Long authorId;
 
-    public void update(String content, Code code, User author) {
+    public void update(String content, Code code, Long authorId) {
         this.commentContent = content;
         this.code = code;
-        this.author = author;
+        this.authorId = authorId;
     }
 
     public void edit(String content) {

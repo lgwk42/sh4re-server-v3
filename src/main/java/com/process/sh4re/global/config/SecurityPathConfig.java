@@ -1,5 +1,6 @@
 package com.process.sh4re.global.config;
 
+import com.process.sh4re.domain.user.domain.enums.Role;
 import java.util.ArrayList;
 import java.util.List;
 

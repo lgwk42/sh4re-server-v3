@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.notice.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -42,8 +43,5 @@ public class Notice {
     @Column(name = "an_content", nullable = false)
     private String announcementContent;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
-    private User announcementAuthor;
+    private Long announcementAuthorId;
 }

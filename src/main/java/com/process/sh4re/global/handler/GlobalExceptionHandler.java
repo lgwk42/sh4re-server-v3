@@ -5,6 +5,8 @@ import java.util.Map;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
@@ -29,14 +31,14 @@ import com.process.sh4re.global.exception.ApplicationException;
 public class GlobalExceptionHandler {
     @ExceptionHandler(ApplicationException.class)
     public ResponseEntity<ApiResponse<Void>> handleApplicationException(ApplicationException ex) {
-        StatusCode statusCode = ex.getStatusCode();
+        HttpStatusCode statusCode = ex.getHttpStatusCode();
         ErrorResponse error = ErrorResponse.of(
-                statusCode.getCode(),
-                ex.getMessage() != null ? ex.getMessage() : statusCode.getMessage()
+                statusCode.toString(),
+                ex.getMessage() != null ? ex.getMessage() : statusCode.toString()
         );
         return ResponseEntity
-                .status(statusCode.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .status(statusCode.value())
+                .body(ApiResponse.error(error, HttpStatus.valueOf(statusCode.value())));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -56,7 +58,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
@@ -76,7 +78,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
@@ -88,7 +90,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
@@ -100,7 +102,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -112,7 +114,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler(IllegalStateException.class)
@@ -124,7 +126,7 @@ public class GlobalExceptionHandler {
             );
             return ResponseEntity
                     .status(TenantStatusCode.TENANT_NOT_FOUND.getHttpStatus())
-                    .body(ApiResponse.error(error));
+                    .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
         }
         ErrorResponse error = ErrorResponse.of(
                 CommonStatusCode.INTERNAL_SERVER_ERROR.getCode(),
@@ -132,7 +134,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(CommonStatusCode.INTERNAL_SERVER_ERROR.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.INTERNAL_SERVER_ERROR));
     }
 
     @ExceptionHandler(BadCredentialsException.class)
@@ -143,7 +145,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(AuthStatusCode.INVALID_CREDENTIALS.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.UNAUTHORIZED));
     }
 
     @ExceptionHandler(LockedException.class)
@@ -154,7 +156,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(AuthStatusCode.ACCOUNT_LOCKED.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.FORBIDDEN));
     }
 
     @ExceptionHandler(DisabledException.class)
@@ -165,7 +167,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(AuthStatusCode.ACCOUNT_DISABLED.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.FORBIDDEN));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -176,7 +178,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(CommonStatusCode.ENDPOINT_NOT_FOUND.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.NOT_FOUND));
     }
 
     @ExceptionHandler(Exception.class)
@@ -188,6 +190,6 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity
                 .status(CommonStatusCode.INTERNAL_SERVER_ERROR.getHttpStatus())
-                .body(ApiResponse.error(error));
+                .body(ApiResponse.error(error, HttpStatus.INTERNAL_SERVER_ERROR));
     }
 }

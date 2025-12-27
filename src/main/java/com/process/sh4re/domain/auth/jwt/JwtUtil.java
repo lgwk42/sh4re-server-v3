@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import com.process.sh4re.domain.auth.domain.TokenStatus;
+import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.usecase.CustomUserDetailUseCase;
 import com.process.sh4re.domain.school.usecase.SchoolUseCase;
 import jakarta.servlet.http.HttpServletRequest;

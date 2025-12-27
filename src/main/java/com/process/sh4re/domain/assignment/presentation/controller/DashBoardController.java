@@ -1,10 +1,11 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.assignment.application.usecase.FindAssignmentsStudentsUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassesUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindStudentAssignmentUseCase;
-import com.process.sh4re.domain.assignment.presentation.vo.AssignmentVo;
+import com.process.sh4re.domain.assignment.application.usecase.FindStudentsAssignmentsUseCase;
+import com.process.sh4re.domain.assignment.presentation.vo.AssignmentsVo;
 import com.process.sh4re.domain.assignment.presentation.vo.ClassesVo;
 import com.process.sh4re.domain.assignment.presentation.vo.StudentsVo;
 import com.process.sh4re.global.dto.ApiResponse;
@@ -19,7 +20,8 @@ import org.springframework.web.bind.annotation.*;
 public class DashBoardController {
     private final FindDashboardClassesUseCase findDashboardClassesUseCase;
     private final FindDashboardClassUseCase findDashboardClassUseCase;
-    private final FindStudentAssignmentUseCase findStudentAssignmentUseCase;
+    private final FindAssignmentsStudentsUseCase findAssignmentsStudentsUseCase;
+    private final FindStudentsAssignmentsUseCase findStudentsAssignmentsUseCase;
 
     @GetMapping("/classes")
     public ResponseEntity<ApiResponse<ClassesVo>> findDashboardClasses(
@@ -31,22 +33,31 @@ public class DashBoardController {
     }
 
     @GetMapping("/classes/{classNumber}")
-    public ResponseEntity<ApiResponse<AssignmentVo>> findDashboardClass(
+    public ResponseEntity<ApiResponse<AssignmentsVo>> findDashboardClass(
             @JsonProperty("class_number") @PathVariable Integer classNumber,
             @JsonProperty("subject_id") @ModelAttribute Long subjectId
     ) {
-        AssignmentVo assignment = findDashboardClassUseCase.findDashboardClassUseCase(classNumber, subjectId);
+        AssignmentsVo assignments = findDashboardClassUseCase.findDashboardClassUseCase(classNumber, subjectId);
 
-        return ResponseEntity.ok(ApiResponse.success(assignment, "특정 반의 과제 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
+        return ResponseEntity.ok(ApiResponse.success(assignments, "특정 반의 과제 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
     }
 
     @GetMapping("/classes/{classNumber}/assignments/{assignmentId}")
-    public ResponseEntity<ApiResponse<StudentsVo>> findStudentAssignment(
+    public ResponseEntity<ApiResponse<StudentsVo>> findAssignmentsStudents(
             @JsonProperty("class_number") @PathVariable Integer classNumber,
             @JsonProperty("assignment_id") @PathVariable Long assignmentId
     ) {
-        StudentsVo students = findStudentAssignmentUseCase.findStudentAssignment(classNumber, assignmentId);
+        StudentsVo students = findAssignmentsStudentsUseCase.findAssignmentsStudents(classNumber, assignmentId);
 
         return ResponseEntity.ok(ApiResponse.success(students, "특정 과제의 학생별 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping("/students/{studentId}")
+    public ResponseEntity<ApiResponse<AssignmentsVo>> findStudentsAssignments(
+            @JsonProperty("student_id") @PathVariable("studentId") Long studentId
+    ) {
+        AssignmentsVo assignments = findStudentsAssignmentsUseCase.findStudentsAssignments(studentId);
+
+        return ResponseEntity.ok(ApiResponse.success(assignments, "특정 학생의 과제 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
     }
 }

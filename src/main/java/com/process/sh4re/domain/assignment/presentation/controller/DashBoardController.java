@@ -1,10 +1,10 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.usecase.FindAssignmentsStudentsUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindDashboardClassesUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.FindStudentsAssignmentsUseCase;
+import com.process.sh4re.domain.assignment.application.data.FindStudentAssignmentData;
+import com.process.sh4re.domain.assignment.application.usecase.*;
+import com.process.sh4re.domain.assignment.presentation.dto.FindStudentAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.FindStudentAssignmentDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.vo.AssignmentsVo;
 import com.process.sh4re.domain.assignment.presentation.vo.ClassesVo;
 import com.process.sh4re.domain.assignment.presentation.vo.StudentsVo;
@@ -21,6 +21,7 @@ public class DashBoardController {
     private final FindDashboardClassesUseCase findDashboardClassesUseCase;
     private final FindDashboardClassUseCase findDashboardClassUseCase;
     private final FindAssignmentsStudentsUseCase findAssignmentsStudentsUseCase;
+    private final FindStudentAssignmentUseCase findStudentAssignmentUseCase;
     private final FindStudentsAssignmentsUseCase findStudentsAssignmentsUseCase;
 
     @GetMapping("/classes")
@@ -50,6 +51,17 @@ public class DashBoardController {
         StudentsVo students = findAssignmentsStudentsUseCase.findAssignmentsStudents(classNumber, assignmentId);
 
         return ResponseEntity.ok(ApiResponse.success(students, "특정 과제의 학생별 수행 현황을 성공적으로 조회했습니다.", HttpStatus.OK));
+    }
+
+    @GetMapping("/assignments/{assignmentId}/students/{studentId}")
+    public ResponseEntity<ApiResponse<FindStudentAssignmentDto.Response>> findStudentAssignment(
+            @JsonProperty("assignment_id") @PathVariable("assignmentId") Long assignmentId,
+            @JsonProperty("student_id") @PathVariable("studentId") Long studentId
+    ) {
+        FindStudentAssignmentData.Result result = findStudentAssignmentUseCase.findStudentAssignment(assignmentId, studentId);
+        FindStudentAssignmentDto.Response response = FindStudentAssignmentDtoMapper.toResponse(result);
+
+        return ResponseEntity.ok(ApiResponse.success(response, "특정 학생의 과제 제출물을 성공적으로 조회했습니다.", HttpStatus.OK));
     }
 
     @GetMapping("/students/{studentId}")

@@ -15,8 +15,6 @@ import com.process.sh4re.global.tenant.TenantContext;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
-import com.process.sh4re.global.exception.AuthException;
-import com.process.sh4re.global.exception.SchoolException;
 
 @Component
 @RequiredArgsConstructor

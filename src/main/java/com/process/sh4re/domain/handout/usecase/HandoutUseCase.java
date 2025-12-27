@@ -17,7 +17,6 @@ import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.handout.domain.Handout;
 import com.process.sh4re.domain.subject.domain.Subject;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
-import com.process.sh4re.global.exception.HandoutException;
 import com.process.sh4re.domain.handout.repository.HandoutRepository;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.domain.auth.usecase.UserUseCase;

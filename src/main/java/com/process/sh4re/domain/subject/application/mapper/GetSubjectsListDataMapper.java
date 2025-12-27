@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.subject.application.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

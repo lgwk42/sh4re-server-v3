@@ -2,7 +2,7 @@
 //
 //import java.util.List;
 //
-//import com.process.sh4re.domain.subject.domain.Subject;
+//import com.process.sh4re.domain.subject.domain.entity.Subject;
 //import jakarta.validation.constraints.NotNull;
 //
 //public record GetAllSubjectsResponse(

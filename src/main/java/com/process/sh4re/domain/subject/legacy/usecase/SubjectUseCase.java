@@ -12,7 +12,7 @@
 //import com.process.sh4re.global.util.UserAuthenticationHolder;
 //import com.process.sh4re.domain.auth.domain.User;
 //import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
-//import com.process.sh4re.domain.subject.domain.Subject;
+//import com.process.sh4re.domain.subject.domain.entity.Subject;
 //import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 //import com.process.sh4re.domain.classplacement.statuscode.ClassPlacementStatusCode;
 //import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;

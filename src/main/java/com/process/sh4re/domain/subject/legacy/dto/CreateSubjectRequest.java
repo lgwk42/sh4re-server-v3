@@ -5,7 +5,7 @@
 //import jakarta.validation.constraints.NotBlank;
 //import jakarta.validation.constraints.NotNull;
 //import org.hibernate.validator.constraints.Length;
-//import com.process.sh4re.domain.subject.domain.Subject;
+//import com.process.sh4re.domain.subject.domain.entity.Subject;
 //
 //public record CreateSubjectRequest(
 //        @NotBlank(message = "과목명은 필수 입력값 입니다.")

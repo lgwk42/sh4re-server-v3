@@ -4,7 +4,7 @@ import com.process.sh4re.domain.user.domain.entity.User;
 import java.time.LocalDateTime;
 
 import com.process.sh4re.domain.handout.domain.Handout;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

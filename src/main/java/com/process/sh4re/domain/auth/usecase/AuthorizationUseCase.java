@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
 import com.process.sh4re.domain.auth.domain.User;
-import com.process.sh4re.domain.announcement.domain.Announcement;
+import com.process.sh4re.domain.notice.domain.entity.Notice;
 import com.process.sh4re.domain.assignment.domain.Assignment;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
 import com.process.sh4re.domain.code.domain.Code;
@@ -116,14 +116,14 @@ public class AuthorizationUseCase {
     }
 
     // =============== Announcement 권한 검사 ===============
-    public void requireReadAccess(Announcement announcement) {
+    public void requireReadAccess(Notice announcement) {
         User user = holder.current();
         if (!canAccessAnnouncement(announcement, user)) {
             throw AuthException.of(AuthStatusCode.PERMISSION_DENIED);
         }
     }
 
-    public void requireWriteAccess(Announcement announcement) {
+    public void requireWriteAccess(Notice announcement) {
         requireReadAccess(announcement);
         User user = holder.current();
         if (!announcement.getAnnouncementAuthor().getUserId().equals(user.getUserId()) && !isAdminOrTeacher(user)) {
@@ -181,7 +181,7 @@ public class AuthorizationUseCase {
         return classPlacement.getUser().getUserId().equals(user.getUserId());
     }
 
-    private boolean canAccessAnnouncement(Announcement announcement, User user) {
+    private boolean canAccessAnnouncement(Notice announcement, User user) {
         if (isAdminOrTeacher(user)) return true;
         if (announcement.getAnnouncementAuthor().getUserId().equals(user.getUserId())) return true;
 
@@ -216,7 +216,7 @@ public class AuthorizationUseCase {
         return canAccessHandout(handout, holder.current());
     }
 
-    public boolean canAccessAnnouncement(Announcement announcement) {
+    public boolean canAccessAnnouncement(Notice announcement) {
         return canAccessAnnouncement(announcement, holder.current());
     }
 }

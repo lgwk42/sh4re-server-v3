@@ -25,9 +25,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.exception.ApplicationException;
-import com.process.sh4re.global.exception.UnAuthorizedException;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 
 @Slf4j

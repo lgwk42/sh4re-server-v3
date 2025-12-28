@@ -1,6 +1,6 @@
-package com.process.sh4re.global.exception;
+package com.process.sh4re.global.error.exception;
 
-import com.process.sh4re.global.statuscode.StatusCode;
+import com.process.sh4re.global.error.statuscode.StatusCode;
 import org.springframework.http.HttpStatus;
 
 public abstract class UnAuthorizedException extends ApplicationException {

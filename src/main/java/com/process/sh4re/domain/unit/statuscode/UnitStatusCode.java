@@ -1,10 +1,9 @@
 package com.process.sh4re.domain.unit.statuscode;
 
-import com.process.sh4re.global.statuscode.ErrorCategory;
-import com.process.sh4re.global.statuscode.StatusCode;
+import com.process.sh4re.global.error.statuscode.ErrorCategory;
+import com.process.sh4re.global.error.statuscode.StatusCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 
 @Getter
 @RequiredArgsConstructor

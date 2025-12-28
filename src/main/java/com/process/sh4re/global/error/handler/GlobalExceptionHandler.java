@@ -1,10 +1,10 @@
-package com.process.sh4re.global.handler;
+package com.process.sh4re.global.error.handler;
 
-import com.process.sh4re.global.dto.ErrorResponse;
-import com.process.sh4re.global.exception.ApplicationException;
-import com.process.sh4re.global.mapper.HttpStatusMapper;
-import com.process.sh4re.global.statuscode.CommonStatusCode;
-import com.process.sh4re.global.statuscode.StatusCode;
+import com.process.sh4re.global.error.dto.ErrorResponse;
+import com.process.sh4re.global.error.exception.ApplicationException;
+import com.process.sh4re.global.error.mapper.HttpStatusMapper;
+import com.process.sh4re.global.error.statuscode.CommonStatusCode;
+import com.process.sh4re.global.error.statuscode.StatusCode;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

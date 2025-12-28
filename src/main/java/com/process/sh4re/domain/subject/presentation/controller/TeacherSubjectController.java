@@ -12,7 +12,7 @@ import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectDto;
 import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.DeleteSubjectDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -12,8 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 import lombok.RequiredArgsConstructor;
-import com.process.sh4re.global.dto.ErrorResponse;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 
 @Component
 @RequiredArgsConstructor

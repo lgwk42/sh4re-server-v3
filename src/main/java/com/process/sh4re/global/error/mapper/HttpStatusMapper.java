@@ -1,7 +1,7 @@
-package com.process.sh4re.global.mapper;
+package com.process.sh4re.global.error.mapper;
 
-import com.process.sh4re.global.statuscode.ErrorCategory;
-import com.process.sh4re.global.statuscode.StatusCode;
+import com.process.sh4re.global.error.statuscode.ErrorCategory;
+import com.process.sh4re.global.error.statuscode.StatusCode;
 import org.springframework.http.HttpStatus;
 
 // GlobalExceptionHandler에서 이용할 것이지만 SRP를 위해 구분

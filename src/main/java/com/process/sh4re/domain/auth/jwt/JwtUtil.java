@@ -2,19 +2,10 @@ package com.process.sh4re.domain.auth.jwt;
 
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.school.usecase.SchoolUseCase;
-import com.process.sh4re.global.exception.ApplicationException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.process.sh4re.global.tenant.TenantContext;
-import com.process.sh4re.domain.school.domain.School;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
 
 @Component
 @RequiredArgsConstructor

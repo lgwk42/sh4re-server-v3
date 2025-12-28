@@ -8,7 +8,7 @@ import com.process.sh4re.domain.handout.presentation.dto.CreateHandoutFilePresig
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto;
 import com.process.sh4re.domain.handout.presentation.mapper.CreateHandoutFilePresignDtoMapper;
 import com.process.sh4re.domain.handout.presentation.mapper.GetHandoutFileAccessDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

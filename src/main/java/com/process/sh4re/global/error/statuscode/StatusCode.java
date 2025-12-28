@@ -1,4 +1,4 @@
-package com.process.sh4re.global.statuscode;
+package com.process.sh4re.global.error.statuscode;
 
 public interface StatusCode {
     String getCode();

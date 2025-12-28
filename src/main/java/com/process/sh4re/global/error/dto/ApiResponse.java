@@ -1,10 +1,8 @@
-package com.process.sh4re.global.dto;
+package com.process.sh4re.global.error.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import org.springframework.http.HttpStatus;
-
-import java.util.Map;
 
 @Builder
 public record ApiResponse<T>(

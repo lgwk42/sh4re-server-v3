@@ -9,7 +9,7 @@ import com.process.sh4re.domain.code.presentation.dto.CreateCommentDto;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCommentDto;
 import com.process.sh4re.domain.code.presentation.mapper.CreateCommentDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCommentDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -12,7 +12,7 @@ import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.vo.Unit;
 import com.process.sh4re.domain.unit.presentation.vo.Units;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

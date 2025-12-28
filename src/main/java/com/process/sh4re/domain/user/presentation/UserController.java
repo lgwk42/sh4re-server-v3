@@ -14,7 +14,7 @@ import com.process.sh4re.domain.user.presentation.dto.GetUserProfileDto;
 import com.process.sh4re.domain.user.presentation.mapper.ChangeThemeDtoMapper;
 import com.process.sh4re.domain.user.presentation.mapper.GetMyProfileDtoMapper;
 import com.process.sh4re.domain.user.presentation.mapper.GetUserProfileDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

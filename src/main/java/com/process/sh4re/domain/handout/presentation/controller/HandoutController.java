@@ -4,7 +4,7 @@ import com.process.sh4re.domain.handout.application.data.*;
 import com.process.sh4re.domain.handout.application.usecase.*;
 import com.process.sh4re.domain.handout.presentation.dto.*;
 import com.process.sh4re.domain.handout.presentation.mapper.*;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

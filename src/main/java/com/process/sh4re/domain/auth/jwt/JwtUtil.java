@@ -42,10 +42,8 @@ public class JwtUtil {
     }
 
     private void setTenantDb(String jwt) {
-        Long schoolId = jwtTokenProvider.extractSchoolId(jwt);
-        School school = schoolService.findById(schoolId)
-                .orElseThrow(() -> ApplicationException.of(SchoolStatusCode.SCHOOL_NOT_FOUND.getHttpStatus()));
-        TenantContext.setTenantId(school.getSchoolTenantId());
+        String tenantId = jwtTokenProvider.extractTenantId(jwt);
+        TenantContext.setTenantId(tenantId);
     }
 
     private String extractTokenOrThrow(HttpServletRequest request) {
@@ -101,8 +99,8 @@ public class JwtUtil {
         }
     }
 
-    public String generateNewRefreshToken(User user) {
+    public String generateNewRefreshToken(User user, String tenantId) {
 //                refreshTokenService.saveOrUpdateRefreshToken(user.getUserUsername(), newRefreshToken);
-        return jwtTokenProvider.generateRefreshToken(user);
+        return jwtTokenProvider.generateRefreshToken(user, tenantId);
     }
 }

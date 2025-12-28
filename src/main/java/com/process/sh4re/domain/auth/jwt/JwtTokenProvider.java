@@ -50,15 +50,15 @@ public class JwtTokenProvider {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateAccessToken(User user) {
-        return generateToken(user, accessTokenExpiration, false);
+    public String generateAccessToken(User user, String tenantId) {
+        return generateToken(user, accessTokenExpiration, false, tenantId);
     }
 
-    public String generateRefreshToken(User user) {
-        return generateToken(user, refreshTokenExpiration, true);
+    public String generateRefreshToken(User user, String tenantId) {
+        return generateToken(user, refreshTokenExpiration, true, tenantId);
     }
 
-    private String generateToken(User user, long expiration, boolean isRefreshToken) {
+    private String generateToken(User user, long expiration, boolean isRefreshToken, String tenantId) {
         long now = System.currentTimeMillis();
         Date issuedAt = new Date(now);
         Date expiryDate = new Date(now + expiration);
@@ -69,6 +69,7 @@ public class JwtTokenProvider {
                 .setSubject(user.getUserUsername())
                 .setIssuedAt(issuedAt)
                 .setExpiration(expiryDate)
+                .setAudience(tenantId)
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -84,7 +85,6 @@ public class JwtTokenProvider {
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", user.getUserId());
         claims.put("role", user.getUserRole());
-        claims.put("schoolId", user.getUserSchool().getSchoolId());
         return claims;
     }
 
@@ -96,8 +96,8 @@ public class JwtTokenProvider {
         return extractAllClaims(token).get("id", Long.class);
     }
 
-    public Long extractSchoolId(String token) {
-        return extractAllClaims(token).get("schoolId", Long.class);
+    public String extractTenantId(String token) {
+        return extractAllClaims(token).getAudience();
     }
 
     public Date extractExpiration(String token) {

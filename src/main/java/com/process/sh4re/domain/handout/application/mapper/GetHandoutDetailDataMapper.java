@@ -15,7 +15,7 @@ public class GetHandoutDetailDataMapper {
                 .title(handout.getHandOutTitle())
                 .description(handout.getHandOutDescription())
                 .attachedFiles(attachedFiles)
-                .authorId(handout.getUser() != null ? handout.getUser().getUserId() : null)
+                .authorId(handout.getUserId() != null ? handout.getUserId() : null)
                 .createdAt(handout.getHandOutCreatedAt())
                 .updatedAt(handout.getHandOutUpdatedAt())
                 .subject(subjectInfo)

@@ -1,16 +1,17 @@
-package com.process.sh4re.domain.assignment.statuscode;
+package com.process.sh4re.domain.user.statuscode;
 
+import com.process.sh4re.global.statuscode.ErrorCategory;
 import com.process.sh4re.global.statuscode.StatusCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 
 @Getter
 @RequiredArgsConstructor
 public enum UserStatusCode implements StatusCode {
-    USER_NOT_FOUND("USER_NOT_FOUND", "유저를 찾을 수 없습니다.", HttpStatus.NOT_FOUND);
+    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST)
+    ;
 
     private final String code;
     private final String message;
-    private final HttpStatus httpStatus;
+    private final ErrorCategory errorCategory;
 }

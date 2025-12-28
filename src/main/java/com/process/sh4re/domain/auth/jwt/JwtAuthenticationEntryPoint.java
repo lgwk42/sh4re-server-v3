@@ -52,22 +52,23 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     private static ErrorResponse getBody(Throwable exception) {
         HttpStatusCode statusCode;
         if (exception instanceof ApplicationException) {
-            statusCode = ((ApplicationException) exception).getHttpStatusCode();
+//            statusCode = ((ApplicationException) exception).getHttpStatusCode();
         } else if (
                 exception instanceof JwtException ||
                         exception instanceof BadCredentialsException ||
                         exception instanceof IllegalArgumentException
         ) {
-            statusCode = AuthStatusCode.INVALID_JWT.getHttpStatus();
+//            statusCode = AuthStatusCode.INVALID_JWT.getHttpStatus();
         } else {
-            statusCode = AuthStatusCode.AUTHENTICATION_FAILED.getHttpStatus();
+//            statusCode = AuthStatusCode.AUTHENTICATION_FAILED.getHttpStatus();
         }
 
-        ApplicationException ex = new ApplicationException(statusCode, exception);
-        return ErrorResponse.of(
-                statusCode.toString(),
-                ex.getMessage() == null ? statusCode.toString() : ex.getMessage()
-        );
+//        ApplicationException ex = new ApplicationException(statusCode, exception);
+//        return ErrorResponse.of(
+//                statusCode.toString(),
+//                ex.getMessage() == null ? statusCode.toString() : ex.getMessage()
+//        );
+        return null;
     }
 
     private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
@@ -75,10 +76,10 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         if (!StringUtils.hasText(token)) {
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            ErrorResponse body = ErrorResponse.of(
-                    AuthStatusCode.LOGIN_REQUIRED.getCode(),
-                    AuthStatusCode.LOGIN_REQUIRED.getMessage());
-            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
+//            ErrorResponse body = ErrorResponse.of(
+//                    AuthStatusCode.LOGIN_REQUIRED.getCode(),
+//                    AuthStatusCode.LOGIN_REQUIRED.getMessage());
+//            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
             return true;
         }
         return false;

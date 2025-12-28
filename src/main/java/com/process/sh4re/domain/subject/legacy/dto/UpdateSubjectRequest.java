@@ -6,7 +6,7 @@
 //import jakarta.validation.constraints.NotBlank;
 //import jakarta.validation.constraints.NotNull;
 //import org.hibernate.validator.constraints.Length;
-//import com.process.sh4re.domain.subject.domain.Subject;
+//import com.process.sh4re.domain.subject.domain.entity.Subject;
 //
 //@JsonIgnoreProperties(ignoreUnknown = true)
 //public record UpdateSubjectRequest(

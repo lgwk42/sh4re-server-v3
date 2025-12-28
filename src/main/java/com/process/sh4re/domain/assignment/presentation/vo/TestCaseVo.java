@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 @Builder
-public record TestCase(
+public record TestCaseVo(
         @NotNull(message = "테스트케이스 ID는 필수입니다.")
         Long id,
         @NotBlank(message = "입력값은 필수입니다.")

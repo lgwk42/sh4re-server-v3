@@ -5,15 +5,15 @@ import jakarta.validation.Valid;
 import lombok.Builder;
 
 @Builder
-public record MySubmission(
+public record MySubmissionVo(
         @JsonProperty("code_pile")
         @Valid
-        CodePile codePile,
+        CodePileVo codePile,
         @JsonProperty("code_pieces")
         @Valid
-        CodePieces codePieces,
+        CodePiecesVo codePieces,
         @JsonProperty("attached_files")
         @Valid
-        AttachedFiles attachedFiles
+        AttachedFilesVo attachedFiles
 ) {
 }

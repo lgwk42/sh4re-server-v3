@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation;
+package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.*;

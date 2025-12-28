@@ -6,8 +6,8 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record Folders(
+public record FoldersVo(
         @NotEmpty
-        List<Folder> folders
+        List<FolderVo> folders
 ) {
 }

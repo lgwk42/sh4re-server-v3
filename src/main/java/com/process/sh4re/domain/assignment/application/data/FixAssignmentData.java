@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.application.data;
 
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCases;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
 import lombok.Builder;
 
 import java.util.List;
@@ -12,8 +12,8 @@ public class FixAssignmentData {
             String title,
             String description,
             Long unitId,
-            List<AttachedFiles> attachedFiles,
-            TestCases testCases
+            List<AttachedFilesVo> attachedFiles,
+            TestCasesVo testCases
     ) {
     }
 
@@ -23,8 +23,8 @@ public class FixAssignmentData {
             String title,
             String description,
             Long unitId,
-            List<AttachedFiles> attachedFiles,
-            TestCases testCases
+            List<AttachedFilesVo> attachedFiles,
+            TestCasesVo testCases
     ) {
     }
 }

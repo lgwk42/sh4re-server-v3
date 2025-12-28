@@ -1,0 +1,17 @@
+package com.process.sh4re.domain.subject.application.usecase;
+
+import com.process.sh4re.domain.subject.application.data.CreateSubjectUnitData;
+import com.process.sh4re.domain.subject.repository.SubjectRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class CreateSubjectUnitUseCase {
+    private final SubjectRepository subjectRepository;
+
+    // 단원 과목 생성
+    public CreateSubjectUnitData.Result createSubjectUnit(Long id, CreateSubjectUnitData.Command command) {
+        return CreateSubjectUnitData.Result.builder().build();
+    }
+}

@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.assignment.application.data;
 
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.MySubmission;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCases;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.MySubmissionVo;
+import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
 import lombok.Builder;
 
 import java.util.Date;
@@ -16,9 +16,9 @@ public class FindAssignmentDetailedData {
             Long unitId,
             String title,
             String description,
-            AttachedFiles attachedFiles,
-            TestCases testCases,
-            MySubmission mySubmission,
+            AttachedFilesVo attachedFiles,
+            TestCasesVo testCases,
+            MySubmissionVo mySubmission,
             Date deadline,
             AssignmentStatus status
     ) {

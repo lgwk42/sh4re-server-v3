@@ -1,22 +1,18 @@
 package com.process.sh4re.global.exception;
 
-import org.springframework.http.HttpStatusCode;
+import com.process.sh4re.global.statuscode.StatusCode;
+import org.springframework.http.HttpStatus;
 
-public class UnAuthorizedException extends ApplicationException {
+public abstract class UnAuthorizedException extends ApplicationException {
+    protected UnAuthorizedException(StatusCode statusCode) {
+      super(statusCode);
+    }
 
-  public UnAuthorizedException(String message) {
-    super(message);
-  }
+    protected UnAuthorizedException(StatusCode statusCode, Throwable cause) {
+      super(statusCode, cause);
+    }
 
-  public UnAuthorizedException(HttpStatusCode statusCode) {
-    super(statusCode);
-  }
-
-  public UnAuthorizedException(String message, HttpStatusCode statusCode) {
-    super(message, statusCode);
-  }
-
-  public UnAuthorizedException(HttpStatusCode statusCode, Throwable cause) {
-    super(statusCode, cause);
-  }
+    public HttpStatus getHttpStatus() {
+      return HttpStatus.BAD_REQUEST;
+    }
 }

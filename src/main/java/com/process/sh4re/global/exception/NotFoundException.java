@@ -1,22 +1,18 @@
 package com.process.sh4re.global.exception;
 
-import org.springframework.http.HttpStatusCode;
+import com.process.sh4re.global.statuscode.StatusCode;
+import org.springframework.http.HttpStatus;
 
-public class NotFoundException extends ApplicationException {
+public abstract class NotFoundException extends ApplicationException {
+    protected NotFoundException(StatusCode statusCode) {
+      super(statusCode);
+    }
 
-  public NotFoundException(String message) {
-    super(message);
-  }
+    protected NotFoundException(StatusCode statusCode, Throwable cause) {
+      super(statusCode, cause);
+    }
 
-  public NotFoundException(HttpStatusCode statusCode) {
-    super(statusCode);
-  }
-
-  public NotFoundException(String message, HttpStatusCode statusCode) {
-    super(message, statusCode);
-  }
-
-  public NotFoundException(HttpStatusCode statusCode, Throwable cause) {
-    super(statusCode, cause);
-  }
+    public HttpStatus getHttpStatus() {
+      return HttpStatus.NOT_FOUND;
+    }
 }

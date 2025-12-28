@@ -1,40 +1,23 @@
 package com.process.sh4re.global.exception;
 
-import lombok.Getter;
-import org.springframework.http.HttpStatusCode;
+import com.process.sh4re.global.statuscode.StatusCode;
 
-@Getter
-public class ApplicationException extends RuntimeException {
-    private HttpStatusCode httpStatusCode;
+// 나중에 HttpStatus 별 예외들이 상속 받음 -> 모든 처리는 사실상 StatusCode가 담담 -> Http 의존성 최소화
+public abstract class ApplicationException extends RuntimeException {
 
-    public ApplicationException(String message) {
-        super(message);
+    private final StatusCode statusCode;
+
+    protected ApplicationException(StatusCode statusCode) {
+        super(statusCode.getMessage());
+        this.statusCode = statusCode;
     }
 
-    public ApplicationException(HttpStatusCode statusCode) {
-        super(statusCode.toString());
-        this.httpStatusCode = statusCode;
+    protected ApplicationException(StatusCode statusCode, Throwable cause) {
+        super(statusCode.getMessage(), cause);
+        this.statusCode = statusCode;
     }
 
-    public ApplicationException(String message, HttpStatusCode statusCode) {
-        super(message);
-        this.httpStatusCode = statusCode;
-    }
-
-    public ApplicationException(HttpStatusCode statusCode, Throwable cause) {
-        super(cause);
-        this.httpStatusCode = statusCode;
-    }
-
-    public static ApplicationException of(HttpStatusCode statusCode) {
-        return new ApplicationException(statusCode);
-    }
-
-    public static ApplicationException of(HttpStatusCode statusCode, String message) {
-        return new ApplicationException(message, statusCode);
-    }
-
-    public static ApplicationException of(HttpStatusCode statusCode, Throwable cause) {
-        return new ApplicationException(statusCode, cause);
+    public StatusCode getStatusCode() {
+        return statusCode;
     }
 }

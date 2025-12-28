@@ -1,7 +1,15 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import java.io.IOException;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.dto.ErrorResponse;
+import com.process.sh4re.global.exception.ApplicationException;
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -11,17 +19,7 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.dto.ApiResponse;
-import com.process.sh4re.global.dto.ErrorResponse;
-import com.process.sh4re.global.exception.ApplicationException;
-
-import io.jsonwebtoken.JwtException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import java.io.IOException;
 
 @Slf4j
 @Component

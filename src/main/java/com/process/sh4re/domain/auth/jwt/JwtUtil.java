@@ -1,28 +1,27 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
-
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.domain.school.domain.School;
-import com.process.sh4re.domain.school.statuscode.SchoolStatusCode;
-import com.process.sh4re.domain.school.usecase.SchoolUseCase;
 import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.UnAuthorizedException;
+import com.process.sh4re.global.security.UserPrincipal;
 import com.process.sh4re.global.tenant.TenantContext;
-
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 @Component
 @RequiredArgsConstructor
 public class JwtUtil {
-//    private final UserDetailsService customUserDetailService;
     private final JwtTokenProvider jwtTokenProvider;
-    private final SchoolUseCase schoolService;
 
     public void authenticateUser(HttpServletRequest request) {
         String jwt = extractTokenOrThrow(request);
@@ -39,7 +38,29 @@ public class JwtUtil {
 //                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
 //        auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 //        SecurityContextHolder.getContext().setAuthentication(auth);
+
+        String username = jwtTokenProvider.extractUsername(jwt);
+        Long userId = jwtTokenProvider.extractUserId(jwt);
+        User user = User.builder()
+                .userId(userId)
+                .userUsername(username)
+                .userRole(jwtTokenProvider.extractRoleFromJwt(jwt))  // JWT에서 role 추출
+                .build();
+
+        UserPrincipal userPrincipal = new UserPrincipal(user);
+
+        // Authentication 생성
+        UsernamePasswordAuthenticationToken auth =
+                new UsernamePasswordAuthenticationToken(
+                        userPrincipal,
+                        null,
+                        userPrincipal.getAuthorities()
+                );
+        auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+
+        SecurityContextHolder.getContext().setAuthentication(auth);
     }
+
 
     private void setTenantDb(String jwt) {
         String tenantId = jwtTokenProvider.extractTenantId(jwt);

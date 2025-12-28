@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
@@ -42,6 +43,7 @@ public class TenantDBConfig {
     private final TenantUtil tenantUtil;
 
     @Bean
+    @DependsOn("mainEntityManagerFactory")
     public DataSource tenantDataSource() throws SQLException {
         SchoolRoutingDataSource routingDataSource = new SchoolRoutingDataSource();
 
@@ -60,7 +62,7 @@ public class TenantDBConfig {
     public LocalContainerEntityManagerFactoryBean tenantEntityManagerFactory(
             @Qualifier("tenantDataSource") DataSource ds) {
         return createEntityManagerFactory(ds,
-            "com.process.sh4re.domain.announcement.domain",
+            "com.process.sh4re.domain.notice.domain",
             "com.process.sh4re.domain.assignment.domain",
             "com.process.sh4re.domain.classplacement.domain",
             "com.process.sh4re.domain.code.domain",

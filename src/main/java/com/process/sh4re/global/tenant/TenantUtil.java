@@ -23,15 +23,15 @@ public class TenantUtil {
 
     public List<TenantConnectionInfo> loadTenants() throws SQLException {
         Connection conn = DriverManager.getConnection(mainDbUrl, mainDbUsername, mainDbPassword);
-        ResultSet rs = conn.createStatement().executeQuery("SELECT tenant_id, db_url, db_username, db_password FROM school");
+        ResultSet rs = conn.createStatement().executeQuery("SELECT sch_tenant_id, sch_db_url, sch_db_username, sch_db_password FROM schools");
 
         List<TenantConnectionInfo> tenants = new ArrayList<>();
         while (rs.next()) {
             tenants.add(new TenantConnectionInfo(
-                    rs.getString("tenant_id"),
-                    rs.getString("db_url"),
-                    rs.getString("db_username"),
-                    rs.getString("db_password")
+                    rs.getString("sch_tenant_id"),
+                    rs.getString("sch_db_url"),
+                    rs.getString("sch_db_username"),
+                    rs.getString("sch_db_password")
             ));
         }
         return tenants;

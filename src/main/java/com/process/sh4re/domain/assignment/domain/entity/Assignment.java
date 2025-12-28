@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -54,10 +54,7 @@ public class Assignment {
     @Column(name = "as_deadline", nullable = false)
     private LocalDateTime assignmentDeadline;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User assignmentAuthor;
+    private Long assignmentAuthorId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)

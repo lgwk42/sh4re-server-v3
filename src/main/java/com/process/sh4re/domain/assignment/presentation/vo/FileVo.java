@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
 @Builder
-public record File(
+public record FileVo(
         @JsonProperty("file_name")
         @NotBlank(message = "파일 이름은 값이 있어야 합니다.")
         String fileName,

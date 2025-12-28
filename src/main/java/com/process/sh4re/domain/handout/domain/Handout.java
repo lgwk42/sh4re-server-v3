@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.handout.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.persistence.*;
 import lombok.*;
@@ -61,8 +61,5 @@ public class Handout {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Unit unit;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
+    private Long userId;
 }

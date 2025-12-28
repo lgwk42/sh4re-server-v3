@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.jwt;
 
+import com.process.sh4re.domain.user.domain.enums.Role;
 import java.util.function.Supplier;
 
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -18,7 +19,7 @@ public class AuthorityChecker {
             EndpointConfig endpoint
     ) {
         boolean isAdmin = auth.get().getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals(Role.ADMIN.getAuthority()));
+                .anyMatch(a -> a.getAuthority().equals(Role.ADMIN.name()));
         if (isAdmin) return new AuthorizationDecision(true);
         if (!endpoint.getIsAuthenticated()) {
             return new AuthorizationDecision(true); // permitAll

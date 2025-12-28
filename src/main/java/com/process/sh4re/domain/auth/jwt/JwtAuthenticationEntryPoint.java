@@ -9,6 +9,8 @@ import java.io.IOException;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
@@ -44,27 +46,27 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         ErrorResponse body = getBody(exception);
 
         // response에 생성한 body를 직렬화하여 저장한다.
-        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
+        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
     }
 
     private static ErrorResponse getBody(Throwable exception) {
-        StatusCode statusCode;
+        HttpStatusCode statusCode;
         if (exception instanceof ApplicationException) {
-            statusCode = ((ApplicationException) exception).getStatusCode();
+            statusCode = ((ApplicationException) exception).getHttpStatusCode();
         } else if (
                 exception instanceof JwtException ||
                         exception instanceof BadCredentialsException ||
                         exception instanceof IllegalArgumentException
         ) {
-            statusCode = AuthStatusCode.INVALID_JWT;
+            statusCode = AuthStatusCode.INVALID_JWT.getHttpStatus();
         } else {
-            statusCode = AuthStatusCode.AUTHENTICATION_FAILED;
+            statusCode = AuthStatusCode.AUTHENTICATION_FAILED.getHttpStatus();
         }
 
         ApplicationException ex = new ApplicationException(statusCode, exception);
         return ErrorResponse.of(
-                statusCode.getCode(),
-                ex.getMessage() == null ? statusCode.getMessage() : ex.getMessage()
+                statusCode.toString(),
+                ex.getMessage() == null ? statusCode.toString() : ex.getMessage()
         );
     }
 
@@ -76,7 +78,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
             ErrorResponse body = ErrorResponse.of(
                     AuthStatusCode.LOGIN_REQUIRED.getCode(),
                     AuthStatusCode.LOGIN_REQUIRED.getMessage());
-            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
+            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
             return true;
         }
         return false;

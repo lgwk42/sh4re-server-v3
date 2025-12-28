@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import com.process.sh4re.domain.auth.usecase.RefreshTokenUseCase;
+import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -29,14 +29,12 @@ import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.UnAuthorizedException;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.usecase.UserUseCase;
 
 @Slf4j
 @Component
 public class JwtTokenProvider {
 
-    private final RefreshTokenUseCase refreshTokenService;
-    private final UserUseCase userUseCase;
+    private final RefreshUseCase refreshTokenService;
     @Value("${jwt.secret}")
     private String secretKey;
 
@@ -46,9 +44,8 @@ public class JwtTokenProvider {
     @Value("${jwt.refresh-token-expiration}")
     private long refreshTokenExpiration;
 
-    public JwtTokenProvider(RefreshTokenUseCase refreshTokenService, UserUseCase userUseCase) {
+    public JwtTokenProvider(RefreshUseCase refreshTokenService) {
         this.refreshTokenService = refreshTokenService;
-        this.userUseCase = userUseCase;
     }
 
     private Key getSigningKey() {
@@ -187,14 +184,15 @@ public class JwtTokenProvider {
         }
 
         String username = extractUsername(refreshToken);
-        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
+//        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
+        if(true) {
             throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
     }
 
     public String generateNewRefreshToken(User user) {
         String newRefreshToken = generateRefreshToken(user);
-        refreshTokenService.saveOrUpdateRefreshToken(user.getUserUsername(), newRefreshToken);
+//        refreshTokenService.saveOrUpdateRefreshToken(user.getUserUsername(), newRefreshToken);
         return newRefreshToken;
     }
 }

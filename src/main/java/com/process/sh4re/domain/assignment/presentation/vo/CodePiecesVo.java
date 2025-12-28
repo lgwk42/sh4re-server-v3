@@ -7,9 +7,9 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record TestCases(
-        @JsonProperty("test_cases")
+public record CodePiecesVo(
+        @JsonProperty("code_pieces")
         @NotEmpty
-        List<TestCase> testCases
+        List<CodePieceVo> codePieces
 ) {
 }

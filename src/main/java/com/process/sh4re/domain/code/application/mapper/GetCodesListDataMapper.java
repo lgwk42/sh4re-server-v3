@@ -34,12 +34,12 @@ public class GetCodesListDataMapper {
     }
 
     private GetCodesListData.AuthorResult toAuthorResult(Code code) {
-        if (code.getUser() == null) {
+        if (code.getUserId() == null) {
             return null;
         }
         return GetCodesListData.AuthorResult.builder()
-                .id(code.getUser().getUserId())
-                .name(code.getUser().getUserName())
+                .id(code.getUserId())
+                .name(code.getUserId().toString())
                 .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
                 .build();
     }

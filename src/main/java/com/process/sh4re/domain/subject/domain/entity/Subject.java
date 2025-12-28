@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.subject.domain;
+package com.process.sh4re.domain.subject.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
@@ -44,10 +44,7 @@ public class Subject {
     @Builder.Default
     private Integer subjectGrade = 0;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
+    private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)

@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.application.data;
 
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCases;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
 import lombok.Builder;
 
 import java.util.Date;
@@ -13,8 +13,8 @@ public class CreateAssignmentData {
             Long subjectId,
             String title,
             String description,
-            List<AttachedFiles> attachedFiles,
-            TestCases testCases,
+            List<AttachedFilesVo> attachedFiles,
+            TestCasesVo testCases,
             Date deadline,
             Long unitId
     ) {
@@ -26,8 +26,8 @@ public class CreateAssignmentData {
             Long subjectId,
             String title,
             String description,
-            List<AttachedFiles> attachedFiles,
-            TestCases testCases,
+            List<AttachedFilesVo> attachedFiles,
+            TestCasesVo testCases,
             Date deadline,
             Long unitId
     ) {

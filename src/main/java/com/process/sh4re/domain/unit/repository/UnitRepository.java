@@ -8,7 +8,7 @@ import com.process.sh4re.domain.unit.domain.entity.Unit;
 
 @Repository
 public interface UnitRepository extends JpaRepository<Unit, Long> {
-    List<Unit> findAllBySubjectIdOrderByOrderIndex(Long subjectId);
-
-    List<Unit> findAllByAuthorId(Long authorId);
+//    List<Unit> findAllBySubjectIdOrderByOrderIndex(Long subjectId);
+//
+//    List<Unit> findAllByAuthorId(Long authorId);
 }

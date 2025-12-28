@@ -9,9 +9,9 @@ import java.util.Optional;
 @Repository
 public interface CodeLikeRepository extends JpaRepository<CodeLike, Long> {
 
-    Optional<CodeLike> findByCode_CodeIdAndUser_UserId(Long codeId, Long userId);
-
-    Long countByCode_CodeId(Long codeId);
-
-    boolean existsByCode_CodeIdAndUser_UserId(Long codeId, Long userId);
+//    Optional<CodeLike> findByCode_CodeIdAndUser_UserId(Long codeId, Long userId);
+//
+//    Long countByCode_CodeId(Long codeId);
+//
+//    boolean existsByCode_CodeIdAndUser_UserId(Long codeId, Long userId);
 }

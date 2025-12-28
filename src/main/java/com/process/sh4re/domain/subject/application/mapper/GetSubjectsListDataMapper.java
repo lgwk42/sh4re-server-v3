@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.subject.application.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -31,11 +31,11 @@ public class GetSubjectsListDataMapper {
     }
 
     private GetSubjectsListData.AuthorResult toAuthorResult(Subject subject) {
-        if (subject.getUser() == null) {
+        if (subject.getUserId() == null) {
             return null;
         }
         return GetSubjectsListData.AuthorResult.builder()
-                .name(subject.getUser().getUserName())
+                .name(subject.getUserId().toString())
                 .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
                 .build();
     }

@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.global.exception.UnAuthorizedException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -46,13 +47,13 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         ErrorResponse body = getBody(exception);
 
         // response에 생성한 body를 직렬화하여 저장한다.
-//        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
+        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
     }
 
     private static ErrorResponse getBody(Throwable exception) {
-        HttpStatusCode statusCode;
+        StatusCode statusCode = null;
         if (exception instanceof ApplicationException) {
-//            statusCode = ((ApplicationException) exception).getHttpStatusCode();
+//            statusCode = ((ApplicationException) exception).getStatusCode();
         } else if (
                 exception instanceof JwtException ||
                         exception instanceof BadCredentialsException ||
@@ -63,12 +64,8 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 //            statusCode = AuthStatusCode.AUTHENTICATION_FAILED.getHttpStatus();
         }
 
-//        ApplicationException ex = new ApplicationException(statusCode, exception);
-//        return ErrorResponse.of(
-//                statusCode.toString(),
-//                ex.getMessage() == null ? statusCode.toString() : ex.getMessage()
-//        );
-        return null;
+//        ApplicationException ex = new TempException(AuthStatusCode.DAEHYEON_4_GO);
+        return ErrorResponse.of(statusCode);
     }
 
     private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {

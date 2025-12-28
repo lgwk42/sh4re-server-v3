@@ -4,17 +4,15 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -45,8 +43,13 @@ public class Handout {
     @Column(name = "ho_description", nullable = false)
     private String handOutDescription;
 
-    @Column(name = "ho_file_url")
-    private String handOutFileUrl;
+    @Column(name = "ho_order_index", nullable = false)
+    @Builder.Default
+    private Integer handOutOrderIndex = 0;
+
+    @OneToMany(mappedBy = "handout", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<HandoutFile> attachedFiles = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)

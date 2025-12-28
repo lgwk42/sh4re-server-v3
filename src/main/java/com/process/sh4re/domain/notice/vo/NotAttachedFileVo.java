@@ -1,5 +1,5 @@
 package com.process.sh4re.domain.notice.vo;
 
-public record NotAttachedFile(
+public record NotAttachedFileVo(
     Long id
 ) {}

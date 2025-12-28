@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DeleteHandoutDtoMapper {
-
     public DeleteHandoutDto.Response toResponse(DeleteHandoutData.Result result) {
         return DeleteHandoutDto.Response.builder()
                 .id(result.id())

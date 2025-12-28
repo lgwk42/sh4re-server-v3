@@ -27,7 +27,6 @@ import java.net.URI;
 @RequestMapping("/api/subjects")
 @RequiredArgsConstructor
 public class SubjectController {
-
     private final GetSubjectsListUseCase getSubjectsListUseCase;
     private final GetSubjectsListDtoMapper getSubjectsListDtoMapper;
     private final CreateSubjectUnitUseCase createSubjectUnitUseCase;

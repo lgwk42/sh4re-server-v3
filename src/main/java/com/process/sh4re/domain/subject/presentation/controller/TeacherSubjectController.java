@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/teacher/subjects")
 @RequiredArgsConstructor
 public class TeacherSubjectController {
-
     private final CreateSubjectUseCase createSubjectUseCase;
     private final UpdateSubjectUseCase updateSubjectUseCase;
     private final DeleteSubjectUseCase deleteSubjectUseCase;

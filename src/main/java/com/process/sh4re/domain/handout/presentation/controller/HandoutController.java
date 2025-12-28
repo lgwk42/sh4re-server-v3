@@ -17,7 +17,6 @@ import java.net.URI;
 @RequestMapping("/api/handouts")
 @RequiredArgsConstructor
 public class HandoutController {
-
     private final CreateHandoutUseCase createHandoutUseCase;
     private final UpdateHandoutUseCase updateHandoutUseCase;
     private final GetHandoutsListUseCase getHandoutsListUseCase;

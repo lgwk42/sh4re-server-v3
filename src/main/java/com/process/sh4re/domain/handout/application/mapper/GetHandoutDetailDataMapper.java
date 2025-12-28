@@ -8,7 +8,6 @@ import java.util.List;
 
 @Component
 public class GetHandoutDetailDataMapper {
-
     public static GetHandoutDetailData.Result toResult(Handout handout, List<GetHandoutDetailData.AttachedFileInfo> attachedFiles, GetHandoutDetailData.SubjectInfo subjectInfo) {
         return GetHandoutDetailData.Result.builder()
                 .id(handout.getHandOutId())

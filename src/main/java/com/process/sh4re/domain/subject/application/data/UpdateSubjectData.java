@@ -3,7 +3,6 @@ package com.process.sh4re.domain.subject.application.data;
 import lombok.Builder;
 
 public class UpdateSubjectData {
-
     @Builder
     public record Command(
             Long subjectId,
@@ -11,7 +10,8 @@ public class UpdateSubjectData {
             String description,
             Integer year,
             Integer grade
-    ) {}
+    ) {
+    }
 
     @Builder
     public record Result(
@@ -20,5 +20,6 @@ public class UpdateSubjectData {
             String description,
             Integer year,
             Integer grade
-    ) {}
+    ) {
+    }
 }

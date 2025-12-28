@@ -4,13 +4,12 @@ import com.process.sh4re.domain.handout.application.data.GetHandoutFileAccessDat
 import com.process.sh4re.domain.handout.application.mapper.GetHandoutFileAccessDataMapper;
 import com.process.sh4re.domain.handout.domain.entity.HandoutFile;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class GetHandoutFileAccessUseCase {
-
     private final GetHandoutFileAccessDataMapper getHandoutFileAccessDataMapper;
 
     @Transactional(readOnly = true)

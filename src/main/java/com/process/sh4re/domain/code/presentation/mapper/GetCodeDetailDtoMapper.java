@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetCodeDetailDtoMapper {
-
     public GetCodeDetailDto.Response toResponse(GetCodeDetailData.GetCodeDetailResult result) {
         return GetCodeDetailDto.Response.builder()
                 .id(result.id())

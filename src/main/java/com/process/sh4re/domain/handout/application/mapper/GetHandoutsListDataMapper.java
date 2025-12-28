@@ -8,7 +8,6 @@ import java.util.List;
 
 @Component
 public class GetHandoutsListDataMapper {
-
     public GetHandoutsListData.Result toResult(Page<?> page, List<GetHandoutsListData.HandoutInfo> handoutInfos) {
         return GetHandoutsListData.Result.builder()
                 .content(handoutInfos)

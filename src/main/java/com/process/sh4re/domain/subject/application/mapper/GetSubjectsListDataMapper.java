@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetSubjectsListDataMapper {
-
     public GetSubjectsListData.Result toResult(List<Subject> subjects) {
         return GetSubjectsListData.Result.builder()
                 .subjects(subjects.stream()

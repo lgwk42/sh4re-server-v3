@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.code.repository;
 
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

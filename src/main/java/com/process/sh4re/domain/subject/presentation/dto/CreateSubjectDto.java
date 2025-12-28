@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 public class CreateSubjectDto {
-
     @Builder
     public record Request(
             @NotBlank(message = "과목 이름은 필수 입력값입니다.")
@@ -35,5 +34,6 @@ public class CreateSubjectDto {
             String description,
             Integer year,
             Integer grade
-    ) {}
+    ) {
+    }
 }

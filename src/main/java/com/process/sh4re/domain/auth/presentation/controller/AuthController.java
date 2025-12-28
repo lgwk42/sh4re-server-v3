@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.presentation;
+package com.process.sh4re.domain.auth.presentation.controller;
 
 import com.process.sh4re.domain.auth.application.data.*;
 import com.process.sh4re.domain.auth.application.usecase.*;

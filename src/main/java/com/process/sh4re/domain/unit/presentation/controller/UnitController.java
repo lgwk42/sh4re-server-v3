@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.unit.presentation;
+package com.process.sh4re.domain.unit.presentation.controller;
 
 import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.application.data.FixUnitData;
@@ -10,8 +10,8 @@ import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
 import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
-import com.process.sh4re.domain.unit.presentation.vo.Unit;
-import com.process.sh4re.domain.unit.presentation.vo.Units;
+import com.process.sh4re.domain.unit.presentation.vo.UnitVo;
+import com.process.sh4re.domain.unit.presentation.vo.UnitsVo;
 import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -66,17 +66,17 @@ public class UnitController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Units>> findAllUnits() {
-        Units units = findUnitUseCase.findAllUnits();
+    public ResponseEntity<ApiResponse<UnitsVo>> findAllUnits() {
+        UnitsVo units = findUnitUseCase.findAllUnits();
 
         return ResponseEntity.ok(ApiResponse.success(units, "소단원 조회를 성공했습니다.", HttpStatus.OK));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Unit>> findUnit(
+    public ResponseEntity<ApiResponse<UnitVo>> findUnit(
             @PathVariable Long id
     ) {
-        Unit unit = findUnitUseCase.findUnit(id);
+        UnitVo unit = findUnitUseCase.findUnit(id);
 
         return ResponseEntity.ok(ApiResponse.success(unit, "소단원 조회를 성공했습니다.", HttpStatus.OK));
     }

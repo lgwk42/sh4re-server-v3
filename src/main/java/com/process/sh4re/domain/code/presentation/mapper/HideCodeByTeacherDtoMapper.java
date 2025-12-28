@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HideCodeByTeacherDtoMapper {
-
     public HideCodeByTeacherDto.Response toResponse(HideCodeByTeacherData.HideCodeByTeacherResult result) {
         return HideCodeByTeacherDto.Response.builder()
                 .id(result.id())

@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 public class CreateHandoutFilePresignDto {
-
     @Builder
     public record Request(
             @NotBlank(message = "제목은 필수입니다.")

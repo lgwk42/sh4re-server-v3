@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.assignment.application.usecase;
 
 import com.process.sh4re.domain.assignment.presentation.vo.AssignmentsVo;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class FindStudentsAssignmentsUseCase {
     // 학생의 과제 수행률 조회
     public AssignmentsVo findStudentsAssignments(Long studentId) {

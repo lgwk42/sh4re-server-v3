@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/teacher/codes")
 @RequiredArgsConstructor
 public class TeacherCodeController {
-
     private final DeleteCodeByTeacherUseCase deleteCodeByTeacherUseCase;
     private final DeleteCodeDtoMapper deleteCodeDtoMapper;
     private final HideCodeByTeacherUseCase hideCodeByTeacherUseCase;

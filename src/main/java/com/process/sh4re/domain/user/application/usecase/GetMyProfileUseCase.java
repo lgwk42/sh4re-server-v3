@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class GetMyProfileUseCase {
-
   private final UserRepository userRepository;
 
   public GetMyProfileData.Result execute(GetMyProfileData.Command command) {

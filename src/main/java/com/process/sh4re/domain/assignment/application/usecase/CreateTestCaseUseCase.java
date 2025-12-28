@@ -3,9 +3,9 @@ package com.process.sh4re.domain.assignment.application.usecase;
 import com.process.sh4re.domain.assignment.application.data.CreateTestCaseData;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class CreateTestCaseUseCase {
     private final AssignmentRepository assignmentRepository;

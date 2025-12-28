@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class GetHandoutFileAccessDtoMapper {
-
     public GetHandoutFileAccessDto.Response toResponse(GetHandoutFileAccessData.Result result) {
         return GetHandoutFileAccessDto.Response.builder()
                 .id(result.id())

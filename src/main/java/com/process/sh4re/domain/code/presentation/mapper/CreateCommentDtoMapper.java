@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CreateCommentDtoMapper {
-
     public CreateCommentDto.Response toResponse(CreateCommentData.CreateCommentResult result) {
         return CreateCommentDto.Response.builder()
                 .id(result.id())

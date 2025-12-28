@@ -22,7 +22,6 @@ import java.net.URI;
 @RequestMapping("/api/comments")
 @RequiredArgsConstructor
 public class CommentController {
-
     private final CreateCommentUseCase createCommentUseCase;
     private final CreateCommentDtoMapper createCommentDtoMapper;
     private final DeleteCommentDtoMapper deleteCommentDtoMapper;
@@ -42,7 +41,7 @@ public class CommentController {
                 .body(ApiResponse.success(response, "댓글 등록을 성공했습니다.", HttpStatus.CREATED));
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<DeleteCommentDto.Response>> deleteComment(@PathVariable Long id) {
         DeleteCommentData.DeleteCommentCommand command = DeleteCommentData.DeleteCommentCommand.from(id);
         DeleteCommentData.DeleteCommentResult result = deleteCommentUseCase.deleteComment(command);

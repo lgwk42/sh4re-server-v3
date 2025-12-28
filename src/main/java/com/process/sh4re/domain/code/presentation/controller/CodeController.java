@@ -17,7 +17,6 @@ import java.net.URI;
 @RequestMapping("/api/codes")
 @RequiredArgsConstructor
 public class CodeController {
-
     private final CreateCodeUseCase createCodeUseCase;
     private final UpdateCodeUseCase updateCodeUseCase;
     private final LikeCodeUseCase likeCodeUseCase;

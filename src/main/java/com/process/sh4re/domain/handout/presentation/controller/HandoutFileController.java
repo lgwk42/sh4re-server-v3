@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/handouts/files")
 @RequiredArgsConstructor
 public class HandoutFileController {
-
     private final CreateHandoutFilePresignUseCase createHandoutFilePresignUseCase;
     private final GetHandoutFileAccessUseCase getHandoutFileAccessUseCase;
     private final CreateHandoutFilePresignDtoMapper createHandoutFilePresignDtoMapper;

@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Map;
 
 public enum ContentType {
-
     PDF("application/pdf"),
     JPG("image/jpeg"),
     PNG("image/png"),

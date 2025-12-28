@@ -3,9 +3,10 @@ package com.process.sh4re.domain.assignment.application.usecase;
 import com.process.sh4re.domain.assignment.application.data.CancelAssignmentsData;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
+.springframework.stereotype.Service;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class CancelAssignmentUseCase {
     private final AssignmentRepository assignmentRepository;

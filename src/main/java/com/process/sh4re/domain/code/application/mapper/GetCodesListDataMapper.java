@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.code.application.mapper;
 
 import com.process.sh4re.domain.code.application.data.GetCodesListData;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetCodesListDataMapper {
-
     public GetCodesListData.GetCodesListResult toResult(List<Code> codes) {
         return GetCodesListData.GetCodesListResult.builder()
                 .codes(codes.stream()

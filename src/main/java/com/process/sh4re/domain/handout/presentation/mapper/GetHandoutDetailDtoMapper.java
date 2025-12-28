@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetHandoutDetailDtoMapper {
-
     public GetHandoutDetailDto.Response toResponse(GetHandoutDetailData.Result result) {
         GetHandoutDetailDto.SubjectInfo subjectInfo = null;
         if (result.subject() != null) {

@@ -4,14 +4,13 @@ import com.process.sh4re.domain.handout.application.data.CreateHandoutData;
 import com.process.sh4re.domain.handout.application.mapper.CreateHandoutDataMapper;
 import com.process.sh4re.domain.handout.domain.entity.Handout;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class CreateHandoutUseCase {
-
     private final CreateHandoutDataMapper createHandoutDataMapper;
 
     public CreateHandoutData.Result createHandout(CreateHandoutData.Command command) {

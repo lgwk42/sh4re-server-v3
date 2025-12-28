@@ -2,7 +2,9 @@ package com.process.sh4re.domain.assignment.presentation.mapper;
 
 import com.process.sh4re.domain.assignment.application.data.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.presentation.dto.FindAssignmentDetailedDto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class FindAssignmentDetailedDtoMapper {
     public static FindAssignmentDetailedDto.Response toResponse(FindAssignmentDetailedData.Result result) {
         return FindAssignmentDetailedDto.Response.builder()

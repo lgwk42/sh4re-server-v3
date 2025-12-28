@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 @Builder
-public record Unit(
+public record UnitVo(
         @NotNull(message = "아이디는 값이 있어야합니다.")
         Long id,
         @NotBlank(message = "제목은 값이 있어야합니다.")

@@ -2,9 +2,9 @@ package com.process.sh4re.domain.assignment.application.usecase;
 
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class DeleteAssignmentUseCase {
     private final AssignmentRepository assignmentRepository;

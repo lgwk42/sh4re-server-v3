@@ -6,8 +6,8 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record Units(
+public record UnitsVo(
         @NotEmpty
-        List<Unit> units
+        List<UnitVo> units
 ) {
 }

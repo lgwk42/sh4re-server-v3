@@ -2,14 +2,13 @@ package com.process.sh4re.domain.code.application.usecase;
 
 import com.process.sh4re.domain.code.application.data.DeleteCommentData;
 import com.process.sh4re.domain.code.application.mapper.DeleteCommentDataMapper;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class DeleteCommentUseCase {
-
     private final DeleteCommentDataMapper deleteCommentDataMapper;
 
     public DeleteCommentData.DeleteCommentResult deleteComment(DeleteCommentData.DeleteCommentCommand command) {

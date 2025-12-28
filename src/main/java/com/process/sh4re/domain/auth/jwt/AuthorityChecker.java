@@ -1,14 +1,15 @@
 package com.process.sh4re.domain.auth.jwt;
 
-import com.process.sh4re.domain.user.domain.enums.Role;
-import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
+import java.util.function.Supplier;
+
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 
-import java.util.function.Supplier;
+import com.process.sh4re.domain.user.domain.enums.Role;
+import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
 
 public class AuthorityChecker {
     private static final String ROLE_PREFIX = "ROLE_";

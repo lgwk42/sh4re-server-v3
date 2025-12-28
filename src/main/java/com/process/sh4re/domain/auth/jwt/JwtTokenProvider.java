@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
@@ -91,7 +92,11 @@ public class JwtTokenProvider {
     }
 
     public String extractTenantId(String token) {
-        return extractAllClaims(token).getAudience();
+        String tenantId = extractAllClaims(token).getAudience();
+        if (!StringUtils.hasText(tenantId)) {
+            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus());
+        }
+        return tenantId;
     }
 
     public Date extractExpiration(String token) {
@@ -142,6 +147,10 @@ public class JwtTokenProvider {
                     .setSigningKey(getSigningKey())
                     .build()
                     .parseClaimsJws(token);
+            Claims claims = extractAllClaims(token);
+            if (!StringUtils.hasText(claims.getAudience())) {
+                return TokenStatus.INVALID;
+            }
             return TokenStatus.AUTHENTICATED;
         } catch (ExpiredJwtException e) {
             return TokenStatus.EXPIRED;

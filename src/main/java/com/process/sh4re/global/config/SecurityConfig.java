@@ -44,22 +44,24 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                // Add JWT filter
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> {
                     for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
-                        var matcher = endpoint.getMethod() != null
-                                ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
-                                : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
+                        var matcher = createRequestMatcher(endpoint);
                         authorize.requestMatchers(matcher).access(
-                                (auth, context) ->
-                                        AuthorityChecker.check(auth, context, endpoint)
+                                (auth, context) -> AuthorityChecker.check(auth, context, endpoint)
                         );
                     }
                     authorize.anyRequest().denyAll();
                 });
 
         return http.build();
+    }
+
+    private PathPatternRequestMatcher createRequestMatcher(EndpointConfig endpoint) {
+        return endpoint.getMethod() != null
+                ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
+                : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
     }
 
     @Bean

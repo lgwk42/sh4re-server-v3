@@ -3,12 +3,10 @@ package com.process.sh4re.domain.auth.jwt;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.UnAuthorizedException;
 import com.process.sh4re.global.security.UserPrincipal;
 import com.process.sh4re.global.tenant.TenantContext;
-import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -32,12 +30,6 @@ public class JwtUtil {
     }
 
     private void setAuthentication(HttpServletRequest request, String jwt) {
-//        String username = jwtTokenProvider.extractUsername(jwt);
-//        UserDetails userDetails = customUserDetailService.loadUserByUsername(username);
-//        UsernamePasswordAuthenticationToken auth =
-//                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-//        auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-//        SecurityContextHolder.getContext().setAuthentication(auth);
 
         String username = jwtTokenProvider.extractUsername(jwt);
         Long userId = jwtTokenProvider.extractUserId(jwt);

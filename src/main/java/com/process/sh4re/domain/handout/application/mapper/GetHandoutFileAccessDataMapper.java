@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.handout.application.mapper;
 
 import com.process.sh4re.domain.handout.application.data.GetHandoutFileAccessData;
-import com.process.sh4re.domain.handout.domain.HandoutFile;
+import com.process.sh4re.domain.handout.domain.entity.HandoutFile;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.handout.domain;
+package com.process.sh4re.domain.handout.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.subject.domain.entity.Subject;

@@ -27,11 +27,11 @@ public class HttpRequestEndpointUtil {
         if (!isEndpointExist(request)) {
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            ErrorResponse body = ErrorResponse.of(
-                    CommonStatusCode.ENDPOINT_NOT_FOUND.getCode(),
-                    CommonStatusCode.ENDPOINT_NOT_FOUND.getMessage()
-            );
-            objectMapper.writeValue(response.getOutputStream(), body);
+//            ErrorResponse body = ErrorResponse.of(
+//                    CommonStatusCode.ENDPOINT_NOT_FOUND.getCode(),
+//                    CommonStatusCode.ENDPOINT_NOT_FOUND.getMessage()
+//            );
+//            objectMapper.writeValue(response.getOutputStream(), body);
             return true;
         }
         return false;

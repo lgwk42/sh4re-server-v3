@@ -2,7 +2,7 @@ package com.process.sh4re.domain.handout.application.usecase;
 
 import com.process.sh4re.domain.handout.application.data.UpdateHandoutData;
 import com.process.sh4re.domain.handout.application.mapper.UpdateHandoutDataMapper;
-import com.process.sh4re.domain.handout.domain.Handout;
+import com.process.sh4re.domain.handout.domain.entity.Handout;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

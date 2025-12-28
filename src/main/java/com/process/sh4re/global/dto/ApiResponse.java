@@ -47,33 +47,9 @@ public record ApiResponse<T>(
                 .build();
     }
 
-    public static ApiResponse<Void> error(String code, String message, HttpStatus status) {
+    public static ApiResponse<Void> error(ErrorResponse error) {
         return ApiResponse.<Void>builder()
-                .data(null)
-                .success(false)
-                .message(null)
-                .error(ErrorResponse.of(code, message))
-                .status(status.value())
-                .build();
-    }
-
-    public static ApiResponse<Void> error(String code, String message, Map<String, String> details, HttpStatus status) {
-        return ApiResponse.<Void>builder()
-                .data(null)
-                .success(false)
-                .message(null)
-                .error(ErrorResponse.of(code, message, details))
-                .status(status.value())
-                .build();
-    }
-
-    public static ApiResponse<Void> error(ErrorResponse error, HttpStatus status) {
-        return ApiResponse.<Void>builder()
-                .data(null)
-                .success(false)
-                .message(null)
                 .error(error)
-                .status(status.value())
                 .build();
     }
 }

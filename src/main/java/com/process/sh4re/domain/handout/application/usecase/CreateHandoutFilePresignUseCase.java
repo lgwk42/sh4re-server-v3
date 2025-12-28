@@ -2,7 +2,7 @@ package com.process.sh4re.domain.handout.application.usecase;
 
 import com.process.sh4re.domain.handout.application.data.CreateHandoutFilePresignData;
 import com.process.sh4re.domain.handout.application.mapper.CreateHandoutFilePresignDataMapper;
-import com.process.sh4re.domain.handout.domain.HandoutFile;
+import com.process.sh4re.domain.handout.domain.entity.HandoutFile;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

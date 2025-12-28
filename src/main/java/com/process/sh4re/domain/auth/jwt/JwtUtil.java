@@ -42,24 +42,24 @@ public class JwtUtil {
 
     private void setTenantDb(String jwt) {
         Long schoolId = jwtTokenProvider.extractSchoolId(jwt);
-        School school = schoolService.findById(schoolId)
-                .orElseThrow(() -> ApplicationException.of(SchoolStatusCode.SCHOOL_NOT_FOUND.getHttpStatus()));
-        TenantContext.setTenantId(school.getSchoolTenantId());
+//        School school = schoolService.findById(schoolId)
+//                .orElseThrow(() -> ApplicationException.of(SchoolStatusCode.SCHOOL_NOT_FOUND.getHttpStatus()));
+//        TenantContext.setTenantId(school.getSchoolTenantId());
     }
 
     private String extractTokenOrThrow(HttpServletRequest request) {
         String token = jwtTokenProvider.getJwtFromRequest(request);
         if (!StringUtils.hasText(token)) {
-            throw ApplicationException.of(AuthStatusCode.EMPTY_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.EMPTY_JWT.getHttpStatus());
         }
         return token;
     }
 
     private void validateTokenStatus(TokenStatus status) {
         if (status == TokenStatus.EXPIRED) {
-            throw ApplicationException.of(AuthStatusCode.EXPIRED_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.EXPIRED_JWT.getHttpStatus());
         } else if (status == TokenStatus.INVALID) {
-            throw ApplicationException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
     }
 }

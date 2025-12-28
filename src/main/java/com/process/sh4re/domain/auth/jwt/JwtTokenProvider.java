@@ -1,6 +1,22 @@
 package com.process.sh4re.domain.auth.jwt;
 
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
+
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
+import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.global.exception.ApplicationException;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -9,23 +25,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
-
-import java.nio.charset.StandardCharsets;
-import java.security.Key;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Function;
-
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Component;
-import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.exception.ApplicationException;
-import com.process.sh4re.global.exception.UnAuthorizedException;
-import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 
 @Slf4j
 @Component

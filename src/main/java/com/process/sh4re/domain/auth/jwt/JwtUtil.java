@@ -1,13 +1,9 @@
 package com.process.sh4re.domain.auth.jwt;
 
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.global.exception.ApplicationException;
-import com.process.sh4re.global.exception.UnAuthorizedException;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import com.process.sh4re.global.security.UserPrincipal;
-import com.process.sh4re.global.tenant.TenantContext;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

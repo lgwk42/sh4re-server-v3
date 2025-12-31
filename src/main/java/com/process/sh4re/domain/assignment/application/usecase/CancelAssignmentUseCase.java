@@ -4,7 +4,6 @@ import com.process.sh4re.domain.assignment.application.data.CancelAssignmentsDat
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-.springframework.stereotype.Service;
 
 @Component
 @RequiredArgsConstructor

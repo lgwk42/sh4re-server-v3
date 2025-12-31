@@ -2,10 +2,8 @@ package com.process.sh4re.domain.auth.jwt;
 
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
-import com.process.sh4re.global.exception.ApplicationException;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;

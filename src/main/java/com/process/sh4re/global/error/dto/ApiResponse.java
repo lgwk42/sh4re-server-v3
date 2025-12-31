@@ -1,0 +1,53 @@
+package com.process.sh4re.global.error.dto;
+
+import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+import org.springframework.http.HttpStatus;
+
+@Builder
+public record ApiResponse<T>(
+        @NotNull(message = "해당 정보는 필수 반환값입니다.")
+        T data,
+        @NotNull(message = "해당 정보는 필수 반환값입니다.")
+        Boolean success,
+        String message,
+        ErrorResponse error,
+        @NotNull(message = "상태 코드는 필수 반환값입니다.")
+        Integer status
+) {
+    public static <T> ApiResponse<T> success(T data, HttpStatus status) {
+        return ApiResponse.<T>builder()
+                .data(data)
+                .success(true)
+                .message(null)
+                .error(null)
+                .status(status.value())
+                .build();
+    }
+
+    public static <T> ApiResponse<T> success(String message, HttpStatus status) {
+        return ApiResponse.<T>builder()
+                .data(null)
+                .success(true)
+                .message(message)
+                .error(null)
+                .status(status.value())
+                .build();
+    }
+
+    public static <T> ApiResponse<T> success(T data, String message, HttpStatus status) {
+        return ApiResponse.<T>builder()
+                .data(data)
+                .success(true)
+                .message(message)
+                .error(null)
+                .status(status.value())
+                .build();
+    }
+
+    public static ApiResponse<Void> error(ErrorResponse error) {
+        return ApiResponse.<Void>builder()
+                .error(error)
+                .build();
+    }
+}

@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class GetNoticeFileAccessUseCase {
-
   private NoticeRepository noticeRepository;
 
   public GetNoticeFileAccessData.Result execute(GetNoticeFileAccessData.Command command) {

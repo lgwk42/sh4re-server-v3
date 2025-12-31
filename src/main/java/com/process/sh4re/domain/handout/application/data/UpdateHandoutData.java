@@ -5,7 +5,6 @@ import lombok.Builder;
 import java.util.List;
 
 public class UpdateHandoutData {
-
     @Builder
     public record AttachedFileInfo(
             Long id,

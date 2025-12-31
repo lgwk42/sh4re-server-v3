@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodeDetailDto {
-
     @Builder
     public record Response(
             Long id,

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
 public class HideCodeByTeacherDto {
-
     @Builder
     public record Request(
             Long id,

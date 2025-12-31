@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DeleteHandoutDataMapper {
-
     public DeleteHandoutData.Result toResult(Long handoutId) {
         return DeleteHandoutData.Result.builder()
                 .id(handoutId)

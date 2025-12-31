@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.assignment.application.usecase;
 
 import com.process.sh4re.domain.assignment.application.data.FindStudentAssignmentData;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class FindStudentAssignmentUseCase {
     // 학생 과제 확인
     public FindStudentAssignmentData.Result findStudentAssignment(Long assignmentId, Long studentId) {

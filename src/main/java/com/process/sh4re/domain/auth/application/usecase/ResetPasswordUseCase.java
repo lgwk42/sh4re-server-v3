@@ -4,9 +4,9 @@ import com.process.sh4re.domain.auth.application.data.SendEmailData;
 import com.process.sh4re.domain.auth.application.data.VerifyTokenForResetPasswordData;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class ResetPasswordUseCase {
     private final UserRepository userRepository;

@@ -12,8 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 import lombok.RequiredArgsConstructor;
-import com.process.sh4re.global.dto.ErrorResponse;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 
 @Component
 @RequiredArgsConstructor
@@ -29,13 +27,13 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_FORBIDDEN); // 403
 
-        // body 생성
-        ErrorResponse body = ErrorResponse.of(
-                AuthStatusCode.PERMISSION_DENIED.getCode(),
-                AuthStatusCode.PERMISSION_DENIED.getMessage()
-        );
+//        // body 생성
+//        ErrorResponse body = ErrorResponse.of(
+//                AuthStatusCode.PERMISSION_DENIED.getCode(),
+//                AuthStatusCode.PERMISSION_DENIED.getMessage()
+//        );
 
-        // response에 생성한 body를 직렬화하여 저장한다.
-        objectMapper.writeValue(response.getOutputStream(), body);
+//        // response에 생성한 body를 직렬화하여 저장한다.
+//        objectMapper.writeValue(response.getOutputStream(), body);
     }
 }

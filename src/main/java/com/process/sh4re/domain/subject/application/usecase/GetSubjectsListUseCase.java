@@ -8,12 +8,12 @@ import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-@Service
+@Component
 @Transactional(transactionManager = "tenantTransactionManager", readOnly = true)
 @RequiredArgsConstructor
 public class GetSubjectsListUseCase {

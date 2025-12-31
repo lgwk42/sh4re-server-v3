@@ -3,7 +3,6 @@ package com.process.sh4re.domain.code.application.data;
 import lombok.Builder;
 
 public class DeleteCommentData {
-
     @Builder
     public record DeleteCommentCommand(
             Long id

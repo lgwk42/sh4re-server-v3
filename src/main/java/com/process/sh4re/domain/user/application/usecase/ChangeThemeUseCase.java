@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class ChangeThemeUseCase {
-
   private final UserRepository userRepository;
 
   public ChangeThemeData.Result execute(ChangeThemeData.Command command) {

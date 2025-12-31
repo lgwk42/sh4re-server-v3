@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
 public class UpdateCodeDto {
-
     @Builder
     public record Request(
             @NotBlank(message = "제목은 필수 입력값입니다.")

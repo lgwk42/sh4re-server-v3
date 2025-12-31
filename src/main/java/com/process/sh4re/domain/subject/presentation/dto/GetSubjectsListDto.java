@@ -6,7 +6,6 @@ import lombok.Builder;
 import java.util.List;
 
 public class GetSubjectsListDto {
-
     @Builder
     public record Response(
             List<SubjectDto> data

@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DeleteCodeDtoMapper {
-
     public DeleteCodeDto.Response toResponse(DeleteCodeData.DeleteCodeResult result) {
         return DeleteCodeDto.Response.builder()
                 .id(result.id())

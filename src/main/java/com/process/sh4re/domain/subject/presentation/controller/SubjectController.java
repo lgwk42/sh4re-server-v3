@@ -14,7 +14,7 @@ import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectUnitDto;
 import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectUnitDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.GetSubjectsListDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectUnitDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,7 +27,6 @@ import java.net.URI;
 @RequestMapping("/api/subjects")
 @RequiredArgsConstructor
 public class SubjectController {
-
     private final GetSubjectsListUseCase getSubjectsListUseCase;
     private final GetSubjectsListDtoMapper getSubjectsListDtoMapper;
     private final CreateSubjectUnitUseCase createSubjectUnitUseCase;

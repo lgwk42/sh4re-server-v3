@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetHandoutDetailDto {
-
     @Builder
     public record AttachedFileInfo(
             Long id,

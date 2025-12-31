@@ -5,14 +5,13 @@ import com.process.sh4re.domain.handout.application.mapper.GetHandoutsListDataMa
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class GetHandoutsListUseCase {
-
     private final GetHandoutsListDataMapper getHandoutsListDataMapper;
 
     public GetHandoutsListData.Result getHandoutsList(GetHandoutsListData.Command command) {

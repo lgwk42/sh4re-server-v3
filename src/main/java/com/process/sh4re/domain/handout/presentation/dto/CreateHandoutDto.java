@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class CreateHandoutDto {
-
     @Builder
     public record AttachedFileRequest(
             @NotNull(message = "파일 ID는 필수입니다.")

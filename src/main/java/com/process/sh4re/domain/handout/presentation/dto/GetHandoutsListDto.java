@@ -5,7 +5,6 @@ import lombok.Builder;
 import java.util.List;
 
 public class GetHandoutsListDto {
-
     @Builder
     public record AttachedFileInfo(
             Long id,

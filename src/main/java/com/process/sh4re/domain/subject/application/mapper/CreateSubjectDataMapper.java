@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CreateSubjectDataMapper {
-
     public CreateSubjectData.Result toResult(Subject subject) {
         return CreateSubjectData.Result.builder()
                 .id(subject.getSubjectId())

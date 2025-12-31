@@ -2,7 +2,9 @@ package com.process.sh4re.domain.assignment.presentation.mapper;
 
 import com.process.sh4re.domain.assignment.application.data.CreateAssignmentData;
 import com.process.sh4re.domain.assignment.presentation.dto.CreateAssignmentDto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CreateAssignmentDtoMapper {
     public static CreateAssignmentDto.Response toResponse(CreateAssignmentData.Result result) {
         return CreateAssignmentDto.Response.builder()

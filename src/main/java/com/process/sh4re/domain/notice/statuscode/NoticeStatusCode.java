@@ -1,0 +1,17 @@
+package com.process.sh4re.domain.notice.statuscode;
+
+import com.process.sh4re.global.error.statuscode.ErrorCategory;
+import com.process.sh4re.global.error.statuscode.StatusCode;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
+public enum NoticeStatusCode implements StatusCode {
+    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST)
+    ;
+
+    private final String code;
+    private final String message;
+    private final ErrorCategory errorCategory;
+}

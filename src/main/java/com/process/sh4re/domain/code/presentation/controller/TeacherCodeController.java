@@ -8,7 +8,7 @@ import com.process.sh4re.domain.code.presentation.dto.DeleteCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.HideCodeByTeacherDto;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCodeDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.HideCodeByTeacherDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/teacher/codes")
 @RequiredArgsConstructor
 public class TeacherCodeController {
-
     private final DeleteCodeByTeacherUseCase deleteCodeByTeacherUseCase;
     private final DeleteCodeDtoMapper deleteCodeDtoMapper;
     private final HideCodeByTeacherUseCase hideCodeByTeacherUseCase;

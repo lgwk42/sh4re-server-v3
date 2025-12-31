@@ -2,14 +2,13 @@ package com.process.sh4re.domain.code.application.usecase;
 
 import com.process.sh4re.domain.code.application.data.CreateCommentData;
 import com.process.sh4re.domain.code.application.mapper.CreateCommentDataMapper;
-import com.process.sh4re.domain.code.domain.Comment;
+import com.process.sh4re.domain.code.domain.entity.Comment;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class CreateCommentUseCase {
-
     private final CreateCommentDataMapper createCommentDataMapper;
 
     public CreateCommentData.CreateCommentResult createComment(CreateCommentData.CreateCommentCommand command) {

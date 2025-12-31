@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UpdateCodeDtoMapper {
-
     public UpdateCodeDto.Response toResponse(UpdateCodeData.UpdateCodeResult result) {
         return UpdateCodeDto.Response.builder()
                 .id(result.id())

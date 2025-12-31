@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class UpdateHandoutDtoMapper {
-
     public UpdateHandoutDto.Response toResponse(UpdateHandoutData.Result result) {
         return UpdateHandoutDto.Response.builder()
                 .id(result.id())

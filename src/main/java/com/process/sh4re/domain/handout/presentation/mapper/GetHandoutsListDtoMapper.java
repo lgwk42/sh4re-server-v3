@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetHandoutsListDtoMapper {
-
     public GetHandoutsListDto.Response toResponse(GetHandoutsListData.Result result) {
         return GetHandoutsListDto.Response.builder()
                 .content(result.content().stream()

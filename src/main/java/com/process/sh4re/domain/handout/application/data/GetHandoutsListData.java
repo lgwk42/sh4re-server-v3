@@ -5,7 +5,6 @@ import lombok.Builder;
 import java.util.List;
 
 public class GetHandoutsListData {
-
     @Builder
     public record Command(
             Long subjectId,

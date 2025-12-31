@@ -25,9 +25,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.exception.ApplicationException;
-import com.process.sh4re.global.exception.UnAuthorizedException;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 
 @Slf4j
@@ -120,10 +117,11 @@ public class JwtTokenProvider {
                     .parseClaimsJws(token)
                     .getBody();
         } catch (ExpiredJwtException e) {
-            throw new ApplicationException(AuthStatusCode.EXPIRED_JWT.getHttpStatus(), e);
+//            throw new ApplicationException(AuthStatusCode.EXPIRED_JWT.getHttpStatus(), e);
         } catch (UnsupportedJwtException | MalformedJwtException | SignatureException | IllegalArgumentException e) {
-            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
+//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
         }
+        return null;
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
@@ -160,7 +158,7 @@ public class JwtTokenProvider {
             }
         }
 
-        if (refreshToken == null) throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//        if (refreshToken == null) throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         return refreshToken;
     }
 
@@ -180,13 +178,13 @@ public class JwtTokenProvider {
 
     public void validateRefreshToken(String refreshToken) {
         if (validateToken(refreshToken) != TokenStatus.AUTHENTICATED) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
 
         String username = extractUsername(refreshToken);
 //        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
         if(true) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
     }
 

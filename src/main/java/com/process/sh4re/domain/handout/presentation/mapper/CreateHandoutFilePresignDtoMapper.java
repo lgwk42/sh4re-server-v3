@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CreateHandoutFilePresignDtoMapper {
-
     public CreateHandoutFilePresignDto.Response toResponse(CreateHandoutFilePresignData.Result result) {
         return CreateHandoutFilePresignDto.Response.builder()
                 .id(result.id())

@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodeDetailData {
-
     @Builder
     public record GetCodeDetailCommand(
             Long codeId

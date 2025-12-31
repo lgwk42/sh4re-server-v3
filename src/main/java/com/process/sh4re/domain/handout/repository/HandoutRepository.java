@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.handout.repository;
 
-import com.process.sh4re.domain.handout.domain.Handout;
+import com.process.sh4re.domain.handout.domain.entity.Handout;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -3,7 +3,6 @@ package com.process.sh4re.domain.handout.application.data;
 import lombok.Builder;
 
 public class GetHandoutFileAccessData {
-
     @Builder
     public record Command(
             Long fileId

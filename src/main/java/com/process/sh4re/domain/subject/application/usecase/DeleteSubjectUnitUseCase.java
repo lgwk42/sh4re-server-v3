@@ -2,9 +2,9 @@ package com.process.sh4re.domain.subject.application.usecase;
 
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class DeleteSubjectUnitUseCase {
     private final SubjectRepository subjectRepository;

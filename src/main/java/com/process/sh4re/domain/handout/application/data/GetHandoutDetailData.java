@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetHandoutDetailData {
-
     @Builder
     public record Command(
             Long handoutId

@@ -13,6 +13,6 @@ public record FolderVo(
         @NotNull(message = "파일들은 값이 있어야합니다.")
         FilesVo files,
         @NotNull(message = "폴더들은 값이 있어야합니다.")
-        Folders folders
+        FoldersVo folders
 ) {
 }

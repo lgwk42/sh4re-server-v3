@@ -13,7 +13,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.process.sh4re.global.tenant.TenantContext;
+import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 
 @Slf4j
 @Component

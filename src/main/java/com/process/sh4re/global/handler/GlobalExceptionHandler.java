@@ -22,8 +22,6 @@ import com.process.sh4re.global.dto.ApiResponse;
 import com.process.sh4re.global.dto.ErrorResponse;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.global.statuscode.CommonStatusCode;
-import com.process.sh4re.global.statuscode.StatusCode;
-import com.process.sh4re.global.tenant.TenantStatusCode;
 import com.process.sh4re.global.exception.ApplicationException;
 
 @Slf4j
@@ -115,26 +113,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(CommonStatusCode.INVALID_ARGUMENT.getHttpStatus())
                 .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
-    }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException ex) {
-        if (ex.getMessage().contains("No tenant identifier")) {
-            ErrorResponse error = ErrorResponse.of(
-                    TenantStatusCode.TENANT_NOT_FOUND.getCode(),
-                    TenantStatusCode.TENANT_NOT_FOUND.getMessage()
-            );
-            return ResponseEntity
-                    .status(TenantStatusCode.TENANT_NOT_FOUND.getHttpStatus())
-                    .body(ApiResponse.error(error, HttpStatus.BAD_REQUEST));
-        }
-        ErrorResponse error = ErrorResponse.of(
-                CommonStatusCode.INTERNAL_SERVER_ERROR.getCode(),
-                CommonStatusCode.INTERNAL_SERVER_ERROR.getMessage()
-        );
-        return ResponseEntity
-                .status(CommonStatusCode.INTERNAL_SERVER_ERROR.getHttpStatus())
-                .body(ApiResponse.error(error, HttpStatus.INTERNAL_SERVER_ERROR));
     }
 
     @ExceptionHandler(BadCredentialsException.class)

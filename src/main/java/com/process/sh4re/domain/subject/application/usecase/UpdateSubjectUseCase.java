@@ -2,12 +2,12 @@ package com.process.sh4re.domain.subject.application.usecase;
 
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectData;
 import com.process.sh4re.domain.subject.application.mapper.UpdateSubjectDataMapper;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class UpdateSubjectUseCase {
 

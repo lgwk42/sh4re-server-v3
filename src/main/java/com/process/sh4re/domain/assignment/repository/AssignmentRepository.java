@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 
 @Repository
 public interface AssignmentRepository extends JpaRepository<Assignment, Long> {

@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class WithdrawUserUseCase {
-
   private final UserRepository userRepository;
 
   public WithdrawUserData.Result execute(WithdrawUserData.Command command) {

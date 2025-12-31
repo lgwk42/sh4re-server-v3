@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class DeleteNoticeUseCase {
-
   private final NoticeRepository noticeRepository;
 
   public DeleteNoticeData.Result execute(DeleteNoticeData.Command command) {

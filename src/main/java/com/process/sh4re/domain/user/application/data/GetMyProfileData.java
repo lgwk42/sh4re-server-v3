@@ -7,25 +7,26 @@ import java.time.Instant;
 import lombok.Builder;
 
 public class GetMyProfileData {
+    @Builder
+    public record Command (
+        Long userId
+    ) {
+    }
 
-  @Builder
-  public record Command (
-      Long userId
-  ) {}
-
-  @Builder
-  public record Result (
-      Long userId,
-      String email,
-      String username,
-      String name,
-      Integer grade,
-      Integer classNumber,
-      Integer studentNumber,
-      Integer admissionYear,
-      Role role,
-      Theme theme,
-      School school,
-      Instant createdAt
-  ) {}
+    @Builder
+    public record Result (
+        Long userId,
+        String email,
+        String username,
+        String name,
+        Integer grade,
+        Integer classNumber,
+        Integer studentNumber,
+        Integer admissionYear,
+        Role role,
+        Theme theme,
+        School school,
+        Instant createdAt
+    ) {
+    }
 }

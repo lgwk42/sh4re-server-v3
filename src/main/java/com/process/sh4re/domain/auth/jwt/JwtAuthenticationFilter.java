@@ -1,10 +1,14 @@
 package com.process.sh4re.domain.auth.jwt;
 
+import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import com.process.sh4re.global.tenant.TenantContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;

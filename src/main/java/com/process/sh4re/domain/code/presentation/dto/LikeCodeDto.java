@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
 public class LikeCodeDto {
-
     @Builder
     public record Response(
             Long id,

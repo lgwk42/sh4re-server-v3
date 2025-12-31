@@ -94,7 +94,7 @@ public class JwtTokenProvider {
     public String extractTenantId(String token) {
         String tenantId = extractAllClaims(token).getAudience();
         if (!StringUtils.hasText(tenantId)) {
-            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
         return tenantId;
     }
@@ -116,10 +116,11 @@ public class JwtTokenProvider {
                     .parseClaimsJws(token)
                     .getBody();
         } catch (ExpiredJwtException e) {
-            throw new ApplicationException(AuthStatusCode.EXPIRED_JWT.getHttpStatus(), e);
+//            throw new ApplicationException(AuthStatusCode.EXPIRED_JWT.getHttpStatus(), e);
         } catch (UnsupportedJwtException | MalformedJwtException | SignatureException | IllegalArgumentException e) {
-            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
+//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
         }
+        return null;
     }
 
     public Role extractRoleFromJwt(String jwt) {

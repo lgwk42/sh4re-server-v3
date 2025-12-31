@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class LikeCodeDtoMapper {
-
     public LikeCodeDto.Response toResponse(LikeCodeData.LikeCodeResult result) {
         return LikeCodeDto.Response.builder()
                 .id(result.id())

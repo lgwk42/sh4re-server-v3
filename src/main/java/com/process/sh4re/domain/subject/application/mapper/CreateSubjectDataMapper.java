@@ -1,12 +1,11 @@
 package com.process.sh4re.domain.subject.application.mapper;
 
 import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import org.springframework.stereotype.Component;
 
 @Component
 public class CreateSubjectDataMapper {
-
     public CreateSubjectData.Result toResult(Subject subject) {
         return CreateSubjectData.Result.builder()
                 .id(subject.getSubjectId())

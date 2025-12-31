@@ -1,10 +1,8 @@
 package com.process.sh4re.domain.code.application.data;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
 public class HideCodeByTeacherData {
-
     @Builder
     public record HideCodeByTeacherCommand(
             Long id,

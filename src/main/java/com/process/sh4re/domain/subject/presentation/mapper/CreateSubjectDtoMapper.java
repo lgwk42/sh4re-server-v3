@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CreateSubjectDtoMapper {
-
     public CreateSubjectDto.Response toResponse(CreateSubjectData.Result result) {
         return CreateSubjectDto.Response.builder()
                 .id(result.id())

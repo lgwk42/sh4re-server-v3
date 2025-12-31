@@ -3,14 +3,14 @@ package com.process.sh4re.domain.subject.application.data;
 import lombok.Builder;
 
 public class CreateSubjectData {
-
     @Builder
     public record Command(
             String name,
             String description,
             Integer year,
             Integer grade
-    ) {}
+    ) {
+    }
 
     @Builder
     public record Result(
@@ -19,5 +19,6 @@ public class CreateSubjectData {
             String description,
             Integer year,
             Integer grade
-    ) {}
+    ) {
+    }
 }

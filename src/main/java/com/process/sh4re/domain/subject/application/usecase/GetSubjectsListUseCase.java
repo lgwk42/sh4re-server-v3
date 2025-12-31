@@ -2,18 +2,18 @@ package com.process.sh4re.domain.subject.application.usecase;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.application.mapper.GetSubjectsListDataMapper;
-import com.process.sh4re.domain.subject.domain.Subject;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-@Service
+@Component
 @Transactional(transactionManager = "tenantTransactionManager", readOnly = true)
 @RequiredArgsConstructor
 public class GetSubjectsListUseCase {

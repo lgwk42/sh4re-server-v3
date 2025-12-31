@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetSubjectsListDtoMapper {
-
     public GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
         return GetSubjectsListDto.Response.builder()
                 .data(result.subjects().stream()

@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodesListData {
-
     @Builder
     public record GetCodesListCommand(
             Long subjectId,

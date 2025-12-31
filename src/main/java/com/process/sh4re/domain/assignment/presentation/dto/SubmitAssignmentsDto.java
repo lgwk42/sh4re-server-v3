@@ -2,9 +2,9 @@ package com.process.sh4re.domain.assignment.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.SubmitAssignmentsData;
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.CodePieces;
-import com.process.sh4re.domain.assignment.presentation.vo.CodePile;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.CodePiecesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.CodePileVo;
 import jakarta.validation.Valid;
 import lombok.Builder;
 
@@ -14,13 +14,13 @@ public class SubmitAssignmentsDto {
     public record Request(
             @Valid
             @JsonProperty("code_pile")
-            CodePile codePile,
+            CodePileVo codePile,
             @Valid
             @JsonProperty("code_pieces")
-            List<CodePieces> codePieces,
+            List<CodePiecesVo> codePieces,
             @Valid
             @JsonProperty("attached_files")
-            List<AttachedFiles> attachedFiles
+            List<AttachedFilesVo> attachedFiles
     ) {
         public SubmitAssignmentsData.Command toCommand() {
             return SubmitAssignmentsData.Command.builder()

@@ -5,7 +5,6 @@ import com.process.sh4re.domain.code.application.data.CreateCommentData;
 import lombok.Builder;
 
 public class CreateCommentDto {
-
     @Builder
     public record Request(
             @JsonProperty("code_id")

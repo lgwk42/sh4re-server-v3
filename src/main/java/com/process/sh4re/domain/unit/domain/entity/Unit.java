@@ -1,8 +1,7 @@
 package com.process.sh4re.domain.unit.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.subject.domain.Subject;
-import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

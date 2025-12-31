@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class LogOutUseCase {
     // 로그아웃

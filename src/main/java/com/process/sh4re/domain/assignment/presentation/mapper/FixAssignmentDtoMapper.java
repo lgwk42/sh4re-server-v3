@@ -2,7 +2,9 @@ package com.process.sh4re.domain.assignment.presentation.mapper;
 
 import com.process.sh4re.domain.assignment.application.data.FixAssignmentData;
 import com.process.sh4re.domain.assignment.presentation.dto.FixAssignmentDto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class FixAssignmentDtoMapper {
     public static FixAssignmentDto.Response toResponse(FixAssignmentData.Result result) {
         return FixAssignmentDto.Response.builder()

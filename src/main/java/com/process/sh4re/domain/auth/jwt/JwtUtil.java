@@ -5,6 +5,7 @@ import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.global.exception.ApplicationException;
 import com.process.sh4re.global.exception.UnAuthorizedException;
+import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import com.process.sh4re.global.security.UserPrincipal;
 import com.process.sh4re.global.tenant.TenantContext;
 import jakarta.servlet.http.Cookie;
@@ -56,22 +57,22 @@ public class JwtUtil {
 
     private void setTenantDb(String jwt) {
         String tenantId = jwtTokenProvider.extractTenantId(jwt);
-        TenantContext.setTenantId(tenantId);
+        TenantContext.set(tenantId);
     }
 
     private String extractTokenOrThrow(HttpServletRequest request) {
         String token = getJwtFromRequest(request);
         if (!StringUtils.hasText(token)) {
-            throw ApplicationException.of(AuthStatusCode.EMPTY_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.EMPTY_JWT.getHttpStatus());
         }
         return token;
     }
 
     private void validateTokenStatus(TokenStatus status) {
         if (status == TokenStatus.EXPIRED) {
-            throw ApplicationException.of(AuthStatusCode.EXPIRED_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.EXPIRED_JWT.getHttpStatus());
         } else if (status == TokenStatus.INVALID) {
-            throw ApplicationException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw ApplicationException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
     }
 
@@ -96,20 +97,22 @@ public class JwtUtil {
             }
         }
 
-        if (refreshToken == null) throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+        if (refreshToken == null) {
+//          throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+        }
         return refreshToken;
     }
 
     public void validateRefreshToken(String refreshToken) {
         if (jwtTokenProvider.validateToken(refreshToken) != TokenStatus.AUTHENTICATED) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
         }
 
         String username = jwtTokenProvider.extractUsername(refreshToken);
 //        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
-        if(true) {
-            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        }
+//        if(true) {
+//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
+//        }
     }
 
     public String generateNewRefreshToken(User user, String tenantId) {

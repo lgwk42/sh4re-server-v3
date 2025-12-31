@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.code.application.mapper;
 
 import com.process.sh4re.domain.code.application.data.GetCodeDetailData;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -9,7 +9,6 @@ import java.util.List;
 
 @Component
 public class GetCodeDetailDataMapper {
-
     public GetCodeDetailData.GetCodeDetailResult toResult(Code code) {
         // logic - 실제 구현 시 code 엔티티에서 데이터 추출
         return GetCodeDetailData.GetCodeDetailResult.builder()

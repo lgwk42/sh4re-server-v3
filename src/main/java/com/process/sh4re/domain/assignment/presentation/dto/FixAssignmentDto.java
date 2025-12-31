@@ -2,8 +2,8 @@ package com.process.sh4re.domain.assignment.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.FixAssignmentData;
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFiles;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCases;
+import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
@@ -22,11 +22,11 @@ public class FixAssignmentDto {
             @Valid
             @JsonProperty("attached_files")
             @NotNull(message = "첨부 파일 정보는 필수입니다.")
-            List<AttachedFiles> attachedFiles,
+            List<AttachedFilesVo> attachedFiles,
             @Valid
             @JsonProperty("test_cases")
             @NotNull(message = "테스트케이스 정보는 필수입니다.")
-            TestCases testCases
+            TestCasesVo testCases
     ) {
         public FixAssignmentData.Command toCommand() {
             return FixAssignmentData.Command.builder()
@@ -47,9 +47,9 @@ public class FixAssignmentDto {
             @JsonProperty("unit_id")
             Long unitId,
             @JsonProperty("attached_files")
-            List<AttachedFiles> attachedFiles,
+            List<AttachedFilesVo> attachedFiles,
             @JsonProperty("test_cases")
-            TestCases testCases
+            TestCasesVo testCases
     ) {
     }
 }

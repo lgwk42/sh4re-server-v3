@@ -3,9 +3,9 @@ package com.process.sh4re.domain.unit.application.usecase;
 import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.repository.UnitRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class CreateUnitUseCase {
     private final UnitRepository unitRepository;

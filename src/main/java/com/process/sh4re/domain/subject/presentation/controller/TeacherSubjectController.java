@@ -12,7 +12,7 @@ import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectDto;
 import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.DeleteSubjectDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectDtoMapper;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/teacher/subjects")
 @RequiredArgsConstructor
 public class TeacherSubjectController {
-
     private final CreateSubjectUseCase createSubjectUseCase;
     private final UpdateSubjectUseCase updateSubjectUseCase;
     private final DeleteSubjectUseCase deleteSubjectUseCase;

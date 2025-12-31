@@ -4,7 +4,7 @@ import com.process.sh4re.domain.code.application.data.*;
 import com.process.sh4re.domain.code.application.usecase.*;
 import com.process.sh4re.domain.code.presentation.dto.*;
 import com.process.sh4re.domain.code.presentation.mapper.*;
-import com.process.sh4re.global.dto.ApiResponse;
+import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,6 @@ import java.net.URI;
 @RequestMapping("/api/codes")
 @RequiredArgsConstructor
 public class CodeController {
-
     private final CreateCodeUseCase createCodeUseCase;
     private final UpdateCodeUseCase updateCodeUseCase;
     private final LikeCodeUseCase likeCodeUseCase;

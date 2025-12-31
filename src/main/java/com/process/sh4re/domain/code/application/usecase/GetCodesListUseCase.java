@@ -2,19 +2,18 @@ package com.process.sh4re.domain.code.application.usecase;
 
 import com.process.sh4re.domain.code.application.data.GetCodesListData;
 import com.process.sh4re.domain.code.application.mapper.GetCodesListDataMapper;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import com.process.sh4re.domain.code.repository.CodeRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-@Service
+@Component
 @Transactional(transactionManager = "tenantTransactionManager", readOnly = true)
 @RequiredArgsConstructor
 public class GetCodesListUseCase {
-
     private final CodeRepository codeRepository;
     private final GetCodesListDataMapper getCodesListDataMapper;
 

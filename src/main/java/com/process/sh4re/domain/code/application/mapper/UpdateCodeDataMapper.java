@@ -1,12 +1,11 @@
 package com.process.sh4re.domain.code.application.mapper;
 
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UpdateCodeDataMapper {
-
     public UpdateCodeData.UpdateCodeResult toResult(Code code) {
         return UpdateCodeData.UpdateCodeResult.builder()
                 .id(code.getCodeId())

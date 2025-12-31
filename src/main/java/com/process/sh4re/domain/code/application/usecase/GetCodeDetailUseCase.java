@@ -2,14 +2,13 @@ package com.process.sh4re.domain.code.application.usecase;
 
 import com.process.sh4re.domain.code.application.data.GetCodeDetailData;
 import com.process.sh4re.domain.code.application.mapper.GetCodeDetailDataMapper;
-import com.process.sh4re.domain.code.domain.Code;
+import com.process.sh4re.domain.code.domain.entity.Code;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class GetCodeDetailUseCase {
-
     private final GetCodeDetailDataMapper getCodeDetailDataMapper;
 
     public GetCodeDetailData.GetCodeDetailResult getCodeDetail(GetCodeDetailData.GetCodeDetailCommand command) {

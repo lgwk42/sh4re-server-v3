@@ -8,7 +8,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodesListDto {
-
     public record Request(
             @JsonProperty("subject_id")
             Long subjectId,

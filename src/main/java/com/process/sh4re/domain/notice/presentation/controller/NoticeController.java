@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.notice.presentation.controller;
 
+import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.notice.application.data.CreateNoticeData;
 import com.process.sh4re.domain.notice.application.data.DeleteNoticeData;
 import com.process.sh4re.domain.notice.application.data.GetNoticeFileAccessData;
@@ -24,7 +25,6 @@ import com.process.sh4re.domain.notice.presentation.mapper.GetNoticeFileAccessMa
 import com.process.sh4re.domain.notice.presentation.mapper.GetAllNoticesDtoMapper;
 import com.process.sh4re.domain.notice.presentation.mapper.GetNoticeDtoMapper;
 import com.process.sh4re.domain.notice.presentation.mapper.IssueNoticeFilePresignMapper;
-import com.process.sh4re.global.exception.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -52,7 +52,7 @@ public class NoticeController {
     private final DeleteNoticeUseCase deleteNoticeUseCase;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<GetAllNoticesDto.Response>> getAllNotice(
+    public ApiResponse<GetAllNoticesDto.Response> getAllNotice(
             @RequestParam String subjectId
     ) {
         GetAllNoticesData.Command command =
@@ -63,18 +63,16 @@ public class NoticeController {
         GetAllNoticesData.Result result =
                 getAllNoticesUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        GetAllNoticesDtoMapper.toResponse(result),
-                        "공지 목록 조회를 성공했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            GetAllNoticesDtoMapper.toResponse(result),
+            "공지 목록 조회를 성공했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<GetNoticeDto.Response>> getNotice(
+    public ApiResponse<GetNoticeDto.Response> getNotice(
             @PathVariable Long id
     ) {
         GetNoticeData.Command command =
@@ -85,18 +83,16 @@ public class NoticeController {
         GetNoticeData.Result result =
                 getNoticeUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        GetNoticeDtoMapper.toResponse(result),
-                        "공지 조회를 성공했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            GetNoticeDtoMapper.toResponse(result),
+            "공지 조회를 성공했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @GetMapping("/files/{id}/access")
-    public ResponseEntity<ApiResponse<GetNoticeFileAccessDto.Response>> getNoticeFileAccess(
+    public ApiResponse<GetNoticeFileAccessDto.Response> getNoticeFileAccess(
             @PathVariable Long id
     ) {
         GetNoticeFileAccessData.Command command =
@@ -108,18 +104,16 @@ public class NoticeController {
         GetNoticeFileAccessData.Result result =
                 getNoticeFileAccessUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        GetNoticeFileAccessMapper.toResponse(result),
-                        "첨부 파일 조회 URL을 성공적으로 발급했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            GetNoticeFileAccessMapper.toResponse(result),
+            "첨부 파일 조회 URL을 성공적으로 발급했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @PostMapping("/files/presign")
-    public ResponseEntity<ApiResponse<IssueNoticeFilePresignDto.Response>> issueNoticeFilePresign() {
+    public ApiResponse<IssueNoticeFilePresignDto.Response> issueNoticeFilePresign() {
         IssueNoticeFilePresignData.Command command =
                 IssueNoticeFilePresignData.Command.builder()
                         .userId(0L)
@@ -128,18 +122,16 @@ public class NoticeController {
         IssueNoticeFilePresignData.Result result =
                 issueNoticeFilePresignUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        IssueNoticeFilePresignMapper.toResponse(result),
-                        "첨부 파일 업로드 URL을 성공적으로 발급했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            IssueNoticeFilePresignMapper.toResponse(result),
+            "첨부 파일 업로드 URL을 성공적으로 발급했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @PostMapping
-    public ResponseEntity<ApiResponse<?>> createNotice(
+    public ApiResponse<?> createNotice(
             @Valid @RequestBody CreateNoticeDto.Request request
     ) {
         CreateNoticeData.Command command =
@@ -147,17 +139,15 @@ public class NoticeController {
 
         createNoticeUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        "공지를 성공적으로 등록했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            "공지를 성공적으로 등록했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ApiResponse<?>> updateNotice(
+    public ApiResponse<?> updateNotice(
             @Valid @RequestBody UpdateNoticeDto.Request request,
             @PathVariable Long id
     ) {
@@ -166,17 +156,15 @@ public class NoticeController {
 
         updateNoticeUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        "공지를 성공적으로 수정했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            "공지를 성공적으로 수정했습니다.",
+            HttpStatus.OK
         );
     }
 
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<?>> deleteNotice(
+    public ApiResponse<?> deleteNotice(
             @PathVariable Long id
     ) {
         DeleteNoticeData.Command command =
@@ -187,11 +175,9 @@ public class NoticeController {
 
         deleteNoticeUseCase.execute(command);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        "공지를 성공적으로 삭제했습니다.",
-                        HttpStatus.OK
-                )
+        return ApiResponse.success(
+            "공지를 성공적으로 삭제했습니다.",
+            HttpStatus.OK
         );
     }
 }

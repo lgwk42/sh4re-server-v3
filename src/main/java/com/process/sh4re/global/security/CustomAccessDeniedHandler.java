@@ -2,7 +2,7 @@ package com.process.sh4re.global.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
-import com.process.sh4re.global.exception.dto.ErrorResponse;
+import com.process.sh4re.domain.common.dto.ErrorResponse;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;

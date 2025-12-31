@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.common.dto.ErrorResponse;
 import com.process.sh4re.domain.common.exception.ApplicationException;
+import com.process.sh4re.global.util.HttpRequestEndpointUtil;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,11 +27,14 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     private final ObjectMapper objectMapper;
     private final JwtUtil jwtUtil;
+    private final HttpRequestEndpointUtil httpRequestEndpointUtil;
 
     // jwt 인증 실패 시 클라이언트에 보낼 에러 응답을 만듬
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException authException) throws IOException {
+        // invalid endpoint인 경우 response를 직접 작성하고 종료
+        if(httpRequestEndpointUtil.isInvalidEndpointThenSetResponse(request, response)) return;
         // 만약 토큰이 없어서 에러가 발생했다면 응답을 설정하고 return
         if (isEmptyJwtThenSetResponse(request, response)) return;
 

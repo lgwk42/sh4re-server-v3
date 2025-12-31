@@ -1,6 +1,8 @@
 package com.process.sh4re.domain.auth.jwt;
 
+import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -13,7 +15,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
+
+import java.io.IOException;
 
 @Slf4j
 @Component
@@ -24,9 +27,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final JwtUtil jwtUtil;
 
+    // 토큰이 없으면 filter 생략
     @Override
     protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
-        String token = jwtTokenProvider.getJwtFromRequest(request);
+        String token = jwtUtil.getJwtFromRequest(request);
         return token == null;
     }
 
@@ -35,15 +39,23 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull HttpServletRequest request,
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain
-    ) throws IOException {
+    ) throws IOException, ServletException { // doFilterInternal은 ServletException을 던질 수 있음
+        // jwt 검증만 포함한 try-catch
         try {
             jwtUtil.authenticateUser(request);
-            filterChain.doFilter(request, response);
         } catch (Exception e) {
+            log.error("Authentication failed: {}", e.getMessage());
             SecurityContextHolder.clearContext();
+            TenantContext.clear();
             jwtAuthenticationEntryPoint.commence(request, response,
                     new BadCredentialsException("Invalid token", e));
-        } finally {
+            return;
+        }
+
+        try {
+            filterChain.doFilter(request, response);
+        }
+        finally {
             TenantContext.clear();
         }
     }

@@ -79,4 +79,8 @@ public class User {
     @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private School userSchool;
+
+    public String getTenantId() {
+        return "TenantId";
+    }
 }

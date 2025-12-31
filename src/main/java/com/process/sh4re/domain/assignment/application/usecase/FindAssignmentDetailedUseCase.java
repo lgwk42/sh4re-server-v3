@@ -3,7 +3,9 @@ package com.process.sh4re.domain.assignment.application.usecase;
 import com.process.sh4re.domain.assignment.application.data.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
+@Component
 @RequiredArgsConstructor
 public class FindAssignmentDetailedUseCase {
     private final AssignmentRepository assignmentRepository;

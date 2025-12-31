@@ -1,6 +1,5 @@
 package com.process.sh4re.global.config;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,11 +15,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.cors.CorsConfigurationSource;
-import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
+
 import com.process.sh4re.domain.auth.jwt.AuthorityChecker;
-import com.process.sh4re.global.security.CustomAccessDeniedHandler;
 import com.process.sh4re.domain.auth.jwt.JwtAuthenticationEntryPoint;
 import com.process.sh4re.domain.auth.jwt.JwtAuthenticationFilter;
+import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
+import com.process.sh4re.global.security.CustomAccessDeniedHandler;
+
+import lombok.RequiredArgsConstructor;
 
 @Configuration
 @EnableWebSecurity
@@ -44,22 +46,24 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                // Add JWT filter
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> {
                     for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
-                        var matcher = endpoint.getMethod() != null
-                                ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
-                                : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
+                        var matcher = createRequestMatcher(endpoint);
                         authorize.requestMatchers(matcher).access(
-                                (auth, context) ->
-                                        AuthorityChecker.check(auth, context, endpoint)
+                                (auth, context) -> AuthorityChecker.check(auth, context, endpoint)
                         );
                     }
                     authorize.anyRequest().denyAll();
                 });
 
         return http.build();
+    }
+
+    private PathPatternRequestMatcher createRequestMatcher(EndpointConfig endpoint) {
+        return endpoint.getMethod() != null
+                ? PathPatternRequestMatcher.withDefaults().matcher(endpoint.getMethod(), endpoint.getPattern())
+                : PathPatternRequestMatcher.withDefaults().matcher(endpoint.getPattern());
     }
 
     @Bean

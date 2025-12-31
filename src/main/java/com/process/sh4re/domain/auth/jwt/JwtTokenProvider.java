@@ -1,16 +1,17 @@
 package com.process.sh4re.domain.auth.jwt;
 
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.UnsupportedJwtException;
+import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.domain.enums.Role;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
@@ -18,14 +19,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
-
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
-import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 
 @Slf4j
 @Component
@@ -50,15 +43,15 @@ public class JwtTokenProvider {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateAccessToken(User user) {
-        return generateToken(user, accessTokenExpiration, false);
+    public String generateAccessToken(User user, String tenantId) {
+        return generateToken(user, accessTokenExpiration, false, tenantId);
     }
 
-    public String generateRefreshToken(User user) {
-        return generateToken(user, refreshTokenExpiration, true);
+    public String generateRefreshToken(User user, String tenantId) {
+        return generateToken(user, refreshTokenExpiration, true, tenantId);
     }
 
-    private String generateToken(User user, long expiration, boolean isRefreshToken) {
+    private String generateToken(User user, long expiration, boolean isRefreshToken, String tenantId) {
         long now = System.currentTimeMillis();
         Date issuedAt = new Date(now);
         Date expiryDate = new Date(now + expiration);
@@ -69,6 +62,7 @@ public class JwtTokenProvider {
                 .setSubject(user.getUserUsername())
                 .setIssuedAt(issuedAt)
                 .setExpiration(expiryDate)
+                .setAudience(tenantId)
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -84,7 +78,6 @@ public class JwtTokenProvider {
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", user.getUserId());
         claims.put("role", user.getUserRole());
-        claims.put("schoolId", user.getUserSchool().getSchoolId());
         return claims;
     }
 
@@ -96,8 +89,12 @@ public class JwtTokenProvider {
         return extractAllClaims(token).get("id", Long.class);
     }
 
-    public Long extractSchoolId(String token) {
-        return extractAllClaims(token).get("schoolId", Long.class);
+    public String extractTenantId(String token) {
+        String tenantId = extractAllClaims(token).getAudience();
+        if (!StringUtils.hasText(tenantId)) {
+//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus());
+        }
+        return tenantId;
     }
 
     public Date extractExpiration(String token) {
@@ -109,7 +106,7 @@ public class JwtTokenProvider {
         return claimsResolver.apply(claims);
     }
 
-    private Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(String token) {
         try {
             return Jwts.parserBuilder()
                     .setSigningKey(getSigningKey())
@@ -122,6 +119,12 @@ public class JwtTokenProvider {
 //            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
         }
         return null;
+    }
+
+    public Role extractRoleFromJwt(String jwt) {
+        Claims claims = extractAllClaims(jwt);
+        String roleStr = claims.get("role", String.class);
+        return Role.valueOf(roleStr);
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
@@ -137,60 +140,21 @@ public class JwtTokenProvider {
         }
     }
 
-    public String getJwtFromRequest(HttpServletRequest request) {
-        String bearerToken = request.getHeader("Authorization");
-        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
-            return bearerToken.substring(7);
-        }
-        return null;
-    }
-
-    public String getRefreshTokenFromRequest(HttpServletRequest request) {
-        String refreshToken = null;
-        Cookie[] cookies = request.getCookies();
-
-        if (cookies != null) {
-            for (Cookie cookie : cookies) {
-                if (cookie.getName().equals("refreshToken")) {
-                    refreshToken = cookie.getValue();
-                    break;
-                }
-            }
-        }
-
-//        if (refreshToken == null) throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        return refreshToken;
-    }
-
     public TokenStatus validateToken(String token) {
         try {
             Jwts.parserBuilder()
                     .setSigningKey(getSigningKey())
                     .build()
                     .parseClaimsJws(token);
+            Claims claims = extractAllClaims(token);
+            if (!StringUtils.hasText(claims.getAudience())) {
+                return TokenStatus.INVALID;
+            }
             return TokenStatus.AUTHENTICATED;
         } catch (ExpiredJwtException e) {
             return TokenStatus.EXPIRED;
         } catch (UnsupportedJwtException | MalformedJwtException | SignatureException | IllegalArgumentException e) {
             return TokenStatus.INVALID;
         }
-    }
-
-    public void validateRefreshToken(String refreshToken) {
-        if (validateToken(refreshToken) != TokenStatus.AUTHENTICATED) {
-//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        }
-
-        String username = extractUsername(refreshToken);
-//        if (!refreshTokenService.isRefreshTokenValid(username, refreshToken)) {
-        if(true) {
-//            throw UnAuthorizedException.of(AuthStatusCode.INVALID_JWT.getHttpStatus());
-        }
-    }
-
-    public String generateNewRefreshToken(User user) {
-        String newRefreshToken = generateRefreshToken(user);
-//        refreshTokenService.saveOrUpdateRefreshToken(user.getUserUsername(), newRefreshToken);
-        return newRefreshToken;
     }
 }

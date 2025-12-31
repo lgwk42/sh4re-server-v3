@@ -8,7 +8,7 @@ import com.process.sh4re.domain.assignment.presentation.mapper.FindStudentAssign
 import com.process.sh4re.domain.assignment.presentation.vo.AssignmentsVo;
 import com.process.sh4re.domain.assignment.presentation.vo.ClassesVo;
 import com.process.sh4re.domain.assignment.presentation.vo.StudentsVo;
-import com.process.sh4re.global.error.dto.ApiResponse;
+import com.process.sh4re.global.exception.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

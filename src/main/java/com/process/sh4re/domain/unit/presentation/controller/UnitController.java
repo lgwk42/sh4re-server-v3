@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.unit.presentation.controller;
 
+import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.application.data.FixUnitData;
 import com.process.sh4re.domain.unit.application.usecase.CreateUnitUseCase;
@@ -7,12 +8,12 @@ import com.process.sh4re.domain.unit.application.usecase.DeleteUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FindUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FixUnitUseCase;
 import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
+import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto.Response;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
 import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.vo.UnitVo;
 import com.process.sh4re.domain.unit.presentation.vo.UnitsVo;
-import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -31,7 +32,7 @@ public class UnitController {
     private final FindUnitUseCase findUnitUseCase;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CreateUnitDto.Response>> createUnit(
+    public ResponseEntity<ApiResponse<Response>> createUnit(
             @Valid @RequestBody CreateUnitDto.Request request
     ) {
         CreateUnitData.Command command = request.toCommand();

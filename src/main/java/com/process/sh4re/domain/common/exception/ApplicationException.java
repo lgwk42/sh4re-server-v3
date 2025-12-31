@@ -1,6 +1,6 @@
-package com.process.sh4re.global.error.exception;
+package com.process.sh4re.domain.common.exception;
 
-import com.process.sh4re.global.error.statuscode.StatusCode;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
 import lombok.Getter;
 
 // 나중에 HttpStatus 별 예외들이 상속 받음 -> 모든 처리는 사실상 StatusCode가 담담 -> Http 의존성 최소화

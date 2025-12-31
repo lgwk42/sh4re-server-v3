@@ -1,6 +1,9 @@
 package com.process.sh4re.domain.auth.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.common.dto.ErrorResponse;
+import com.process.sh4re.domain.common.exception.ApplicationException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,10 +17,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
 import java.io.IOException;
-import com.process.sh4re.global.error.dto.ApiResponse;
-import com.process.sh4re.global.error.dto.ErrorResponse;
-import com.process.sh4re.global.error.statuscode.StatusCode;
-import com.process.sh4re.global.error.exception.ApplicationException;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
 
 @Slf4j
 @Component
@@ -43,24 +43,23 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         ErrorResponse body = getBody(exception);
 
         // response에 생성한 body를 직렬화하여 저장한다.
-        objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body));
+        objectMapper.writeValue(response.getOutputStream(), body);
     }
 
     private static ErrorResponse getBody(Throwable exception) {
         StatusCode statusCode = null;
         if (exception instanceof ApplicationException) {
-//            statusCode = ((ApplicationException) exception).getStatusCode();
+            statusCode = ((ApplicationException) exception).getStatusCode();
         } else if (
-                exception instanceof JwtException ||
-                        exception instanceof BadCredentialsException ||
-                        exception instanceof IllegalArgumentException
+            exception instanceof JwtException ||
+                exception instanceof BadCredentialsException ||
+                exception instanceof IllegalArgumentException
         ) {
-//            statusCode = AuthStatusCode.INVALID_JWT.getHttpStatus();
+            statusCode = AuthStatusCode.INVALID_JWT;
         } else {
-//            statusCode = AuthStatusCode.AUTHENTICATION_FAILED.getHttpStatus();
+            statusCode = AuthStatusCode.AUTHENTICATION_FAILED;
         }
 
-//        ApplicationException ex = new TempException(AuthStatusCode.DAEHYEON_4_GO);
         return ErrorResponse.of(statusCode);
     }
 
@@ -69,10 +68,8 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         if (!StringUtils.hasText(token)) {
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-//            ErrorResponse body = ErrorResponse.of(
-//                    AuthStatusCode.LOGIN_REQUIRED.getCode(),
-//                    AuthStatusCode.LOGIN_REQUIRED.getMessage());
-//            objectMapper.writeValue(response.getOutputStream(), ApiResponse.error(body, HttpStatus.UNAUTHORIZED));
+            ErrorResponse body = ErrorResponse.of(AuthStatusCode.LOGIN_REQUIRED);
+            objectMapper.writeValue(response.getOutputStream(), body);
             return true;
         }
         return false;

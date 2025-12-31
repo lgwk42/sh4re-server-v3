@@ -14,7 +14,7 @@ import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectUnitDto;
 import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectUnitDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.GetSubjectsListDtoMapper;
 import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectUnitDtoMapper;
-import com.process.sh4re.global.error.dto.ApiResponse;
+import com.process.sh4re.global.exception.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

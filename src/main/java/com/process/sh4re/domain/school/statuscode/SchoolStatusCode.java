@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.school.statuscode;
 
-import com.process.sh4re.global.error.statuscode.ErrorCategory;
-import com.process.sh4re.global.error.statuscode.StatusCode;
+import com.process.sh4re.domain.common.statuscode.ErrorCategory;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

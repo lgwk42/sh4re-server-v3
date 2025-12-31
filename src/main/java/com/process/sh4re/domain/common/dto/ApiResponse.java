@@ -1,4 +1,4 @@
-package com.process.sh4re.global.error.dto;
+package com.process.sh4re.domain.common.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;

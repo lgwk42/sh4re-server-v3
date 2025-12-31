@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.handout.exception;
 
+import com.process.sh4re.domain.common.exception.NotFoundException;
 import com.process.sh4re.domain.handout.statuscode.HandoutStatusCode;
-import com.process.sh4re.global.error.exception.NotFoundException;
 
 public class DaeHyeongNotFoundException extends NotFoundException {
     public DaeHyeongNotFoundException() {

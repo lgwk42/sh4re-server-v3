@@ -24,7 +24,7 @@ import com.process.sh4re.domain.notice.presentation.mapper.GetNoticeFileAccessMa
 import com.process.sh4re.domain.notice.presentation.mapper.GetAllNoticesDtoMapper;
 import com.process.sh4re.domain.notice.presentation.mapper.GetNoticeDtoMapper;
 import com.process.sh4re.domain.notice.presentation.mapper.IssueNoticeFilePresignMapper;
-import com.process.sh4re.global.error.dto.ApiResponse;
+import com.process.sh4re.global.exception.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

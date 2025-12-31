@@ -2,6 +2,8 @@ package com.process.sh4re.domain.auth.jwt;
 
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
+import com.process.sh4re.domain.auth.exception.TokenInvalidException;
+import com.process.sh4re.domain.auth.exception.TokenExpiredException;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import io.jsonwebtoken.*;
@@ -9,7 +11,6 @@ import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
@@ -92,7 +93,7 @@ public class JwtTokenProvider {
     public String extractTenantId(String token) {
         String tenantId = extractAllClaims(token).getAudience();
         if (!StringUtils.hasText(tenantId)) {
-//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus());
+            throw new TokenInvalidException();
         }
         return tenantId;
     }
@@ -114,22 +115,16 @@ public class JwtTokenProvider {
                     .parseClaimsJws(token)
                     .getBody();
         } catch (ExpiredJwtException e) {
-//            throw new ApplicationException(AuthStatusCode.EXPIRED_JWT.getHttpStatus(), e);
+            throw new TokenExpiredException(e);
         } catch (UnsupportedJwtException | MalformedJwtException | SignatureException | IllegalArgumentException e) {
-//            throw new ApplicationException(AuthStatusCode.INVALID_JWT.getHttpStatus(), e);
+            throw new TokenInvalidException(e);
         }
-        return null;
     }
 
     public Role extractRoleFromJwt(String jwt) {
         Claims claims = extractAllClaims(jwt);
         String roleStr = claims.get("role", String.class);
         return Role.valueOf(roleStr);
-    }
-
-    public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
     }
 
     private boolean isTokenExpired(String token) {

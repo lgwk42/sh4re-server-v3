@@ -1,4 +1,4 @@
-package com.process.sh4re.global.error.exception;
+package com.process.sh4re.domain.common.exception;
 
 import org.apache.coyote.BadRequestException;
 

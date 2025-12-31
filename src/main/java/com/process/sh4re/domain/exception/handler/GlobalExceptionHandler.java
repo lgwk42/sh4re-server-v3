@@ -1,15 +1,19 @@
-package com.process.sh4re.global.error.handler;
+package com.process.sh4re.domain.exception.handler;
 
-import com.process.sh4re.global.error.dto.ErrorResponse;
-import com.process.sh4re.global.error.exception.ApplicationException;
-import com.process.sh4re.global.error.mapper.HttpStatusMapper;
-import com.process.sh4re.global.error.statuscode.CommonStatusCode;
-import com.process.sh4re.global.error.statuscode.StatusCode;
+import com.process.sh4re.domain.common.dto.ErrorResponse;
+import com.process.sh4re.domain.common.exception.ApplicationException;
+import com.process.sh4re.domain.exception.mapper.HttpStatusMapper;
+import com.process.sh4re.domain.common.statuscode.CommonStatusCode;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -27,8 +31,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(
-            Exception ex
+            Exception ex,
+            HttpServletRequest request,
+            HttpServletResponse response
     ) {
+        log.error("Unhandled exception occurred", ex);
+
         StatusCode statusCode = CommonStatusCode.INTERNAL_SERVER_ERROR;
         HttpStatus httpStatus = HttpStatusMapper.toHttpStatus(statusCode);
 

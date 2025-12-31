@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.subject.exception;
 
+import com.process.sh4re.domain.common.exception.NotFoundException;
 import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;
-import com.process.sh4re.global.error.exception.NotFoundException;
 
 public class SubjectNotFoundException extends NotFoundException {
     public SubjectNotFoundException() {

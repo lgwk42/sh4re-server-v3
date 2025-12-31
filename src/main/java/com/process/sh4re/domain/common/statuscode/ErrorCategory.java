@@ -1,4 +1,4 @@
-package com.process.sh4re.global.error.statuscode;
+package com.process.sh4re.domain.common.statuscode;
 
 public enum ErrorCategory {
     BAD_REQUEST,

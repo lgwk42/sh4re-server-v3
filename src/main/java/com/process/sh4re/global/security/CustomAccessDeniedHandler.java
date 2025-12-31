@@ -1,6 +1,8 @@
 package com.process.sh4re.global.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.common.dto.ErrorResponse;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
@@ -27,13 +29,10 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_FORBIDDEN); // 403
 
-//        // body 생성
-//        ErrorResponse body = ErrorResponse.of(
-//                AuthStatusCode.PERMISSION_DENIED.getCode(),
-//                AuthStatusCode.PERMISSION_DENIED.getMessage()
-//        );
+        // body 생성
+        ErrorResponse body = ErrorResponse.of(AuthStatusCode.PERMISSION_DENIED);
 
-//        // response에 생성한 body를 직렬화하여 저장한다.
-//        objectMapper.writeValue(response.getOutputStream(), body);
+        // response에 생성한 body를 직렬화하여 저장한다.
+        objectMapper.writeValue(response.getOutputStream(), body);
     }
 }

@@ -1,6 +1,6 @@
-package com.process.sh4re.global.error.exception;
+package com.process.sh4re.domain.common.exception;
 
-import com.process.sh4re.global.error.statuscode.StatusCode;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
 import org.springframework.http.HttpStatus;
 
 public abstract class ForbiddenException extends ApplicationException {

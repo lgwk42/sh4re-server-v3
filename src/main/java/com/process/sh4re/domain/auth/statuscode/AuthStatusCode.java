@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.statuscode;
 
-import com.process.sh4re.global.error.statuscode.ErrorCategory;
-import com.process.sh4re.global.error.statuscode.StatusCode;
+import com.process.sh4re.domain.common.statuscode.ErrorCategory;
+import com.process.sh4re.domain.common.statuscode.StatusCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -9,9 +9,6 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AuthStatusCode implements StatusCode {
-
-    // 테스트니까 지워
-    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST),
 
     INVALID_JWT("INVALID_TOKEN", "유효하지 않은 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
     EXPIRED_JWT("EXPIRED_TOKEN", "만료된 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),

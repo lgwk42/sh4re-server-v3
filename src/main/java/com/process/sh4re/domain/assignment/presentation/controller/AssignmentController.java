@@ -5,11 +5,10 @@ import com.process.sh4re.domain.assignment.application.data.*;
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.presentation.dto.*;
 import com.process.sh4re.domain.assignment.presentation.mapper.*;
-import com.process.sh4re.global.error.dto.ApiResponse;
+import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -35,49 +34,46 @@ public class AssignmentController {
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
     @PostMapping("/files/presign")
-    public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
+    public ApiResponse<PresignAssignmentDto.Response> uploadAssignment(
             @Valid @RequestBody PresignAssignmentDto.Request request
     ) {
         PresignAssignmentData.Command command = request.toCommand();
         PresignAssignmentData.Result result = presignAssignmentUseCase.presignAssignment(command);
         PresignAssignmentDto.Response response = PresignAssignmentDtoMapper.toResponse(result);
 
-        return ResponseEntity
-                .created(URI.create("/api/assignments/upload"))
-                .body(ApiResponse.success(response, "첨부 파일이 성공적으로 업로드됐습니다.", HttpStatus.CREATED)
-        );
+        return ApiResponse.success(response, "첨부 파일이 성공적으로 업로드됐습니다.", HttpStatus.CREATED);
     }
 
     @GetMapping("files/{id}/access")
-    public ResponseEntity<ApiResponse<MakeFileAccessUrlDto.Response>> makeFileAccessUrl(
+    public ApiResponse<MakeFileAccessUrlDto.Response> makeFileAccessUrl(
             @PathVariable Long id
     ) {
         MakeFileAccessUrlData.Result result = makeFileAccessUrlUseCase.makeFileAccessUrl(id);
         MakeFileAccessUrlDto.Response response = MakeFileAccessUrlDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK);
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments() {
+    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments() {
         FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<FindAssignmentDetailedDto.Response>> findAssignmentDetailed(
+    public ApiResponse<FindAssignmentDetailedDto.Response> findAssignmentDetailed(
             @PathVariable Long id
     ) {
         FindAssignmentDetailedData.Result result = findAssignmentDetailedUseCase.findAssignmentDetailed(id);
         FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
     }
 
     @PostMapping("/{id}/submit")
-    public ResponseEntity<ApiResponse<SubmitAssignmentsDto.Response>> submitAssignments(
+    public ApiResponse<SubmitAssignmentsDto.Response> submitAssignments(
             @PathVariable Long id,
             @Valid @RequestBody SubmitAssignmentsDto.Request request
     ) {
@@ -85,67 +81,64 @@ public class AssignmentController {
         SubmitAssignmentsData.Result result = submitAssignmentsUseCase.submitAssignments(id, command);
         SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}/cancel")
-    public ResponseEntity<ApiResponse<CancelAssignmentsDto.Response>> cancelAssignments(
+    public ApiResponse<CancelAssignmentsDto.Response> cancelAssignments(
             @PathVariable Long id
     ) {
         CancelAssignmentsData.Result result = cancelAssignmentUseCase.cancelAssignment(id);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
     }
 
     @PostMapping("/{id}/testcases")
-    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
+    public ApiResponse<CreateTestCaseDto.Response> createTestCase(
             @PathVariable Long id
     ) {
         CreateTestCaseData.Result result = createTestCaseUseCase.createTestCase(id);
         CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
 
-        return ResponseEntity
-                .created(URI.create("/api/assignments/" + id + "/testcases"))
-                .body(ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED)
-        );
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
     }
 
     @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
+    public ApiResponse<FixTestCaseDto.Response> fixTestCase(
             @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
             @JsonProperty("testcase_id") @PathVariable Long testcaseId
     ) {
         FixTestCaseData.Result result = fixTestCaseUseCase.fixTestCase(assignmentsId, testcaseId);
         FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
+    public ApiResponse<DeleteTestCaseDto.Response> deleteTestCase(
             @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
             @JsonProperty("testcase_id") @PathVariable Long testcaseId
     ) {
         DeleteTestCaseData.Result result = deleteTestCaseUseCase.deleteTestCase(assignmentsId, testcaseId);
         DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
+    public ApiResponse<CreateAssignmentDto.Response> createAssignment(
             @Valid @RequestBody CreateAssignmentDto.Request request
     ) {
         CreateAssignmentData.Command command = request.toCommand();
         CreateAssignmentData.Result result = createAssignmentUseCase.createAssignment(command);
         CreateAssignmentDto.Response response = CreateAssignmentDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK);
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ApiResponse<FixAssignmentDto.Response>> fixAssignment(
+    public ApiResponse<FixAssignmentDto.Response> fixAssignment(
             @PathVariable Long id,
             @Valid @RequestBody FixAssignmentDto.Request request
     ) {
@@ -153,31 +146,31 @@ public class AssignmentController {
         FixAssignmentData.Result result = fixAssignmentUseCase.fixAssignment(id, command);
         FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
 
-        return ResponseEntity.ok(ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteAssignment(
+    public ApiResponse<Void> deleteAssignment(
             @PathVariable Long id
     ) {
         deleteAssignmentUseCase.deleteAssignment(id);
 
-        return ResponseEntity.ok(ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK));
+        return ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
     @PostMapping("/{assignmentId}/assign")
-    public ResponseEntity<ApiResponse<Void>> assignAssignment(
+    public ApiResponse<Void> assignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @RequestBody AssignAssignmentDto.Request request
     ) {
         AssignAssignmentData.Command command = request.toCommand();
         assignAssignmentUseCase.assignAssignment(assignmentId, command);
 
-        return ResponseEntity.ok(ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK));
+        return ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK);
     }
 
     @PatchMapping("/{assignmentId}/assign/{assignId}")
-    public ResponseEntity<ApiResponse<Void>> fixAssignAssignment(
+    public ApiResponse<Void> fixAssignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @JsonProperty("assign_id") @PathVariable Long assignId,
             @Valid @RequestBody FixAssignAssignmentDto.Request request
@@ -185,16 +178,16 @@ public class AssignmentController {
         FixAssignAssignmentData.Command command = request.toCommand();
         fixAssignAssignmentUseCase.fixAssignAssignment(assignmentId, assignId, command);
 
-        return ResponseEntity.ok(ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK));
+        return ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{assignmentId}/assign/{assignId}")
-    public ResponseEntity<ApiResponse<Void>> deleteAssignAssignment(
+    public ApiResponse<Void> deleteAssignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @JsonProperty("assign_id") @PathVariable Long assignId
     ) {
         deleteAssignAssignmentUseCase.deleteAssignAssignment(assignmentId, assignId);
 
-        return ResponseEntity.ok(ApiResponse.success("과제 할당이 성공적으로 취소되었습니다.", HttpStatus.OK));
+        return ApiResponse.success("과제 할당이 성공적으로 취소되었습니다.", HttpStatus.OK);
     }
 }

@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.handout.presentation.controller;
 
+import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.handout.application.data.CreateHandoutFilePresignData;
 import com.process.sh4re.domain.handout.application.data.GetHandoutFileAccessData;
 import com.process.sh4re.domain.handout.application.usecase.CreateHandoutFilePresignUseCase;
@@ -8,7 +9,6 @@ import com.process.sh4re.domain.handout.presentation.dto.CreateHandoutFilePresig
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto;
 import com.process.sh4re.domain.handout.presentation.mapper.CreateHandoutFilePresignDtoMapper;
 import com.process.sh4re.domain.handout.presentation.mapper.GetHandoutFileAccessDtoMapper;
-import com.process.sh4re.global.error.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,28 +25,24 @@ public class HandoutFileController {
     private final GetHandoutFileAccessDtoMapper getHandoutFileAccessDtoMapper;
 
     @PostMapping("/presign")
-    public ResponseEntity<ApiResponse<CreateHandoutFilePresignDto.Response>> createPresignedUrl(
+    public ApiResponse<CreateHandoutFilePresignDto.Response> createPresignedUrl(
             @Valid @RequestBody CreateHandoutFilePresignDto.Request request) {
 
         CreateHandoutFilePresignData.Command command = request.toCommand();
         CreateHandoutFilePresignData.Result result = createHandoutFilePresignUseCase.createPresignedUrl(command);
         CreateHandoutFilePresignDto.Response response = createHandoutFilePresignDtoMapper.toResponse(result);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(ApiResponse.success(response, "첨부 파일 업로드 URL을 성공적으로 발급했습니다.", HttpStatus.CREATED));
+        return ApiResponse.success(response, "첨부 파일 업로드 URL을 성공적으로 발급했습니다.", HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}/access")
-    public ResponseEntity<ApiResponse<GetHandoutFileAccessDto.Response>> getFileAccessUrl(
+    public ApiResponse<GetHandoutFileAccessDto.Response> getFileAccessUrl(
             @PathVariable Long id) {
 
         GetHandoutFileAccessData.Command command = GetHandoutFileAccessData.Command.from(id);
         GetHandoutFileAccessData.Result result = getHandoutFileAccessUseCase.getFileAccessUrl(command);
         GetHandoutFileAccessDto.Response response = getHandoutFileAccessDtoMapper.toResponse(result);
 
-        return ResponseEntity
-                .ok()
-                .body(ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK));
+        return ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK);
     }
 }

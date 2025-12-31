@@ -30,17 +30,6 @@ public class UserPrincipal implements UserDetails {
         this.nameAttributeKey = nameAttributeKey;
     }
 
-    /**
-     * OAuth2User method implements
-     */
-//  @Override
-//  public String getName() {
-//    return user.getId().toString();
-//  }
-
-    /**
-     * UserDetails method implements
-     */
     @Override
     public String getPassword() {
         return user.getUserPassword();
@@ -49,26 +38,6 @@ public class UserPrincipal implements UserDetails {
     @Override
     public String getUsername() {
         return user.getUserUsername();
-    }
-
-    @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return true;
     }
 
     public Long getId() {

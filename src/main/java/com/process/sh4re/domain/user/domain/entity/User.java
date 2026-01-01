@@ -80,7 +80,7 @@ public class User {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private School userSchool;
 
-    public String getTenantId() {
-        return "TenantId";
+    public boolean isAdmin() {
+        return userRole == Role.ADMIN;
     }
 }

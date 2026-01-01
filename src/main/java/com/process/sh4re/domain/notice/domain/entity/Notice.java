@@ -44,4 +44,8 @@ public class Notice {
     private String announcementContent;
 
     private Long announcementAuthorId;
+
+    public boolean isAuthor(Long userId) {
+        return announcementAuthorId.equals(userId);
+    }
 }

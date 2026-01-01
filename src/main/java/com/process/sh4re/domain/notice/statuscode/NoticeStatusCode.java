@@ -8,7 +8,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum NoticeStatusCode implements StatusCode {
-    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST)
+    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST),
+    NOTICE_NOT_FOUND("NOTICE_NOT_FOUND", "공지가 존재하지 않습니다.", ErrorCategory.NOT_FOUND),
     ;
 
     private final String code;

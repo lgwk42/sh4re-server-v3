@@ -2,6 +2,7 @@ package com.process.sh4re.domain.code.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.code.application.data.GetCodesListData;
+import com.process.sh4re.domain.code.vo.CodeVo;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -26,41 +27,7 @@ public class GetCodesListDto {
 
     @Builder
     public record Response(
-            List<CodeDto> codes
-    ) {
-    }
-
-    @Builder
-    public record CodeDto(
-            Long id,
-            String title,
-            String description,
-            AuthorDto author,
-            String language,
-            String code,
-            @JsonProperty("like_count")
-            Integer likeCount,
-            SubjectDto subject,
-            @JsonProperty("created_at")
-            String createdAt,
-            @JsonProperty("updated_at")
-            LocalDateTime updatedAt
-    ) {
-    }
-
-    @Builder
-    public record AuthorDto(
-            Long id,
-            String name,
-            @JsonProperty("profile_url")
-            String profileUrl
-    ) {
-    }
-
-    @Builder
-    public record SubjectDto(
-            Long id,
-            String name
+            List<CodeVo> codes
     ) {
     }
 }

@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.unit.application.usecase;
 
-import com.process.sh4re.domain.unit.presentation.vo.UnitVo;
-import com.process.sh4re.domain.unit.presentation.vo.UnitsVo;
+import com.process.sh4re.domain.unit.vo.UnitVo;
+import com.process.sh4re.domain.unit.vo.UnitsVo;
 import com.process.sh4re.domain.unit.repository.UnitRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

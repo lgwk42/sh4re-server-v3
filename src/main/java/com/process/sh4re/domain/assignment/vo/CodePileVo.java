@@ -1,7 +1,6 @@
-package com.process.sh4re.domain.assignment.presentation.vo;
+package com.process.sh4re.domain.assignment.vo;
 
 import jakarta.validation.constraints.NotNull;
-import java.nio.file.Files;
 import lombok.Builder;
 
 @Builder

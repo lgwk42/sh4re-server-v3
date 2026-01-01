@@ -2,7 +2,7 @@ package com.process.sh4re.domain.user.presentation.mapper;
 
 import com.process.sh4re.domain.user.application.data.GetUserProfileData;
 import com.process.sh4re.domain.user.presentation.dto.GetUserProfileDto;
-import com.process.sh4re.domain.user.presentation.vo.SchoolResponseVo;
+import com.process.sh4re.domain.user.vo.SchoolResponseVo;
 import org.springframework.stereotype.Component;
 
 @Component

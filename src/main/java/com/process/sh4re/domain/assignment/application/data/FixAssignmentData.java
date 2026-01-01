@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.application.data;
 
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
+import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import lombok.Builder;
 
 import java.util.List;

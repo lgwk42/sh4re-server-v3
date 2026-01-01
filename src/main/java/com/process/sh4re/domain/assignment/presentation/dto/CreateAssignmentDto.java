@@ -2,8 +2,8 @@ package com.process.sh4re.domain.assignment.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.CreateAssignmentData;
-import com.process.sh4re.domain.assignment.presentation.vo.AttachedFilesVo;
-import com.process.sh4re.domain.assignment.presentation.vo.TestCasesVo;
+import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

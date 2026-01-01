@@ -2,6 +2,8 @@ package com.process.sh4re.domain.handout.presentation.mapper;
 
 import com.process.sh4re.domain.handout.application.data.GetHandoutsListData;
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutsListDto;
+import com.process.sh4re.domain.handout.vo.AttachedFileVo;
+import com.process.sh4re.domain.handout.vo.HandoutVo;
 import org.springframework.stereotype.Component;
 
 import java.util.stream.Collectors;
@@ -11,13 +13,13 @@ public class GetHandoutsListDtoMapper {
     public GetHandoutsListDto.Response toResponse(GetHandoutsListData.Result result) {
         return GetHandoutsListDto.Response.builder()
                 .content(result.content().stream()
-                        .map(handout -> GetHandoutsListDto.HandoutInfo.builder()
+                        .map(handout -> HandoutVo.builder()
                                 .id(handout.id())
                                 .title(handout.title())
                                 .description(handout.description())
                                 .orderIndex(handout.orderIndex())
                                 .attachedFiles(handout.attachedFiles().stream()
-                                        .map(file -> GetHandoutsListDto.AttachedFileInfo.builder()
+                                        .map(file -> AttachedFileVo.builder()
                                                 .id(file.id())
                                                 .title(file.title())
                                                 .filename(file.filename())

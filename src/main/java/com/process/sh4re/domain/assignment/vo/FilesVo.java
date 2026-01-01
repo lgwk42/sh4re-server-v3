@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.unit.presentation.vo;
+package com.process.sh4re.domain.assignment.vo;
 
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Builder;
@@ -6,8 +6,8 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record UnitsVo(
+public record FilesVo(
         @NotEmpty
-        List<UnitVo> units
+        List<FileVo> files
 ) {
 }

@@ -1,5 +1,7 @@
 package com.process.sh4re.domain.handout.presentation.dto;
 
+import com.process.sh4re.domain.handout.vo.AttachedFileVo;
+import com.process.sh4re.domain.handout.vo.SubjectVo;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -7,32 +9,14 @@ import java.util.List;
 
 public class GetHandoutDetailDto {
     @Builder
-    public record AttachedFileInfo(
-            Long id,
-            String title,
-            String filename,
-            String contentType,
-            Long size,
-            String accessUrl
-    ) {}
-
-    @Builder
-    public record SubjectInfo(
-            Long id,
-            String name,
-            Integer grade,
-            Integer classNumber
-    ) {}
-
-    @Builder
     public record Response(
             Long id,
             String title,
             String description,
-            List<AttachedFileInfo> attachedFiles,
+            List<AttachedFileVo> attachedFiles,
             Long authorId,
             LocalDateTime createdAt,
             LocalDateTime updatedAt,
-            SubjectInfo subject
+            SubjectVo subject
     ) {}
 }

@@ -5,13 +5,12 @@ import com.process.sh4re.domain.assignment.application.data.FindStudentAssignmen
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.presentation.dto.FindStudentAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.FindStudentAssignmentDtoMapper;
-import com.process.sh4re.domain.assignment.presentation.vo.AssignmentsVo;
-import com.process.sh4re.domain.assignment.presentation.vo.ClassesVo;
-import com.process.sh4re.domain.assignment.presentation.vo.StudentsVo;
+import com.process.sh4re.domain.assignment.vo.AssignmentsVo;
+import com.process.sh4re.domain.assignment.vo.ClassesVo;
+import com.process.sh4re.domain.assignment.vo.StudentsVo;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

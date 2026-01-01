@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.user.presentation.vo;
+package com.process.sh4re.domain.user.vo;
 
 import lombok.Builder;
 

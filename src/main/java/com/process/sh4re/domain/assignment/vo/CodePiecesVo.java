@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.vo;
+package com.process.sh4re.domain.assignment.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotEmpty;
@@ -7,9 +7,9 @@ import lombok.Builder;
 import java.util.List;
 
 @Builder
-public record TestCasesVo(
-        @JsonProperty("test_cases")
+public record CodePiecesVo(
+        @JsonProperty("code_pieces")
         @NotEmpty
-        List<TestCaseVo> testCases
+        List<CodePieceVo> codePieces
 ) {
 }

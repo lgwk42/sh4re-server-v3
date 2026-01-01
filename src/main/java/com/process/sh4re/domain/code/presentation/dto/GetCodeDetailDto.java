@@ -1,6 +1,9 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.code.vo.AuthorVo;
+import com.process.sh4re.domain.code.vo.CommentVo;
+import com.process.sh4re.domain.code.vo.SubjectVo;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -17,48 +20,12 @@ public class GetCodeDetailDto {
             Integer likeCount,
             @JsonProperty("is_liked")
             Boolean isLiked,
-            AuthorDto author,
+            AuthorVo author,
             String language,
             @JsonProperty("created_at")
             String createdAt,
-            SubjectDto subject,
-            List<CommentDto> comments
-    ) {
-    }
-
-    @Builder
-    public record AuthorDto(
-            String name,
-            @JsonProperty("profile_url")
-            String profileUrl
-    ) {
-    }
-
-    @Builder
-    public record SubjectDto(
-            Long id,
-            String name
-    ) {
-    }
-
-    @Builder
-    public record CommentDto(
-            Long id,
-            String content,
-            CommentAuthorDto author,
-            @JsonProperty("created_at")
-            LocalDateTime createdAt,
-            @JsonProperty("updated_at")
-            LocalDateTime updatedAt
-    ) {
-    }
-
-    @Builder
-    public record CommentAuthorDto(
-            Long id,
-            String name,
-            @JsonProperty("profile_url")
-            String profileUrl
+            SubjectVo subject,
+            List<CommentVo> comments
     ) {
     }
 }

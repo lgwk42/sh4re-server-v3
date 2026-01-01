@@ -12,14 +12,12 @@ import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto.Response;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
 import com.process.sh4re.domain.unit.presentation.mapper.CreateUnitDtoMapper;
 import com.process.sh4re.domain.unit.presentation.mapper.FixUnitDtoMapper;
-import com.process.sh4re.domain.unit.presentation.vo.UnitVo;
-import com.process.sh4re.domain.unit.presentation.vo.UnitsVo;
+import com.process.sh4re.domain.unit.vo.UnitVo;
+import com.process.sh4re.domain.unit.vo.UnitsVo;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/units")

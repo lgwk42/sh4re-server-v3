@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.user.presentation.dto;
 
-import com.process.sh4re.domain.user.presentation.vo.SchoolResponseVo;
+import com.process.sh4re.domain.user.vo.SchoolResponseVo;
 import java.time.Instant;
 import lombok.Builder;
 

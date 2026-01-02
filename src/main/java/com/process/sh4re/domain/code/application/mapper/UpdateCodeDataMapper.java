@@ -12,6 +12,7 @@ public class UpdateCodeDataMapper {
                 .description(code.getDescription())
                 .title(code.getTitle())
                 .language(code.getLanguage())
+                .subjectId(code.getSubjectId())
                 .build();
 
     }

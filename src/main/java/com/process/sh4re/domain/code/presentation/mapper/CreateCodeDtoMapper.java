@@ -12,6 +12,7 @@ public class CreateCodeDtoMapper {
                 .title(result.title())
                 .language(result.language())
                 .description(result.description())
+                .subjectId(result.subjectId())
                 .build();
     }
 }

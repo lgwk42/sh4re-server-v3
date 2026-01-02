@@ -8,4 +8,5 @@ import org.springframework.stereotype.Component;
 public class SignUpPolicy {
     private final UsernamePolicy usernamePolicy;
     private final UserPasswordPolicy userPasswordPolicy;
+    private final EmailPolicy emailPolicy;
 }

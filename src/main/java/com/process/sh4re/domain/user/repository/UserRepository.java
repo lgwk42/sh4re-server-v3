@@ -8,5 +8,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
+    // 유저가 존재하는지 확인 - username
     boolean existsUserByUsername(String username);
+    // 유저가 존재하는지 확인 - email
+    boolean existsUserByEmail(String email);
 }

@@ -8,7 +8,6 @@ import lombok.Builder;
 import java.util.List;
 
 public class GetCodesListDto {
-    // GET 요청이므로 @JsonProperty 사용 안 함 (Controller에서 @RequestParam으로 처리)
     public record Request(
             Long subjectId,
             Long authorId,

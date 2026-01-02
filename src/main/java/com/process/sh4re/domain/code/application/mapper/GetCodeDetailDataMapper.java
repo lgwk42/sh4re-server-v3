@@ -1,48 +1,49 @@
 package com.process.sh4re.domain.code.application.mapper;
 
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
 import com.process.sh4re.domain.code.application.data.GetCodeDetailData;
 import com.process.sh4re.domain.code.domain.entity.Code;
+import com.process.sh4re.domain.code.domain.entity.Comment;
 
 @Component
 public class GetCodeDetailDataMapper {
-    public GetCodeDetailData.GetCodeDetailResult toResult(Code code) {
-        // logic - 실제 구현 시 code 엔티티에서 데이터 추출
-        return GetCodeDetailData.GetCodeDetailResult.builder()
+    public GetCodeDetailData.Result toResult(Code code, boolean isLiked, List<Comment> comments) {
+        return GetCodeDetailData.Result.builder()
                 .id(code.getId())
                 .title(code.getTitle())
                 .description(code.getDescription())
                 .code(code.getContent())
-                .likeCount(1)
-                .isLiked(true)
+                .likeCount(code.getLikeCount())
+                .isLiked(isLiked)
                 .author(GetCodeDetailData.AuthorInfo.builder()
-                        .name(code.getOwnerId().toString())
-                        .profileUrl("https://profile") // TODO: edit user entity
+                        .name(code.getUser() != null ? code.getUser().getName() : "Unknown")
+                        .profileUrl(null) // User 엔티티에 profileImage 필드 없음
                         .build())
                 .language(code.getLanguage())
                 .createdAt(code.getCreatedAt().toString())
-                .subject(GetCodeDetailData.SubjectInfo.builder() // no subject in my project ㅠ
-                        .id(1L)
-                        .name("Mathematics")
-                        .build())
-                .comments(List.of(
-                        GetCodeDetailData.CommentInfo.builder() // TODO: make comment entity
-                                .id(1L)
-                                .content("Great code!")
-                                .author(GetCodeDetailData.CommentAuthorInfo.builder()
-                                        .id(1L)
-                                        .name("Jane Smith")
-                                        .profileUrl("https://profile")
-                                        .build())
-                                .createdAt(LocalDateTime.now())
-                                .updatedAt(LocalDateTime.now())
+                .subject(code.getSubject() != null ?
+                        GetCodeDetailData.SubjectInfo.builder()
+                                .id(code.getSubject().getSubjectId())
+                                .name(code.getSubject().getSubjectName())
                                 .build()
-                ))
+                        : null)
+                .comments(comments.stream()
+                        .map(comment -> GetCodeDetailData.CommentInfo.builder()
+                                .id(comment.getId())
+                                .content(comment.getContent())
+                                .author(GetCodeDetailData.CommentAuthorInfo.builder()
+                                        .id(comment.getUserId())
+                                        .name(comment.getUser() != null ? comment.getUser().getName() : "Unknown")
+                                        .profileUrl(null) // User 엔티티에 profileImage 필드 없음
+                                        .build())
+                                .createdAt(comment.getCreatedAt())
+                                .updatedAt(comment.getUpdatedAt())
+                                .build())
+                        .collect(Collectors.toList()))
                 .build();
     }
-
 }

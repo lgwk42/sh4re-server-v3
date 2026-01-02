@@ -1,10 +1,13 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 public class CreateCodeData {
     @Builder
-    public record CreateCodeCommand(
+    public record Command(
+            Actor actor,
+            Long subjectId,
             String title,
             String language,
             String description,
@@ -13,7 +16,7 @@ public class CreateCodeData {
     }
 
     @Builder
-    public record CreateCodeResult(
+    public record Result(
             Long codeId,
             String title,
             String language,

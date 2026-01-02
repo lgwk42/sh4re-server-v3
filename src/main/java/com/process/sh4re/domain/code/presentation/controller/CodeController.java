@@ -1,5 +1,7 @@
 package com.process.sh4re.domain.code.presentation.controller;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.code.application.data.*;
 import com.process.sh4re.domain.code.application.usecase.*;
 import com.process.sh4re.domain.code.presentation.dto.*;
@@ -8,6 +10,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -37,64 +40,90 @@ public class CodeController {
 
     @GetMapping
     public ApiResponse<GetCodesListDto.Response> getCodesList(
+            @AuthenticationPrincipal AuthUser authUser,
             @RequestParam(name = "subject_id") Long subjectId,
             @RequestParam(name = "author_id", required = false) Long authorId,
-            @RequestParam(name = "sort", required = false, defaultValue = "POPULAR") String sort) {
+            @RequestParam(name = "sort", required = false, defaultValue = "RECENT") String sort) {
 
+        Actor actor = authUser.toActor();
         GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort);
-        GetCodesListData.GetCodesListCommand command = request.toCommand();
-        GetCodesListData.GetCodesListResult result = getCodesListUseCase.getCodesList(command);
+        GetCodesListData.Command command = request.toCommand(actor);
+        GetCodesListData.Result result = getCodesListUseCase.execute(command);
         GetCodesListDto.Response response = getCodesListDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 목록 조회를 성공했습니다.", HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<GetCodeDetailDto.Response> getCodeDetail(@PathVariable Long id) {
+    public ApiResponse<GetCodeDetailDto.Response> getCodeDetail(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
 
-        GetCodeDetailData.GetCodeDetailCommand command = GetCodeDetailData.GetCodeDetailCommand.from(id);
-        GetCodeDetailData.GetCodeDetailResult result = getCodeDetailUseCase.getCodeDetail(command);
+        Actor actor = authUser.toActor();
+        GetCodeDetailData.Command command = GetCodeDetailData.Command.builder()
+                .actor(actor)
+                .codeId(id)
+                .build();
+        GetCodeDetailData.Result result = getCodeDetailUseCase.execute(command);
         GetCodeDetailDto.Response response = getCodeDetailDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 상세 조회를 성공했습니다.", HttpStatus.OK);
     }
 
     @PostMapping
-    public ApiResponse<CreateCodeDto.Response> createCode(@Valid @RequestBody CreateCodeDto.Request request) {
+    public ApiResponse<CreateCodeDto.Response> createCode(
+            @AuthenticationPrincipal AuthUser authUser,
+            @Valid @RequestBody CreateCodeDto.Request request) {
 
-        CreateCodeData.CreateCodeCommand command = request.toCommand();
-        CreateCodeData.CreateCodeResult result = createCodeUseCase.createCode(command);
+        Actor actor = authUser.toActor();
+        CreateCodeData.Command command = request.toCommand(actor);
+        CreateCodeData.Result result = createCodeUseCase.execute(command);
         CreateCodeDto.Response response = createCodeMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED);
-
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateCodeDto.Response> updateCode(@PathVariable Long id, @Valid @RequestBody UpdateCodeDto.Request request) {
+    public ApiResponse<UpdateCodeDto.Response> updateCode(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateCodeDto.Request request) {
 
-        UpdateCodeData.UpdateCodeCommand command = request.toCommand(id);
-        UpdateCodeData.UpdateCodeResult result = updateCodeUseCase.updateCode(command);
+        Actor actor = authUser.toActor();
+        UpdateCodeData.Command command = request.toCommand(actor, id);
+        UpdateCodeData.Result result = updateCodeUseCase.execute(command);
         UpdateCodeDto.Response response = updateCodeDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 수정을 성공했습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("{id}")
-    public ApiResponse<DeleteCodeDto.Response> deleteCode(@PathVariable Long id) {
+    public ApiResponse<DeleteCodeDto.Response> deleteCode(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
 
-        DeleteCodeData.DeleteCodeCommand command = DeleteCodeData.DeleteCodeCommand.from(id);
-        DeleteCodeData.DeleteCodeResult result = deleteCodeUseCase.deleteCode(command);
+        Actor actor = authUser.toActor();
+        DeleteCodeData.Command command = DeleteCodeData.Command.builder()
+                .actor(actor)
+                .codeId(id)
+                .build();
+        DeleteCodeData.Result result = deleteCodeUseCase.execute(command);
         DeleteCodeDto.Response response = deleteCodeDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
     @PostMapping("/{id}/like")
-    public ApiResponse<LikeCodeDto.Response> likeCode(@PathVariable Long id) {
+    public ApiResponse<LikeCodeDto.Response> likeCode(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
 
-        LikeCodeData.LikeCodeCommand command = LikeCodeData.LikeCodeCommand.from(id);
-        LikeCodeData.LikeCodeResult result = likeCodeUseCase.likeCode(command);
+        Actor actor = authUser.toActor();
+        LikeCodeData.Command command = LikeCodeData.Command.builder()
+                .actor(actor)
+                .codeId(id)
+                .build();
+        LikeCodeData.Result result = likeCodeUseCase.execute(command);
         LikeCodeDto.Response response = likeCodeDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "좋아요 상태 변경을 성공했습니다.", HttpStatus.OK);

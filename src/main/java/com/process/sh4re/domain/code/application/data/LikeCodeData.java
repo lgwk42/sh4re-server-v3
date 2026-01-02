@@ -1,19 +1,18 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 public class LikeCodeData {
     @Builder
-    public record LikeCodeCommand(
+    public record Command(
+            Actor actor,
             Long codeId
     ) {
-        public static LikeCodeCommand from(Long codeId) {
-            return new LikeCodeCommand(codeId);
-        }
     }
 
     @Builder
-    public record LikeCodeResult(
+    public record Result(
             Long id,
             Boolean isLiked,
             Integer likeCount

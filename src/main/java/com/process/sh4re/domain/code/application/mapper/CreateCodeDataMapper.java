@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CreateCodeDataMapper {
-    public CreateCodeData.CreateCodeResult toResult(Code code) {
-        return CreateCodeData.CreateCodeResult
+    public CreateCodeData.Result toResult(Code code) {
+        return CreateCodeData.Result
                 .builder()
                 .codeId(code.getId())
                 .title(code.getTitle())

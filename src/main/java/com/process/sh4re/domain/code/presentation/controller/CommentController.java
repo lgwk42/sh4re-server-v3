@@ -1,21 +1,25 @@
 package com.process.sh4re.domain.code.presentation.controller;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.code.application.data.CreateCommentData;
 import com.process.sh4re.domain.code.application.data.DeleteCommentData;
-import com.process.sh4re.domain.code.application.mapper.DeleteCommentDataMapper;
+import com.process.sh4re.domain.code.application.data.UpdateCommentData;
 import com.process.sh4re.domain.code.application.usecase.CreateCommentUseCase;
 import com.process.sh4re.domain.code.application.usecase.DeleteCommentUseCase;
+import com.process.sh4re.domain.code.application.usecase.UpdateCommentUseCase;
 import com.process.sh4re.domain.code.presentation.dto.CreateCommentDto;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCommentDto;
+import com.process.sh4re.domain.code.presentation.dto.UpdateCommentDto;
 import com.process.sh4re.domain.code.presentation.mapper.CreateCommentDtoMapper;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCommentDtoMapper;
+import com.process.sh4re.domain.code.presentation.mapper.UpdateCommentDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/comments")
@@ -23,25 +27,49 @@ import java.net.URI;
 public class CommentController {
     private final CreateCommentUseCase createCommentUseCase;
     private final CreateCommentDtoMapper createCommentDtoMapper;
+    private final UpdateCommentUseCase updateCommentUseCase;
+    private final UpdateCommentDtoMapper updateCommentDtoMapper;
     private final DeleteCommentDtoMapper deleteCommentDtoMapper;
-    private final DeleteCommentDataMapper deleteCommentDataMapper;
     private final DeleteCommentUseCase deleteCommentUseCase;
 
     @PostMapping
     public ApiResponse<CreateCommentDto.Response> createComment(
+            @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateCommentDto.Request request) {
 
-        CreateCommentData.CreateCommentCommand command = request.toCommand();
-        CreateCommentData.CreateCommentResult result = createCommentUseCase.createComment(command);
+        Actor actor = authUser.toActor();
+        CreateCommentData.Command command = request.toCommand(actor);
+        CreateCommentData.Result result = createCommentUseCase.execute(command);
         CreateCommentDto.Response response = createCommentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "댓글 등록을 성공했습니다.", HttpStatus.CREATED);
     }
 
+    @PatchMapping("/{id}")
+    public ApiResponse<UpdateCommentDto.Response> updateComment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateCommentDto.Request request) {
+
+        Actor actor = authUser.toActor();
+        UpdateCommentData.Command command = request.toCommand(actor, id);
+        UpdateCommentData.Result result = updateCommentUseCase.execute(command);
+        UpdateCommentDto.Response response = updateCommentDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "댓글 수정을 성공했습니다.", HttpStatus.OK);
+    }
+
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteCommentDto.Response> deleteComment(@PathVariable Long id) {
-        DeleteCommentData.DeleteCommentCommand command = DeleteCommentData.DeleteCommentCommand.from(id);
-        DeleteCommentData.DeleteCommentResult result = deleteCommentUseCase.deleteComment(command);
+    public ApiResponse<DeleteCommentDto.Response> deleteComment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
+
+        Actor actor = authUser.toActor();
+        DeleteCommentData.Command command = DeleteCommentData.Command.builder()
+                .actor(actor)
+                .commentId(id)
+                .build();
+        DeleteCommentData.Result result = deleteCommentUseCase.execute(command);
         DeleteCommentDto.Response response = deleteCommentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "댓글 삭제를 성공했습니다.", HttpStatus.OK);

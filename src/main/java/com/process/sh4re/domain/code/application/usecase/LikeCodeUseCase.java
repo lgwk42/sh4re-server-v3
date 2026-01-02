@@ -30,11 +30,14 @@ public class LikeCodeUseCase {
                 .findByCodeIdAndUserId(command.codeId(), command.actor().userId());
 
         boolean isLiked;
+        int newLikeCount;
         if (existingLike.isPresent()) {
             // 좋아요 취소
             codeLikeRepository.delete(existingLike.get());
             codeRepository.decreaseLikeCount(code.getId());
+            code.decreaseLikeCount();
             isLiked = false;
+            newLikeCount = code.getLikeCount();
         } else {
             // 좋아요 추가
             CodeLike codeLike = CodeLike.builder()
@@ -43,17 +46,15 @@ public class LikeCodeUseCase {
                     .build();
             codeLikeRepository.save(codeLike);
             codeRepository.increaseLikeCount(code.getId());
+            code.increaseLikeCount();
             isLiked = true;
+            newLikeCount = code.getLikeCount();
         }
 
-        // 갱신된 코드 조회
-        Code updatedCode = codeRepository.findById(command.codeId())
-                .orElseThrow(CodeNotFoundException::new);
-
         return LikeCodeData.Result.builder()
-                .id(updatedCode.getId())
+                .id(code.getId())
                 .isLiked(isLiked)
-                .likeCount(updatedCode.getLikeCount())
+                .likeCount(newLikeCount)
                 .build();
     }
 }

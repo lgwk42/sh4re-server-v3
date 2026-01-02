@@ -54,10 +54,10 @@ public class Code {
     private Integer likeCount = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id", nullable = false)
+    @JoinColumn(name = "fk_subject_id", nullable = false)
     private Subject subject;
 
-    @Column(nullable = false)
+    @Column(name = "owner_id", nullable = false)
     private Long ownerId;
 
     public void update(String title, String language, String description, String content) {

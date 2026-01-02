@@ -36,10 +36,15 @@ public class CodeLike {
     @Column(name = "col_updated_at", nullable = false)
     private LocalDateTime codeLikeUpdatedAt;
 
-    private Long userId;
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Code code;
+
+    public boolean isOwner(Long userId) {
+        return this.ownerId.equals(userId);
+    }
 }

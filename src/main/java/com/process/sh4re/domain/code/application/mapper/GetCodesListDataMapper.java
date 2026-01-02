@@ -26,9 +26,9 @@ public class GetCodesListDataMapper {
                 .author(toAuthorResult(code))
                 .language(code.getLanguage())
                 .code(code.getContent())
-                .likeCount(0) // TODO: 좋아요 수 계산 로직 추가
+                .likeCount(code.getLikeCount())
                 .subject(toSubjectResult(code))
-                .createdAt(code.getCreatedAt().toString())
+                .createdAt(code.getCreatedAt())
                 .updatedAt(code.getUpdatedAt())
                 .build();
     }

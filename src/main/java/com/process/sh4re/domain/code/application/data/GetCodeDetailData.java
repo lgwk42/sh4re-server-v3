@@ -24,7 +24,7 @@ public class GetCodeDetailData {
             Boolean isLiked,
             AuthorInfo author,
             String language,
-            String createdAt,
+            LocalDateTime createdAt,
             SubjectInfo subject,
             List<CommentInfo> comments
     ) {

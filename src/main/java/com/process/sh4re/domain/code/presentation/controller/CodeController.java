@@ -97,7 +97,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 수정을 성공했습니다.", HttpStatus.OK);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ApiResponse<DeleteCodeDto.Response> deleteCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {

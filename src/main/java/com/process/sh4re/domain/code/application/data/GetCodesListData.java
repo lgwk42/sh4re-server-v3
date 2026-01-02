@@ -32,7 +32,7 @@ public class GetCodesListData {
             String code,
             Integer likeCount,
             Subject subject,
-            String createdAt,
+            LocalDateTime createdAt,
             LocalDateTime updatedAt
     ) {
     }

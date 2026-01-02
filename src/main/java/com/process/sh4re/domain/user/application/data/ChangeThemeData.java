@@ -6,7 +6,6 @@ import lombok.Builder;
 public class ChangeThemeData {
     @Builder
     public record Command (
-        Long userId,
         Theme theme
     ) {
     }

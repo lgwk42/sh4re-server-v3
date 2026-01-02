@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.jwt;
+package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import jakarta.servlet.FilterChain;

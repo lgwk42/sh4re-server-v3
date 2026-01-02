@@ -28,8 +28,8 @@ public class GetCodesListDataMapper {
                 .code(code.getContent())
                 .likeCount(code.getLikeCount())
                 .subject(toSubjectResult(code))
-                .createdAt(code.getCreatedAt().toString())
-                .updatedAt(code.getUpdatedAt().toString())
+                .createdAt(code.getCreatedAt())
+                .updatedAt(code.getUpdatedAt())
                 .build();
     }
 

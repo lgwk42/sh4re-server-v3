@@ -3,6 +3,7 @@ package com.process.sh4re.domain.code.application.data;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodesListData {
@@ -31,8 +32,8 @@ public class GetCodesListData {
             String code,
             Integer likeCount,
             Subject subject,
-            String createdAt,
-            String updatedAt
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt
     ) {
     }
 

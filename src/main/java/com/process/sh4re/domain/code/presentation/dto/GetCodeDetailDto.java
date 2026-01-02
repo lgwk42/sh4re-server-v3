@@ -6,6 +6,7 @@ import com.process.sh4re.domain.code.vo.CommentVo;
 import com.process.sh4re.domain.code.vo.SubjectVo;
 import lombok.Builder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodeDetailDto {
@@ -22,7 +23,7 @@ public class GetCodeDetailDto {
             AuthorVo author,
             String language,
             @JsonProperty("created_at")
-            String createdAt,
+            LocalDateTime createdAt,
             SubjectVo subject,
             List<CommentVo> comments
     ) {

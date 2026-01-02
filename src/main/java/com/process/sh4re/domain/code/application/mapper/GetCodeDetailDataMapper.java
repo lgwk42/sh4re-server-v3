@@ -24,7 +24,7 @@ public class GetCodeDetailDataMapper {
                         .profileUrl(null) // User 엔티티에 profileImage 필드 없음
                         .build())
                 .language(code.getLanguage())
-                .createdAt(code.getCreatedAt().toString())
+                .createdAt(code.getCreatedAt())
                 .subject(code.getSubject() != null ?
                         GetCodeDetailData.SubjectInfo.builder()
                                 .id(code.getSubject().getSubjectId())

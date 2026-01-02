@@ -2,6 +2,7 @@ package com.process.sh4re.domain.code.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
+import java.time.LocalDateTime;
 
 @Builder
 public record CodeVo(
@@ -15,7 +16,7 @@ public record CodeVo(
     Integer likeCount,
     SubjectVo subject,
     @JsonProperty("created_at")
-    String createdAt,
+    LocalDateTime createdAt,
     @JsonProperty("updated_at")
-    String updatedAt
+    LocalDateTime updatedAt
 ) {}

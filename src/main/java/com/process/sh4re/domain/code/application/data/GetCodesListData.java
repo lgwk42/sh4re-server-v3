@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -7,7 +8,8 @@ import java.util.List;
 
 public class GetCodesListData {
     @Builder
-    public record GetCodesListCommand(
+    public record Command(
+            Actor actor,
             Long subjectId,
             Long authorId,
             String sort
@@ -15,28 +17,28 @@ public class GetCodesListData {
     }
 
     @Builder
-    public record GetCodesListResult(
-            List<CodeResult> codes
+    public record Result(
+            List<Code> codes
     ) {
     }
 
     @Builder
-    public record CodeResult(
+    public record Code(
             Long id,
             String title,
             String description,
-            AuthorResult author,
+            Author author,
             String language,
             String code,
             Integer likeCount,
-            SubjectResult subject,
+            Subject subject,
             String createdAt,
             LocalDateTime updatedAt
     ) {
     }
 
     @Builder
-    public record AuthorResult(
+    public record Author(
             Long id,
             String name,
             String profileUrl
@@ -44,7 +46,7 @@ public class GetCodesListData {
     }
 
     @Builder
-    public record SubjectResult(
+    public record Subject(
             Long id,
             String name
     ) {

@@ -5,10 +5,10 @@ import com.process.sh4re.domain.common.exception.NotFoundException;
 
 public class DaeHyeongNotFoundException extends NotFoundException {
     public DaeHyeongNotFoundException() {
-        super(CodeStatusCode.DAEHYEON_4_GO);
+        super(CodeStatusCode.CODE_NOT_FOUND);
     }
 
     public DaeHyeongNotFoundException(Throwable cause) {
-        super(CodeStatusCode.DAEHYEON_4_GO, cause);
+        super(CodeStatusCode.CODE_NOT_FOUND, cause);
     }
 }

@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -7,16 +8,14 @@ import java.util.List;
 
 public class GetCodeDetailData {
     @Builder
-    public record GetCodeDetailCommand(
+    public record Command(
+            Actor actor,
             Long codeId
     ) {
-        public static GetCodeDetailCommand from(Long codeId) {
-            return new GetCodeDetailCommand(codeId);
-        }
     }
 
     @Builder
-    public record GetCodeDetailResult(
+    public record Result(
             Long id,
             String title,
             String description,

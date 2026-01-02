@@ -1,12 +1,16 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.CreateCodeData;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 public class CreateCodeDto {
     @Builder
     public record Request (
+            @NotNull(message = "과목 ID는 필수 입력값입니다.")
+            Long subjectId,
             @NotBlank(message = "제목은 필수 입력값입니다.")
             String title,
             @NotBlank(message = "언어는 필수 입력값입니다.")
@@ -16,8 +20,10 @@ public class CreateCodeDto {
             @NotBlank(message = "코드는 필수 입력값입니다.")
             String code
     ) {
-        public CreateCodeData.CreateCodeCommand toCommand() {
-            return CreateCodeData.CreateCodeCommand.builder()
+        public CreateCodeData.Command toCommand(Actor actor) {
+            return CreateCodeData.Command.builder()
+                    .actor(actor)
+                    .subjectId(this.subjectId())
                     .code(this.code())
                     .description(this.description())
                     .language(this.language())

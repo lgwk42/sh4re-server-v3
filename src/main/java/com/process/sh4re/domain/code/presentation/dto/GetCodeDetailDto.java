@@ -6,7 +6,6 @@ import com.process.sh4re.domain.code.vo.CommentVo;
 import com.process.sh4re.domain.code.vo.SubjectVo;
 import lombok.Builder;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodeDetailDto {

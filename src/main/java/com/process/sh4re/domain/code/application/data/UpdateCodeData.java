@@ -1,10 +1,12 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 public class UpdateCodeData {
     @Builder
-    public record UpdateCodeCommand(
+    public record Command(
+            Actor actor,
             Long codeId,
             String title,
             String language,
@@ -14,7 +16,7 @@ public class UpdateCodeData {
     }
 
     @Builder
-    public record UpdateCodeResult(
+    public record Result(
             Long id,
             String title,
             String language,

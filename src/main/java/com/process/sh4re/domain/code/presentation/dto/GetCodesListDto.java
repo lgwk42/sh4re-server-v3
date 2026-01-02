@@ -1,11 +1,11 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.GetCodesListData;
 import com.process.sh4re.domain.code.vo.CodeVo;
 import lombok.Builder;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 public class GetCodesListDto {
@@ -16,8 +16,9 @@ public class GetCodesListDto {
             Long authorId,
             String sort
     ) {
-        public GetCodesListData.GetCodesListCommand toCommand() {
-            return GetCodesListData.GetCodesListCommand.builder()
+        public GetCodesListData.Command toCommand(Actor actor) {
+            return GetCodesListData.Command.builder()
+                    .actor(actor)
                     .subjectId(subjectId)
                     .authorId(authorId)
                     .sort(sort)

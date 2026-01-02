@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetCodesListDtoMapper {
-    public GetCodesListDto.Response toResponse(GetCodesListData.GetCodesListResult result) {
+    public GetCodesListDto.Response toResponse(GetCodesListData.Result result) {
         return GetCodesListDto.Response.builder()
                 .codes(result.codes().stream()
                         .map(this::toCodeVo)
@@ -19,7 +19,7 @@ public class GetCodesListDtoMapper {
                 .build();
     }
 
-    private CodeVo toCodeVo(GetCodesListData.CodeResult codeResult) {
+    private CodeVo toCodeVo(GetCodesListData.Code codeResult) {
         return CodeVo.builder()
                 .id(codeResult.id())
                 .title(codeResult.title())
@@ -34,7 +34,7 @@ public class GetCodesListDtoMapper {
                 .build();
     }
 
-    private AuthorVo toAuthorVo(GetCodesListData.AuthorResult authorResult) {
+    private AuthorVo toAuthorVo(GetCodesListData.Author authorResult) {
         return AuthorVo.builder()
                 .id(authorResult.id())
                 .name(authorResult.name())
@@ -42,7 +42,7 @@ public class GetCodesListDtoMapper {
                 .build();
     }
 
-    private SubjectVo toSubjectVo(GetCodesListData.SubjectResult subjectResult) {
+    private SubjectVo toSubjectVo(GetCodesListData.Subject subjectResult) {
         return SubjectVo.builder()
                 .id(subjectResult.id())
                 .name(subjectResult.name())

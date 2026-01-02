@@ -17,10 +17,19 @@ public class GetCodesListUseCase {
     private final CodeRepository codeRepository;
     private final GetCodesListDataMapper getCodesListDataMapper;
 
-    public GetCodesListData.GetCodesListResult getCodesList(GetCodesListData.GetCodesListCommand command) {
-        // TODO: subjectId, authorId, sort 조건에 맞는 조회 쿼리 구현 필요
-        // 현재는 전체 코드 조회
-        List<Code> codes = codeRepository.findAll();
+    public GetCodesListData.Result execute(GetCodesListData.Command command) {
+        // 학생의 경우 isHidden 필터링을 위해 currentUserId 전달
+        Boolean isHidden = command.actor().isStudent() ? false : null;
+        Long currentUserId = command.actor().userId();
+        
+        // DB 레벨에서 필터링 및 정렬 수행
+        List<Code> codes = codeRepository.findCodesWithFilters(
+                command.subjectId(),
+                command.authorId(),
+                isHidden,
+                currentUserId,
+                command.sort()
+        );
         
         return getCodesListDataMapper.toResult(codes);
     }

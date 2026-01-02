@@ -1,5 +1,7 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
@@ -16,8 +18,9 @@ public class UpdateCodeDto {
             @NotBlank(message = "코드는 필수 입력값입니다.")
             String code
     ) {
-        public UpdateCodeData.UpdateCodeCommand toCommand(Long codeId) {
-            return UpdateCodeData.UpdateCodeCommand.builder()
+        public UpdateCodeData.Command toCommand(Actor actor, Long codeId) {
+            return UpdateCodeData.Command.builder()
+                    .actor(actor)
                     .codeId(codeId)
                     .title(this.title())
                     .language(this.language())
@@ -32,6 +35,8 @@ public class UpdateCodeDto {
             Long id,
             String title,
             String language,
-            String description
+            String description,
+            @JsonProperty("subject_id")
+            Long subjectId
     ) {}
 }

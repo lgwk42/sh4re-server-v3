@@ -1,20 +1,19 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 public class HideCodeByTeacherData {
     @Builder
-    public record HideCodeByTeacherCommand(
-            Long id,
+    public record Command(
+            Actor actor,
+            Long codeId,
             Boolean isHidden
     ) {
-        public static HideCodeByTeacherCommand from(Long codeId, Boolean isHidden) {
-            return new HideCodeByTeacherCommand(codeId, isHidden);
-        }
     }
 
     @Builder
-    public record HideCodeByTeacherResult(
+    public record Result(
             Long id,
             Boolean isHidden
     ) {

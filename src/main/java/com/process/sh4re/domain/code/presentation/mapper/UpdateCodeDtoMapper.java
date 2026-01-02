@@ -6,12 +6,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UpdateCodeDtoMapper {
-    public UpdateCodeDto.Response toResponse(UpdateCodeData.UpdateCodeResult result) {
+    public UpdateCodeDto.Response toResponse(UpdateCodeData.Result result) {
         return UpdateCodeDto.Response.builder()
                 .id(result.id())
                 .title(result.title())
                 .language(result.language())
                 .description(result.description())
+                .subjectId(result.subjectId())
                 .build();
     }
 }

@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HideCodeByTeacherDataMapper {
-    public HideCodeByTeacherData.HideCodeByTeacherResult toResult(Code code) {
-        return HideCodeByTeacherData.HideCodeByTeacherResult.builder()
+    public HideCodeByTeacherData.Result toResult(Code code) {
+        return HideCodeByTeacherData.Result.builder()
                 .id(code.getId())
                 .isHidden(code.getIsHidden())
                 .build();

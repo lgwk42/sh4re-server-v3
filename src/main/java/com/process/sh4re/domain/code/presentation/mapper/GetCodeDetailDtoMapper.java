@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetCodeDetailDtoMapper {
-    public GetCodeDetailDto.Response toResponse(GetCodeDetailData.GetCodeDetailResult result) {
+    public GetCodeDetailDto.Response toResponse(GetCodeDetailData.Result result) {
         return GetCodeDetailDto.Response.builder()
                 .id(result.id())
                 .title(result.title())

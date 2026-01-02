@@ -1,5 +1,7 @@
 package com.process.sh4re.domain.code.presentation.controller;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.code.application.data.DeleteCodeData;
 import com.process.sh4re.domain.code.application.data.HideCodeByTeacherData;
 import com.process.sh4re.domain.code.application.usecase.DeleteCodeByTeacherUseCase;
@@ -12,6 +14,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -24,18 +27,34 @@ public class TeacherCodeController {
     private final HideCodeByTeacherDtoMapper hideCodeByTeacherDtoMapper;
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteCodeDto.Response> deleteCodeByTeacher(@PathVariable Long id) {
-        DeleteCodeData.DeleteCodeCommand command = DeleteCodeData.DeleteCodeCommand.from(id);
-        DeleteCodeData.DeleteCodeResult result = deleteCodeByTeacherUseCase.deleteCode(command);
+    public ApiResponse<DeleteCodeDto.Response> deleteCodeByTeacher(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
+
+        Actor actor = authUser.toActor();
+        DeleteCodeData.Command command = DeleteCodeData.Command.builder()
+                .actor(actor)
+                .codeId(id)
+                .build();
+        DeleteCodeData.Result result = deleteCodeByTeacherUseCase.execute(command);
         DeleteCodeDto.Response response = deleteCodeDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
     @PatchMapping("/{id}/hide")
-    public ApiResponse<HideCodeByTeacherDto.Response> hideCodeByTeacher(@PathVariable Long id, @Valid @RequestBody HideCodeByTeacherDto.Request request) {
-        HideCodeByTeacherData.HideCodeByTeacherCommand command = HideCodeByTeacherData.HideCodeByTeacherCommand.from(id, request.isHidden());
-        HideCodeByTeacherData.HideCodeByTeacherResult result = hideCodeByTeacherUseCase.hideCode(command);
+    public ApiResponse<HideCodeByTeacherDto.Response> hideCodeByTeacher(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody HideCodeByTeacherDto.Request request) {
+
+        Actor actor = authUser.toActor();
+        HideCodeByTeacherData.Command command = HideCodeByTeacherData.Command.builder()
+                .actor(actor)
+                .codeId(id)
+                .isHidden(request.isHidden())
+                .build();
+        HideCodeByTeacherData.Result result = hideCodeByTeacherUseCase.execute(command);
         HideCodeByTeacherDto.Response response = hideCodeByTeacherDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "코드 숨김 처리를 성공했습니다.", HttpStatus.OK);

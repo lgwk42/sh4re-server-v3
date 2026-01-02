@@ -60,8 +60,12 @@ public class Code {
     @JoinColumn(name = "fk_subject_id", insertable = false, updatable = false)
     private Subject subject;
 
-    @Column(name = "owner_id", nullable = false)
-    private Long ownerId;
+    @Column(name = "fk_user_id", nullable = false)
+    private Long userId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", insertable = false, updatable = false)
@@ -99,6 +103,6 @@ public class Code {
     }
 
     public boolean isOwner(Long userId) {
-        return this.ownerId != null && this.ownerId.equals(userId);
+        return this.userId != null && this.userId.equals(userId);
     }
 }

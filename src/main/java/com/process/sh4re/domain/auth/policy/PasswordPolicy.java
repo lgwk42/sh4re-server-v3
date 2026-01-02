@@ -7,12 +7,21 @@ import java.util.regex.Pattern;
 
 @Component
 public class PasswordPolicy {
+    private static final int MIN_LENGTH = 8;
+    private static final int MAX_LENGTH = 32;
+
     private static final Pattern PASSWORD_PATTERN =
-            Pattern.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{8,32}$");
+            Pattern.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]+$");
 
     // 형식이 맞는지 확인
     public void verifyForm(String password) {
-        if (password == null || !PASSWORD_PATTERN.matcher(password).matches()) {
+        int length = password.length();
+
+        if (length < MIN_LENGTH || length > MAX_LENGTH) {
+            throw new WrongPasswordFormatException();
+        }
+
+        if (!PASSWORD_PATTERN.matcher(password).matches()) {
             throw new WrongPasswordFormatException();
         }
     }

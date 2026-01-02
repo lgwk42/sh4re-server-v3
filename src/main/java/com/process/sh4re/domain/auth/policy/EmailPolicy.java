@@ -12,27 +12,27 @@ import java.util.regex.Pattern;
 @Component
 @RequiredArgsConstructor
 public class EmailPolicy {
-
     private final UserRepository userRepository;
+
+    private static final int MAX_LENGTH = 320;
 
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
-    // 이메일 형식 검증
+    // 이메일 형식 검증 (DTO에서 NotBlank 보장됨)
     public void verifyForm(String email) {
-        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
+        if (email.length() > MAX_LENGTH
+                || !EMAIL_PATTERN.matcher(email).matches()) {
             throw new WrongEmailFormatException();
         }
     }
 
-    // 이메일 존재 확인 - 존재하면 패스
     public void ensureExists(String email) {
         if (!userRepository.existsUserByEmail(email)) {
             throw new EmailNotFoundException();
         }
     }
 
-    // 이메일 존재 확인 - 존재하지 않으면 패스
     public void ensureNotExists(String email) {
         if (userRepository.existsUserByEmail(email)) {
             throw new AlreadyUsingEmailException();

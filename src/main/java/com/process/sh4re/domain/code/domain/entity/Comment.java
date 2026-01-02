@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -36,8 +35,11 @@ public class Comment {
     @Column(columnDefinition = "TEXT", name = "cm_content", nullable = false)
     private String content;
 
+    @Column(name = "fk_co_id", nullable = false)
+    private Long codeId;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id")
+    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 

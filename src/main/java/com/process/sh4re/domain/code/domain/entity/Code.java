@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder
@@ -53,8 +52,11 @@ public class Code {
     @Builder.Default
     private Integer likeCount = 0;
 
+    @Column(name = "fk_subject_id", nullable = false)
+    private Long subjectId;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_subject_id", nullable = false)
+    @JoinColumn(name = "fk_subject_id", insertable = false, updatable = false)
     private Subject subject;
 
     @Column(name = "owner_id", nullable = false)

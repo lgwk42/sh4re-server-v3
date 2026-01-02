@@ -2,8 +2,8 @@ package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.exception.TokenInvalidException;
-import com.process.sh4re.domain.auth.exception.TokenExpiredException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenInvalidException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenExpiredException;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import io.jsonwebtoken.*;

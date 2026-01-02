@@ -1,8 +1,8 @@
 package com.process.sh4re.domain.auth.policy;
 
-import com.process.sh4re.domain.auth.exception.AlreadyUsingUsernameException;
-import com.process.sh4re.domain.auth.exception.UsernameNotFoundException;
-import com.process.sh4re.domain.auth.exception.WrongUsernameFormatException;
+import com.process.sh4re.domain.auth.exception.conflict.AlreadyUsingUsernameException;
+import com.process.sh4re.domain.auth.exception.notfound.UsernameNotFoundException;
+import com.process.sh4re.domain.auth.exception.badrequest.WrongUsernameFormatException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

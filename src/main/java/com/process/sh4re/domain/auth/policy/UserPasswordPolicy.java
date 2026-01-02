@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.policy;
 
-import com.process.sh4re.domain.auth.exception.WrongUserPasswordFormatException;
+import com.process.sh4re.domain.auth.exception.badrequest.WrongUserPasswordFormatException;
 import org.springframework.stereotype.Component;
 
 import java.util.regex.Pattern;

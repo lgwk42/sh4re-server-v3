@@ -7,4 +7,5 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SignUpPolicy {
     private final UsernamePolicy usernamePolicy;
+    private final UserPasswordPolicy userPasswordPolicy;
 }

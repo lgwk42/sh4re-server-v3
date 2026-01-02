@@ -47,7 +47,7 @@ public class User {
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "u_updated_at", nullable = false)
-    private LocalDateTime updated_at;
+    private LocalDateTime updatedAt;
 
     @Column(name = "u_username", nullable = false, length = 12, unique = true)
     private String username;

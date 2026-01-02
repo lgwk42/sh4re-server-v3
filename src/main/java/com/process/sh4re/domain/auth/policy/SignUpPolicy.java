@@ -27,7 +27,7 @@ public class SignUpPolicy {
     private static final int MIN_STUDENT_NUMBER = 1;
     private static final int MAX_STUDENT_NUMBER = 99;
 
-    public void verifyAll(SignUpData.Command command) {
+    public void verify(SignUpData.Command command) {
         usernamePolicy.verifyForm(command.username());
         usernamePolicy.ensureNotExists(command.username());
 

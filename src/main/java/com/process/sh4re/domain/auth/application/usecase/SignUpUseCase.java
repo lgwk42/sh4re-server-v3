@@ -23,7 +23,7 @@ public class SignUpUseCase {
     // 회원가입
     @Transactional
     public void signUp(SignUpData.Command command) {
-        signUpPolicy.verifyAll(command);
+        signUpPolicy.verify(command);
 
         School school = schoolRepository.findSchoolByTenantId(command.tenantId())
                 .orElseThrow(TenantIdNotFoundException::new);

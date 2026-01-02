@@ -47,7 +47,7 @@ public class JwtUtil {
                 new UsernamePasswordAuthenticationToken(
                     authUser,
                     null,
-                    List.of(new SimpleGrantedAuthority(authUser.role().name()))
+                    List.of(new SimpleGrantedAuthority("ROLE_" + authUser.role().name()))
                 );
         auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

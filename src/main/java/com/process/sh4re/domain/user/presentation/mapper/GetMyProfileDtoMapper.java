@@ -11,9 +11,9 @@ public class GetMyProfileDtoMapper {
 
     public static GetMyProfileDto.Response toResponse(GetMyProfileData.Result result) {
         SchoolResponseVo schoolResponse = SchoolResponseVo.builder()
-            .id(result.school().getSchoolId())
-            .name(result.school().getSchoolName())
-            .code(result.school().getSchoolCode())
+            .id(result.school().getId())
+            .name(result.school().getName())
+            .code(result.school().getCode())
             .build();
 
         return GetMyProfileDto.Response.builder()

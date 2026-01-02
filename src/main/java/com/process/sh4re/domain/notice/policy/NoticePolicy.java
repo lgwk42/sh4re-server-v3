@@ -10,7 +10,7 @@ public class NoticePolicy {
 
   public void checkDelete(User user, Notice notice) {
     if(user.isAdmin()) return;
-    if(notice.isAuthor(user.getUserId())) return;
+    if(notice.isAuthor(user.getId())) return;
 
     throw new AccessDeniedException("공지 삭제 권한 없음");
   }

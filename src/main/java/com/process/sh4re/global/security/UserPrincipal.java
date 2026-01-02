@@ -20,27 +20,27 @@ public class UserPrincipal implements UserDetails {
 
     public UserPrincipal(User user) {
         this.user = user;
-        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getUserRole().name()));
+        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getRole().name()));
     }
 
     public UserPrincipal(User user, Map<String, Object> attributes, String nameAttributeKey) {
         this.user = user;
-        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getUserRole().name()));
+        this.authorities = Collections.singletonList(new SimpleGrantedAuthority(user.getRole().name()));
         this.attributes = attributes;
         this.nameAttributeKey = nameAttributeKey;
     }
 
     @Override
     public String getPassword() {
-        return user.getUserPassword();
+        return user.getPassword();
     }
 
     @Override
     public String getUsername() {
-        return user.getUserUsername();
+        return user.getUsername();
     }
 
     public Long getId() {
-        return user.getUserId();
+        return user.getId();
     }
 }

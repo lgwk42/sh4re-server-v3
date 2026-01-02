@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.subject.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.classplacement.domain.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

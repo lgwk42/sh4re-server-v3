@@ -33,9 +33,9 @@ public class JwtUtil {
         String username = jwtTokenProvider.extractUsername(jwt);
         Long userId = jwtTokenProvider.extractUserId(jwt);
         User user = User.builder()
-                .userId(userId)
-                .userUsername(username)
-                .userRole(jwtTokenProvider.extractRoleFromJwt(jwt))  // JWT에서 role 추출
+                .id(userId)
+                .username(username)
+                .role(jwtTokenProvider.extractRoleFromJwt(jwt))  // JWT에서 role 추출
                 .build();
 
         UserPrincipal userPrincipal = new UserPrincipal(user);

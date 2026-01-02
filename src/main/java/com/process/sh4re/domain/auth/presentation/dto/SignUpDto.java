@@ -27,7 +27,7 @@ public class SignUpDto {
         @NotNull(message = "테넌트 아이디는 필수 입력값입니다.")
         Long tenantId
     ) {
-        public SignUpData.Command toCommand() {
+        public SignUpData.Command toCommand(Long tenantId) {
             return SignUpData.Command.builder()
                     .username(username)
                     .password(password)

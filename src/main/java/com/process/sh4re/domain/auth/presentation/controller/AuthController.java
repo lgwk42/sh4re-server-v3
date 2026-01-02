@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.presentation.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.application.data.*;
 import com.process.sh4re.domain.auth.application.usecase.*;
 import com.process.sh4re.domain.auth.presentation.dto.*;
@@ -8,10 +9,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -26,9 +24,10 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ApiResponse<Void> signUp(
+            @RequestHeader("X-Tenant-Id") Long tenantId,
             @Valid @RequestBody SignUpDto.Request request
     ) {
-        SignUpData.Command command = request.toCommand();
+        SignUpData.Command command = request.toCommand(tenantId);
         signUpUseCase.signUp(command);
 
         return ApiResponse.success("회원가입을 완료했습니다.", HttpStatus.CREATED);

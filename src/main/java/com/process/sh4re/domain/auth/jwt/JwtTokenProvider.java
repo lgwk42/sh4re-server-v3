@@ -60,7 +60,7 @@ public class JwtTokenProvider {
         return Jwts.builder()
                 .setHeader(createHeader())
                 .setClaims(isRefreshToken ? new HashMap<>() : createClaims(user))
-                .setSubject(user.getUserUsername())
+                .setSubject(user.getUsername())
                 .setIssuedAt(issuedAt)
                 .setExpiration(expiryDate)
                 .setAudience(tenantId)
@@ -77,8 +77,8 @@ public class JwtTokenProvider {
 
     private Map<String, Object> createClaims(User user) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("id", user.getUserId());
-        claims.put("role", user.getUserRole());
+        claims.put("id", user.getId());
+        claims.put("role", user.getRole());
         return claims;
     }
 

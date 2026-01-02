@@ -37,50 +37,50 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "u_id", unique = true, nullable = false)
-    private Long userId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "u_created_at", nullable = false)
-    private LocalDateTime userCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "u_updated_at", nullable = false)
-    private LocalDateTime userUpdatedAt;
+    private LocalDateTime updated_at;
 
     @Column(name = "u_username", nullable = false, length = 12, unique = true)
-    private String userUsername;
+    private String username;
 
     @JsonIgnore
     @Column(name = "u_password", nullable = false, length = 255)
-    private String userPassword;
+    private String password;
 
     @Column(name = "u_email", nullable = false, length = 255, unique = true)
-    private String userEmail;
+    private String email;
 
     @Column(name = "u_name", nullable = false, length = 10)
-    private String userName;
+    private String name;
 
     @Column(name = "u_admission_year", nullable = false)
-    private Integer userAdmissionYear;
+    private Integer admissionYear;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "u_role", nullable = false)
     @Builder.Default
-    private Role userRole = Role.STUDENT;
+    private Role role = Role.STUDENT;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "u_theme", nullable = false)
     @Builder.Default
-    private Theme userTheme = Theme.LIGHT;
+    private Theme theme = Theme.LIGHT;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private School userSchool;
+    private School school;
 
     public boolean isAdmin() {
-        return userRole == Role.ADMIN;
+        return role == Role.ADMIN;
     }
 }

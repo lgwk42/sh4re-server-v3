@@ -28,7 +28,7 @@ public class GetSubjectsListUseCase {
         List<Subject> subjects = List.of(new Subject());
         
         // 선생님이면 자신이 만든 과목 조회, 학생이면 자신이 속한 과목 조회
-        if (currentUser.getUserRole() == Role.TEACHER) {
+        if (currentUser.getRole() == Role.TEACHER) {
             // TODO: 선생님이 만든 과목 조회 쿼리 필요
         } else {
             // TODO: 학생이 속한 과목 조회 필요

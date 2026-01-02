@@ -14,6 +14,9 @@ public enum AuthStatusCode implements StatusCode {
     WRONG_EMAIL_FORMAT("WRONG_EMAIL_FORMAT", "잘못된 이메일 형식입니다.", ErrorCategory.BAD_REQUEST),
     WRONG_PASSWORD_FORMAT("WRONG_PASSWORD_FORMAT", "잘못된 비밀번호 형식입니다.", ErrorCategory.BAD_REQUEST),
     WRONG_NAME_FORMAT("WRONG_NAME_FORMAT", "잘못된 이름 형식입니다.", ErrorCategory.BAD_REQUEST),
+    WRONG_GRADE_FORMAT("WRONG_GRADE_FORMAT", "잘못된 학년 형식입니다.", ErrorCategory.BAD_REQUEST),
+    WRONG_CLASS_NUMBER_FORMAT("WRONG_CLASS_NUMBER_FORMAT", "잘못된 반 형식입니다.", ErrorCategory.BAD_REQUEST),
+    WRONG_STUDENT_NUMBER_FORMAT("WRONG_STUDENT_NUMBER_FORMAT", "잘못된 번호 형식입니다.", ErrorCategory.BAD_REQUEST),
 
     // 401
     INVALID_JWT("INVALID_TOKEN", "유효하지 않은 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),

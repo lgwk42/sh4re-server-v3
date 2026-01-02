@@ -41,17 +41,16 @@ public class Comment {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
-    private Long authorId;
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
 
-    public void update(String content, Code code, Long authorId) {
-        this.commentContent = content;
-        this.code = code;
-        this.authorId = authorId;
-    }
-
-    public void edit(String content) {
-        if (content != null) {
+    public void updateContent(String content) {
+        if (content != null && !content.isBlank()) {
             this.commentContent = content;
         }
+    }
+
+    public boolean isOwner(Long userId) {
+        return this.ownerId.equals(userId);
     }
 }

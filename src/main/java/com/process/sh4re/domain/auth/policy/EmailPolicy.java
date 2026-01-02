@@ -1,8 +1,8 @@
 package com.process.sh4re.domain.auth.policy;
 
-import com.process.sh4re.domain.auth.exception.badrequest.WrongUserEmailFormatException;
-import com.process.sh4re.domain.auth.exception.conflict.AlreadyUsingUserEmailException;
-import com.process.sh4re.domain.auth.exception.notfound.UserEmailNotFoundException;
+import com.process.sh4re.domain.auth.exception.badrequest.WrongEmailFormatException;
+import com.process.sh4re.domain.auth.exception.conflict.AlreadyUsingEmailException;
+import com.process.sh4re.domain.auth.exception.notfound.EmailNotFoundException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -21,21 +21,21 @@ public class EmailPolicy {
     // 이메일 형식 검증
     public void verifyForm(String email) {
         if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
-            throw new WrongUserEmailFormatException();
+            throw new WrongEmailFormatException();
         }
     }
 
     // 이메일 존재 확인 - 존재하면 패스
     public void ensureExists(String email) {
         if (!userRepository.existsUserByEmail(email)) {
-            throw new UserEmailNotFoundException();
+            throw new EmailNotFoundException();
         }
     }
 
     // 이메일 존재 확인 - 존재하지 않으면 패스
     public void ensureNotExists(String email) {
         if (userRepository.existsUserByEmail(email)) {
-            throw new AlreadyUsingUserEmailException();
+            throw new AlreadyUsingEmailException();
         }
     }
 }

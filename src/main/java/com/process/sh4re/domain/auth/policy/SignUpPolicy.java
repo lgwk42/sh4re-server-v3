@@ -4,6 +4,8 @@ import com.process.sh4re.domain.auth.application.data.SignUpData;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongClassNumberFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongGradeFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongStudentNumberFormatException;
+import com.process.sh4re.domain.auth.exception.notfound.TenantIdNotFoundException;
+import com.process.sh4re.domain.school.repository.SchoolRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +16,7 @@ public class SignUpPolicy {
     private final PasswordPolicy passwordPolicy;
     private final EmailPolicy emailPolicy;
     private final NamePolicy namePolicy;
+    private final SchoolRepository schoolRepository;
 
     private static final int MIN_GRADE = 1;
     private static final int MAX_GRADE = 3;
@@ -36,6 +39,8 @@ public class SignUpPolicy {
         namePolicy.verifyForm(command.name());
 
         verifyStudentInfo(command.grade(), command.classNumber(), command.studentNumber());
+
+        verifyTenantId(command.tenantId());
     }
 
     private void verifyStudentInfo(
@@ -66,5 +71,10 @@ public class SignUpPolicy {
                 || studentNumber > MAX_STUDENT_NUMBER) {
             throw new WrongStudentNumberFormatException();
         }
+    }
+
+    private void verifyTenantId(Long tenantId) {
+        schoolRepository.findSchoolByTenantId(tenantId)
+                .orElseThrow(TenantIdNotFoundException::new);
     }
 }

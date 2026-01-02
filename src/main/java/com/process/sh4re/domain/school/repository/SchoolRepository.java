@@ -9,4 +9,6 @@ import com.process.sh4re.domain.school.domain.School;
 @Repository
 public interface SchoolRepository extends JpaRepository<School, Long> {
     Optional<School> findByCode(String username);
+
+    Optional<School> findSchoolByTenantId(Long tenantId);
 }

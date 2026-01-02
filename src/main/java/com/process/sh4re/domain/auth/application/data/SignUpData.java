@@ -11,7 +11,8 @@ public class SignUpData {
             String name,
             Integer grade,
             Integer classNumber,
-            Integer studentNumber
+            Integer studentNumber,
+            Long tenantId
     ) {
     }
 }

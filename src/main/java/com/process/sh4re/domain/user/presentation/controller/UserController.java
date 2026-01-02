@@ -1,5 +1,7 @@
 package com.process.sh4re.domain.user.presentation.controller;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.user.application.data.ChangeThemeData;
 import com.process.sh4re.domain.user.application.data.GetMyProfileData;
@@ -18,6 +20,7 @@ import com.process.sh4re.domain.user.presentation.mapper.GetUserProfileDtoMapper
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -37,10 +40,12 @@ public class UserController {
 
     @PatchMapping("/theme")
     public ApiResponse<ChangeThemeDto.Response> changeTheme(
-            @Valid @RequestBody ChangeThemeDto.Request request
+        @Valid @RequestBody ChangeThemeDto.Request request,
+        @AuthenticationPrincipal AuthUser authUser
     ) {
-        ChangeThemeData.Command command = request.toCommand(0L);
-        ChangeThemeData.Result result = changeThemeUseCase.execute(command);
+        Actor actor = authUser.toActor();
+        ChangeThemeData.Command command = request.toCommand();
+        ChangeThemeData.Result result = changeThemeUseCase.execute(command, actor);
 
         return ApiResponse.success(
             ChangeThemeDtoMapper.toResponse(result),

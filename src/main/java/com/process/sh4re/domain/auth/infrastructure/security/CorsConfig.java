@@ -1,4 +1,4 @@
-package com.process.sh4re.global.config;
+package com.process.sh4re.domain.auth.infrastructure.security;
 
 import java.util.List;
 

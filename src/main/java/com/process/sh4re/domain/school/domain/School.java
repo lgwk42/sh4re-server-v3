@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -19,37 +18,25 @@ public class School {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "sch_id", unique = true, nullable = false)
-    private Long schoolId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "sch_created_at", nullable = false)
-    private LocalDateTime schoolCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "sch_updated_at", nullable = false)
-    private LocalDateTime schoolUpdatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(name = "sch_name", nullable = false)
-    private String schoolName;
+    private String name;
 
     @Column(name = "sch_code", nullable = false)
-    private String schoolCode;
-
-    @JsonIgnore
-    @Column(name = "sch_db_url", nullable = false)
-    private String schoolDBUrl;
-
-    @JsonIgnore
-    @Column(name = "sch_db_username", nullable = false)
-    private String schoolDBUsername;
-
-    @JsonIgnore
-    @Column(name = "sch_db_password", nullable = false)
-    private String schoolDBPassword;
+    private String code;
 
     @JsonIgnore
     @Column(name = "sch_tenant_id", nullable = false)
-    private String schoolTenantId;
+    private String tenantId;
 }

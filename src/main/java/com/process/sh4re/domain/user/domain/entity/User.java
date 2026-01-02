@@ -28,7 +28,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 @Builder
 @AllArgsConstructor
@@ -75,12 +74,30 @@ public class User {
     @Builder.Default
     private Theme theme = Theme.LIGHT;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "fk_sch_id", referencedColumnName = "sch_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @Column(name = "fk_sch_id", nullable = false)
+    private Long schoolId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_sch_id", insertable = false, updatable = false)
     private School school;
 
     public boolean isAdmin() {
         return role == Role.ADMIN;
+    }
+
+    public void changeUsername(String username) {
+        this.username = username;
+    }
+
+    public void changePassword(String encodedPassword) {
+        this.password = encodedPassword;
+    }
+
+    public void changeName(String name) {
+        this.name = name;
+    }
+
+    public void changeTheme(Theme theme) {
+        this.theme = theme;
     }
 }

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.jwt;
+package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;

@@ -1,4 +1,4 @@
-package com.process.sh4re.global.config;
+package com.process.sh4re.domain.auth.infrastructure.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,11 +16,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-import com.process.sh4re.domain.auth.jwt.AuthorityChecker;
-import com.process.sh4re.domain.auth.jwt.JwtAuthenticationEntryPoint;
-import com.process.sh4re.domain.auth.jwt.JwtAuthenticationFilter;
-import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
-import com.process.sh4re.global.security.CustomAccessDeniedHandler;
+import com.process.sh4re.domain.auth.infrastructure.security.jwt.JwtAuthenticationEntryPoint;
+import com.process.sh4re.domain.auth.infrastructure.security.jwt.JwtAuthenticationFilter;
+import com.process.sh4re.domain.auth.infrastructure.security.SecurityPathConfig.EndpointConfig;
 
 import lombok.RequiredArgsConstructor;
 

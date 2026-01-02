@@ -16,7 +16,7 @@ public class SchoolUseCase {
     private final SchoolRepository schoolRepository;
 
     public Optional<School> findByCode(String code) {
-        return schoolRepository.findBySchoolCode(code);
+        return schoolRepository.findByCode(code);
     }
 
     public Optional<School> findById(Long id) {

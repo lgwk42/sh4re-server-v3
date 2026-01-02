@@ -35,9 +35,8 @@ public class LikeCodeUseCase {
             // 좋아요 취소
             codeLikeRepository.delete(existingLike.get());
             codeRepository.decreaseLikeCount(code.getId());
-            code.decreaseLikeCount();
             isLiked = false;
-            newLikeCount = code.getLikeCount();
+            newLikeCount = Math.max(0, code.getLikeCount() - 1);
         } else {
             // 좋아요 추가
             CodeLike codeLike = CodeLike.builder()
@@ -46,9 +45,8 @@ public class LikeCodeUseCase {
                     .build();
             codeLikeRepository.save(codeLike);
             codeRepository.increaseLikeCount(code.getId());
-            code.increaseLikeCount();
             isLiked = true;
-            newLikeCount = code.getLikeCount();
+            newLikeCount = code.getLikeCount() + 1;
         }
 
         return LikeCodeData.Result.builder()

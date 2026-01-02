@@ -51,6 +51,10 @@ public class Comment {
     @JoinColumn(name = "owner_id", insertable = false, updatable = false)
     private User user;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    private User owner;
+
     public void updateContent(String content) {
         if (content != null && !content.isBlank()) {
             this.content = content;

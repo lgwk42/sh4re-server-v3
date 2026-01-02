@@ -1,27 +1,20 @@
 package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.annotations.UpdateTimestamp;
+import jakarta.persistence.Table;
+import lombok.*;
+import org.hibernate.annotations.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
-@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-@NoArgsConstructor
+@Builder
 @Table(name = "codes")
 public class Code {
     @Id
@@ -48,22 +41,49 @@ public class Code {
     @Column(columnDefinition = "TEXT", name = "co_desciption", nullable = false)
     private String codeDescription;
 
-    @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
-    private String codeBodyCode;
+    @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)
+    private String codeContent;
 
     @Column(name = "co_is_hidden", nullable = false)
     @Builder.Default
     private Boolean isHidden = false;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private ClassPlacement classPlacement;
+    @Column(name = "co_like_count", nullable = false)
+    @ColumnDefault("0")
+    @Builder.Default
+    private Integer likeCount = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_as_id", referencedColumnName = "as_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Assignment assignment;
+    @JoinColumn(name = "subject_id", nullable = false)
+    private Subject subject;
 
-    private Long userId;
+    @Column(nullable = false)
+    private Long ownerId;
+
+    public void update(String title, String language, String description, String content) {
+        if (title != null) this.codeTitle = title;
+        if (language != null) this.codeLanguage = language;
+        if (description != null) this.codeDescription = description;
+        if (content != null) this.codeContent = content;
+    }
+
+    public void increaseLikeCount() {
+        this.likeCount++;
+    }
+
+    public void decreaseLikeCount() {
+        this.likeCount = Math.max(0, this.likeCount - 1);
+    }
+
+    public void hide() {
+        this.isHidden = true;
+    }
+
+    public void unHide() {
+        this.isHidden = false;
+    }
+
+    public boolean isOwner(Long userId) {
+        return this.ownerId.equals(userId);
+    }
 }

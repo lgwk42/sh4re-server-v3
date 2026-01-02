@@ -12,7 +12,7 @@ public class CommentAccessPolicy {
 
     // 댓글 작성자만 수정 가능
     public void assertCanUpdate(Actor actor, Comment comment) {
-        if (!comment.isOwner(actor.userId())) {
+        if (comment.isOwner(actor.userId())) {
             throw new CommentAccessForbiddenException();
         }
     }
@@ -28,7 +28,7 @@ public class CommentAccessPolicy {
         }
 
         // 학생은 본인이 작성한 댓글만 삭제 가능
-        if (!comment.isOwner(actor.userId())) {
+        if (comment.isOwner(actor.userId())) {
             throw new CommentAccessForbiddenException();
         }
     }

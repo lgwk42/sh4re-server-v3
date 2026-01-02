@@ -58,6 +58,6 @@ public class Comment {
     }
 
     public boolean isOwner(Long userId) {
-        return this.userId == null || !this.userId.equals(userId);
+        return this.userId != null && this.userId.equals(userId);
     }
 }

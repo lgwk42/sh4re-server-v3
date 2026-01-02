@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.jwt;
+package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.exception.TokenEmptyException;
@@ -6,7 +6,7 @@ import com.process.sh4re.domain.auth.exception.TokenExpiredException;
 import com.process.sh4re.domain.auth.exception.TokenInvalidException;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
-import com.process.sh4re.global.security.UserPrincipal;
+import com.process.sh4re.domain.auth.infrastructure.principal.UserPrincipal;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

@@ -2,10 +2,9 @@ package com.process.sh4re.global.infrastructure.multitenancy.factory;
 
 import com.process.sh4re.global.infrastructure.multitenancy.metadata.TenantMetadata;
 import com.process.sh4re.global.infrastructure.multitenancy.metadata.TenantMetadataRepository;
-import com.process.sh4re.global.infrastructure.security.crypto.CryptoService;
+import com.process.sh4re.domain.auth.infrastructure.security.crypto.CryptoService;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.springframework.context.annotation.Lazy;
 import javax.sql.DataSource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

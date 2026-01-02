@@ -1,4 +1,4 @@
-package com.process.sh4re.global.config;
+package com.process.sh4re.domain.auth.infrastructure.security;
 
 import com.process.sh4re.domain.user.domain.enums.Role;
 import java.util.ArrayList;

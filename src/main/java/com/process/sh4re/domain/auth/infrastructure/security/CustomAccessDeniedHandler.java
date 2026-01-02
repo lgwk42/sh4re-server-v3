@@ -1,4 +1,4 @@
-package com.process.sh4re.global.security;
+package com.process.sh4re.domain.auth.infrastructure.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;

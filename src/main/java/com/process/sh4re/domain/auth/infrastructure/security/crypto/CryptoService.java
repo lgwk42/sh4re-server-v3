@@ -1,4 +1,4 @@
-package com.process.sh4re.global.infrastructure.security.crypto;
+package com.process.sh4re.domain.auth.infrastructure.security.crypto;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

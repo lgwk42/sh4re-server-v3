@@ -14,8 +14,8 @@ import org.springframework.http.MediaType;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.DispatcherServlet;
-import com.process.sh4re.global.config.SecurityPathConfig;
-import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
+import com.process.sh4re.domain.auth.infrastructure.security.SecurityPathConfig;
+import com.process.sh4re.domain.auth.infrastructure.security.SecurityPathConfig.EndpointConfig;
 
 @Slf4j
 @Component

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.jwt;
+package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;

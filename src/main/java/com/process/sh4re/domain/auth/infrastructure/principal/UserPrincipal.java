@@ -1,4 +1,4 @@
-package com.process.sh4re.global.security;
+package com.process.sh4re.domain.auth.infrastructure.principal;
 
 import com.process.sh4re.domain.user.domain.entity.User;
 import java.util.Collection;

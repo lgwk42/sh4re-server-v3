@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.auth.jwt;
+package com.process.sh4re.domain.auth.infrastructure.security;
 
 import java.util.function.Supplier;
 
@@ -9,7 +9,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 
 import com.process.sh4re.domain.user.domain.enums.Role;
-import com.process.sh4re.global.config.SecurityPathConfig.EndpointConfig;
+import com.process.sh4re.domain.auth.infrastructure.security.SecurityPathConfig.EndpointConfig;
 
 public class AuthorityChecker {
     private static final String ROLE_PREFIX = "ROLE_";

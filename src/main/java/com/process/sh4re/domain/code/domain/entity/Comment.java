@@ -51,10 +51,6 @@ public class Comment {
     @JoinColumn(name = "owner_id", insertable = false, updatable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
-    private User owner;
-
     public void updateContent(String content) {
         if (content != null && !content.isBlank()) {
             this.content = content;
@@ -62,6 +58,6 @@ public class Comment {
     }
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.userId == null || !this.userId.equals(userId);
     }
 }

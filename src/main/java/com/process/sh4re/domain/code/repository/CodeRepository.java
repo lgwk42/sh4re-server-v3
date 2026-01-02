@@ -28,7 +28,8 @@ public interface CodeRepository extends JpaRepository<Code, Long> {
             "AND (:isHidden IS NULL OR c.isHidden = :isHidden OR c.userId = :currentUserId) " +
             "ORDER BY " +
             "CASE WHEN :sortType = 'POPULAR' THEN c.likeCount END DESC, " +
-            "CASE WHEN :sortType = 'RECENT' THEN c.createdAt END DESC")
+            "CASE WHEN :sortType = 'RECENT' THEN c.createdAt END DESC, " +
+            "c.id DESC")
     List<Code> findCodesWithFilters(
             @Param("subjectId") Long subjectId,
             @Param("authorId") Long authorId,

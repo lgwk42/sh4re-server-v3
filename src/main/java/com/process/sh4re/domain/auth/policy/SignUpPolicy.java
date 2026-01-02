@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.policy;
 
+import com.process.sh4re.domain.auth.application.data.SignUpData;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongClassNumberFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongGradeFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongStudentNumberFormatException;
@@ -23,26 +24,18 @@ public class SignUpPolicy {
     private static final int MIN_STUDENT_NUMBER = 1;
     private static final int MAX_STUDENT_NUMBER = 99;
 
-    public void verifyAll(
-            String username,
-            String password,
-            String email,
-            String name,
-            Integer grade,
-            Integer classNumber,
-            Integer studentNumber
-    ) {
-        usernamePolicy.verifyForm(username);
-        usernamePolicy.ensureNotExists(username);
+    public void verifyAll(SignUpData.Command command) {
+        usernamePolicy.verifyForm(command.username());
+        usernamePolicy.ensureNotExists(command.username());
 
-        passwordPolicy.verifyForm(password);
+        passwordPolicy.verifyForm(command.password());
 
-        emailPolicy.verifyForm(email);
-        emailPolicy.ensureNotExists(email);
+        emailPolicy.verifyForm(command.email());
+        emailPolicy.ensureNotExists(command.email());
 
-        namePolicy.verifyForm(name);
+        namePolicy.verifyForm(command.name());
 
-        verifyStudentInfo(grade, classNumber, studentNumber);
+        verifyStudentInfo(command.grade(), command.classNumber(), command.studentNumber());
     }
 
     private void verifyStudentInfo(

@@ -22,10 +22,7 @@ public class SignUpDto {
         Integer classNumber,
         @JsonProperty("student_number")
         @NotNull(message = "학번은 필수 입력값입니다.")
-        Integer studentNumber,
-        @JsonProperty("school_code")
-        @NotBlank(message = "학교 코드 필수 입력값입니다.")
-        String schoolCode
+        Integer studentNumber
     ) {
         public SignUpData.Command toCommand() {
             return SignUpData.Command.builder()
@@ -36,7 +33,6 @@ public class SignUpDto {
                     .grade(grade)
                     .classNumber(classNumber)
                     .studentNumber(studentNumber)
-                    .schoolCode(schoolCode)
                     .build();
         }
     }

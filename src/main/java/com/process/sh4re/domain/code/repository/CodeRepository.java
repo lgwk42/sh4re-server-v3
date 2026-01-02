@@ -15,10 +15,10 @@ import java.time.LocalDateTime;
 public interface CodeRepository extends JpaRepository<Code, Long> {
 
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Code c SET c.likeCount = c.likeCount + 1 WHERE c.codeId = :codeId")
+    @Query("UPDATE Code c SET c.likeCount = c.likeCount + 1 WHERE c.id = :codeId")
     int increaseLikeCount(@Param("codeId") Long codeId);
 
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Code c SET c.likeCount = c.likeCount - 1 WHERE c.codeId = :codeId AND c.likeCount > 0")
+    @Query("UPDATE Code c SET c.likeCount = c.likeCount - 1 WHERE c.id = :codeId AND c.likeCount > 0")
     int decreaseLikeCount(@Param("codeId") Long codeId);
 }

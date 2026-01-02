@@ -24,17 +24,17 @@ public class CodeLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "col_id", unique = true, nullable = false)
-    private Long codeLikeId;
+    private Long likeId;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "col_created_at", nullable = false)
-    private LocalDateTime codeLikeCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "col_updated_at", nullable = false)
-    private LocalDateTime codeLikeUpdatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(name = "user_id", nullable = false)
     private Long userId;

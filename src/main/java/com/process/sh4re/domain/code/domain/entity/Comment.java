@@ -21,20 +21,20 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cm_id", unique = true, nullable = false)
-    private Long commentId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "cm_created_at", nullable = false)
-    private LocalDateTime commentCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "cm_updated_at", nullable = false)
-    private LocalDateTime commentUpdatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(columnDefinition = "TEXT", name = "cm_content", nullable = false)
-    private String commentContent;
+    private String content;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id")
@@ -46,7 +46,7 @@ public class Comment {
 
     public void updateContent(String content) {
         if (content != null && !content.isBlank()) {
-            this.commentContent = content;
+            this.content = content;
         }
     }
 

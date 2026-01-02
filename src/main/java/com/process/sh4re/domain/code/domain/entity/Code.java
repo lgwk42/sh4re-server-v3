@@ -20,29 +20,29 @@ public class Code {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "co_id", nullable = false)
-    private Long codeId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "co_created_at", nullable = false)
-    private LocalDateTime codeCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "co_updated_at", nullable = false)
-    private LocalDateTime codeUpdatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(name = "co_title", nullable = false)
-    private String codeTitle;
+    private String title;
 
     @Column(name = "co_language", nullable = false)
-    private String codeLanguage;
+    private String language;
 
     @Column(columnDefinition = "TEXT", name = "co_description", nullable = false)
-    private String codeDescription;
+    private String description;
 
     @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)
-    private String codeContent;
+    private String content;
 
     @Column(name = "co_is_hidden", nullable = false)
     @Builder.Default
@@ -62,16 +62,16 @@ public class Code {
 
     public void update(String title, String language, String description, String content) {
         if (title != null && !title.isBlank()) {
-            this.codeTitle = title.trim();
+            this.title = title.trim();
         }
         if (language != null && !language.isBlank()) {
-            this.codeLanguage = language.trim();
+            this.language = language.trim();
         }
         if (description != null && !description.isBlank()) {
-            this.codeDescription = description.trim();
+            this.description = description.trim();
         }
         if (content != null && !content.isBlank()) {
-            this.codeContent = content.trim();
+            this.content = content.trim();
         }
     }
 

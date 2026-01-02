@@ -1,11 +1,12 @@
 package com.process.sh4re.domain.code.application.mapper;
 
-import com.process.sh4re.domain.code.application.data.GetCodesListData;
-import com.process.sh4re.domain.code.domain.entity.Code;
-import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Component;
+
+import com.process.sh4re.domain.code.application.data.GetCodesListData;
+import com.process.sh4re.domain.code.domain.entity.Code;
 
 @Component
 public class GetCodesListDataMapper {
@@ -19,37 +20,37 @@ public class GetCodesListDataMapper {
 
     private GetCodesListData.CodeResult toCodeResult(Code code) {
         return GetCodesListData.CodeResult.builder()
-                .id(code.getCodeId())
-                .title(code.getCodeTitle())
-                .description(code.getCodeDescription())
+                .id(code.getId())
+                .title(code.getTitle())
+                .description(code.getDescription())
                 .author(toAuthorResult(code))
-                .language(code.getCodeLanguage())
-                .code(code.getCodeBodyCode())
+                .language(code.getLanguage())
+                .code(code.getContent())
                 .likeCount(0) // TODO: 좋아요 수 계산 로직 추가
                 .subject(toSubjectResult(code))
-                .createdAt(code.getCodeCreatedAt().toString())
-                .updatedAt(code.getCodeUpdatedAt())
+                .createdAt(code.getCreatedAt().toString())
+                .updatedAt(code.getUpdatedAt())
                 .build();
     }
 
     private GetCodesListData.AuthorResult toAuthorResult(Code code) {
-        if (code.getUserId() == null) {
+        if (code.getOwnerId() == null) {
             return null;
         }
         return GetCodesListData.AuthorResult.builder()
-                .id(code.getUserId())
-                .name(code.getUserId().toString())
+                .id(code.getOwnerId())
+                .name(code.getOwnerId().toString())
                 .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
                 .build();
     }
 
     private GetCodesListData.SubjectResult toSubjectResult(Code code) {
-        if (code.getAssignment() == null || code.getAssignment().getAssignmentSubject() == null) {
+        if (code.getSubject() == null) {
             return null;
         }
         return GetCodesListData.SubjectResult.builder()
-                .id(code.getAssignment().getAssignmentSubject().getSubjectId())
-                .name(code.getAssignment().getAssignmentSubject().getSubjectName())
+                .id(code.getSubject().getSubjectId())
+                .name(code.getSubject().getSubjectName())
                 .build();
     }
 }

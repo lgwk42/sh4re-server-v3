@@ -13,6 +13,7 @@ public class CreateCodeDataMapper {
                 .title(code.getTitle())
                 .description(code.getDescription())
                 .language(code.getLanguage())
+                .subjectId(code.getSubjectId())
                 .build();
 
     }

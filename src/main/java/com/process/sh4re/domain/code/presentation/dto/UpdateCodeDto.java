@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import jakarta.validation.constraints.NotBlank;
@@ -34,6 +35,8 @@ public class UpdateCodeDto {
             Long id,
             String title,
             String language,
-            String description
+            String description,
+            @JsonProperty("subject_id")
+            Long subjectId
     ) {}
 }

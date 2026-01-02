@@ -20,6 +20,7 @@ public class UpdateCodeData {
             Long id,
             String title,
             String language,
-            String description
+            String description,
+            Long subjectId
     ) {}
 }

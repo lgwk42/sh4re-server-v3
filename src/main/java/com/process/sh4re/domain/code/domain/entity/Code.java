@@ -61,10 +61,18 @@ public class Code {
     private Long ownerId;
 
     public void update(String title, String language, String description, String content) {
-        if (title != null) this.codeTitle = title;
-        if (language != null) this.codeLanguage = language;
-        if (description != null) this.codeDescription = description;
-        if (content != null) this.codeContent = content;
+        if (title != null && !title.isBlank()) {
+            this.codeTitle = title.trim();
+        }
+        if (language != null && !language.isBlank()) {
+            this.codeLanguage = language.trim();
+        }
+        if (description != null && !description.isBlank()) {
+            this.codeDescription = description.trim();
+        }
+        if (content != null && !content.isBlank()) {
+            this.codeContent = content.trim();
+        }
     }
 
     public void increaseLikeCount() {
@@ -84,6 +92,6 @@ public class Code {
     }
 
     public boolean isOwner(Long userId) {
-        return this.ownerId.equals(userId);
+        return this.ownerId != null && this.ownerId.equals(userId);
     }
 }

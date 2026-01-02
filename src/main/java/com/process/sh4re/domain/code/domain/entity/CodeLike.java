@@ -45,6 +45,6 @@ public class CodeLike {
     private Code code;
 
     public boolean isOwner(Long userId) {
-        return this.userId.equals(userId);
+        return this.userId != null && this.userId.equals(userId);
     }
 }

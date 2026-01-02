@@ -2,7 +2,7 @@ package com.process.sh4re.domain.auth.policy;
 
 import com.process.sh4re.domain.auth.exception.AlreadyUsingUsernameException;
 import com.process.sh4re.domain.auth.exception.UsernameNotFoundException;
-import com.process.sh4re.domain.auth.exception.WrongUsernameException;
+import com.process.sh4re.domain.auth.exception.WrongUsernameFormatException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,7 @@ public class UsernamePolicy {
     // 형식이 맞는지 확인
     public void verifyForm(String username) {
         if (username == null || !USERNAME_PATTERN.matcher(username).matches()) {
-            throw new WrongUsernameException();
+            throw new WrongUsernameFormatException();
         }
     }
 

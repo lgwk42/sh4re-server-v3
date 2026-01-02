@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -45,6 +46,10 @@ public class Comment {
 
     @Column(name = "owner_id", nullable = false)
     private Long ownerId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    private User owner;
 
     public void updateContent(String content) {
         if (content != null && !content.isBlank()) {

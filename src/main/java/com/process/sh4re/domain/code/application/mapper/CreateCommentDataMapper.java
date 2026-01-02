@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 public class CreateCommentDataMapper {
     public CreateCommentData.CreateCommentResult toResult(Comment comment) {
         return CreateCommentData.CreateCommentResult.builder()
-                .id(comment.getCommentId())
-                .content(comment.getCommentContent())
+                .id(comment.getId())
+                .content(comment.getContent())
                 .build();
     }
 }

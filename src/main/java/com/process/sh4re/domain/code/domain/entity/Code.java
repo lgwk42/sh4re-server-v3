@@ -1,69 +1,97 @@
 package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.subject.domain.entity.Subject;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import org.hibernate.annotations.UpdateTimestamp;
+import jakarta.persistence.Table;
+import lombok.*;
+import org.hibernate.annotations.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
-@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-@NoArgsConstructor
+@Builder
 @Table(name = "codes")
 public class Code {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "co_id", nullable = false)
-    private Long codeId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "co_created_at", nullable = false)
-    private LocalDateTime codeCreatedAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "co_updated_at", nullable = false)
-    private LocalDateTime codeUpdatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(name = "co_title", nullable = false)
-    private String codeTitle;
+    private String title;
 
     @Column(name = "co_language", nullable = false)
-    private String codeLanguage;
+    private String language;
 
-    @Column(columnDefinition = "TEXT", name = "co_desciption", nullable = false)
-    private String codeDescription;
+    @Column(columnDefinition = "TEXT", name = "co_description", nullable = false)
+    private String description;
 
-    @Column(columnDefinition = "TEXT", name = "co_body_code", nullable = false)
-    private String codeBodyCode;
+    @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)
+    private String content;
 
     @Column(name = "co_is_hidden", nullable = false)
     @Builder.Default
     private Boolean isHidden = false;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private ClassPlacement classPlacement;
+    @Column(name = "co_like_count", nullable = false)
+    @ColumnDefault("0")
+    @Builder.Default
+    private Integer likeCount = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_as_id", referencedColumnName = "as_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Assignment assignment;
+    @JoinColumn(name = "fk_subject_id", nullable = false)
+    private Subject subject;
 
-    private Long userId;
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
+
+    public void update(String title, String language, String description, String content) {
+        if (title != null && !title.isBlank()) {
+            this.title = title.trim();
+        }
+        if (language != null && !language.isBlank()) {
+            this.language = language.trim();
+        }
+        if (description != null && !description.isBlank()) {
+            this.description = description.trim();
+        }
+        if (content != null && !content.isBlank()) {
+            this.content = content.trim();
+        }
+    }
+
+    public void increaseLikeCount() {
+        this.likeCount++;
+    }
+
+    public void decreaseLikeCount() {
+        this.likeCount = Math.max(0, this.likeCount - 1);
+    }
+
+    public void hide() {
+        this.isHidden = true;
+    }
+
+    public void unHide() {
+        this.isHidden = false;
+    }
+
+    public boolean isOwner(Long userId) {
+        return this.ownerId != null && this.ownerId.equals(userId);
+    }
 }

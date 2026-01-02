@@ -8,10 +8,10 @@ import org.springframework.stereotype.Component;
 public class UpdateCodeDataMapper {
     public UpdateCodeData.UpdateCodeResult toResult(Code code) {
         return UpdateCodeData.UpdateCodeResult.builder()
-                .id(code.getCodeId())
-                .description(code.getCodeDescription())
-                .title(code.getCodeTitle())
-                .language(code.getCodeLanguage())
+                .id(code.getId())
+                .description(code.getDescription())
+                .title(code.getTitle())
+                .language(code.getLanguage())
                 .build();
 
     }

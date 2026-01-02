@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class DeleteCodeDataMapper {
     public DeleteCodeData.DeleteCodeResult toResult(Code code) {
         return DeleteCodeData.DeleteCodeResult.builder()
-                .id(code.getCodeId())
+                .id(code.getId())
                 .build();
     }
 }

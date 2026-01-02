@@ -4,12 +4,14 @@ import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
 import com.process.sh4re.domain.auth.exception.TokenEmptyException;
 import com.process.sh4re.domain.auth.exception.TokenExpiredException;
 import com.process.sh4re.domain.auth.exception.TokenInvalidException;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
-import com.process.sh4re.domain.auth.infrastructure.principal.UserPrincipal;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
@@ -38,14 +40,14 @@ public class JwtUtil {
                 .role(jwtTokenProvider.extractRoleFromJwt(jwt))  // JWT에서 role 추출
                 .build();
 
-        UserPrincipal userPrincipal = new UserPrincipal(user);
+        AuthUser authUser = new AuthUser(user.getId(), user.getRole());
 
         // Authentication 생성
         UsernamePasswordAuthenticationToken auth =
                 new UsernamePasswordAuthenticationToken(
-                        userPrincipal,
-                        null,
-                        userPrincipal.getAuthorities()
+                    authUser,
+                    null,
+                    List.of(new SimpleGrantedAuthority(authUser.role().name()))
                 );
         auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

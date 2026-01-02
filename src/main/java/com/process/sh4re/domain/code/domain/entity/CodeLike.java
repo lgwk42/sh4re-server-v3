@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "code_likes", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"code_id", "user_id"})
+        @UniqueConstraint(columnNames = {"fk_co_id", "user_id"})
     }
 )
 @Getter
@@ -36,15 +36,15 @@ public class CodeLike {
     @Column(name = "col_updated_at", nullable = false)
     private LocalDateTime codeLikeUpdatedAt;
 
-    @Column(name = "owner_id", nullable = false)
-    private Long ownerId;
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
     public boolean isOwner(Long userId) {
-        return this.ownerId.equals(userId);
+        return this.userId.equals(userId);
     }
 }

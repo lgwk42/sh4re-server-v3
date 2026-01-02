@@ -38,7 +38,7 @@ public class Code {
     @Column(name = "co_language", nullable = false)
     private String codeLanguage;
 
-    @Column(columnDefinition = "TEXT", name = "co_desciption", nullable = false)
+    @Column(columnDefinition = "TEXT", name = "co_description", nullable = false)
     private String codeDescription;
 
     @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)

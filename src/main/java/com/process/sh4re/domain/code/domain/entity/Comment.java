@@ -37,7 +37,7 @@ public class Comment {
     private String commentContent;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 

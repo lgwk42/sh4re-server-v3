@@ -1,0 +1,14 @@
+package com.process.sh4re.domain.auth.exception;
+
+import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
+import com.process.sh4re.domain.common.exception.NotFoundException;
+
+public class UsernameNotFoundException extends NotFoundException {
+    public UsernameNotFoundException() {
+        super(AuthStatusCode.USERNAME_NOT_FOUND);
+    }
+
+    public UsernameNotFoundException(Throwable cause) {
+        super(AuthStatusCode.USERNAME_NOT_FOUND, cause);
+    }
+}

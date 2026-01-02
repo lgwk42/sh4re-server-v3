@@ -9,6 +9,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AuthStatusCode implements StatusCode {
+    ALREADY_EXISTS_USERNAME("ALREADY_EXISTS_USERNAME", "해당 아이디를 가진 유저가 이미 존재합니다.", ErrorCategory.CONFLICT),
+    USERNAME_NOT_FOUND("USERNAME_NOT_FOUND", "해당 아이디를 가진 유저가 존재하지 않습니다.", ErrorCategory.NOT_FOUND),
+    WRONG_USERNAME("WRONG_USERNAME", "잘못된 아이디 형식입니다.", ErrorCategory.BAD_REQUEST),
 
     INVALID_JWT("INVALID_TOKEN", "유효하지 않은 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
     EXPIRED_JWT("EXPIRED_TOKEN", "만료된 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
@@ -21,7 +24,6 @@ public enum AuthStatusCode implements StatusCode {
 
     INVALID_CREDENTIALS("INVALID_CREDENTIALS", "아이디 또는 비밀번호가 일치하지 않습니다.", ErrorCategory.UNAUTHORIZED),
     WRONG_CURRENT_PASSWORD("WRONG_CURRENT_PASSWORD", "기존 비밀번호가 일치하지 않습니다.", ErrorCategory.UNAUTHORIZED),
-    ALREADY_EXISTS_USERNAME("ALREADY_EXISTS_USERNAME", "해당 아이디를 가진 유저가 이미 존재합니다.", ErrorCategory.UNAUTHORIZED),
     ALREADY_LOGGED_OUT_USER("ALREADY_LOGGED_OUT_USER", "이미 로그아웃된 계정입니다.", ErrorCategory.UNAUTHORIZED),
 
     AUTHENTICATION_FAILED("AUTHENTICATION_FAILED", "인증에 실패하였습니다.", ErrorCategory.UNAUTHORIZED),

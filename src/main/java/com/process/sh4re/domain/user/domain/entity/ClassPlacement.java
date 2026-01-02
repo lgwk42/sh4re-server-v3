@@ -14,7 +14,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -47,8 +46,23 @@ public class ClassPlacement {
     @Column(name = "cp_student_number", nullable = false)
     private Integer studentNumber;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "fk_u_id", referencedColumnName = "u_id", insertable = false, updatable = false)
+    @Column(name = "fk_u_id", nullable = false)
+    private Long userId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_u_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
+
+    public void changeGrade(Integer grade) {
+        this.grade = grade;
+    }
+
+    public void changeClassNumber(Integer classNumber) {
+        this.classNumber = classNumber;
+    }
+
+    public void changeStudentNumber(Integer studentNumber) {
+        this.studentNumber = studentNumber;
+    }
 }

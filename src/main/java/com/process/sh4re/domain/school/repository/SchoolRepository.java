@@ -8,5 +8,5 @@ import com.process.sh4re.domain.school.domain.School;
 
 @Repository
 public interface SchoolRepository extends JpaRepository<School, Long> {
-    Optional<School> findBySchoolCode(String username);
+    Optional<School> findByCode(String username);
 }

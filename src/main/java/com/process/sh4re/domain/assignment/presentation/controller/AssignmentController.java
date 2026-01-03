@@ -113,8 +113,11 @@ public class AssignmentController {
 
     @DeleteMapping("/{id}/cancel")
     public ApiResponse<CancelAssignmentsDto.Response> cancelAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
+        Actor actor = authUser.toActor();
+
         CancelAssignmentsData.Result result = cancelAssignmentUseCase.cancelAssignment(id);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 

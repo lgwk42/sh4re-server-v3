@@ -21,7 +21,6 @@ import java.util.List;
 public class SubmitAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
     private final AssignmentRepository assignmentRepository;
-    private final MySubmissionRepository mySubmissionRepository;
 
     // 과제 제출
     public SubmitAssignmentsData.Result submitAssignments(SubmitAssignmentsData.Command command) {

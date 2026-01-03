@@ -33,8 +33,8 @@ public class AssignmentForStudentUseCase {
         List<FindAssignmentShallowData.Result> shallowList = assignments.stream()
                 .map(a -> FindAssignmentShallowData.Result.builder()
                         .id(a.getId())
-                        .subjectId(a.getSubject().getSubjectId())
-                        .unitId(a.getUnit().getUnitId()) // 단원 ID
+                        .subjectId(a.getSubject().getId())
+                        .unitId(a.getUnit().getId()) // 단원 ID
                         .title(a.getTitle())
                         .description(a.getDescription())
                         .deadline(a.getDeadline())
@@ -55,12 +55,12 @@ public class AssignmentForStudentUseCase {
 
                     // 첫 번째 과제에서 단원 이름과 orderIndex 가져오기
                     Assignment firstAssignment = assignments.stream()
-                            .filter(a -> a.getUnit().getUnitId().equals(unitId))
+                            .filter(a -> a.getUnit().getId().equals(unitId))
                             .findFirst()
                             .orElseThrow();
 
-                    String unitName = firstAssignment.getUnit().getUnitTitle();
-                    Integer orderIndex = firstAssignment.getUnit().getUnitOrderIndex();
+                    String unitName = firstAssignment.getUnit().getTitle();
+                    Integer orderIndex = firstAssignment.getUnit().getOrderIndex();
 
                     // FindAssignmentsShallowData.Result 생성
                     FindAssignmentsShallowData.Result assignmentsResult = FindAssignmentsShallowData.Result.builder()
@@ -92,7 +92,15 @@ public class AssignmentForStudentUseCase {
 
         return FindAssignmentDetailedData.Result.builder()
                 .id(assignment.getId())
-                .subjectId(assignment.getSubject().getSubjectId())
+                .subjectId(assignment.getSubject().getId())
+                .unitId(assignment.getUnit().getId())
+                .title(assignment.getTitle())
+                .description(assignment.getDescription())
+                .attachedFiles()
+                .testCases()
+                .mySubmission()
+                .deadline(assignment.getDeadline())
+                .status(assignment.getStatus())
                 .build();
     }
 }

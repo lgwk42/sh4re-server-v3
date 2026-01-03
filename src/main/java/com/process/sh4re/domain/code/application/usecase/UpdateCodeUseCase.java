@@ -1,23 +1,40 @@
 package com.process.sh4re.domain.code.application.usecase;
 
-import org.springframework.stereotype.Component;
-
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
 import com.process.sh4re.domain.code.application.mapper.UpdateCodeDataMapper;
 import com.process.sh4re.domain.code.domain.entity.Code;
+import com.process.sh4re.domain.code.exception.CodeNotFoundException;
+import com.process.sh4re.domain.code.policy.CodeAccessPolicy;
 import com.process.sh4re.domain.code.repository.CodeRepository;
-
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
+@Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class UpdateCodeUseCase {
     private final CodeRepository codeRepository;
     private final UpdateCodeDataMapper updateCodeDataMapper;
+    private final CodeAccessPolicy codeAccessPolicy;
 
-    public UpdateCodeData.UpdateCodeResult updateCode(UpdateCodeData.UpdateCodeCommand command) {
-        // logic
-        Code updatedCode = Code.builder().build();
+    public UpdateCodeData.Result execute(UpdateCodeData.Command command) {
+        // Code 조회
+        Code code = codeRepository.findById(command.codeId())
+                .orElseThrow(CodeNotFoundException::new);
+
+        // 인가 검증
+        codeAccessPolicy.assertCanUpdate(command.actor(), code);
+
+        // 업데이트
+        code.update(
+                command.title(),
+                command.language(),
+                command.description(),
+                command.code()
+        );
+
+        Code updatedCode = codeRepository.save(code);
         return updateCodeDataMapper.toResult(updatedCode);
     }
 }

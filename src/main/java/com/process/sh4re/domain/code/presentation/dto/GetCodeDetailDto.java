@@ -23,7 +23,7 @@ public class GetCodeDetailDto {
             AuthorVo author,
             String language,
             @JsonProperty("created_at")
-            String createdAt,
+            LocalDateTime createdAt,
             SubjectVo subject,
             List<CommentVo> comments
     ) {

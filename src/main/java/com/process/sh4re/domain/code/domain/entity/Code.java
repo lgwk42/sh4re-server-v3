@@ -2,6 +2,7 @@ package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import jakarta.persistence.Table;
 import lombok.*;
@@ -11,7 +12,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder
@@ -53,12 +53,23 @@ public class Code {
     @Builder.Default
     private Integer likeCount = 0;
 
+    @Column(name = "fk_subject_id", nullable = false)
+    private Long subjectId;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_subject_id", nullable = false)
+    @JoinColumn(name = "fk_subject_id", insertable = false, updatable = false)
     private Subject subject;
 
-    @Column(name = "owner_id", nullable = false)
-    private Long ownerId;
+    @Column(name = "fk_user_id", nullable = false)
+    private Long userId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    private User owner;
 
     public void update(String title, String language, String description, String content) {
         if (title != null && !title.isBlank()) {
@@ -92,6 +103,6 @@ public class Code {
     }
 
     public boolean isOwner(Long userId) {
-        return this.ownerId != null && this.ownerId.equals(userId);
+        return this.userId != null && this.userId.equals(userId);
     }
 }

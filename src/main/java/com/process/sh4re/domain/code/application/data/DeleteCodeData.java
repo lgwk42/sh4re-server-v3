@@ -1,19 +1,18 @@
 package com.process.sh4re.domain.code.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 public class DeleteCodeData {
     @Builder
-    public record DeleteCodeCommand(
-            Long id
+    public record Command(
+            Actor actor,
+            Long codeId
     ) {
-        public static DeleteCodeData.DeleteCodeCommand from(Long codeId) {
-            return new DeleteCodeData.DeleteCodeCommand(codeId);
-        }
     }
 
     @Builder
-    public record DeleteCodeResult(
+    public record Result(
             Long id
     ) {}
 }

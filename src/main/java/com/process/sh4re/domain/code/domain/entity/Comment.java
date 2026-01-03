@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -12,7 +13,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -36,13 +36,20 @@ public class Comment {
     @Column(columnDefinition = "TEXT", name = "cm_content", nullable = false)
     private String content;
 
+    @Column(name = "fk_co_id", nullable = false)
+    private Long codeId;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id")
+    @JoinColumn(name = "fk_co_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
     @Column(name = "owner_id", nullable = false)
-    private Long ownerId;
+    private Long userId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    private User user;
 
     public void updateContent(String content) {
         if (content != null && !content.isBlank()) {
@@ -51,6 +58,6 @@ public class Comment {
     }
 
     public boolean isOwner(Long userId) {
-        return this.ownerId != null && this.ownerId.equals(userId);
+        return this.userId != null && this.userId.equals(userId);
     }
 }

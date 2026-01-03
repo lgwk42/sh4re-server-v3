@@ -16,7 +16,7 @@ public record CodeVo(
     Integer likeCount,
     SubjectVo subject,
     @JsonProperty("created_at")
-    String createdAt,
+    LocalDateTime createdAt,
     @JsonProperty("updated_at")
     LocalDateTime updatedAt
 ) {}

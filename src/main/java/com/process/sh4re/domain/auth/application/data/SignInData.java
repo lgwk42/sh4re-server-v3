@@ -21,7 +21,9 @@ public class SignInData {
             String email,
             String name,
             Role role,
-            Theme theme
+            Theme theme,
+            String accessToken,
+            String refreshToken
     ) {
     }
 }

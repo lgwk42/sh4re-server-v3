@@ -2,16 +2,19 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.*;
+import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.dto.student.cancel.CancelAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindAssignmentDetailedDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindUnitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.submit.SubmitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.cancel.CancelAssignmentsDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindAssignmentDetailedDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindUnitAssignmentsDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.submit.SubmitAssignmentsDtoMapper;
@@ -32,7 +35,7 @@ public class AssignmentController {
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
     private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
-    private final CancelAssignmentUseCase cancelAssignmentUseCase;
+    private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixAssignmentUseCase fixAssignmentUseCase;
     private final FixTestCaseUseCase fixTestCaseUseCase;
@@ -118,7 +121,7 @@ public class AssignmentController {
     ) {
         Actor actor = authUser.toActor();
 
-        CancelAssignmentsData.Result result = cancelAssignmentUseCase.cancelAssignment(id);
+        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.cancelAssignment(id);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);

@@ -13,6 +13,7 @@ public enum AssignmentStatusCode implements StatusCode {
 
     // 404
     ASSIGNMENT_NOT_FOUND("ASSIGNMENT_NOT_FOUND", "존재하지 않는 과제입니다.", ErrorCategory.NOT_FOUND),
+    MY_SUBMISSION_NOT_FOUND("MY_SUBMISSION_NOT_FOUND", "존재하지 않는 제출물입니다.", ErrorCategory.NOT_FOUND),
     ;
 
     private final String code;

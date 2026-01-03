@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.vo;
+package com.process.sh4re.domain.assignment.vo.legacy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotNull;

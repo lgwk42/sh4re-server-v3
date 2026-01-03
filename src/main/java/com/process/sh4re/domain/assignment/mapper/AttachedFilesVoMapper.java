@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.mapper.student.find;
+package com.process.sh4re.domain.assignment.mapper;
 
 import com.process.sh4re.domain.assignment.domain.entity.AttachedFile;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class AttachedFilesVoResponseMapper {
-    public static AttachedFilesVo.Response toResponse(List<AttachedFile> attachedFiles) {
+public class AttachedFilesVoMapper {
+    public static AttachedFilesVo.Vo toVo(List<AttachedFile> attachedFiles) {
         List<AttachedFilesVo.AttachedFile> files = attachedFiles.stream()
                 .map(f -> AttachedFilesVo.AttachedFile.builder()
                         .id(f.getId())
@@ -17,7 +17,7 @@ public class AttachedFilesVoResponseMapper {
                         .build())
                 .toList();
 
-        return AttachedFilesVo.Response.builder()
+        return AttachedFilesVo.Vo.builder()
                 .attachedFiles(files)
                 .build();
     }

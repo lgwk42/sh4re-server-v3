@@ -23,7 +23,7 @@ public class AttachedFilesVo {
         }
 
         @Builder
-        public record Response(
+        public record Vo(
                 @JsonProperty("attached_files")
                 @NotEmpty(message = "첨부 파일 목록은 비어 있을 수 없습니다.")
                 List<AttachedFile> attachedFiles

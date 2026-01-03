@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.usecase.legacy;
 
-import com.process.sh4re.domain.assignment.vo.ClassesVo;
+import com.process.sh4re.domain.assignment.vo.legacy.ClassesVo;
 import org.springframework.stereotype.Component;
 
 @Component

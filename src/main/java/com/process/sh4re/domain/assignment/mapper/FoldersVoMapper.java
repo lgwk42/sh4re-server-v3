@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.mapper.student.find;
+package com.process.sh4re.domain.assignment.mapper;
 
 import com.process.sh4re.domain.assignment.domain.entity.Folder;
 import com.process.sh4re.domain.assignment.vo.FilesVo;
@@ -8,13 +8,13 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class FoldersVoResponseMapper {
-    public static FoldersVo.Response toResponse(List<Folder> folders) {
-        return FoldersVo.Response.builder()
+public class FoldersVoMapper {
+    public static FoldersVo.Vo toVo(List<Folder> folders) {
+        return FoldersVo.Vo.builder()
                 .folders(folders.stream()
                         .map(f -> FoldersVo.Folder.builder()
                                 .folderName(f.getFolderName())
-                                .files(FilesVo.Response.builder()
+                                .files(FilesVo.Vo.builder()
                                         .files(f.getFiles().stream()
                                                 .map(file -> FilesVo.File.builder()
                                                         .fileName(file.getFileName())
@@ -22,7 +22,7 @@ public class FoldersVoResponseMapper {
                                                         .build())
                                                 .toList())
                                         .build())
-                                .folders(toResponse(f.getSubFolders()))
+                                .folders(toVo(f.getSubFolders()))
                                 .build())
                         .toList())
                 .build();

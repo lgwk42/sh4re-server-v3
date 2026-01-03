@@ -1,12 +1,12 @@
-package com.process.sh4re.domain.assignment.application.mapper.student.find;
+package com.process.sh4re.domain.assignment.mapper;
 
 import com.process.sh4re.domain.assignment.domain.entity.CodePiece;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 
 import java.util.List;
 
-public class CodePiecesVoResponseMapper {
-    public static CodePiecesVo.Response toResponse(List<CodePiece> codePieces) {
+public class CodePiecesVoMapper {
+    public static CodePiecesVo.Vo toVo(List<CodePiece> codePieces) {
         List<CodePiecesVo.CodePiece> pieces = codePieces.stream()
                 .map(cp -> CodePiecesVo.CodePiece.builder()
                         .title(cp.getTitle())
@@ -15,7 +15,7 @@ public class CodePiecesVoResponseMapper {
                         .build())
                 .toList();
 
-        return CodePiecesVo.Response.builder()
+        return CodePiecesVo.Vo.builder()
                 .codePieces(pieces)
                 .build();
     }

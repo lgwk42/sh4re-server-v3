@@ -16,15 +16,15 @@ public class FoldersVo {
                 String folderName,
 
                 @NotNull(message = "파일들은 값이 있어야 합니다.")
-                FilesVo.Response files,
+                FilesVo.Vo files,
 
                 @NotNull(message = "하위 폴더들은 값이 있어야 합니다.")
-                Response folders
+                Vo folders
         ) {
         }
 
         @Builder
-        public record Response(
+        public record Vo(
                 @NotEmpty(message = "폴더 목록은 비어 있을 수 없습니다.")
                 List<Folder> folders
         ) {

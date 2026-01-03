@@ -3,12 +3,11 @@ package com.process.sh4re.domain.assignment.application.usecase;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
-import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.assignment.domain.entity.Folder;
 import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.exception.AssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.mapper.*;
 import com.process.sh4re.domain.assignment.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.MySubmissionRepository;
@@ -65,10 +64,10 @@ public class FindAssignmentForStudentUseCase {
                 .orElseThrow(AssignmentNotFoundException::new);
 
         // 첨부 파일 VO 변환
-        AttachedFilesVo.Response attachedFiles = AttachedFilesVoResponseMapper.toResponse(assignment.getAttachedFiles());
+        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
 
         // 테스트케이스 VO 변환
-        TestCasesVo.Response testCases = TestCasesVoResponseMapper.toResponse(assignment.getTestCases());
+        TestCasesVo.Vo testCases = TestCasesVoMapper.toVo(assignment.getTestCases());
 
         // 내 제출 정보 조회
         MySubmission submission = mySubmissionRepository.findByAssignmentIdAndActorId(
@@ -81,13 +80,13 @@ public class FindAssignmentForStudentUseCase {
         if (submission != null) {
             // 코드 파일 VO
             // 폴더 내 파일은 재귀적으로 처리, 최상위 파일 목록은 없다고 가정
-            FilesVo.Response filesVo = FilesVoResponseMapper.fromFolders(submission.getFolders());
+            FilesVo.Vo filesVo = FilesVoMapper.fromFolders(submission.getFolders());
 
             // 폴더 VO 재귀 처리
-            FoldersVo.Response foldersVo = FoldersVoResponseMapper.toResponse(submission.getFolders());
+            FoldersVo.Vo foldersVo = FoldersVoMapper.toVo(submission.getFolders());
 
             // 코드 조각 VO
-            CodePiecesVo.Response codePieces = CodePiecesVoResponseMapper.toResponse(submission.getCodePieces());
+            CodePiecesVo.Vo codePieces = CodePiecesVoMapper.toVo(submission.getCodePieces());
 
             // CodePile VO
             CodePileVo codePile = CodePileVo.builder()
@@ -96,7 +95,7 @@ public class FindAssignmentForStudentUseCase {
                     .build();
 
             // 첨부 파일 VO (MySubmission 첨부파일)
-            AttachedFilesVo.Response attachedFilesVo = AttachedFilesVoResponseMapper.toResponse(submission.getAttachedFiles());
+            AttachedFilesVo.Vo attachedFilesVo = AttachedFilesVoMapper.toVo(submission.getAttachedFiles());
 
             // MySubmission VO 최종
             mySubmission = MySubmissionVo.builder()

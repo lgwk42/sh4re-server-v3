@@ -22,7 +22,7 @@ public class CodePiecesVo {
         }
 
         @Builder
-        public record Response(
+        public record Vo(
                 @JsonProperty("code_pieces")
                 @NotEmpty(message = "코드 조각 목록은 비어 있을 수 없습니다.")
                 List<CodePiece> codePieces

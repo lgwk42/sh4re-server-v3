@@ -27,7 +27,7 @@ public class TestCasesVo {
         }
 
         @Builder
-        public record Response(
+        public record Vo(
                 @JsonProperty("test_cases")
                 @NotEmpty(message = "테스트케이스 목록은 비어 있을 수 없습니다.")
                 List<TestCase> testCases

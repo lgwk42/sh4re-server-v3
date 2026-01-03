@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.mapper.student.find;
+package com.process.sh4re.domain.assignment.mapper;
 
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class TestCasesVoResponseMapper {
-    public static TestCasesVo.Response toResponse(List<TestCase> testCases) {
+public class TestCasesVoMapper {
+    public static TestCasesVo.Vo toVo(List<TestCase> testCases) {
         List<TestCasesVo.TestCase> cases = testCases.stream()
                 .map(tc -> TestCasesVo.TestCase.builder()
                         .id(tc.getId())
@@ -18,7 +18,7 @@ public class TestCasesVoResponseMapper {
                         .build())
                 .toList();
 
-        return TestCasesVo.Response.builder()
+        return TestCasesVo.Vo.builder()
                 .testCases(cases)
                 .build();
     }

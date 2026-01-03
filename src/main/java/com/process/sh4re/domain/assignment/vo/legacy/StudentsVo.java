@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.vo;
+package com.process.sh4re.domain.assignment.vo.legacy;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;

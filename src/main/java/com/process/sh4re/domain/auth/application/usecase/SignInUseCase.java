@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
 import com.process.sh4re.domain.auth.application.data.SignInData;
+import com.process.sh4re.domain.auth.exception.unauthorized.InvalidCredentialsException;
 import com.process.sh4re.domain.auth.policy.SignInPolicy;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.UserNotFoundException;
@@ -20,9 +21,11 @@ public class SignInUseCase {
     public SignInData.Result signIn(SignInData.Command command) {
         signInPolicy.verify(command);
 
-        User user = userRepository.findUserByUsername(command.username())
-                .filter(u -> passwordEncoder.matches(command.password(), u.getPassword()))
-                .orElseThrow(UserNotFoundException::new);
+        User user = userRepository.findUserByUsername(command.username()).orElseThrow(UserNotFoundException::new);
+
+        if(!passwordEncoder.matches(command.password(), user.getPassword())) throw new InvalidCredentialsException();
+
+
 
         return SignInData.Result.builder()
                 .id(user.getId())

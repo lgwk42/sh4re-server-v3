@@ -30,7 +30,7 @@ public class AuthController {
             @Valid @RequestBody SignUpDto.Request request
     ) {
         SignUpData.Command command = request.toCommand();
-        signUpUseCase.signUp(command);
+        SignUpData.Result result = signUpUseCase.signUp(command);
 
         return ApiResponse.success("회원가입을 완료했습니다.", HttpStatus.CREATED);
     }

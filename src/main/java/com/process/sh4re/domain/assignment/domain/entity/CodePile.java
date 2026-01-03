@@ -1,8 +1,12 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.process.sh4re.domain.assignment.vo.CodePileVo;
+import com.process.sh4re.domain.assignment.vo.FilesVo;
+import com.process.sh4re.domain.assignment.vo.FoldersVo;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.*;
@@ -29,21 +33,17 @@ public class CodePile {
     // JSONB 컬럼
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private List<File> files;
+    private FilesVo.Vo files;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private List<Folder> folders;
-
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
-    private List<AttachedFile> attachedFiles;
+    private FoldersVo.Vo folders;
 
     @Column(nullable = false, updatable = false)
-    @org.hibernate.annotations.CreationTimestamp
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
     @Column(nullable = false)
-    @org.hibernate.annotations.UpdateTimestamp
+    @UpdateTimestamp
     private LocalDateTime updatedAt;
 }

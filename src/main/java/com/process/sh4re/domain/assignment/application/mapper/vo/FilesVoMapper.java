@@ -22,21 +22,4 @@ public class FilesVoMapper {
                 .files(files)
                 .build();
     }
-
-    public static FilesVo.Vo fromFolder(Folder folder) {
-        return fromFolders(List.of(folder));
-    }
-
-    public static FilesVo.Vo fromFileList(List<com.process.sh4re.domain.assignment.domain.entity.File> fileList) {
-        List<FilesVo.File> files = fileList.stream()
-                .map(f -> FilesVo.File.builder()
-                        .fileName(f.getFileName())
-                        .fileContent(f.getFileContent())
-                        .build())
-                .toList();
-
-        return FilesVo.Vo.builder()
-                .files(files)
-                .build();
-    }
 }

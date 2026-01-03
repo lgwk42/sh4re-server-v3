@@ -24,7 +24,6 @@ public class FindAssignmentDetailedData {
             Long unitId,
             String title,
             String description,
-            AttachedFilesVo.Vo attachedFiles,
             TestCasesVo.Vo testCases,
             MySubmissionVo mySubmission,
             LocalDateTime deadline,

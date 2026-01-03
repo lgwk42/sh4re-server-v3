@@ -63,47 +63,15 @@ public class FindAssignmentForStudentUseCase {
         Assignment assignment = assignmentRepository.findById(command.id())
                 .orElseThrow(AssignmentNotFoundException::new);
 
-        // 첨부 파일 VO 변환
-        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
-
         // 테스트케이스 VO 변환
         TestCasesVo.Vo testCases = TestCasesVoMapper.toVo(assignment.getTestCases());
 
         // 내 제출 정보 조회
-        MySubmission submission = mySubmissionRepository.findByAssignmentIdAndActorId(
+        MySubmission mySubmission = mySubmissionRepository.findByAssignmentIdAndActorId(
                         assignment.getId(), command.actor().userId())
                 .orElse(null);
 
-        // MySubmission VO 생성
-        MySubmissionVo mySubmission = null;
-
-        if (submission != null) {
-            // 코드 파일 VO
-            // 폴더 내 파일은 재귀적으로 처리, 최상위 파일 목록은 없다고 가정
-            FilesVo.Vo filesVo = FilesVoMapper.fromFolders(submission.getCodePile().getFolders());
-
-            // 폴더 VO 재귀 처리
-            FoldersVo.Vo foldersVo = FoldersVoMapper.toVo(submission.getCodePile().getFolders());
-
-            // 코드 조각 VO
-            CodePiecesVo.Vo codePieces = CodePiecesVoMapper.toVo(submission.get());
-
-            // CodePile VO
-            CodePileVo codePile = CodePileVo.builder()
-                    .files(filesVo)
-                    .folders(foldersVo)
-                    .build();
-
-            // 첨부 파일 VO (MySubmission 첨부파일)
-            AttachedFilesVo.Vo attachedFilesVo = AttachedFilesVoMapper.toVo(submission.getAttachedFiles());
-
-            // MySubmission VO 최종
-            mySubmission = MySubmissionVo.builder()
-                    .codePile(codePile)
-                    .codePieces(codePieces)
-                    .attachedFiles(attachedFilesVo)
-                    .build();
-        }
+        MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(mySubmission);
 
         // 최종 Result 반환
         return FindAssignmentDetailedData.Result.builder()
@@ -112,9 +80,8 @@ public class FindAssignmentForStudentUseCase {
                 .unitId(assignment.getUnit().getId())
                 .title(assignment.getTitle())
                 .description(assignment.getDescription())
-                .attachedFiles(attachedFiles)
                 .testCases(testCases)
-                .mySubmission(mySubmission)
+                .mySubmission(mySubmissionVo)
                 .deadline(assignment.getDeadline())
                 .status(assignment.getStatus())
                 .build();

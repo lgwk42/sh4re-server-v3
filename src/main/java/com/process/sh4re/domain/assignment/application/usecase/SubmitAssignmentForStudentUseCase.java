@@ -35,14 +35,15 @@ public class SubmitAssignmentForStudentUseCase {
         MySubmission mySubmission = MySubmission.builder()
                 .actorId(command.actor().userId())
                 .assignment(assignment)
-                .folders(command.codePile().folders())
                 .attachedFiles(attachedFiles)
                 .build();
 
         List<CodePiece> codePieces = CodePieceMapper.toEntityList(command.codePieces(), mySubmission);
 
+        mySubmission.setCodePieces(codePieces);
+
         return SubmitAssignmentsData.Result.builder()
-                .id(assignment.getId())
+                .id(mySubmission.getAssignment().getId())
                 .build();
     }
 }

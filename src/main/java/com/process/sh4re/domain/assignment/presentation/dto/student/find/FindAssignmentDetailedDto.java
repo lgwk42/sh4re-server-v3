@@ -18,10 +18,8 @@ public class FindAssignmentDetailedDto {
             Long unitId,
             String title,
             String description,
-            @JsonProperty("attached_files")
-            AttachedFilesVo.Response attachedFiles,
             @JsonProperty("test_cases")
-            TestCasesVo.Response testCases,
+            TestCasesVo.Vo testCases,
             @JsonProperty("my_submission")
             MySubmissionVo mySubmission,
             LocalDateTime deadline,

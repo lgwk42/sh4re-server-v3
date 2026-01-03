@@ -37,6 +37,10 @@ public class MySubmission {
     @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
     private CodePile codePile;
 
+    // 첨부 파일
+    @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AttachedFile> attachedFiles;
+
     @Column(nullable = false)
     private LocalDateTime submittedAt;
 

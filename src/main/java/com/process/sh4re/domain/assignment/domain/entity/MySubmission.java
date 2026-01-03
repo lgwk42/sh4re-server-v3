@@ -29,6 +29,10 @@ public class MySubmission {
     @JoinColumn(name = "assignment_id", nullable = false)
     private Assignment assignment;
 
+    // 코드 조각
+    @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CodePiece> codePieces = new ArrayList<>();
+
     // 코드 뭉치
     @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
     private CodePile codePile;

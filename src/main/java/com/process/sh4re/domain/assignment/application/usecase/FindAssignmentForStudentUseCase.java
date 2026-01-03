@@ -80,13 +80,13 @@ public class FindAssignmentForStudentUseCase {
         if (submission != null) {
             // 코드 파일 VO
             // 폴더 내 파일은 재귀적으로 처리, 최상위 파일 목록은 없다고 가정
-            FilesVo.Vo filesVo = FilesVoMapper.fromFolders(submission.getFolders());
+            FilesVo.Vo filesVo = FilesVoMapper.fromFolders(submission.getCodePile().getFolders());
 
             // 폴더 VO 재귀 처리
-            FoldersVo.Vo foldersVo = FoldersVoMapper.toVo(submission.getFolders());
+            FoldersVo.Vo foldersVo = FoldersVoMapper.toVo(submission.getCodePile().getFolders());
 
             // 코드 조각 VO
-            CodePiecesVo.Vo codePieces = CodePiecesVoMapper.toVo(submission.getCodePieces());
+            CodePiecesVo.Vo codePieces = CodePiecesVoMapper.toVo(submission.get());
 
             // CodePile VO
             CodePileVo codePile = CodePileVo.builder()

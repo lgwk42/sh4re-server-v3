@@ -1,25 +1,13 @@
-package com.process.sh4re.domain.assignment.domain.entity;
+package com.process.sh4re.domain.subject.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
-import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
-import com.process.sh4re.domain.assignment.vo.TestCasesVo;
-import com.process.sh4re.domain.subject.domain.entity.Subject;
-import com.process.sh4re.domain.unit.domain.entity.Unit;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Getter
@@ -27,58 +15,41 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "assignments")
-public class Assignment {
+@Table(name = "subjects")
+public class Subject {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "sub_id", unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(nullable = false, updatable = false)
+    @Column(name = "sub_created_at", nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(nullable = false)
+    @Column(name = "sub_updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(nullable = false)
-    private String title;
+    @Column(name = "sub_name", nullable = false)
+    private String name;
 
-    @Column(columnDefinition = "TEXT", nullable = false)
+    @Column(name = "sub_year", nullable = false)
+    private Integer year;
+
+    @Column(name = "sub_description", nullable = false)
     private String description;
 
-    @Column(columnDefinition = "TEXT")
-    private String inputExample;
-
-    @Column(columnDefinition = "TEXT")
-    private String outputExample;
-
-    @Column(nullable = false)
-    private LocalDateTime deadline;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "sub_grade", nullable = false)
     @Builder.Default
-    private AssignmentStatus status = AssignmentStatus.PENDING;
+    private Integer grade = 0;
 
-    @Column(nullable = false)
-    private Long authorId;
-
-    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<AttachedFile> attachedFiles = new ArrayList<>();
-
-    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<TestCase> testCases = new ArrayList<>();
+    @Column(name = "fk_user_id", nullable = false)
+    private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Subject subject;
+    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "unit_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Unit unit;
 }

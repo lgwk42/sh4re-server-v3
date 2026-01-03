@@ -27,8 +27,8 @@ public class GetCodeDetailDataMapper {
                 .createdAt(code.getCreatedAt())
                 .subject(code.getSubject() != null ?
                         GetCodeDetailData.SubjectInfo.builder()
-                                .id(code.getSubject().getSubjectId())
-                                .name(code.getSubject().getSubjectName())
+                                .id(code.getSubject().getId())
+                                .name(code.getSubject().getName())
                                 .build()
                         : null)
                 .comments(comments.stream()

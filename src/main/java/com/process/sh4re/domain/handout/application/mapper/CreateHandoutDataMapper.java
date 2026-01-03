@@ -13,7 +13,7 @@ public class CreateHandoutDataMapper {
                 .id(handout.getHandOutId())
                 .title(handout.getHandOutTitle())
                 .description(handout.getHandOutDescription())
-                .subjectId(handout.getSubject() != null ? handout.getSubject().getSubjectId() : null)
+                .subjectId(handout.getSubject() != null ? handout.getSubject().getId() : null)
                 .attachedFiles(attachedFiles)
                 .build();
     }

@@ -2,6 +2,8 @@ package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
+import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.persistence.*;
@@ -16,6 +18,8 @@ import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -61,6 +65,12 @@ public class Assignment {
 
     @Column(nullable = false)
     private Long authorId;
+
+    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AttachedFile> attachedFiles = new ArrayList<>();
+
+    @OneToMany(mappedBy = "assignment", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TestCase> testCases = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subject_id", nullable = false)

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.dto.legacy;
+package com.process.sh4re.domain.assignment.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
@@ -6,7 +6,7 @@ import com.process.sh4re.domain.assignment.vo.MySubmissionVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import lombok.Builder;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class FindAssignmentDetailedDto {
     @Builder
@@ -19,12 +19,12 @@ public class FindAssignmentDetailedDto {
             String title,
             String description,
             @JsonProperty("attached_files")
-            AttachedFilesVo attachedFiles,
+            AttachedFilesVo.Response attachedFiles,
             @JsonProperty("test_cases")
-            TestCasesVo testCases,
+            TestCasesVo.Response testCases,
             @JsonProperty("my_submission")
             MySubmissionVo mySubmission,
-            Date deadline,
+            LocalDateTime deadline,
             String status
     ) {
     }

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.legacy;
+package com.process.sh4re.domain.assignment.application.data.student.read;
 
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
@@ -7,7 +7,7 @@ import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class FindAssignmentDetailedData {
     @Builder
@@ -24,10 +24,10 @@ public class FindAssignmentDetailedData {
             Long unitId,
             String title,
             String description,
-            AttachedFilesVo attachedFiles,
-            TestCasesVo testCases,
+            AttachedFilesVo.Response attachedFiles,
+            TestCasesVo.Response testCases,
             MySubmissionVo mySubmission,
-            Date deadline,
+            LocalDateTime deadline,
             AssignmentStatus status
     ) {
     }

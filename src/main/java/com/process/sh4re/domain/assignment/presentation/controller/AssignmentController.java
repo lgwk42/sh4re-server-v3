@@ -2,6 +2,7 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.*;
+import com.process.sh4re.domain.assignment.application.data.student.read.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.read.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;

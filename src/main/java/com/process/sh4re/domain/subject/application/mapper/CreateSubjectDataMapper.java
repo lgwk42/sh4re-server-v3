@@ -17,10 +17,6 @@ public class CreateSubjectDataMapper {
     }
 
     private Integer getYearFromSubject(Subject subject) {
-        if (subject.getClassPlacement() == null) {
-            return null;
-        }
-        // TODO: ClassPlacement에서 year 필드 추가 필요
-        return null;
+        return subject.getSubjectYear();
     }
 }

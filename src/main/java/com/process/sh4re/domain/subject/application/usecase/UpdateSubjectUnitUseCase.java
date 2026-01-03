@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class UpdateSubjectUnitUseCase {
+    @SuppressWarnings("unused")
     private final SubjectRepository subjectRepository;
 
     // 과목 단원 수정

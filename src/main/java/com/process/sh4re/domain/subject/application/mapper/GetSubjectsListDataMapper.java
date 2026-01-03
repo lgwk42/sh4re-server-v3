@@ -40,11 +40,6 @@ public class GetSubjectsListDataMapper {
     }
 
     private Integer getYearFromClassPlacement(Subject subject) {
-        if (subject.getClassPlacement() == null) {
-            return null;
-        }
-        // TODO: ClassPlacement에서 year 필드를 가져오는 로직 구현 필요
-        // 현재는 ClassPlacement에 school year 필드가 없음 null 반환
-        return null;
+        return subject.getSubjectYear();
     }
 }

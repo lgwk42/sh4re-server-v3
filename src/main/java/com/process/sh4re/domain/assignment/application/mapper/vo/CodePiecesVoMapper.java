@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.mapper;
+package com.process.sh4re.domain.assignment.application.mapper.vo;
 
 import com.process.sh4re.domain.assignment.domain.entity.CodePiece;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;

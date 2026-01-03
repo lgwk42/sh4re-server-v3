@@ -10,9 +10,11 @@ import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindAssignmentDetailedDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindUnitAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.dto.student.submit.SubmitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindAssignmentDetailedDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindUnitAssignmentsDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.submit.SubmitAssignmentsDtoMapper;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
@@ -28,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
 public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
-    private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
+    private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
@@ -97,11 +99,13 @@ public class AssignmentController {
 
     @PostMapping("/{id}/submit")
     public ApiResponse<SubmitAssignmentsDto.Response> submitAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody SubmitAssignmentsDto.Request request
     ) {
-        SubmitAssignmentsData.Command command = request.toCommand();
-        SubmitAssignmentsData.Result result = submitAssignmentsUseCase.submitAssignments(id, command);
+        Actor actor = authUser.toActor();
+        SubmitAssignmentsData.Command command = request.toCommand(actor, id);
+        SubmitAssignmentsData.Result result = submitAssignmentForStudentUseCase.submitAssignments(command);
         SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);

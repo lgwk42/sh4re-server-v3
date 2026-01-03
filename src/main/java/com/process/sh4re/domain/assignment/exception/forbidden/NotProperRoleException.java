@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.exception;
+package com.process.sh4re.domain.assignment.exception.forbidden;
 
 import com.process.sh4re.domain.assignment.statuscode.AssignmentStatusCode;
 import com.process.sh4re.domain.common.exception.ForbiddenException;

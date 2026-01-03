@@ -3,16 +3,17 @@ package com.process.sh4re.domain.assignment.application.data.student.submit;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import com.process.sh4re.domain.assignment.vo.CodePileVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
-
-import java.util.List;
 
 public class SubmitAssignmentsData {
     @Builder
     public record Command(
             CodePileVo codePile,
-            List<CodePiecesVo> codePieces,
-            List<AttachedFilesVo> attachedFiles
+            CodePiecesVo.Vo codePieces,
+            AttachedFilesVo.Vo attachedFiles,
+            Actor actor,
+            Long id
     ) {
     }
 

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.mapper;
+package com.process.sh4re.domain.assignment.application.mapper.vo;
 
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;

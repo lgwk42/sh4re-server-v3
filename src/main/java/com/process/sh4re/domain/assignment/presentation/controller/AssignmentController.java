@@ -120,8 +120,11 @@ public class AssignmentController {
             @PathVariable Long id
     ) {
         Actor actor = authUser.toActor();
-
-        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.cancelAssignment(id);
+        CancelAssignmentsData.Command command = CancelAssignmentsData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.cancelAssignment(command);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);

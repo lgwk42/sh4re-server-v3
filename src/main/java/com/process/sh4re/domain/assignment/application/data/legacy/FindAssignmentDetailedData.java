@@ -4,11 +4,19 @@ import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.MySubmissionVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 import java.util.Date;
 
 public class FindAssignmentDetailedData {
+    @Builder
+    public record Command(
+            Actor actor,
+            Long id
+    ) {
+    }
+
     @Builder
     public record Result(
             Long id,

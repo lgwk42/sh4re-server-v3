@@ -1,9 +1,11 @@
 package com.process.sh4re.domain.assignment.application.usecase;
 
+import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.read.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
+import com.process.sh4re.domain.assignment.exception.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
@@ -30,13 +32,13 @@ public class AssignmentForStudentUseCase {
         // Assignment -> FindAssignmentShallowData.Result 변환
         List<FindAssignmentShallowData.Result> shallowList = assignments.stream()
                 .map(a -> FindAssignmentShallowData.Result.builder()
-                        .id(a.getAssignmentId())
-                        .subjectId(a.getAssignmentSubject().getSubjectId())
-                        .unitId(a.getAssignmentUnit().getUnitId()) // 단원 ID
-                        .title(a.getAssignmentTitle())
-                        .description(a.getAssignmentDescription())
-                        .deadline(a.getAssignmentDeadline())
-                        .status(a.getAssignmentStatus())
+                        .id(a.getId())
+                        .subjectId(a.getSubject().getSubjectId())
+                        .unitId(a.getUnit().getUnitId()) // 단원 ID
+                        .title(a.getTitle())
+                        .description(a.getDescription())
+                        .deadline(a.getDeadline())
+                        .status(a.getStatus())
                         .build()
                 )
                 .collect(Collectors.toList());
@@ -53,12 +55,12 @@ public class AssignmentForStudentUseCase {
 
                     // 첫 번째 과제에서 단원 이름과 orderIndex 가져오기
                     Assignment firstAssignment = assignments.stream()
-                            .filter(a -> a.getAssignmentUnit().getUnitId().equals(unitId))
+                            .filter(a -> a.getUnit().getUnitId().equals(unitId))
                             .findFirst()
                             .orElseThrow();
 
-                    String unitName = firstAssignment.getAssignmentUnit().getUnitTitle();
-                    Integer orderIndex = firstAssignment.getAssignmentUnit().getUnitOrderIndex();
+                    String unitName = firstAssignment.getUnit().getUnitTitle();
+                    Integer orderIndex = firstAssignment.getUnit().getUnitOrderIndex();
 
                     // FindAssignmentsShallowData.Result 생성
                     FindAssignmentsShallowData.Result assignmentsResult = FindAssignmentsShallowData.Result.builder()
@@ -78,6 +80,19 @@ public class AssignmentForStudentUseCase {
         // 최종 Result 반환
         return FindUnitAssignmentsData.Result.builder()
                 .unitAssignments(unitAssignments)
+                .build();
+    }
+
+    // 과제 상세 정보 검색
+    public FindAssignmentDetailedData.Result findAssignmentDetailed(FindAssignmentDetailedData.Command command) {
+        checkStudentPolicy.check(command.actor());
+
+        Assignment assignment = assignmentRepository.findById(command.id())
+                .orElseThrow(AssignmentNotFoundException::new);
+
+        return FindAssignmentDetailedData.Result.builder()
+                .id(assignment.getId())
+                .subjectId(assignment.getSubject().getSubjectId())
                 .build();
     }
 }

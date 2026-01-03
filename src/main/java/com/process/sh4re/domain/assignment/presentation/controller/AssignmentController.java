@@ -78,9 +78,15 @@ public class AssignmentController {
 
     @GetMapping("/{id}")
     public ApiResponse<FindAssignmentDetailedDto.Response> findAssignmentDetailed(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
-        FindAssignmentDetailedData.Result result = findAssignmentDetailedUseCase.findAssignmentDetailed(id);
+        Actor actor = authUser.toActor();
+        FindAssignmentDetailedData.Command command = FindAssignmentDetailedData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        FindAssignmentDetailedData.Result result = assignmentForStudentUseCase.findAssignmentDetailed(command);
         FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);

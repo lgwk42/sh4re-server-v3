@@ -5,8 +5,6 @@ import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
@@ -21,33 +19,32 @@ import java.time.LocalDateTime;
 public class Subject {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "sub_id", unique = true, nullable = false)
-    private Long subjectId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "sub_created_at", nullable = false)
-    private LocalDateTime subjectCreatedAt;
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "sub_updated_at", nullable = false)
-    private LocalDateTime subjectUpdatedAt;
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
 
-    @Column(name = "sub_name", nullable = false)
-    private String subjectName;
+    @Column(nullable = false)
+    private String name;
 
-    @Column(name = "sub_description", nullable = false)
-    private String subjectDescription;
+    @Column(nullable = false)
+    private String description;
 
-    @Column(name = "sub_grade", nullable = false)
+    @Column(nullable = false)
     @Builder.Default
-    private Integer subjectGrade = 0;
+    private Integer grade = 0;
 
+    @Column(nullable = false)
     private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
+    @JoinColumn(name = "class_placement_id")
     private ClassPlacement classPlacement;
 }

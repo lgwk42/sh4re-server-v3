@@ -27,47 +27,48 @@ import java.time.LocalDateTime;
 public class Assignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "as_id", unique = true, nullable = false)
-    private Long assignmentId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "as_created_at", nullable = false)
-    private LocalDateTime assignmentCreatedAt;
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "as_updated_at", nullable = false)
-    private LocalDateTime assignmentUpdatedAt;
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
 
-    @Column(name = "as_title", nullable = false)
-    private String assignmentTitle;
+    @Column(nullable = false)
+    private String title;
 
-    @Column(columnDefinition = "TEXT", name = "as_description", nullable = false)
-    private String assignmentDescription;
+    @Column(columnDefinition = "TEXT", nullable = false)
+    private String description;
 
-    @Column(columnDefinition = "TEXT", name = "as_input_example")
-    private String assignmentInputExample;
+    @Column(columnDefinition = "TEXT")
+    private String inputExample;
 
-    @Column(columnDefinition = "TEXT", name = "as_output_example")
-    private String assignmentOutputExample;
+    @Column(columnDefinition = "TEXT")
+    private String outputExample;
 
-    @Column(name = "as_deadline", nullable = false)
-    private LocalDateTime assignmentDeadline;
+    @Column(nullable = false)
+    private LocalDateTime deadline;
 
-    @Column(name = "as_status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     @Builder.Default
-    private AssignmentStatus assignmentStatus = AssignmentStatus.PENDING;
+    private AssignmentStatus status = AssignmentStatus.PENDING;
 
-    private Long assignmentAuthorId;
+    @Column(nullable = false)
+    private Long authorId;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id", nullable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Subject assignmentSubject;
+    private Subject subject;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "fk_un_id", referencedColumnName = "un_id", insertable = false, updatable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "unit_id", nullable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Unit assignmentUnit;
+    private Unit unit;
 }

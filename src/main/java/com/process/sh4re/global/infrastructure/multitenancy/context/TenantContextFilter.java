@@ -24,14 +24,18 @@ public class TenantContextFilter extends OncePerRequestFilter {
   ) throws ServletException, IOException {
 
     try {
-      String token = request.getHeader("Authorization");
-      if(token != null && token.startsWith("Bearer ")) {
-        String tenantId = tenantResolver.resolve(request);
-        if (tenantId == null || tenantId.isBlank()) {
-          throw new IllegalStateException("tenantId가 설정되지 않음.");
-        }
-
+      if(request.getRequestURI().equals("/auth/signup")){
+        String tenantId = request.getHeader("X-Tenant-ID");
         TenantContext.set(tenantId);
+      } else {
+        String token = request.getHeader("Authorization");
+        if(token != null && token.startsWith("Bearer ")) {
+          String tenantId = tenantResolver.resolve(request);
+          if (tenantId == null || tenantId.isBlank()) {
+            throw new IllegalStateException("tenantId가 설정되지 않음.");
+          }
+          TenantContext.set(tenantId);
+        }
       }
       filterChain.doFilter(request, response);
     } finally {

@@ -27,10 +27,9 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ApiResponse<Void> signUp(
-            @RequestHeader("X-Tenant-Id") String tenantId,
             @Valid @RequestBody SignUpDto.Request request
     ) {
-        SignUpData.Command command = request.toCommand(tenantId);
+        SignUpData.Command command = request.toCommand();
         signUpUseCase.signUp(command);
 
         return ApiResponse.success("회원가입을 완료했습니다.", HttpStatus.CREATED);

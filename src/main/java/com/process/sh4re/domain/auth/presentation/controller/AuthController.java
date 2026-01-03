@@ -8,6 +8,9 @@ import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.auth.presentation.dto.*;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
+import com.process.sh4re.global.util.CookieFactory;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,6 +27,7 @@ public class AuthController {
     private final ResetPasswordUseCase resetPasswordUseCase;
     private final FindIdUseCase findIdUseCase;
     private final RefreshUseCase refreshUseCase;
+    private final CookieFactory cookieFactory;
 
     @PostMapping("/signup")
     public ApiResponse<Void> signUp(
@@ -37,13 +41,23 @@ public class AuthController {
 
     @PostMapping("/signin")
     public ApiResponse<SignInDto.Response> signIn(
-            @Valid @RequestBody SignInDto.Request request
+            @Valid @RequestBody SignInDto.Request request,
+            HttpServletResponse response
     ) {
         SignInData.Command command = request.toCommand();
         SignInData.Result result = signInUseCase.signIn(command);
-        SignInDto.Response response = SignInDtoMapper.toResponse(result);
 
-        return ApiResponse.success(response, "로그인을 성공했습니다.", HttpStatus.OK);
+        Cookie accessCookie = cookieFactory.accessToken(result.accessToken());
+        Cookie refreshCookie = cookieFactory.accessToken(result.refreshToken());
+
+        response.addCookie(accessCookie);
+        response.addCookie(refreshCookie);
+
+        return ApiResponse.success(
+            SignInDtoMapper.toResponse(result),
+            "로그인을 성공했습니다.",
+            HttpStatus.OK
+        );
     }
 
     @PostMapping("/logout")

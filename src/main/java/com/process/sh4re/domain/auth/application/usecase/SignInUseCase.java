@@ -29,6 +29,7 @@ public class SignInUseCase {
         if(!passwordEncoder.matches(command.password(), user.getPassword())) throw new InvalidCredentialsException();
 
         String accessToken = jwtTokenProvider.generateAccessToken(user, TenantContext.get());
+        String refreshToken = jwtTokenProvider.generateRefreshToken(user, TenantContext.get());
 
         return SignInData.Result.builder()
                 .id(user.getId())
@@ -37,6 +38,8 @@ public class SignInUseCase {
                 .name(user.getName())
                 .role(user.getRole())
                 .theme(user.getTheme())
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
                 .build();
     }
 }

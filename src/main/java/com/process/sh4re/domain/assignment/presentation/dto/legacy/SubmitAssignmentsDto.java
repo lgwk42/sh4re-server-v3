@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.presentation.dto.legacy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.legacy.SubmitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import com.process.sh4re.domain.assignment.vo.CodePileVo;

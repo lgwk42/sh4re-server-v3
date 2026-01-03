@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.usecase.legacy;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.SubmitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.*;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.*;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
@@ -29,7 +30,6 @@ public class AssignmentController {
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
     private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
-    private final FindAssignmentDetailedUseCase findAssignmentDetailedUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixAssignmentUseCase fixAssignmentUseCase;
@@ -40,7 +40,7 @@ public class AssignmentController {
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
-    private final AssignmentForStudentUseCase assignmentForStudentUseCase;
+    private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
     @PostMapping("/files/presign")
     public ApiResponse<PresignAssignmentDto.Response> uploadAssignment(
@@ -73,7 +73,7 @@ public class AssignmentController {
                 .id(id)
                 .actor(actor)
                 .build();
-        FindUnitAssignmentsData.Result result = assignmentForStudentUseCase.findUnitAssignments(command);
+        FindUnitAssignmentsData.Result result = findAssignmentForStudentUseCase.findUnitAssignments(command);
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
@@ -89,7 +89,7 @@ public class AssignmentController {
                 .actor(actor)
                 .id(id)
                 .build();
-        FindAssignmentDetailedData.Result result = assignmentForStudentUseCase.findAssignmentDetailed(command);
+        FindAssignmentDetailedData.Result result = findAssignmentForStudentUseCase.findAssignmentDetailed(command);
         FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);

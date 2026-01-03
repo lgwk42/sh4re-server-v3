@@ -4,6 +4,8 @@ import com.process.sh4re.domain.assignment.application.data.student.find.FindAss
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
+import com.process.sh4re.domain.assignment.application.mapper.student.find.FindAssignmentShallowDataMapper;
+import com.process.sh4re.domain.assignment.application.mapper.student.find.FindUnitAssignmentsDataMapper;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.Folder;
 import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
@@ -21,7 +23,7 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class AssignmentForStudentUseCase {
+public class FindAssignmentForStudentUseCase {
     private final AssignmentRepository assignmentRepository;
     private final CheckStudentPolicy checkStudentPolicy;
     private final MySubmissionRepository mySubmissionRepository;
@@ -36,51 +38,17 @@ public class AssignmentForStudentUseCase {
 
         // Assignment -> FindAssignmentShallowData.Result 변환
         List<FindAssignmentShallowData.Result> shallowList = assignments.stream()
-                .map(a -> FindAssignmentShallowData.Result.builder()
-                        .id(a.getId())
-                        .subjectId(a.getSubject().getId())
-                        .unitId(a.getUnit().getId()) // 단원 ID
-                        .title(a.getTitle())
-                        .description(a.getDescription())
-                        .deadline(a.getDeadline())
-                        .status(a.getStatus())
-                        .build()
-                )
+                .map(FindAssignmentShallowDataMapper::toShallow)
                 .collect(Collectors.toList());
+
 
         // 단원(Unit)별로 과제 묶기
         Map<Long, List<FindAssignmentShallowData.Result>> unitMap = shallowList.stream()
                 .collect(Collectors.groupingBy(FindAssignmentShallowData.Result::unitId));
 
         // 단원별 DTO 변환
-        List<FindUnitAssignmentsData.UnitAssignment> unitAssignments = unitMap.entrySet().stream()
-                .map(entry -> {
-                    Long unitId = entry.getKey();
-                    List<FindAssignmentShallowData.Result> unitAssignmentList = entry.getValue();
-
-                    // 첫 번째 과제에서 단원 이름과 orderIndex 가져오기
-                    Assignment firstAssignment = assignments.stream()
-                            .filter(a -> a.getUnit().getId().equals(unitId))
-                            .findFirst()
-                            .orElseThrow();
-
-                    String unitName = firstAssignment.getUnit().getTitle();
-                    Integer orderIndex = firstAssignment.getUnit().getOrderIndex();
-
-                    // FindAssignmentsShallowData.Result 생성
-                    FindAssignmentsShallowData.Result assignmentsResult = FindAssignmentsShallowData.Result.builder()
-                            .assignments(unitAssignmentList)
-                            .build();
-
-                    // 단원 DTO 생성
-                    return FindUnitAssignmentsData.UnitAssignment.builder()
-                            .unitId(unitId)
-                            .unitName(unitName)
-                            .orderIndex(orderIndex)
-                            .assignments(assignmentsResult)
-                            .build();
-                })
-                .collect(Collectors.toList());
+        List<FindUnitAssignmentsData.UnitAssignment> unitAssignments =
+                FindUnitAssignmentsDataMapper.toUnitAssignments(unitMap, assignments);
 
         // 최종 Result 반환
         return FindUnitAssignmentsData.Result.builder()

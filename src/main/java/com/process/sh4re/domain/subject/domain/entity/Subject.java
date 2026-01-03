@@ -2,6 +2,7 @@ package com.process.sh4re.domain.subject.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -37,6 +38,9 @@ public class Subject {
     @Column(name = "sub_name", nullable = false)
     private String subjectName;
 
+    @Column(name = "sub_year", nullable = false)
+    private Integer subjectYear;
+
     @Column(name = "sub_description", nullable = false)
     private String subjectDescription;
 
@@ -44,10 +48,11 @@ public class Subject {
     @Builder.Default
     private Integer subjectGrade = 0;
 
+    @Column(name = "fk_user_id", nullable = false)
     private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_cp_id", referencedColumnName = "cp_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private ClassPlacement classPlacement;
+    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    private User user;
+
 }

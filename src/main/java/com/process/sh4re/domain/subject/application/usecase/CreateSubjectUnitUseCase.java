@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class CreateSubjectUnitUseCase {
+    @SuppressWarnings("unused")
     private final SubjectRepository subjectRepository;
 
     // 단원 과목 생성

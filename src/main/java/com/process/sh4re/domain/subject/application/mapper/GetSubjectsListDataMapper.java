@@ -19,12 +19,12 @@ public class GetSubjectsListDataMapper {
 
     private GetSubjectsListData.SubjectResult toSubjectResult(Subject subject) {
         return GetSubjectsListData.SubjectResult.builder()
-                .id(subject.getSubjectId())
-                .name(subject.getSubjectName())
-                .description(subject.getSubjectDescription())
-                .year(getYearFromClassPlacement(subject))
-                .grade(subject.getSubjectGrade())
-                .createdAt(subject.getSubjectCreatedAt().toString())
+                .id(subject.getId())
+                .name(subject.getName())
+                .description(subject.getDescription())
+                .year(subject.getYear())
+                .grade(subject.getGrade())
+                .createdAt(subject.getCreatedAt().toString())
                 .author(toAuthorResult(subject))
                 .build();
     }
@@ -39,12 +39,4 @@ public class GetSubjectsListDataMapper {
                 .build();
     }
 
-    private Integer getYearFromClassPlacement(Subject subject) {
-        if (subject.getClassPlacement() == null) {
-            return null;
-        }
-        // TODO: ClassPlacement에서 year 필드를 가져오는 로직 구현 필요
-        // 현재는 ClassPlacement에 school year 필드가 없음 null 반환
-        return null;
-    }
 }

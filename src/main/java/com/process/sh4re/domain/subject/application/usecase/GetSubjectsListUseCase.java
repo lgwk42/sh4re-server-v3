@@ -5,7 +5,6 @@ import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.application.mapper.GetSubjectsListDataMapper;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
-import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.global.util.UserAuthenticationHolder;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class GetSubjectsListUseCase {
 
+    @SuppressWarnings("unused")
     private final SubjectRepository subjectRepository;
     private final UserAuthenticationHolder userAuthenticationHolder;
     private final GetSubjectsListDataMapper getSubjectsListDataMapper;

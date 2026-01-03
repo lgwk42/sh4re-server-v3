@@ -30,7 +30,7 @@ public class CreateCodeUseCase {
                 .language(command.language())
                 .description(command.description())
                 .content(command.code())
-                .subjectId(subject.getSubjectId())
+                .subjectId(subject.getId())
                 .userId(command.actor().userId())
                 .isHidden(false)
                 .likeCount(0)

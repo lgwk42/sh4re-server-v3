@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class DeleteSubjectUseCase {
 
+    @SuppressWarnings("unused")
     private final SubjectRepository subjectRepository;
     private final DeleteSubjectDataMapper deleteSubjectDataMapper;
 

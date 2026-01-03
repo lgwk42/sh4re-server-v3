@@ -20,9 +20,9 @@ public class MySubmission {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 제출자 (Actor ID)
+    // 제출자 (user ID)
     @Column(nullable = false)
-    private Long actorId;
+    private Long userId;
 
     // 과제와 연관
     @ManyToOne(fetch = FetchType.LAZY)

@@ -27,7 +27,9 @@ public class FindAssignmentDetailedData {
             TestCasesVo.Vo testCases,
             MySubmissionVo mySubmission,
             LocalDateTime deadline,
-            AssignmentStatus status
+            AssignmentStatus status,
+            String authorName,
+            AttachedFilesVo.Vo attachedFiles
     ) {
     }
 }

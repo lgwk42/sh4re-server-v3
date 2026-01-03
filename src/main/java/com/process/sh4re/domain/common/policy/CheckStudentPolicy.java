@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.policy;
+package com.process.sh4re.domain.common.policy;
 
 import com.process.sh4re.domain.assignment.exception.forbidden.NotProperRoleException;
 import com.process.sh4re.domain.auth.domain.actor.Actor;

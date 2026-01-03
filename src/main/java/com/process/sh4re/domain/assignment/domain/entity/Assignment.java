@@ -50,13 +50,13 @@ public class Assignment {
     private String description;
 
     @Column(columnDefinition = "TEXT")
-    private String inputExample;
+    private String inputDescription;
 
     @Column(columnDefinition = "TEXT")
-    private String outputExample;
+    private String outputDescription;
 
     @Column(nullable = false)
-    private LocalDateTime deadline;
+    private LocalDateTime defaultDeadline;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

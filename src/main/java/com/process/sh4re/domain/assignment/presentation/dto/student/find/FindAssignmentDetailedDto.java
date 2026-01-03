@@ -23,7 +23,11 @@ public class FindAssignmentDetailedDto {
             @JsonProperty("my_submission")
             MySubmissionVo mySubmission,
             LocalDateTime deadline,
-            String status
+            String status,
+            @JsonProperty("author_name")
+            String authorName,
+            @JsonProperty("attached_files")
+            AttachedFilesVo.Vo attachedFiles
     ) {
     }
 }

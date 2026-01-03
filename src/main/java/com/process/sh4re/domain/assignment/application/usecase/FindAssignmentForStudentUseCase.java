@@ -8,10 +8,13 @@ import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.policy.CheckStudentPolicy;
+import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.MySubmissionRepository;
 import com.process.sh4re.domain.assignment.vo.*;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.exception.UserNotFoundException;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -25,14 +28,17 @@ public class FindAssignmentForStudentUseCase {
     private final AssignmentRepository assignmentRepository;
     private final CheckStudentPolicy checkStudentPolicy;
     private final MySubmissionRepository mySubmissionRepository;
+    private final UserRepository userRepository;
 
     // 단원별 과제 전체 조회
-    public FindUnitAssignmentsData.Result findUnitAssignments(FindUnitAssignmentsData.Command command) {
+    public FindUnitAssignmentsData.Result execute(FindUnitAssignmentsData.Command command) {
         // 학생 권한 체크
         checkStudentPolicy.check(command.actor());
+        //TODO: 수강중인 학생인지 확인
 
-        // subjectId 기준 전체 과제 조회
+        // subjectId 기준 할당된 전체 과제 조회
         List<Assignment> assignments = assignmentRepository.findAllBySubject_id(command.id());
+        //TODO: 할당되었는지 확인
 
         // Assignment -> FindAssignmentShallowData.Result 변환
         List<FindAssignmentShallowData.Result> shallowList = assignments.stream()
@@ -55,16 +61,18 @@ public class FindAssignmentForStudentUseCase {
     }
 
     // 과제 상세 정보 검색
-    public FindAssignmentDetailedData.Result findAssignmentDetailed(FindAssignmentDetailedData.Command command) {
+    public FindAssignmentDetailedData.Result execute(FindAssignmentDetailedData.Command command) {
         // 학생 권한 체크
         checkStudentPolicy.check(command.actor());
+        //TODO: 수강중인 학생인지 확인
 
         // 과제 조회
         Assignment assignment = assignmentRepository.findById(command.id())
                 .orElseThrow(AssignmentNotFoundException::new);
+        //TODO: 할당되었는지 확인
 
         // 테스트케이스 VO 변환
-        TestCasesVo.Vo testCases = TestCasesVoMapper.toVo(assignment.getTestCases());
+        TestCasesVo.Vo testCasesVo = TestCasesVoMapper.toVo(assignment.getTestCases());
 
         // 내 제출 정보 조회
         MySubmission mySubmission = mySubmissionRepository.findByAssignmentIdAndActorId(
@@ -73,17 +81,18 @@ public class FindAssignmentForStudentUseCase {
 
         MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(mySubmission);
 
+        User user = userRepository.findById(command.id())
+                .orElseThrow(UserNotFoundException::new);
+
+        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
+
         // 최종 Result 반환
-        return FindAssignmentDetailedData.Result.builder()
-                .id(assignment.getId())
-                .subjectId(assignment.getSubject().getId())
-                .unitId(assignment.getUnit().getId())
-                .title(assignment.getTitle())
-                .description(assignment.getDescription())
-                .testCases(testCases)
-                .mySubmission(mySubmissionVo)
-                .deadline(assignment.getDeadline())
-                .status(assignment.getStatus())
-                .build();
+        return FindAssignmentDetailedDataMapper.toResult(
+                assignment,
+                testCasesVo,
+                mySubmissionVo,
+                user.getName(),
+                attachedFiles
+        );
     }
 }

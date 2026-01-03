@@ -78,7 +78,7 @@ public class AssignmentController {
                 .id(id)
                 .actor(actor)
                 .build();
-        FindUnitAssignmentsData.Result result = findAssignmentForStudentUseCase.findUnitAssignments(command);
+        FindUnitAssignmentsData.Result result = findAssignmentForStudentUseCase.execute(command);
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
@@ -94,7 +94,7 @@ public class AssignmentController {
                 .actor(actor)
                 .id(id)
                 .build();
-        FindAssignmentDetailedData.Result result = findAssignmentForStudentUseCase.findAssignmentDetailed(command);
+        FindAssignmentDetailedData.Result result = findAssignmentForStudentUseCase.execute(command);
         FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
@@ -108,7 +108,7 @@ public class AssignmentController {
     ) {
         Actor actor = authUser.toActor();
         SubmitAssignmentsData.Command command = request.toCommand(actor, id);
-        SubmitAssignmentsData.Result result = submitAssignmentForStudentUseCase.submitAssignments(command);
+        SubmitAssignmentsData.Result result = submitAssignmentForStudentUseCase.execute(command);
         SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
@@ -124,7 +124,7 @@ public class AssignmentController {
                 .actor(actor)
                 .id(id)
                 .build();
-        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.cancelAssignment(command);
+        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.execute(command);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);

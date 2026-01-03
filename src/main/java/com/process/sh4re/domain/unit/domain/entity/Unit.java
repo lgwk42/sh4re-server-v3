@@ -50,7 +50,4 @@ public class Unit {
     @JoinColumn(name = "subject_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
-
-    @Column(nullable = false)
-    private Long userId;
 }

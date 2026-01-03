@@ -6,7 +6,7 @@ import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.domain.enums.MySubmissionStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.MySubmissionNotFoundException;
-import com.process.sh4re.domain.assignment.policy.CheckStudentPolicy;
+import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.MySubmissionRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +20,7 @@ public class CancelAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
 
     // 제출 취소
-    public CancelAssignmentsData.Result cancelAssignment(CancelAssignmentsData.Command command) {
+    public CancelAssignmentsData.Result execute(CancelAssignmentsData.Command command) {
         checkStudentPolicy.check(command.actor());
 
         Assignment assignment = assignmentRepository.findById(command.id())

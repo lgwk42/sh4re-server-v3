@@ -13,7 +13,8 @@ public class FindAssignmentShallowDataMapper {
                 .unitId(assignment.getUnit().getId())
                 .title(assignment.getTitle())
                 .description(assignment.getDescription())
-                .deadline(assignment.getDeadline())
+                //TODO: 유저의 고유 데드라인으로 수정
+                .deadline(assignment.getDefaultDeadline())
                 .status(assignment.getStatus())
                 .build();
     }

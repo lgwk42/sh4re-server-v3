@@ -20,7 +20,6 @@ public class RefreshUseCase {
     private final UserRefreshTokenRepository userRefreshTokenRepository;
     private final JwtTokenProvider jwtTokenProvider;
     private final UserRepository userRepository;
-    private final TenantContext tenantContext;
 
     // 리프레쉬
     public void refresh(Actor actor) {

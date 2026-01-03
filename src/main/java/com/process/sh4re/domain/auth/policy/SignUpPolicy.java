@@ -39,8 +39,6 @@ public class SignUpPolicy {
         namePolicy.verifyForm(command.name());
 
         verifyStudentInfo(command.grade(), command.classNumber(), command.studentNumber());
-
-        verifyTenantId(command.tenantId());
     }
 
     private void verifyStudentInfo(
@@ -71,10 +69,5 @@ public class SignUpPolicy {
                 || studentNumber > MAX_STUDENT_NUMBER) {
             throw new WrongStudentNumberFormatException();
         }
-    }
-
-    private void verifyTenantId(Long tenantId) {
-        schoolRepository.findSchoolByTenantId(tenantId)
-                .orElseThrow(TenantIdNotFoundException::new);
     }
 }

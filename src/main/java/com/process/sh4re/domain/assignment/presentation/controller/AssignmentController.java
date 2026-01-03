@@ -1,17 +1,22 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.*;
+import com.process.sh4re.domain.assignment.application.data.legacy.*;
+import com.process.sh4re.domain.assignment.application.data.student.read.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.*;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.*;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.mapper.*;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.*;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/assignments")
@@ -22,7 +27,6 @@ public class AssignmentController {
     private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
     private final FindAssignmentDetailedUseCase findAssignmentDetailedUseCase;
-    private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
     private final CancelAssignmentUseCase cancelAssignmentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixAssignmentUseCase fixAssignmentUseCase;
@@ -32,6 +36,8 @@ public class AssignmentController {
     private final AssignAssignmentUseCase assignAssignmentUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
+
+    private final AssignmentForStudentUseCase assignmentForStudentUseCase;
 
     @PostMapping("/files/presign")
     public ApiResponse<PresignAssignmentDto.Response> uploadAssignment(
@@ -54,9 +60,17 @@ public class AssignmentController {
         return ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK);
     }
 
-    @GetMapping
-    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments() {
-        FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
+    @GetMapping("/subject/{id}")
+    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        FindUnitAssignmentsData.Command command = FindUnitAssignmentsData.Command.builder()
+                .id(id)
+                .actor(actor)
+                .build();
+        FindUnitAssignmentsData.Result result = assignmentForStudentUseCase.findUnitAssignments(command);
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);

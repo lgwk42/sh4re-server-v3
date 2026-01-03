@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import jakarta.persistence.*;
@@ -32,12 +33,12 @@ public class Assignment {
     @CreationTimestamp
     @JsonIgnore
     @Column(name = "as_created_at", nullable = false)
-    private LocalDateTime assigmentCreatedAt;
+    private LocalDateTime assignmentCreatedAt;
 
     @UpdateTimestamp
     @JsonIgnore
     @Column(name = "as_updated_at", nullable = false)
-    private LocalDateTime assigmentUpdatedAt;
+    private LocalDateTime assignmentUpdatedAt;
 
     @Column(name = "as_title", nullable = false)
     private String assignmentTitle;
@@ -53,6 +54,10 @@ public class Assignment {
 
     @Column(name = "as_deadline", nullable = false)
     private LocalDateTime assignmentDeadline;
+
+    @Column(name = "as_status", nullable = false)
+    @Builder.Default
+    private AssignmentStatus assignmentStatus = AssignmentStatus.PENDING;
 
     private Long assignmentAuthorId;
 

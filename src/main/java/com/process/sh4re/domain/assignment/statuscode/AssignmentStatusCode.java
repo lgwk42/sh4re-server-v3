@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AssignmentStatusCode implements StatusCode {
-    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST)
+    NOT_PROPER_ROLE("NOT_PROPER_ROLE", "적절하지 않은 역할입니다.", ErrorCategory.FORBIDDEN)
     ;
 
     private final String code;

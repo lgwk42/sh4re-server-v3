@@ -1,7 +1,8 @@
 package com.process.sh4re.domain.assignment.presentation.mapper;
 
-import com.process.sh4re.domain.assignment.application.data.FindUnitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.read.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.presentation.dto.FindUnitAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.FindAssignmentsShallowDtoMapper;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -10,8 +11,21 @@ public class FindUnitAssignmentsDtoMapper {
         return FindUnitAssignmentsDto.Response.builder()
                 .unitAssignments(
                         result.unitAssignments().stream()
-                                .map(FindUnitAssignmentDtoMapper::toResponse)
+                                .map(FindUnitAssignmentsDtoMapper::toUnitAssignment)
                                 .toList()
+                )
+                .build();
+    }
+
+    private static FindUnitAssignmentsDto.UnitAssignment toUnitAssignment(
+            FindUnitAssignmentsData.UnitAssignment unitAssignmentData
+    ) {
+        return FindUnitAssignmentsDto.UnitAssignment.builder()
+                .unitId(unitAssignmentData.unitId())
+                .unitName(unitAssignmentData.unitName())
+                .orderIndex(unitAssignmentData.orderIndex())
+                .assignments(
+                        FindAssignmentsShallowDtoMapper.toResponse(unitAssignmentData.assignments())
                 )
                 .build();
     }

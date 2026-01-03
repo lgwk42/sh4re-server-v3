@@ -2,10 +2,12 @@ package com.process.sh4re.domain.subject.presentation.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.presentation.dto.GetSubjectsListDto;
-import com.process.sh4re.domain.subject.vo.AuthorVo;
+import com.process.sh4re.domain.subject.vo.StudentVo;
 import com.process.sh4re.domain.subject.vo.SubjectVo;
+import com.process.sh4re.domain.subject.vo.TeacherVo;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
@@ -26,17 +28,36 @@ public class GetSubjectsListDtoMapper {
                 .year(subjectResult.year())
                 .grade(subjectResult.grade())
                 .createdAt(subjectResult.createdAt())
-                .author(toAuthorVo(subjectResult.author()))
+                .teacher(toTeacherVo(subjectResult.teacher()))
+                .students(toStudentVos(subjectResult.students()))
                 .build();
     }
 
-    private AuthorVo toAuthorVo(GetSubjectsListData.AuthorResult authorResult) {
-        if (authorResult == null) {
+    private TeacherVo toTeacherVo(GetSubjectsListData.TeacherResult teacherResult) {
+        if (teacherResult == null) {
             return null;
         }
-        return AuthorVo.builder()
-                .name(authorResult.name())
-                .profileUrl(authorResult.profileUrl())
+        return TeacherVo.builder()
+                .id(teacherResult.id())
+                .name(teacherResult.name())
+                .profileUrl(teacherResult.profileUrl())
+                .build();
+    }
+
+    private List<StudentVo> toStudentVos(List<GetSubjectsListData.StudentResult> studentResults) {
+        if (studentResults == null || studentResults.isEmpty()) {
+            return List.of();
+        }
+        return studentResults.stream()
+                .map(this::toStudentVo)
+                .collect(Collectors.toList());
+    }
+
+    private StudentVo toStudentVo(GetSubjectsListData.StudentResult studentResult) {
+        return StudentVo.builder()
+                .id(studentResult.id())
+                .name(studentResult.name())
+                .profileUrl(studentResult.profileUrl())
                 .build();
     }
 }

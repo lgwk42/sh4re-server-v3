@@ -2,6 +2,7 @@ package com.process.sh4re.domain.subject.application.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
+import com.process.sh4re.domain.user.domain.entity.User;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -25,18 +26,37 @@ public class GetSubjectsListDataMapper {
                 .year(subject.getYear())
                 .grade(subject.getGrade())
                 .createdAt(subject.getCreatedAt().toString())
-                .author(toAuthorResult(subject))
+                .teacher(toTeacherResult(subject))
+                .students(toStudentResults(subject))
                 .build();
     }
 
-    private GetSubjectsListData.AuthorResult toAuthorResult(Subject subject) {
-        if (subject.getUserId() == null) {
+    private GetSubjectsListData.TeacherResult toTeacherResult(Subject subject) {
+        if (subject.getTeacher() == null) {
             return null;
         }
-        return GetSubjectsListData.AuthorResult.builder()
-                .name(subject.getUserId().toString())
+        User teacher = subject.getTeacher();
+        return GetSubjectsListData.TeacherResult.builder()
+                .id(teacher.getId())
+                .name(teacher.getName())
                 .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
                 .build();
     }
 
+    private List<GetSubjectsListData.StudentResult> toStudentResults(Subject subject) {
+        if (subject.getStudents() == null || subject.getStudents().isEmpty()) {
+            return List.of();
+        }
+        return subject.getStudents().stream()
+                .map(this::toStudentResult)
+                .collect(Collectors.toList());
+    }
+
+    private GetSubjectsListData.StudentResult toStudentResult(User student) {
+        return GetSubjectsListData.StudentResult.builder()
+                .id(student.getId())
+                .name(student.getName())
+                .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
+                .build();
+    }
 }

@@ -2,9 +2,16 @@ package com.process.sh4re.domain.subject.repository;
 
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public interface SubjectRepository extends JpaRepository<Subject, Long> {
-//    List<Subject> findAllByAndClassNumberAndSchoolYear(int grade, int classNumber, int schoolYear);
+    List<Subject> findAllByTeacherId(Long teacherId);
+    
+    @Query("SELECT s FROM Subject s JOIN s.students st WHERE st.id = :studentId")
+    List<Subject> findAllByStudentId(@Param("studentId") Long studentId);
 }

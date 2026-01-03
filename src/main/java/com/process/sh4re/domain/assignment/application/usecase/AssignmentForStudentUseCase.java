@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.application.usecase;
 
-import com.process.sh4re.domain.assignment.application.data.student.read.FindAssignmentDetailedData;
-import com.process.sh4re.domain.assignment.application.data.student.read.FindUnitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
@@ -15,7 +15,6 @@ import com.process.sh4re.domain.assignment.vo.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -185,7 +184,7 @@ public class AssignmentForStudentUseCase {
                     .codePieces(codePieces)
                     .attachedFiles(attachedFilesVo)
                     .build();
-        }ㅇ
+        }
 
         // 최종 Result 반환
         return FindAssignmentDetailedData.Result.builder()

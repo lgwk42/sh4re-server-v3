@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.dto;
+package com.process.sh4re.domain.assignment.presentation.dto.student.find;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;

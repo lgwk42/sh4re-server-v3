@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.student.read;
+package com.process.sh4re.domain.assignment.application.data.student.find;
 
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;

@@ -4,8 +4,7 @@ import com.process.sh4re.domain.assignment.application.data.student.find.FindAss
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
-import com.process.sh4re.domain.assignment.application.mapper.student.find.FindAssignmentShallowDataMapper;
-import com.process.sh4re.domain.assignment.application.mapper.student.find.FindUnitAssignmentsDataMapper;
+import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.Folder;
 import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
@@ -66,31 +65,10 @@ public class FindAssignmentForStudentUseCase {
                 .orElseThrow(AssignmentNotFoundException::new);
 
         // 첨부 파일 VO 변환
-        AttachedFilesVo.Response attachedFiles = AttachedFilesVo.Response.builder()
-                .attachedFiles(
-                        assignment.getAttachedFiles().stream()
-                                .map(f -> AttachedFilesVo.AttachedFile.builder()
-                                        .id(f.getId())
-                                        .title(f.getFileName())
-                                        .url(f.getFileContent()) // URL 혹은 실제 경로
-                                        .build())
-                                .toList()
-                )
-                .build();
+        AttachedFilesVo.Response attachedFiles = AttachedFilesVoResponseMapper.toResponse(assignment.getAttachedFiles());
 
         // 테스트케이스 VO 변환
-        TestCasesVo.Response testCases = TestCasesVo.Response.builder()
-                .testCases(
-                        assignment.getTestCases().stream()
-                                .map(tc -> TestCasesVo.TestCase.builder()
-                                        .id(tc.getId())
-                                        .input(tc.getInput())
-                                        .output(tc.getOutput())
-                                        .isPublic(tc.getIsPublic())
-                                        .build())
-                                .toList()
-                )
-                .build();
+        TestCasesVo.Response testCases = TestCasesVoResponseMapper.toResponse(assignment.getTestCases());
 
         // 내 제출 정보 조회
         MySubmission submission = mySubmissionRepository.findByAssignmentIdAndActorId(
@@ -103,31 +81,13 @@ public class FindAssignmentForStudentUseCase {
         if (submission != null) {
             // 코드 파일 VO
             // 폴더 내 파일은 재귀적으로 처리, 최상위 파일 목록은 없다고 가정
-            FilesVo.Response filesVo = FilesVo.Response.builder()
-                    .files(submission.getFolders().stream()
-                            .flatMap(folder -> folder.getFiles().stream()
-                                    .map(f -> FilesVo.File.builder()
-                                            .fileName(f.getFileName())
-                                            .fileContent(f.getFileContent())
-                                            .build())
-                            )
-                            .toList()
-                    )
-                    .build();
+            FilesVo.Response filesVo = FilesVoResponseMapper.fromFolders(submission.getFolders());
 
             // 폴더 VO 재귀 처리
-            FoldersVo.Response foldersVo = mapFolders(submission.getFolders());
+            FoldersVo.Response foldersVo = FoldersVoResponseMapper.toResponse(submission.getFolders());
 
             // 코드 조각 VO
-            CodePiecesVo.Response codePieces = CodePiecesVo.Response.builder()
-                    .codePieces(submission.getCodePieces().stream()
-                            .map(cp -> CodePiecesVo.CodePiece.builder()
-                                    .title(cp.getTitle())
-                                    .content(cp.getContent())
-                                    .language(cp.getLanguage())
-                                    .build())
-                            .toList())
-                    .build();
+            CodePiecesVo.Response codePieces = CodePiecesVoResponseMapper.toResponse(submission.getCodePieces());
 
             // CodePile VO
             CodePileVo codePile = CodePileVo.builder()
@@ -136,15 +96,7 @@ public class FindAssignmentForStudentUseCase {
                     .build();
 
             // 첨부 파일 VO (MySubmission 첨부파일)
-            AttachedFilesVo.Response attachedFilesVo = AttachedFilesVo.Response.builder()
-                    .attachedFiles(submission.getAttachedFiles().stream()
-                            .map(f -> AttachedFilesVo.AttachedFile.builder()
-                                    .id(f.getId())
-                                    .title(f.getFileName())
-                                    .url(f.getFileContent())
-                                    .build())
-                            .toList())
-                    .build();
+            AttachedFilesVo.Response attachedFilesVo = AttachedFilesVoResponseMapper.toResponse(submission.getAttachedFiles());
 
             // MySubmission VO 최종
             mySubmission = MySubmissionVo.builder()
@@ -166,25 +118,6 @@ public class FindAssignmentForStudentUseCase {
                 .mySubmission(mySubmission)
                 .deadline(assignment.getDeadline())
                 .status(assignment.getStatus())
-                .build();
-    }
-
-    private FoldersVo.Response mapFolders(List<Folder> folders) {
-        return FoldersVo.Response.builder()
-                .folders(folders.stream()
-                        .map(f -> FoldersVo.Folder.builder()
-                                .folderName(f.getFolderName())
-                                .files(FilesVo.Response.builder()
-                                        .files(f.getFiles().stream()
-                                                .map(file -> FilesVo.File.builder()
-                                                        .fileName(file.getFileName())
-                                                        .fileContent(file.getFileContent())
-                                                        .build())
-                                                .toList())
-                                        .build())
-                                .folders(mapFolders(f.getSubFolders()))
-                                .build())
-                        .toList())
                 .build();
     }
 }

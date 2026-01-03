@@ -22,7 +22,7 @@ public class GetSubjectsListDataMapper {
                 .id(subject.getId())
                 .name(subject.getName())
                 .description(subject.getDescription())
-                .year(getYear(subject))
+                .year(subject.getYear())
                 .grade(subject.getGrade())
                 .createdAt(subject.getCreatedAt().toString())
                 .author(toAuthorResult(subject))
@@ -39,7 +39,4 @@ public class GetSubjectsListDataMapper {
                 .build();
     }
 
-    private Integer getYear(Subject subject) {
-        return subject.getYear();
-    }
 }

@@ -25,7 +25,7 @@ public class SignUpUseCase {
     public void signUp(SignUpData.Command command) {
         signUpPolicy.verify(command);
 
-        School school = schoolRepository.findSchoolByTenantId(command.tenantId())
+        School school = schoolRepository.findByTenantId(command.tenantId())
                 .orElseThrow(TenantIdNotFoundException::new);
 
         User user = User.builder()

@@ -3,12 +3,15 @@ package com.process.sh4re.domain.auth.presentation.controller;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.application.data.*;
 import com.process.sh4re.domain.auth.application.usecase.*;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.auth.presentation.dto.*;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -24,7 +27,7 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ApiResponse<Void> signUp(
-            @RequestHeader("X-Tenant-Id") Long tenantId,
+            @RequestHeader("X-Tenant-Id") String tenantId,
             @Valid @RequestBody SignUpDto.Request request
     ) {
         SignUpData.Command command = request.toCommand(tenantId);
@@ -107,8 +110,11 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ApiResponse<Void> refresh() {
-        refreshUseCase.refresh();
+    public ApiResponse<Void> refresh(
+            @AuthenticationPrincipal AuthUser authUser
+            ) {
+        Actor actor = authUser.toActor();
+        refreshUseCase.refresh(actor);
 
         return ApiResponse.success("토큰 재발급을 성공했습니다.", HttpStatus.OK);
     }

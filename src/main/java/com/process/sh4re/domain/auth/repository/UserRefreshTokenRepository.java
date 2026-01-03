@@ -6,6 +6,4 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRefreshTokenRepository extends JpaRepository<UserRefreshToken, Long> {
-    // 토큰 삭제 - username
-    void deleteUserRefreshTokenById(Long id);
 }

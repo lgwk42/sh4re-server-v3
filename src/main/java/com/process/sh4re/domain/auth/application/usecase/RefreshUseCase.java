@@ -40,6 +40,9 @@ public class RefreshUseCase {
 
         String tenantId = TenantContext.get();
 
-        jwtTokenProvider.generateAccessToken(user, tenantId);
+        String accessToken = jwtTokenProvider.generateAccessToken(user, tenantId);
+
+        refreshToken.setUserRefreshToken(accessToken);
+        userRefreshTokenRepository.save(refreshToken);
     }
 }

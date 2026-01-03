@@ -47,10 +47,14 @@ public class Unit {
     @Column(name = "un_order_index", nullable = false)
     private Integer unitOrderIndex;
 
+    @Column(name = "fk_sub_id")
+    private Long subjectId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
+    @Column(name = "user_id")
     private Long userId;
 }

@@ -5,10 +5,10 @@ import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;
 
 public class SubjectNotFoundException extends NotFoundException {
     public SubjectNotFoundException() {
-      super(SubjectStatusCode.DAEHYEON_4_GO);
-      }
+      super(SubjectStatusCode.SUBJECT_NOT_FOUND);
+    }
 
     public SubjectNotFoundException(Throwable cause) {
-      super(SubjectStatusCode.DAEHYEON_4_GO, cause);
+      super(SubjectStatusCode.SUBJECT_NOT_FOUND, cause);
     }
 }

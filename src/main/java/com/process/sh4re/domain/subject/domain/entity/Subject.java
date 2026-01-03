@@ -8,6 +8,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -45,11 +47,24 @@ public class Subject {
     @Builder.Default
     private Integer grade = 0;
 
-    @Column(name = "fk_user_id", nullable = false)
-    private Long userId;
+    @Column(name = "fk_teacher_id")
+    private Long teacherId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
-    private User user;
+    @JoinColumn(name = "fk_teacher_id", insertable = false, updatable = false)
+    private User teacher;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "subject_students",
+        joinColumns = @JoinColumn(name = "fk_sub_id"),
+        inverseJoinColumns = @JoinColumn(name = "fk_u_id")
+    )
+    @Builder.Default
+    private List<User> students = new ArrayList<>();
+
+    public boolean isOwnedBy(Long userId) {
+        return this.teacherId != null && this.teacherId.equals(userId);
+    }
 
 }

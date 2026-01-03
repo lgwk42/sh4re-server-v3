@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.subject.presentation.controller;
 
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
 import com.process.sh4re.domain.subject.application.data.DeleteSubjectData;
@@ -16,6 +17,7 @@ import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectDtoMapp
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -31,9 +33,10 @@ public class TeacherSubjectController {
 
     @PostMapping
     public ApiResponse<CreateSubjectDto.Response> createSubject(
+            @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateSubjectDto.Request request) {
         
-        CreateSubjectData.Command command = request.toCommand();
+        CreateSubjectData.Command command = request.toCommand(authUser.toActor());
         CreateSubjectData.Result result = createSubjectUseCase.createSubject(command);
         CreateSubjectDto.Response response = createSubjectDtoMapper.toResponse(result);
 
@@ -42,10 +45,11 @@ public class TeacherSubjectController {
 
     @PatchMapping("/{id}")
     public ApiResponse<UpdateSubjectDto.Response> updateSubject(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody UpdateSubjectDto.Request request) {
         
-        UpdateSubjectData.Command command = request.toCommand(id);
+        UpdateSubjectData.Command command = request.toCommand(authUser.toActor(), id);
         UpdateSubjectData.Result result = updateSubjectUseCase.updateSubject(command);
         UpdateSubjectDto.Response response = updateSubjectDtoMapper.toResponse(result);
 
@@ -53,9 +57,11 @@ public class TeacherSubjectController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteSubjectDto.Response> deleteSubject(@PathVariable Long id) {
+    public ApiResponse<DeleteSubjectDto.Response> deleteSubject(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id) {
         
-        DeleteSubjectData.Command command = DeleteSubjectData.Command.from(id);
+        DeleteSubjectData.Command command = DeleteSubjectData.Command.from(authUser.toActor(), id);
         DeleteSubjectData.Result result = deleteSubjectUseCase.deleteSubject(command);
         DeleteSubjectDto.Response response = deleteSubjectDtoMapper.toResponse(result);
 

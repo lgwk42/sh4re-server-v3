@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.subject.presentation.dto;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,8 +18,9 @@ public class UpdateSubjectDto {
             @NotNull(message = "학년은 필수 입력값입니다.")
             Integer grade
     ) {
-        public UpdateSubjectData.Command toCommand(Long subjectId) {
+        public UpdateSubjectData.Command toCommand(Actor actor, Long subjectId) {
             return UpdateSubjectData.Command.builder()
+                    .actor(actor)
                     .subjectId(subjectId)
                     .name(this.name())
                     .description(this.description())

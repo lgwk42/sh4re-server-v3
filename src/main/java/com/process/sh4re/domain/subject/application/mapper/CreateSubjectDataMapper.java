@@ -8,15 +8,15 @@ import org.springframework.stereotype.Component;
 public class CreateSubjectDataMapper {
     public CreateSubjectData.Result toResult(Subject subject) {
         return CreateSubjectData.Result.builder()
-                .id(subject.getSubjectId())
-                .name(subject.getSubjectName())
-                .description(subject.getSubjectDescription())
+                .id(subject.getId())
+                .name(subject.getName())
+                .description(subject.getDescription())
                 .year(getYearFromSubject(subject))
-                .grade(subject.getSubjectGrade())
+                .grade(subject.getGrade())
                 .build();
     }
 
     private Integer getYearFromSubject(Subject subject) {
-        return subject.getSubjectYear();
+        return subject.getYear();
     }
 }

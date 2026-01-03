@@ -19,12 +19,12 @@ public class GetSubjectsListDataMapper {
 
     private GetSubjectsListData.SubjectResult toSubjectResult(Subject subject) {
         return GetSubjectsListData.SubjectResult.builder()
-                .id(subject.getSubjectId())
-                .name(subject.getSubjectName())
-                .description(subject.getSubjectDescription())
+                .id(subject.getId())
+                .name(subject.getName())
+                .description(subject.getDescription())
                 .year(getYearFromClassPlacement(subject))
-                .grade(subject.getSubjectGrade())
-                .createdAt(subject.getSubjectCreatedAt().toString())
+                .grade(subject.getGrade())
+                .createdAt(subject.getCreatedAt().toString())
                 .author(toAuthorResult(subject))
                 .build();
     }
@@ -40,6 +40,6 @@ public class GetSubjectsListDataMapper {
     }
 
     private Integer getYearFromClassPlacement(Subject subject) {
-        return subject.getSubjectYear();
+        return subject.getYear();
     }
 }

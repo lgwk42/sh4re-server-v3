@@ -13,7 +13,6 @@ public class FindAssignmentDetailedDtoMapper {
                 .unitId(result.unitId())
                 .title(result.title())
                 .description(result.description())
-                .attachedFiles(result.attachedFiles())
                 .testCases(result.testCases())
                 .mySubmission(result.mySubmission())
                 .deadline(result.deadline())

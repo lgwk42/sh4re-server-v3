@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.exception;
 
 import com.process.sh4re.domain.assignment.statuscode.AssignmentStatusCode;
-import com.process.sh4re.domain.common.exception.NotFoundException;
+import com.process.sh4re.domain.exception.exception.NotFoundException;
 
 public class DaeHyeongNotFoundException extends NotFoundException {
     public DaeHyeongNotFoundException() {

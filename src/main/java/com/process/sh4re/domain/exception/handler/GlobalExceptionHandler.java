@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.exception.handler;
 
 import com.process.sh4re.domain.common.dto.ErrorResponse;
-import com.process.sh4re.domain.common.exception.ApplicationException;
+import com.process.sh4re.domain.exception.exception.ApplicationException;
 import com.process.sh4re.domain.exception.mapper.HttpStatusMapper;
 import com.process.sh4re.domain.common.statuscode.CommonStatusCode;
 import com.process.sh4re.domain.common.statuscode.StatusCode;

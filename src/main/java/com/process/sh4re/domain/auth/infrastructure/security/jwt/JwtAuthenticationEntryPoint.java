@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.auth.exception.unauthorized.TokenEmptyException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.common.dto.ErrorResponse;
-import com.process.sh4re.domain.common.exception.ApplicationException;
+import com.process.sh4re.domain.exception.exception.ApplicationException;
 import com.process.sh4re.global.util.HttpRequestEndpointUtil;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;

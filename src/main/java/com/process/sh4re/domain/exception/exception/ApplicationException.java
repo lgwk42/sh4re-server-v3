@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.common.exception;
+package com.process.sh4re.domain.exception.exception;
 
 import com.process.sh4re.domain.common.statuscode.StatusCode;
 import lombok.Getter;

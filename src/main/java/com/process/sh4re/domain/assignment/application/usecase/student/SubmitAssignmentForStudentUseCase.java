@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.usecase;
+package com.process.sh4re.domain.assignment.application.usecase.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.domain.entity.*;

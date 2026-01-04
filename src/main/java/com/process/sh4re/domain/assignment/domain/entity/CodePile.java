@@ -27,8 +27,8 @@ public class CodePile {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "submission_id", nullable = false)
-    private MySubmission submission;
+    @JoinColumn(name = "user_assignment_id")
+    private UserAssignment userAssignment;
 
     // JSONB 컬럼
     @JdbcTypeCode(SqlTypes.JSON)

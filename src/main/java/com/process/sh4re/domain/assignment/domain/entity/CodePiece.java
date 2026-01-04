@@ -30,5 +30,5 @@ public class CodePiece {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "submission_id", nullable = false)
-    private MySubmission submission;
+    private UserAssignment userAssignment;
 }

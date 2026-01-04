@@ -1,25 +1,32 @@
 package com.process.sh4re.domain.assignment.application.usecase;
 
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
-import com.process.sh4re.domain.assignment.application.mapper.entity.AttachedFileMapper;
-import com.process.sh4re.domain.assignment.application.mapper.entity.CodePieceMapper;
-import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.assignment.domain.entity.AttachedFile;
-import com.process.sh4re.domain.assignment.domain.entity.CodePiece;
+import com.process.sh4re.domain.assignment.domain.entity.*;
+import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.repository.ClassAssignmentRepository;
+import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
+import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
+import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.exception.notfound.ClassPlacementNotFoundException;
+import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 @RequiredArgsConstructor
 public class SubmitAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
     private final AssignmentRepository assignmentRepository;
-    private final MySubmissionRepository mySubmissionRepository;
+    private final UserAssignmentRepository userAssignmentRepository;
+    private final UserRepository userRepository;
+    private final ClassAssignmentRepository classAssignmentRepository;
+    private final ClassPlacementRepository classPlacementRepository;
 
     // 과제 제출
     public SubmitAssignmentsData.Result execute(SubmitAssignmentsData.Command command) {
@@ -27,24 +34,30 @@ public class SubmitAssignmentForStudentUseCase {
 
         Assignment assignment = assignmentRepository.findById(command.id())
                 .orElseThrow(AssignmentNotFoundException::new);
-        //TODO: 할당되었는지 확인
 
-        List<AttachedFile> attachedFiles = AttachedFileMapper.toEntityList(command.attachedFiles());
+        User user = userRepository.findById(command.actor().userId())
+                .orElseThrow(UserNotFoundException::new);
 
-        MySubmission mySubmission = MySubmission.builder()
-                .userId(command.actor().userId())
-                .assignment(assignment)
-                .attachedFiles(attachedFiles)
+        ClassPlacement classPlacement = classPlacementRepository.findByUserId(user.getId())
+                .orElseThrow(ClassPlacementNotFoundException::new);
+
+        ClassAssignment classAssignment = classAssignmentRepository
+                .findByClassPlacement_IdAndAssignment_Id(classPlacement.getId(), assignment.getId())
+                .orElseThrow(ClassAssignmentNotFoundException::new);
+
+        UserAssignment userAssignment = UserAssignment.builder()
+                .user(user)
+                .classAssignment(classAssignment)
+                .status(AssignmentStatus.SUBMITTED)
+                .codePile(command.codePile())
+                .codePieces(command.codePieces())
+                .attachedFiles(command.attachedFiles())
                 .build();
 
-        List<CodePiece> codePieces = CodePieceMapper.toEntityList(command.codePieces(), mySubmission);
-
-        mySubmission.setCodePieces(codePieces);
-
-        mySubmissionRepository.save(mySubmission);
+        userAssignmentRepository.save(userAssignment);
 
         return SubmitAssignmentsData.Result.builder()
-                .id(mySubmission.getAssignment().getId())
+                .id(userAssignment.getClassAssignment().getAssignment().getId())
                 .build();
     }
 }

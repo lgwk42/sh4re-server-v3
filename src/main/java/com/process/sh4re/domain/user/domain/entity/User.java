@@ -85,9 +85,11 @@ public class User {
         return role == Role.ADMIN;
     }
 
-    public void changeUsername(String username) {
-        this.username = username;
+    public void changeEmail(String email) {
+        this.email = email;
     }
+
+    public void changeUsername(String username) { this.username = username; }
 
     public void changePassword(String encodedPassword) {
         this.password = encodedPassword;

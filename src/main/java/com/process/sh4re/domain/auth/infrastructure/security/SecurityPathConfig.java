@@ -87,6 +87,7 @@ public class SecurityPathConfig {
             // User Management
             new EndpointConfig("/api/users/management/students", HttpMethod.GET, true, teacher),
             new EndpointConfig("/api/users/management/students", HttpMethod.POST, true, teacher),
+            new EndpointConfig("/api/users/management/students", HttpMethod.PATCH, true, teacher),
             // Subject
             new EndpointConfig("/api/subjects", HttpMethod.GET, true),
             new EndpointConfig("/api/subjects", HttpMethod.POST, true, teacher),

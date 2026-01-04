@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.user.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.process.sh4re.domain.school.domain.School;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

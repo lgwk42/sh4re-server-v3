@@ -24,12 +24,17 @@ public class CreateCodeUseCase {
         Subject subject = subjectRepository.findById(command.subjectId())
                 .orElseThrow(SubjectNotFoundException::new);
 
+        // 입력값 trim 처리
+        String title = command.title().trim();
+        String description = command.description().trim();
+        String content = command.code().trim();
+
         // Code 엔티티 생성
         Code code = Code.builder()
-                .title(command.title())
+                .title(title)
                 .language(command.language())
-                .description(command.description())
-                .content(command.code())
+                .description(description)
+                .content(content)
                 .subjectId(subject.getId())
                 .userId(command.actor().userId())
                 .isHidden(false)

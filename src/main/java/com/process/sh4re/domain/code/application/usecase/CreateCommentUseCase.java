@@ -29,9 +29,12 @@ public class CreateCommentUseCase {
         // Code 조회 권한 확인 (댓글을 달려면 코드를 볼 수 있어야 함)
         codeAccessPolicy.assertCanView(command.actor(), code);
 
+        // 입력값 trim 처리
+        String content = command.content().trim();
+
         // Comment 생성
         Comment comment = Comment.builder()
-                .content(command.content())
+                .content(content)
                 .codeId(code.getId())
                 .userId(command.actor().userId())
                 .build();

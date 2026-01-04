@@ -3,8 +3,6 @@ package com.process.sh4re.domain.subject.application.usecase;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
 import com.process.sh4re.domain.subject.application.mapper.CreateSubjectDataMapper;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
-import com.process.sh4re.domain.subject.exception.SubjectDescriptionBlankException;
-import com.process.sh4re.domain.subject.exception.SubjectNameBlankException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,16 +22,9 @@ public class CreateSubjectUseCase {
         // 인가 검증: 교사만 과목 생성 가능
         subjectAccessPolicy.assertCanCreate(command.actor());
         
-        // 공백 검증 및 trim
+        // 입력값 trim 처리
         String name = command.name().trim();
         String description = command.description().trim();
-        
-        if (name.isBlank()) {
-            throw new SubjectNameBlankException();
-        }
-        if (description.isBlank()) {
-            throw new SubjectDescriptionBlankException();
-        }
         
         Subject subject = Subject.builder()
                 .name(name)

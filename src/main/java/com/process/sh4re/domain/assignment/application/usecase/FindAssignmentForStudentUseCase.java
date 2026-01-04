@@ -6,11 +6,9 @@ import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmen
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
-import com.process.sh4re.domain.assignment.repository.MySubmissionRepository;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.UserNotFoundException;

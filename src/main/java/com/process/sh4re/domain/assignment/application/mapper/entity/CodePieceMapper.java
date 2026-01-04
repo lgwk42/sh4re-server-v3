@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.assignment.application.mapper.entity;
 
 import com.process.sh4re.domain.assignment.domain.entity.CodePiece;
-import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import org.springframework.stereotype.Component;
 

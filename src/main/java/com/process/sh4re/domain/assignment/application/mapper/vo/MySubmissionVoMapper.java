@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.assignment.application.mapper.vo;
 
-import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import com.process.sh4re.domain.assignment.vo.CodePileVo;

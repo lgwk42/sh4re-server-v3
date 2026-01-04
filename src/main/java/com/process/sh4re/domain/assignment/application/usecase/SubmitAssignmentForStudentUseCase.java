@@ -6,9 +6,7 @@ import com.process.sh4re.domain.assignment.application.mapper.entity.CodePieceMa
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.AttachedFile;
 import com.process.sh4re.domain.assignment.domain.entity.CodePiece;
-import com.process.sh4re.domain.assignment.domain.entity.MySubmission;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.repository.MySubmissionRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;

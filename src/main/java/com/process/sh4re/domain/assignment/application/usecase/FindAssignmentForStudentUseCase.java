@@ -68,12 +68,12 @@ public class FindAssignmentForStudentUseCase {
         Assignment assignment = userAssignment.getClassAssignment().getAssignment();
 
         // 테스트케이스 VO 변환
-        TestCasesVo.Vo testCasesVo = TestCasesVoMapper.toVo(assignment.getTestCases());
+        TestCasesVo.Vo testCasesVo = assignment.getTestCases();
 
         // 내 제출 정보는 UserAssignment에 이미 있음
         MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(userAssignment);
 
-        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
+        AttachedFilesVo.Vo attachedFiles = assignment.getAttachedFiles();
 
         // 작성자 정보
         User author = userRepository.findById(assignment.getAuthorId())

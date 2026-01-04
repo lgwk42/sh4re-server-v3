@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.exception.TokenEmptyException;
-import com.process.sh4re.domain.auth.exception.TokenExpiredException;
-import com.process.sh4re.domain.auth.exception.TokenInvalidException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenEmptyException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenExpiredException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenInvalidException;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -21,6 +22,20 @@ import org.springframework.util.StringUtils;
 @RequiredArgsConstructor
 public class JwtUtil {
     private final JwtTokenProvider jwtTokenProvider;
+
+    public static AuthUser getLoggedInUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return null;
+        }
+
+        Object principal = authentication.getPrincipal();
+        if (principal instanceof AuthUser authUser) {
+            return authUser;
+        }
+
+        return null;
+    }
 
     public void authenticateUser(HttpServletRequest request) {
         String jwt = extractTokenOrThrow(request);

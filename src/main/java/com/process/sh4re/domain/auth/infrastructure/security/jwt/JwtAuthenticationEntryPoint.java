@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenEmptyException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.common.dto.ErrorResponse;
 import com.process.sh4re.domain.common.exception.ApplicationException;
@@ -15,7 +16,6 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 
 import java.io.IOException;
 import com.process.sh4re.domain.common.statuscode.StatusCode;
@@ -36,7 +36,13 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         // invalid endpoint인 경우 response를 직접 작성하고 종료
         if(httpRequestEndpointUtil.isInvalidEndpointThenSetResponse(request, response)) return;
         // 만약 토큰이 없어서 에러가 발생했다면 응답을 설정하고 return
-        if (isEmptyJwtThenSetResponse(request, response)) return;
+        if (authException.getCause() instanceof TokenEmptyException) {
+            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            ErrorResponse body = ErrorResponse.of(AuthStatusCode.LOGIN_REQUIRED);
+            objectMapper.writeValue(response.getOutputStream(), body);
+            return;
+        };
 
         // 반환 타입 설정
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -65,17 +71,5 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         }
 
         return ErrorResponse.of(statusCode);
-    }
-
-    private boolean isEmptyJwtThenSetResponse(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String token = jwtUtil.getJwtFromRequest(request);
-        if (!StringUtils.hasText(token)) {
-            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            ErrorResponse body = ErrorResponse.of(AuthStatusCode.LOGIN_REQUIRED);
-            objectMapper.writeValue(response.getOutputStream(), body);
-            return true;
-        }
-        return false;
     }
 }

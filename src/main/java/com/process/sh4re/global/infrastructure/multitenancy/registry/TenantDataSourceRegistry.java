@@ -16,7 +16,7 @@ public class TenantDataSourceRegistry {
   private final TenantDataSourceFactory factory;
   private final Map<String, DataSource> dataSources = new ConcurrentHashMap<>();
 
-  public DataSource get(String tenantId) {
+  public DataSource getOrCreate(String tenantId) {
     return dataSources.computeIfAbsent(tenantId, factory::create);
   }
 

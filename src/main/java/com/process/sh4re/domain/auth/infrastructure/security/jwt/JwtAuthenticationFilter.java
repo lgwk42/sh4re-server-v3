@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
+import com.process.sh4re.domain.auth.exception.unauthorized.AuthenticationFailedException;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -12,17 +13,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final JwtUtil jwtUtil;
 
     // 토큰이 없으면 filter 생략
@@ -41,19 +41,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // jwt 검증만 포함한 try-catch
         try {
             jwtUtil.authenticateUser(request);
-        } catch (Exception e) {
-            log.error("Authentication failed: {}", e.getMessage());
+            filterChain.doFilter(request, response);
+        } catch (AuthenticationException ex) {
             SecurityContextHolder.clearContext();
             TenantContext.clear();
-            jwtAuthenticationEntryPoint.commence(request, response,
-                    new BadCredentialsException("Invalid token", e));
-            return;
-        }
-
-        try {
-            filterChain.doFilter(request, response);
-        }
-        finally {
+            throw ex;
+        } catch (Exception ex) {
+            SecurityContextHolder.clearContext();
+            TenantContext.clear();
+            throw new BadCredentialsException("JWT authentication failed", ex);
+        } finally {
             TenantContext.clear();
         }
     }

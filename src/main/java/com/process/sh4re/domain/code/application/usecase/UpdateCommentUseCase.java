@@ -26,8 +26,11 @@ public class UpdateCommentUseCase {
         // 인가 검증
         commentAccessPolicy.assertCanUpdate(command.actor(), comment);
 
+        // 입력값 trim 처리
+        String content = command.content().trim();
+
         // 수정
-        comment.updateContent(command.content());
+        comment.updateContent(content);
 
         Comment updatedComment = commentRepository.save(comment);
         return updateCommentDataMapper.toResult(updatedComment);

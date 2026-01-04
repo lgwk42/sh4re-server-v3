@@ -3,8 +3,6 @@ package com.process.sh4re.domain.subject.application.usecase;
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectData;
 import com.process.sh4re.domain.subject.application.mapper.UpdateSubjectDataMapper;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
-import com.process.sh4re.domain.subject.exception.SubjectDescriptionBlankException;
-import com.process.sh4re.domain.subject.exception.SubjectNameBlankException;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
@@ -30,16 +28,10 @@ public class UpdateSubjectUseCase {
         
         if (command.name() != null) {
             String name = command.name().trim();
-            if (name.isBlank()) {
-                throw new SubjectNameBlankException();
-            }
             subject.setName(name);
         }
         if (command.description() != null) {
             String description = command.description().trim();
-            if (description.isBlank()) {
-                throw new SubjectDescriptionBlankException();
-            }
             subject.setDescription(description);
         }
         if (command.year() != null) {

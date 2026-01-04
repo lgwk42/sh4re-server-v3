@@ -3,8 +3,6 @@ package com.process.sh4re.domain.subject.application.usecase;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectUnitData;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
-import com.process.sh4re.domain.subject.exception.UnitDescriptionBlankException;
-import com.process.sh4re.domain.subject.exception.UnitTitleBlankException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
@@ -30,16 +28,9 @@ public class CreateSubjectUnitUseCase {
         // 인가 검증: 교사이면서 자신의 과목에만 단원 추가 가능
         subjectAccessPolicy.assertCanModify(command.actor(), subject);
         
-        // 공백 검증 및 trim
+        // 입력값 trim 처리
         String title = command.title().trim();
         String description = command.description().trim();
-        
-        if (title.isBlank()) {
-            throw new UnitTitleBlankException();
-        }
-        if (description.isBlank()) {
-            throw new UnitDescriptionBlankException();
-        }
         
         // 해당 과목의 최대 orderIndex 조회
         Integer maxOrderIndex = unitRepository.findMaxOrderIndexBySubjectId(subjectId);

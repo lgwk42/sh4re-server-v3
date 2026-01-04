@@ -72,17 +72,17 @@ public class Code {
     private User owner;
 
     public void update(String title, String language, String description, String content) {
-        if (title != null && !title.isBlank()) {
-            this.title = title.trim();
+        if (title != null) {
+            this.title = title;
         }
-        if (language != null && !language.isBlank()) {
-            this.language = language.trim();
+        if (language != null) {
+            this.language = language;
         }
-        if (description != null && !description.isBlank()) {
-            this.description = description.trim();
+        if (description != null) {
+            this.description = description;
         }
-        if (content != null && !content.isBlank()) {
-            this.content = content.trim();
+        if (content != null) {
+            this.content = content;
         }
     }
 

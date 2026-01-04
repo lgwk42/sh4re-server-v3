@@ -3,8 +3,6 @@ package com.process.sh4re.domain.subject.application.usecase;
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectUnitData;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
-import com.process.sh4re.domain.subject.exception.UnitDescriptionBlankException;
-import com.process.sh4re.domain.subject.exception.UnitTitleBlankException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
@@ -38,16 +36,10 @@ public class UpdateSubjectUnitUseCase {
         // 업데이트
         if (command.title() != null) {
             String title = command.title().trim();
-            if (title.isBlank()) {
-                throw new UnitTitleBlankException();
-            }
             unit.setUnitTitle(title);
         }
         if (command.description() != null) {
             String description = command.description().trim();
-            if (description.isBlank()) {
-                throw new UnitDescriptionBlankException();
-            }
             unit.setUnitDescription(description);
         }
         if (command.orderIndex() != null) {

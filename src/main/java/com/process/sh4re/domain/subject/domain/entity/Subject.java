@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.subject.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -40,7 +41,7 @@ public class Subject {
     @Column(name = "sub_year", nullable = false)
     private Integer year;
 
-    @Column(name = "sub_description", nullable = false)
+    @Column(name = "sub_description")
     private String description;
 
     @Column(name = "sub_grade", nullable = false)
@@ -54,14 +55,28 @@ public class Subject {
     @JoinColumn(name = "fk_teacher_id", insertable = false, updatable = false)
     private User teacher;
 
+    @ElementCollection
+    @CollectionTable(name = "subject_students", joinColumns = @JoinColumn(name = "fk_sub_id"))
+    @Column(name = "fk_u_id")
+    @Builder.Default
+    private List<Long> studentIds = new ArrayList<>();
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
         name = "subject_students",
-        joinColumns = @JoinColumn(name = "fk_sub_id"),
-        inverseJoinColumns = @JoinColumn(name = "fk_u_id")
+        joinColumns = @JoinColumn(name = "fk_sub_id", insertable = false, updatable = false),
+        inverseJoinColumns = @JoinColumn(name = "fk_u_id", insertable = false, updatable = false)
     )
     @Builder.Default
     private List<User> students = new ArrayList<>();
+
+    @Transient
+    @Builder.Default
+    private List<Long> unitIds = new ArrayList<>();
+
+    @OneToMany(mappedBy = "subject", fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Unit> units = new ArrayList<>();
 
     public boolean isOwnedBy(Long userId) {
         return this.teacherId != null && this.teacherId.equals(userId);

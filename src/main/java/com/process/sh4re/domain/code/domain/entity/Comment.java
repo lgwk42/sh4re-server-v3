@@ -52,7 +52,7 @@ public class Comment {
     private User user;
 
     public void updateContent(String content) {
-        if (content != null && !content.isBlank()) {
+        if (content != null) {
             this.content = content;
         }
     }

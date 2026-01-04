@@ -27,8 +27,7 @@ public class GetSubjectsListData {
             Integer grade,
             String createdAt,
             TeacherResult teacher,
-            List<StudentResult> students,
-            List<UnitResult> units
+            List<StudentResult> students
     ) {
     }
 
@@ -45,15 +44,6 @@ public class GetSubjectsListData {
             Long id,
             String name,
             String profileUrl
-    ) {
-    }
-    
-    @Builder
-    public record UnitResult(
-            Long id,
-            String title,
-            String description,
-            Integer orderIndex
     ) {
     }
 }

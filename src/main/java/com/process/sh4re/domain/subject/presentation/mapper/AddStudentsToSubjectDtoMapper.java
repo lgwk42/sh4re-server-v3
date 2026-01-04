@@ -1,9 +1,8 @@
 package com.process.sh4re.domain.subject.presentation.mapper;
 
-import org.springframework.stereotype.Component;
-
 import com.process.sh4re.domain.subject.application.data.AddStudentsToSubjectData;
 import com.process.sh4re.domain.subject.presentation.dto.AddStudentsToSubjectDto;
+import org.springframework.stereotype.Component;
 
 @Component
 public class AddStudentsToSubjectDtoMapper {

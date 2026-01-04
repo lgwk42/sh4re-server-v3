@@ -2,11 +2,9 @@ package com.process.sh4re.domain.subject.application.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
-import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.domain.user.domain.entity.User;
 import org.springframework.stereotype.Component;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -30,7 +28,6 @@ public class GetSubjectsListDataMapper {
                 .createdAt(subject.getCreatedAt().toString())
                 .teacher(toTeacherResult(subject))
                 .students(toStudentResults(subject))
-                .units(toUnitResults(subject))
                 .build();
     }
 
@@ -60,25 +57,6 @@ public class GetSubjectsListDataMapper {
                 .id(student.getId())
                 .name(student.getName())
                 .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
-                .build();
-    }
-    
-    private List<GetSubjectsListData.UnitResult> toUnitResults(Subject subject) {
-        if (subject.getUnits() == null || subject.getUnits().isEmpty()) {
-            return List.of();
-        }
-        return subject.getUnits().stream()
-                .sorted(Comparator.comparing(Unit::getUnitOrderIndex))
-                .map(this::toUnitResult)
-                .collect(Collectors.toList());
-    }
-    
-    private GetSubjectsListData.UnitResult toUnitResult(Unit unit) {
-        return GetSubjectsListData.UnitResult.builder()
-                .id(unit.getUnitId())
-                .title(unit.getUnitTitle())
-                .description(unit.getUnitDescription())
-                .orderIndex(unit.getUnitOrderIndex())
                 .build();
     }
 }

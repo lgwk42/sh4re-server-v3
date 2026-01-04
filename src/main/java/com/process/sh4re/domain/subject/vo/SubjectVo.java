@@ -15,6 +15,5 @@ public record SubjectVo(
     @JsonProperty("created_at")
     String createdAt,
     TeacherVo teacher,
-    List<StudentVo> students,
-    List<UnitVo> units
+    List<StudentVo> students
 ) {}

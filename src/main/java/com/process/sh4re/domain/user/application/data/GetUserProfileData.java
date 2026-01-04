@@ -2,7 +2,7 @@ package com.process.sh4re.domain.user.application.data;
 
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.user.domain.enums.Role;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 public class GetUserProfileData {
@@ -24,7 +24,7 @@ public class GetUserProfileData {
         Integer studentNumber,
         School school,
         Integer admissionYear,
-        Instant createdAt
+        LocalDateTime createdAt
     ) {
     }
 }

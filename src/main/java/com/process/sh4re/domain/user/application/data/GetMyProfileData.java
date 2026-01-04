@@ -1,15 +1,16 @@
 package com.process.sh4re.domain.user.application.data;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.domain.user.domain.enums.Theme;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 public class GetMyProfileData {
     @Builder
     public record Command (
-        Long userId
+        Actor actor
     ) {
     }
 
@@ -26,7 +27,7 @@ public class GetMyProfileData {
         Role role,
         Theme theme,
         School school,
-        Instant createdAt
+        LocalDateTime createdAt
     ) {
     }
 }

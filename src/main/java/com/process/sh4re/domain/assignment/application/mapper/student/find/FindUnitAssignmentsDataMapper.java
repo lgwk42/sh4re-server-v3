@@ -3,7 +3,7 @@ package com.process.sh4re.domain.assignment.application.mapper.student.find;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
-import com.process.sh4re.domain.assignment.domain.entity.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -13,26 +13,26 @@ import java.util.Map;
 public class FindUnitAssignmentsDataMapper {
     public static List<FindUnitAssignmentsData.UnitAssignment> toUnitAssignments(
             Map<Long, List<FindAssignmentShallowData.Result>> unitMap,
-            List<Assignment> allAssignments
+            List<UserAssignment> allUserAssignments
     ) {
         return unitMap.entrySet().stream()
-                .map(entry -> mapUnitEntry(entry.getKey(), entry.getValue(), allAssignments))
+                .map(entry -> mapUnitEntry(entry.getKey(), entry.getValue(), allUserAssignments))
                 .toList();
     }
 
     private static FindUnitAssignmentsData.UnitAssignment mapUnitEntry(
             Long unitId,
             List<FindAssignmentShallowData.Result> unitAssignmentList,
-            List<Assignment> allAssignments
+            List<UserAssignment> allUserAssignments
     ) {
-        // 첫 번째 과제에서 단원 이름과 orderIndex 가져오기
-        Assignment firstAssignment = allAssignments.stream()
-                .filter(a -> a.getUnit().getId().equals(unitId))
+        // 첫 번째 UserAssignment에서 단원 이름과 orderIndex 가져오기
+        UserAssignment firstUserAssignment = allUserAssignments.stream()
+                .filter(ua -> ua.getClassAssignment().getAssignment().getUnit().getId().equals(unitId))
                 .findFirst()
                 .orElseThrow();
 
-        String unitName = firstAssignment.getUnit().getTitle();
-        Integer orderIndex = firstAssignment.getUnit().getOrderIndex();
+        String unitName = firstUserAssignment.getClassAssignment().getAssignment().getUnit().getTitle();
+        Integer orderIndex = firstUserAssignment.getClassAssignment().getAssignment().getUnit().getOrderIndex();
 
         // FindAssignmentsShallowData.Result 생성
         FindAssignmentsShallowData.Result assignmentsResult = FindAssignmentsShallowData.Result.builder()

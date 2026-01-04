@@ -44,8 +44,8 @@ public class UserController {
         @AuthenticationPrincipal AuthUser authUser
     ) {
         Actor actor = authUser.toActor();
-        ChangeThemeData.Command command = request.toCommand();
-        ChangeThemeData.Result result = changeThemeUseCase.execute(command, actor);
+        ChangeThemeData.Command command = request.toCommand(actor);
+        ChangeThemeData.Result result = changeThemeUseCase.execute(command);
 
         return ApiResponse.success(
             ChangeThemeDtoMapper.toResponse(result),
@@ -55,8 +55,11 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ApiResponse<GetMyProfileDto.Response> getMyProfile() {
-        GetMyProfileData.Command command = new GetMyProfileData.Command(0L);
+    public ApiResponse<GetMyProfileDto.Response> getMyProfile(
+        @AuthenticationPrincipal AuthUser authUser
+    ) {
+        Actor actor = authUser.toActor();
+        GetMyProfileData.Command command = new GetMyProfileData.Command(actor);
         GetMyProfileData.Result result = getMyProfileUseCase.execute(command);
 
         return ApiResponse.success(

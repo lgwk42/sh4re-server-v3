@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.user.presentation.dto;
 
 import com.process.sh4re.domain.user.vo.SchoolResponseVo;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 public class GetMyProfileDto {
@@ -17,7 +17,7 @@ public class GetMyProfileDto {
         String role,
         String theme,
         SchoolResponseVo school,
-        Instant createdAt
+        LocalDateTime createdAt
     ) {
     };
 }

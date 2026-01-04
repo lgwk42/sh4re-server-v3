@@ -15,5 +15,5 @@ public record SubjectVo(
     @JsonProperty("created_at")
     String createdAt,
     TeacherVo teacher,
-    List<StudentVo> students
+    List<StudentVo> students // TODO: unit도 줘야 하지 않을까?
 ) {}

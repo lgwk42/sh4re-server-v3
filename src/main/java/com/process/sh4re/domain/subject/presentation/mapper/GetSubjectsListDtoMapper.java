@@ -5,6 +5,7 @@ import com.process.sh4re.domain.subject.presentation.dto.GetSubjectsListDto;
 import com.process.sh4re.domain.subject.vo.StudentVo;
 import com.process.sh4re.domain.subject.vo.SubjectVo;
 import com.process.sh4re.domain.subject.vo.TeacherVo;
+import com.process.sh4re.domain.subject.vo.UnitVo;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.stream.Collectors;
 public class GetSubjectsListDtoMapper {
     public GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
         return GetSubjectsListDto.Response.builder()
-                .data(result.subjects().stream()
+                .subjects(result.subjects().stream()
                         .map(this::toSubjectVo)
                         .collect(Collectors.toList()))
                 .build();
@@ -30,6 +31,7 @@ public class GetSubjectsListDtoMapper {
                 .createdAt(subjectResult.createdAt())
                 .teacher(toTeacherVo(subjectResult.teacher()))
                 .students(toStudentVos(subjectResult.students()))
+                .units(toUnitVos(subjectResult.units()))
                 .build();
     }
 
@@ -58,6 +60,24 @@ public class GetSubjectsListDtoMapper {
                 .id(studentResult.id())
                 .name(studentResult.name())
                 .profileUrl(studentResult.profileUrl())
+                .build();
+    }
+
+    private List<UnitVo> toUnitVos(List<GetSubjectsListData.UnitResult> unitResults) {
+        if (unitResults == null || unitResults.isEmpty()) {
+            return List.of();
+        }
+        return unitResults.stream()
+                .map(this::toUnitVo)
+                .collect(Collectors.toList());
+    }
+
+    private UnitVo toUnitVo(GetSubjectsListData.UnitResult unitResult) {
+        return UnitVo.builder()
+                .id(unitResult.id())
+                .title(unitResult.title())
+                .description(unitResult.description())
+                .orderIndex(unitResult.orderIndex())
                 .build();
     }
 }

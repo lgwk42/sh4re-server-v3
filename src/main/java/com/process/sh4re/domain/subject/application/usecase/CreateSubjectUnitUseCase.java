@@ -39,7 +39,7 @@ public class CreateSubjectUnitUseCase {
                 .unitTitle(title)
                 .unitDescription(description)
                 .unitOrderIndex(maxOrderIndex + 1) // 최대 orderIndex + 1
-                .subjectId(subjectId)
+                .subject(subject)
                 .userId(command.actor().userId())
                 .build();
         

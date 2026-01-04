@@ -53,22 +53,16 @@ public class Code {
     @Builder.Default
     private Integer likeCount = 0;
 
-    @Column(name = "fk_subject_id", nullable = false)
-    private Long subjectId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_subject_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_subject_id", nullable = false)
     private Subject subject;
 
-    @Column(name = "fk_user_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    @JoinColumn(name = "owner_id")
     private User owner;
 
     public void update(String title, String language, String description, String content) {
@@ -103,6 +97,6 @@ public class Code {
     }
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.user != null && this.user.getId().equals(userId);
     }
 }

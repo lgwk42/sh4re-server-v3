@@ -5,6 +5,7 @@ import com.process.sh4re.domain.subject.application.mapper.CreateSubjectDataMapp
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,7 @@ public class CreateSubjectUseCase {
     private final SubjectRepository subjectRepository;
     private final CreateSubjectDataMapper createSubjectDataMapper;
     private final SubjectAccessPolicy subjectAccessPolicy;
+    private final UserRepository userRepository;
 
     public CreateSubjectData.Result createSubject(CreateSubjectData.Command command) {
         // 인가 검증: 교사만 과목 생성 가능
@@ -31,7 +33,7 @@ public class CreateSubjectUseCase {
                 .description(description)
                 .year(command.year())
                 .grade(command.grade())
-                .teacherId(command.actor().userId())
+                .teacher(userRepository.getReferenceById(command.actor().userId()))
                 .build();
         
         Subject savedSubject = subjectRepository.save(subject);

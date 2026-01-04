@@ -48,7 +48,7 @@ class UnitRepositoryTest {
         
         Long subjectId = subject.getId();
         Unit unit = Unit.builder()
-                .subjectId(subjectId)
+                .subject(subject)
                 .unitTitle("Test Unit")
                 .unitDescription("Test Description")
                 .unitOrderIndex(5)
@@ -79,7 +79,7 @@ class UnitRepositoryTest {
         Long subjectId = subject.getId();
         
         Unit unit1 = Unit.builder()
-                .subjectId(subjectId)
+                .subject(subject)
                 .unitTitle("Unit 1")
                 .unitDescription("Description 1")
                 .unitOrderIndex(1)
@@ -87,7 +87,7 @@ class UnitRepositoryTest {
                 .build();
         
         Unit unit2 = Unit.builder()
-                .subjectId(subjectId)
+                .subject(subject)
                 .unitTitle("Unit 2")
                 .unitDescription("Description 2")
                 .unitOrderIndex(3)
@@ -95,7 +95,7 @@ class UnitRepositoryTest {
                 .build();
         
         Unit unit3 = Unit.builder()
-                .subjectId(subjectId)
+                .subject(subject)
                 .unitTitle("Unit 3")
                 .unitDescription("Description 3")
                 .unitOrderIndex(2)
@@ -137,7 +137,7 @@ class UnitRepositoryTest {
         
         // targetSubjectId의 Unit들
         Unit unit1 = Unit.builder()
-                .subjectId(targetSubjectId)
+                .subject(targetSubject)
                 .unitTitle("Target Unit")
                 .unitDescription("Description")
                 .unitOrderIndex(2)
@@ -146,7 +146,7 @@ class UnitRepositoryTest {
         
         // otherSubjectId의 Unit (더 큰 orderIndex)
         Unit unit2 = Unit.builder()
-                .subjectId(otherSubjectId)
+                .subject(otherSubject)
                 .unitTitle("Other Unit")
                 .unitDescription("Description")
                 .unitOrderIndex(10)

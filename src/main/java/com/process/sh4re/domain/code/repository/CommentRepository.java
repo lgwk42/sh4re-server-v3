@@ -15,7 +15,7 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
         select c
         from Comment c
         left join fetch c.user
-        where c.codeId = :codeId
+        where c.code.id = :codeId
         order by c.createdAt asc
     """)
     List<Comment> findAllByCodeId(@Param("codeId") Long codeId);

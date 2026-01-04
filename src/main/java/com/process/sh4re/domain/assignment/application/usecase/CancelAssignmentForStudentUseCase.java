@@ -2,11 +2,16 @@ package com.process.sh4re.domain.assignment.application.usecase;
 
 import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.assignment.domain.enums.MySubmissionStatus;
+import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
+import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.exception.notfound.MySubmissionNotFoundException;
+import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
+import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -14,8 +19,9 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CancelAssignmentForStudentUseCase {
     private final AssignmentRepository assignmentRepository;
-    private final MySubmissionRepository mySubmissionRepository;
     private final CheckStudentPolicy checkStudentPolicy;
+    private final UserRepository userRepository;
+    private final UserAssignmentRepository userAssignmentRepository;
 
     // 제출 취소
     public CancelAssignmentsData.Result execute(CancelAssignmentsData.Command command) {
@@ -24,13 +30,17 @@ public class CancelAssignmentForStudentUseCase {
         Assignment assignment = assignmentRepository.findById(command.id())
                 .orElseThrow(AssignmentNotFoundException::new);
 
-        MySubmission mySubmission = mySubmissionRepository.findByAssignmentIdAndActorId(assignment.getId(), command.actor().userId())
-                .orElseThrow(MySubmissionNotFoundException::new);
+        User user = userRepository.findById(command.actor().userId())
+                .orElseThrow(UserNotFoundException::new);
 
-        mySubmission.setStatus(MySubmissionStatus.CANCELED);
+        UserAssignment userAssignment = userAssignmentRepository
+                .findByAssignmentIdAndUserId(assignment.getId(), user.getId())
+                .orElseThrow(UserAssignmentNotFoundException::new);
+
+        userAssignment.setStatus(AssignmentStatus.PENDING);
 
         return CancelAssignmentsData.Result.builder()
-                .id(mySubmission.getAssignment().getId())
+                .id(userAssignment.getClassAssignment().getAssignment().getId())
                 .build();
     }
 }

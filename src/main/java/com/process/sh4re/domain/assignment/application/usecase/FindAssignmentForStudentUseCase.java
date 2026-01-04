@@ -61,7 +61,7 @@ public class FindAssignmentForStudentUseCase {
         checkStudentPolicy.check(command.actor());
 
         // UserAssignment 조회 (JOIN FETCH로 필요한 모든 데이터 가져오기)
-        UserAssignment userAssignment = userAssignmentRepository.findByIdWithDetails(command.id())
+        UserAssignment userAssignment = userAssignmentRepository.findByAssignmentIdAndUserId(command.id(), command.actor().userId())
                 .orElseThrow(UserAssignmentNotFoundException::new);
 
         // Assignment 가져오기
@@ -73,11 +73,11 @@ public class FindAssignmentForStudentUseCase {
         // 내 제출 정보는 UserAssignment에 이미 있음
         MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(userAssignment);
 
+        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
+
         // 작성자 정보
         User author = userRepository.findById(assignment.getAuthorId())
                 .orElseThrow(UserNotFoundException::new);
-
-        AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
 
         // 최종 Result 반환
         return FindAssignmentDetailedDataMapper.toResult(

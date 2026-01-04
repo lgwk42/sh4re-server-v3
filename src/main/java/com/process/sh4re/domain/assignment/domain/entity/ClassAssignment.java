@@ -1,15 +1,9 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
-import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
-import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
-import com.process.sh4re.domain.assignment.vo.CodePileVo;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 import java.time.LocalDateTime;
 
 @Entity

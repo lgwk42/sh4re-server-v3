@@ -3,6 +3,7 @@ package com.process.sh4re.global.util;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.process.sh4re.domain.common.dto.ErrorResponse;
 import com.process.sh4re.domain.common.statuscode.CommonStatusCode;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -37,31 +38,37 @@ public class HttpRequestEndpointUtil {
         return true;
     }
 
-    private boolean isEndpointExist(HttpServletRequest request) {
+    public boolean isEndpointExist(HttpServletRequest request) {
+
+        // 1. 실제 요청만 검사 (ERROR, ASYNC 등 제외)
+        if (request.getDispatcherType() != DispatcherType.REQUEST) {
+            return true; // 보안 로직 스킵
+        }
+
+        // 2. 실제 요청 URI 추출
+        String requestUri = request.getRequestURI();
+        String method = request.getMethod();
+
         EndpointConfig[] endpointConfigs = SecurityPathConfig.endpointConfigs;
+
         for (EndpointConfig config : endpointConfigs) {
-            try {
-                boolean isMatch;
-                if (config.getMethod() != null) {
-                    isMatch = PathPatternRequestMatcher.withDefaults()
-                            .matcher(
-                                    config.getMethod(),
-                                    config.getPattern())
-                            .matches(request);
-                } else {
-                    isMatch = PathPatternRequestMatcher.withDefaults()
-                            .matcher(
-                                    config.getPattern()
-                            )
-                            .matches(request);
-                }
-                if (isMatch) {
-                    return true;
-                }
-            } catch (Exception e) {
-                return false;
+            PathPatternRequestMatcher matcher;
+
+            if (config.getMethod() != null) {
+                matcher = PathPatternRequestMatcher
+                    .withDefaults()
+                    .matcher(config.getMethod(), config.getPattern());
+            } else {
+                matcher = PathPatternRequestMatcher
+                    .withDefaults()
+                    .matcher(config.getPattern());
+            }
+
+            if (matcher.matches(request)) {
+                return true;
             }
         }
+
         return false;
     }
 }

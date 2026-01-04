@@ -72,7 +72,7 @@ public class SecurityPathConfig {
             new EndpointConfig("/swagger-ui.html"),
             // Auth
             new EndpointConfig("/api/auth/signin", HttpMethod.POST),
-            new EndpointConfig("/api/auth/register", HttpMethod.POST),
+            new EndpointConfig("/api/auth/signup", HttpMethod.POST),
             new EndpointConfig("/api/auth/refresh", HttpMethod.POST),
             new EndpointConfig("/api/auth/reset-password", HttpMethod.POST, true),
             new EndpointConfig("/api/auth/logout", HttpMethod.POST, true),
@@ -119,5 +119,7 @@ public class SecurityPathConfig {
             new EndpointConfig("/api/assignments", HttpMethod.PATCH, true, teacher),
             new EndpointConfig("/api/assignments", HttpMethod.DELETE, true, teacher),
             new EndpointConfig("/api/assignments/{id}", HttpMethod.GET, true),
+            // Users
+            new EndpointConfig("/api/users/theme", HttpMethod.PATCH, true),
     };
 }

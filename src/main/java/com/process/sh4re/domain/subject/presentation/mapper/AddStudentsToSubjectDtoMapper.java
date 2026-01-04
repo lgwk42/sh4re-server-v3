@@ -13,6 +13,9 @@ public class AddStudentsToSubjectDtoMapper {
         return AddStudentsToSubjectDto.Response.builder()
                 .subjectId(result.subjectId())
                 .addedCount(result.addedCount())
+                .addedStudentIds(result.addedStudentIds())
+                .duplicatedCount(result.duplicatedCount())
+                .duplicatedStudentIds(result.duplicatedStudentIds())
                 .build();
     }
 }

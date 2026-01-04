@@ -3,6 +3,7 @@ package com.process.sh4re.domain.subject.presentation.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.subject.application.data.AddStudentsToSubjectData;
+import com.process.sh4re.domain.subject.vo.StudentVo;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Builder;
 
@@ -27,7 +28,13 @@ public class AddStudentsToSubjectDto {
             @JsonProperty("subject_id")
             Long subjectId,
             @JsonProperty("added_count")
-            Integer addedCount
+            Integer addedCount,
+            @JsonProperty("added_student_ids")
+            List<StudentVo> addedStudentIds,
+            @JsonProperty("duplicated_count")
+            Integer duplicatedCount,
+            @JsonProperty("duplicated_student_ids")
+            List<StudentVo> duplicatedStudentIds
     ) {
     }
 }

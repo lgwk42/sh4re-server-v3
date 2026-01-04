@@ -8,7 +8,7 @@ import java.util.List;
 public class GetSubjectsListDto {
     @Builder
     public record Response(
-            List<SubjectVo> data
+            List<SubjectVo> subjects
     ) {
     }
 }

@@ -46,9 +46,9 @@ public class UserAssignment {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private AttachedFilesVo attachedFiles;
+    private AttachedFilesVo.Vo attachedFiles;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private CodePiecesVo codePieces;
+    private CodePiecesVo.Vo codePieces;
 }

@@ -7,7 +7,7 @@ import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
-import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
@@ -59,24 +59,22 @@ public class FindAssignmentForStudentUseCase {
     public FindAssignmentDetailedData.Result execute(FindAssignmentDetailedData.Command command) {
         // 학생 권한 체크
         checkStudentPolicy.check(command.actor());
-        //TODO: 수강중인 학생인지 확인
 
-        // 과제 조회
-        Assignment assignment = assignmentRepository.findById(command.id())
-                .orElseThrow(AssignmentNotFoundException::new);
-        //TODO: 할당되었는지 확인
+        // UserAssignment 조회 (JOIN FETCH로 필요한 모든 데이터 가져오기)
+        UserAssignment userAssignment = userAssignmentRepository.findByIdWithDetails(command.id())
+                .orElseThrow(UserAssignmentNotFoundException::new);
+
+        // Assignment 가져오기
+        Assignment assignment = userAssignment.getClassAssignment().getAssignment();
 
         // 테스트케이스 VO 변환
         TestCasesVo.Vo testCasesVo = TestCasesVoMapper.toVo(assignment.getTestCases());
 
-        // 내 제출 정보 조회
-        MySubmission mySubmission = mySubmissionRepository.findByAssignmentIdAndActorId(
-                        assignment.getId(), command.actor().userId())
-                .orElse(null);
+        // 내 제출 정보는 UserAssignment에 이미 있음
+        MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(userAssignment);
 
-        MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(mySubmission);
-
-        User user = userRepository.findById(command.id())
+        // 작성자 정보
+        User author = userRepository.findById(assignment.getAuthorId())
                 .orElseThrow(UserNotFoundException::new);
 
         AttachedFilesVo.Vo attachedFiles = AttachedFilesVoMapper.toVo(assignment.getAttachedFiles());
@@ -86,7 +84,7 @@ public class FindAssignmentForStudentUseCase {
                 assignment,
                 testCasesVo,
                 mySubmissionVo,
-                user.getName(),
+                author.getName(),
                 attachedFiles
         );
     }

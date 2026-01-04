@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UserAssignmentRepository extends JpaRepository<UserAssignment, Long> {
@@ -20,4 +21,13 @@ public interface UserAssignmentRepository extends JpaRepository<UserAssignment, 
             @Param("userId") Long userId,
             @Param("subjectId") Long subjectId
     );
+
+    @Query("SELECT ua FROM UserAssignment ua " +
+            "JOIN FETCH ua.user u " +
+            "JOIN FETCH ua.classAssignment ca " +
+            "JOIN FETCH ca.assignment a " +
+            "LEFT JOIN FETCH a.testCases tc " +
+            "LEFT JOIN FETCH a.attachedFiles af " +
+            "WHERE ua.id = :id")
+    Optional<UserAssignment> findByIdWithDetails(@Param("id") Long id);
 }

@@ -82,7 +82,8 @@ public class SecurityPathConfig {
             new EndpointConfig("/api/test/teacher", HttpMethod.GET, true, teacher),
             // User
             new EndpointConfig("/api/users/me", HttpMethod.GET, true),
-            new EndpointConfig("/api/users/theme", HttpMethod.POST, true),
+            new EndpointConfig("/api/users/theme", HttpMethod.PATCH, true),
+            new EndpointConfig("/api/users/{id}", HttpMethod.GET, true),
             // Subject
             new EndpointConfig("/api/subjects", HttpMethod.GET, true),
             new EndpointConfig("/api/subjects", HttpMethod.POST, true, teacher),
@@ -119,7 +120,5 @@ public class SecurityPathConfig {
             new EndpointConfig("/api/assignments", HttpMethod.PATCH, true, teacher),
             new EndpointConfig("/api/assignments", HttpMethod.DELETE, true, teacher),
             new EndpointConfig("/api/assignments/{id}", HttpMethod.GET, true),
-            // Users
-            new EndpointConfig("/api/users/theme", HttpMethod.PATCH, true),
     };
 }

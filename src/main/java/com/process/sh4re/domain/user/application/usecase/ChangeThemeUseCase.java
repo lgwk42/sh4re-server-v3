@@ -18,8 +18,8 @@ public class ChangeThemeUseCase {
 
   private final UserRepository userRepository;
 
-  public ChangeThemeData.Result execute(ChangeThemeData.Command command, Actor actor) {
-    User user = userRepository.findById(actor.userId()).orElseThrow(UserNotFoundException::new);
+  public ChangeThemeData.Result execute(ChangeThemeData.Command command) {
+    User user = userRepository.findById(command.actor().userId()).orElseThrow(UserNotFoundException::new);
 
     user.changeTheme(command.theme());
     User newUser = userRepository.save(user);

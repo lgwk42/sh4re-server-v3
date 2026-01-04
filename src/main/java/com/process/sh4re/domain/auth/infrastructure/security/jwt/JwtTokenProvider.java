@@ -1,9 +1,8 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
-import com.process.sh4re.domain.auth.application.usecase.RefreshUseCase;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
-import com.process.sh4re.domain.auth.exception.TokenInvalidException;
-import com.process.sh4re.domain.auth.exception.TokenExpiredException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenInvalidException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenExpiredException;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import io.jsonwebtoken.*;
@@ -25,7 +24,6 @@ import java.util.function.Function;
 @Component
 public class JwtTokenProvider {
 
-    private final RefreshUseCase refreshTokenService;
     @Value("${jwt.secret}")
     private String secretKey;
 
@@ -34,10 +32,6 @@ public class JwtTokenProvider {
 
     @Value("${jwt.refresh-token-expiration}")
     private long refreshTokenExpiration;
-
-    public JwtTokenProvider(RefreshUseCase refreshTokenService) {
-        this.refreshTokenService = refreshTokenService;
-    }
 
     private Key getSigningKey() {
         byte[] keyBytes = secretKey.getBytes(StandardCharsets.UTF_8);

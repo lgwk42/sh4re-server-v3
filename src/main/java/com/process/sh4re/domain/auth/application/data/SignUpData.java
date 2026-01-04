@@ -11,8 +11,11 @@ public class SignUpData {
             String name,
             Integer grade,
             Integer classNumber,
-            Integer studentNumber,
-            String schoolCode
-    ) {
-    }
+            Integer studentNumber
+    ) {}
+
+    @Builder
+    public record Result(
+        Long id
+    ) {}
 }

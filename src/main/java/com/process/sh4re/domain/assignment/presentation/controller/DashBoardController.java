@@ -1,13 +1,13 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.FindStudentAssignmentData;
-import com.process.sh4re.domain.assignment.application.usecase.*;
-import com.process.sh4re.domain.assignment.presentation.dto.FindStudentAssignmentDto;
-import com.process.sh4re.domain.assignment.presentation.mapper.FindStudentAssignmentDtoMapper;
-import com.process.sh4re.domain.assignment.vo.AssignmentsVo;
-import com.process.sh4re.domain.assignment.vo.ClassesVo;
-import com.process.sh4re.domain.assignment.vo.StudentsVo;
+import com.process.sh4re.domain.assignment.application.data.legacy.FindStudentAssignmentData;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.FindStudentAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.FindStudentAssignmentDtoMapper;
+import com.process.sh4re.domain.assignment.vo.legacy.AssignmentsVo;
+import com.process.sh4re.domain.assignment.vo.legacy.ClassesVo;
+import com.process.sh4re.domain.assignment.vo.legacy.StudentsVo;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

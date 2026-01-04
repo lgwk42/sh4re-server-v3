@@ -6,7 +6,7 @@ import com.process.sh4re.domain.notice.exception.NoticeNotFoundException;
 import com.process.sh4re.domain.notice.policy.NoticePolicy;
 import com.process.sh4re.domain.notice.repository.NoticeRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

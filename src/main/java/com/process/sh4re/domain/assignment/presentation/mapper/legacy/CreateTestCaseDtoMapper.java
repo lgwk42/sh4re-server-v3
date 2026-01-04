@@ -1,0 +1,17 @@
+package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+
+import com.process.sh4re.domain.assignment.application.data.legacy.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.CreateTestCaseDto;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CreateTestCaseDtoMapper {
+    public static CreateTestCaseDto.Response toResponse(CreateTestCaseData.Result result) {
+        return CreateTestCaseDto.Response.builder()
+                .id(result.id())
+                .input(result.input())
+                .output(result.output())
+                .isPublic(result.isPublic())
+                .build();
+    }
+}

@@ -1,17 +1,31 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.*;
+import com.process.sh4re.domain.assignment.application.data.legacy.*;
+import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.*;
-import com.process.sh4re.domain.assignment.presentation.dto.*;
-import com.process.sh4re.domain.assignment.presentation.mapper.*;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.dto.student.cancel.CancelAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindAssignmentDetailedDto;
+import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindUnitAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.dto.student.submit.SubmitAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.cancel.CancelAssignmentsDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindAssignmentDetailedDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.find.FindUnitAssignmentsDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.student.submit.SubmitAssignmentsDtoMapper;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/assignments")
@@ -19,11 +33,9 @@ import java.net.URI;
 public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
-    private final SubmitAssignmentsUseCase submitAssignmentsUseCase;
+    private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
-    private final FindAssignmentDetailedUseCase findAssignmentDetailedUseCase;
-    private final FindUnitAssignmentsUseCase findUnitAssignmentsUseCase;
-    private final CancelAssignmentUseCase cancelAssignmentUseCase;
+    private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
     private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixAssignmentUseCase fixAssignmentUseCase;
     private final FixTestCaseUseCase fixTestCaseUseCase;
@@ -32,6 +44,8 @@ public class AssignmentController {
     private final AssignAssignmentUseCase assignAssignmentUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
+
+    private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
     @PostMapping("/files/presign")
     public ApiResponse<PresignAssignmentDto.Response> uploadAssignment(
@@ -54,9 +68,17 @@ public class AssignmentController {
         return ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK);
     }
 
-    @GetMapping
-    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments() {
-        FindUnitAssignmentsData.Result result = findUnitAssignmentsUseCase.findUnitAssignments();
+    @GetMapping("/subject/{id}")
+    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        FindUnitAssignmentsData.Command command = FindUnitAssignmentsData.Command.builder()
+                .id(id)
+                .actor(actor)
+                .build();
+        FindUnitAssignmentsData.Result result = findAssignmentForStudentUseCase.execute(command);
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
@@ -64,9 +86,15 @@ public class AssignmentController {
 
     @GetMapping("/{id}")
     public ApiResponse<FindAssignmentDetailedDto.Response> findAssignmentDetailed(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
-        FindAssignmentDetailedData.Result result = findAssignmentDetailedUseCase.findAssignmentDetailed(id);
+        Actor actor = authUser.toActor();
+        FindAssignmentDetailedData.Command command = FindAssignmentDetailedData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        FindAssignmentDetailedData.Result result = findAssignmentForStudentUseCase.execute(command);
         FindAssignmentDetailedDto.Response response = FindAssignmentDetailedDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
@@ -74,11 +102,13 @@ public class AssignmentController {
 
     @PostMapping("/{id}/submit")
     public ApiResponse<SubmitAssignmentsDto.Response> submitAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody SubmitAssignmentsDto.Request request
     ) {
-        SubmitAssignmentsData.Command command = request.toCommand();
-        SubmitAssignmentsData.Result result = submitAssignmentsUseCase.submitAssignments(id, command);
+        Actor actor = authUser.toActor();
+        SubmitAssignmentsData.Command command = request.toCommand(actor, id);
+        SubmitAssignmentsData.Result result = submitAssignmentForStudentUseCase.execute(command);
         SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
@@ -86,9 +116,15 @@ public class AssignmentController {
 
     @DeleteMapping("/{id}/cancel")
     public ApiResponse<CancelAssignmentsDto.Response> cancelAssignments(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
-        CancelAssignmentsData.Result result = cancelAssignmentUseCase.cancelAssignment(id);
+        Actor actor = authUser.toActor();
+        CancelAssignmentsData.Command command = CancelAssignmentsData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.execute(command);
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);

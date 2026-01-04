@@ -36,19 +36,13 @@ public class Comment {
     @Column(columnDefinition = "TEXT", name = "cm_content", nullable = false)
     private String content;
 
-    @Column(name = "fk_co_id", nullable = false)
-    private Long codeId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_co_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
-    @Column(name = "owner_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
+    @JoinColumn(name = "owner_id", nullable = false)
     private User user;
 
     public void updateContent(String content) {
@@ -58,6 +52,6 @@ public class Comment {
     }
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.user != null && this.user.getId().equals(userId);
     }
 }

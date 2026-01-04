@@ -48,11 +48,8 @@ public class Subject {
     @Builder.Default
     private Integer grade = 0;
 
-    @Column(name = "fk_teacher_id")
-    private Long teacherId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_teacher_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_teacher_id")
     private User teacher;
 
     @ElementCollection
@@ -79,7 +76,7 @@ public class Subject {
     private List<Unit> units = new ArrayList<>();
 
     public boolean isOwnedBy(Long userId) {
-        return this.teacherId != null && this.teacherId.equals(userId);
+        return this.teacher != null && this.teacher.getId().equals(userId);
     }
 
     public boolean addStudent(Long studentId) {

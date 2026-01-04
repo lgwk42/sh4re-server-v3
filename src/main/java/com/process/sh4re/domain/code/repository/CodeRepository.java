@@ -23,9 +23,9 @@ public interface CodeRepository extends JpaRepository<Code, Long> {
     @Query("SELECT c FROM Code c " +
             "LEFT JOIN FETCH c.subject s " +
             "LEFT JOIN FETCH c.user u " +
-            "WHERE (:subjectId IS NULL OR c.subjectId = :subjectId) " +
-            "AND (:authorId IS NULL OR c.userId = :authorId) " +
-            "AND (:isHidden IS NULL OR c.isHidden = :isHidden OR c.userId = :currentUserId) " +
+            "WHERE (:subjectId IS NULL OR c.subject.id = :subjectId) " +
+            "AND (:authorId IS NULL OR c.user.id = :authorId) " +
+            "AND (:isHidden IS NULL OR c.isHidden = :isHidden OR c.user.id = :currentUserId) " +
             "ORDER BY " +
             "CASE WHEN :sortType = 'POPULAR' THEN c.likeCount END DESC, " +
             "CASE WHEN :sortType = 'RECENT' THEN c.createdAt END DESC, " +

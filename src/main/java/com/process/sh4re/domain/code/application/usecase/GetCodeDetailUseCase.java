@@ -34,7 +34,7 @@ public class GetCodeDetailUseCase {
         codeAccessPolicy.assertCanView(command.actor(), code);
 
         // 좋아요 여부 확인
-        boolean isLiked = codeLikeRepository.existsByCodeIdAndUserId(
+        boolean isLiked = codeLikeRepository.existsByCode_IdAndUser_Id(
                 command.codeId(),
                 command.actor().userId()
         );

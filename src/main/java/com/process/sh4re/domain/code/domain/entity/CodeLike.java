@@ -36,22 +36,16 @@ public class CodeLike {
     @Column(name = "col_updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", insertable = false, updatable = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "fk_co_id", nullable = false)
-    private Long codeId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.user != null && this.user.getId().equals(userId);
     }
 }

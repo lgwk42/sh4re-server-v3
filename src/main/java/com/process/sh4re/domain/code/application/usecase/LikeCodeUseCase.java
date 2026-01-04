@@ -7,6 +7,7 @@ import com.process.sh4re.domain.code.exception.CodeNotFoundException;
 import com.process.sh4re.domain.code.policy.CodeAccessPolicy;
 import com.process.sh4re.domain.code.repository.CodeLikeRepository;
 import com.process.sh4re.domain.code.repository.CodeRepository;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,7 @@ public class LikeCodeUseCase {
     private final CodeRepository codeRepository;
     private final CodeLikeRepository codeLikeRepository;
     private final CodeAccessPolicy codeAccessPolicy;
+    private final UserRepository userRepository;
 
     public LikeCodeData.Result execute(LikeCodeData.Command command) {
 
@@ -30,7 +32,7 @@ public class LikeCodeUseCase {
 
         // 좋아요 여부 확인
         Optional<CodeLike> existingLike = codeLikeRepository
-                .findByCodeIdAndUserId(command.codeId(), command.actor().userId());
+                .findByCode_IdAndUser_Id(command.codeId(), command.actor().userId());
 
         boolean isLiked;
         if (existingLike.isPresent()) {
@@ -41,8 +43,8 @@ public class LikeCodeUseCase {
         } else {
             // 좋아요 추가
             CodeLike codeLike = CodeLike.builder()
-                    .codeId(command.codeId())
-                    .userId(command.actor().userId())
+                    .code(codeRepository.getReferenceById(command.codeId()))
+                    .user(userRepository.getReferenceById(command.actor().userId()))
                     .build();
             codeLikeRepository.save(codeLike);
             codeRepository.increaseLikeCount(command.codeId());

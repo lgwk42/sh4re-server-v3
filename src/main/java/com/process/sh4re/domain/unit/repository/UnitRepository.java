@@ -11,10 +11,10 @@ import com.process.sh4re.domain.unit.domain.entity.Unit;
 
 @Repository
 public interface UnitRepository extends JpaRepository<Unit, Long> {
-    List<Unit> findAllBySubjectIdOrderByUnitOrderIndex(Long subjectId);
+    List<Unit> findAllBySubject_IdOrderByUnitOrderIndex(Long subjectId);
     
-    Optional<Unit> findByUnitIdAndSubjectId(Long unitId, Long subjectId);
+    Optional<Unit> findByUnitIdAndSubject_Id(Long unitId, Long subjectId);
     
-    @Query("SELECT COALESCE(MAX(u.unitOrderIndex), 0) FROM Unit u WHERE u.subjectId = :subjectId")
+    @Query("SELECT COALESCE(MAX(u.unitOrderIndex), 0) FROM Unit u WHERE u.subject.id = :subjectId")
     Integer findMaxOrderIndexBySubjectId(@Param("subjectId") Long subjectId);
 }

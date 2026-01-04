@@ -7,6 +7,7 @@ import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,7 @@ public class CreateCodeUseCase {
     private final CreateCodeDataMapper createCodeDataMapper;
     private final CodeRepository codeRepository;
     private final SubjectRepository subjectRepository;
+    private final UserRepository userRepository;
 
     public CreateCodeData.Result execute(CreateCodeData.Command command) {
         // Subject 유효성 검증
@@ -35,8 +37,8 @@ public class CreateCodeUseCase {
                 .language(command.language())
                 .description(description)
                 .content(content)
-                .subjectId(subject.getId())
-                .userId(command.actor().userId())
+                .subject(subject)
+                .user(userRepository.getReferenceById(command.actor().userId()))
                 .isHidden(false)
                 .likeCount(0)
                 .build();

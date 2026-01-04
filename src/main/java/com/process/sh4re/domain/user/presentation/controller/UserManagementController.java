@@ -4,13 +4,19 @@ import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.user.application.data.GetAllStudentsData;
+import com.process.sh4re.domain.user.application.data.RegisterStudentData;
 import com.process.sh4re.domain.user.application.usecase.GetAllStudentsUseCase;
+import com.process.sh4re.domain.user.application.usecase.RegisterStudentUseCase;
 import com.process.sh4re.domain.user.presentation.dto.GetAllStudentsDto;
+import com.process.sh4re.domain.user.presentation.dto.RegisterStudentDto;
 import com.process.sh4re.domain.user.presentation.mapper.GetAllStudentsDtoMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserManagementController {
 
     private final GetAllStudentsUseCase getAllStudentsUseCase;
+    private final RegisterStudentUseCase registerStudentUseCase;
 
     @GetMapping("/students")
     public ApiResponse<GetAllStudentsDto.Response> getAllStudents(
@@ -33,6 +40,21 @@ public class UserManagementController {
             GetAllStudentsDtoMapper.toResponse(result),
             "학생 목록을 성공적으로 조회했습니다.",
             HttpStatus.OK
+        );
+    }
+
+    @PostMapping("/students")
+    public ApiResponse<?> registerStudent(
+        @Valid @RequestBody RegisterStudentDto.Request request,
+        @AuthenticationPrincipal AuthUser authUser
+    ) {
+        Actor actor = authUser.toActor();
+        RegisterStudentData.Command command = request.toCommand(actor);
+        registerStudentUseCase.execute(command);
+
+        return ApiResponse.success(
+            "학생 정보가 성공적으로 등록되었습니다.",
+            HttpStatus.CREATED
         );
     }
 }

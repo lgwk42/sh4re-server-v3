@@ -13,4 +13,9 @@ public class UserManagementPolicy {
         if(actor.isTeacher()) return;
         throw new PermissionDeniedException();
     }
+
+    public void canWrite(Actor actor) {
+        if(actor.isTeacher()) return;
+        throw new PermissionDeniedException();
+    }
 }

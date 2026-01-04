@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
+import com.process.sh4re.domain.auth.exception.unauthorized.AuthenticationFailedException;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -21,7 +22,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final JwtUtil jwtUtil;
 
     // 토큰이 없으면 filter 생략
@@ -44,9 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             log.error("Authentication failed: {}", e.getMessage());
             SecurityContextHolder.clearContext();
             TenantContext.clear();
-            jwtAuthenticationEntryPoint.commence(request, response,
-                    new BadCredentialsException("Invalid token", e));
-            return;
+            throw new AuthenticationFailedException(e);
         }
 
         try {

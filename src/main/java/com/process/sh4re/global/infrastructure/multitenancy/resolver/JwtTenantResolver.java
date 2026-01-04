@@ -8,6 +8,8 @@ public class JwtTenantResolver implements TenantResolver {
 
   @Override
   public String resolve(HttpServletRequest request) {
+    String uri = request.getRequestURI();
+    if(uri.contains("/api/auth") && !uri.equals("/api/auth/logout")) return request.getHeader("X-Tenant-ID");
     return (String) request.getAttribute("tenantId");
   }
 }

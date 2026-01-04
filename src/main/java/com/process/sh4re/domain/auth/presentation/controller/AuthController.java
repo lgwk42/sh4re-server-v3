@@ -8,6 +8,7 @@ import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.auth.presentation.dto.*;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
+import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import com.process.sh4re.global.util.CookieFactory;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -48,7 +49,7 @@ public class AuthController {
         SignInData.Result result = signInUseCase.signIn(command);
 
         Cookie accessCookie = cookieFactory.accessToken(result.accessToken());
-        Cookie refreshCookie = cookieFactory.accessToken(result.refreshToken());
+        Cookie refreshCookie = cookieFactory.refreshToken(result.refreshToken());
 
         response.addCookie(accessCookie);
         response.addCookie(refreshCookie);

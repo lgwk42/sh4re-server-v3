@@ -12,6 +12,7 @@ import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -23,6 +24,7 @@ public class SignUpUseCase {
     private final ClassPlacementRepository classPlacementRepository;
     private final SchoolRepository schoolRepository;
     private final SignUpPolicy signUpPolicy;
+    private final PasswordEncoder passwordEncoder;
 
     // 회원가입
     @Transactional
@@ -33,23 +35,24 @@ public class SignUpUseCase {
 
         User user = User.builder()
                 .username(command.username())
-                .password(command.password())
+                .password(passwordEncoder.encode(command.password()))
                 .email(command.email())
                 .name(command.name())
                 .admissionYear(LocalDateTime.now().getYear())
                 .schoolId(school.getId())
                 .build();
 
+        userRepository.save(user);
+
         ClassPlacement classPlacement = ClassPlacement.builder()
             .grade(command.grade())
             .classNumber(command.classNumber())
             .studentNumber(command.studentNumber())
-            .user(user)
-            .year(LocalDateTime.now().getYear() - 1911)
+            .userId(user.getId())
+            .year(LocalDateTime.now().getYear())
             .build();
 
         classPlacementRepository.save(classPlacement);
-        userRepository.save(user);
 
         return SignUpDataMapper.toResult(user);
     }

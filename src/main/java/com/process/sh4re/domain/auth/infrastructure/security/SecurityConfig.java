@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.auth.infrastructure.security;
 
-import com.process.sh4re.domain.auth.infrastructure.security.jwt.SecurityExceptionHandler;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContextFilter;
 import com.process.sh4re.global.infrastructure.multitenancy.policy.TenantValidationFilter;
 import org.springframework.context.annotation.Bean;
@@ -38,8 +37,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
-        TenantContextFilter tenantContextFilter, TenantValidationFilter tenantValidationFilter,
-        SecurityExceptionHandler securityExceptionHandler) throws Exception {
+        TenantContextFilter tenantContextFilter, TenantValidationFilter tenantValidationFilter) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(AbstractHttpConfigurer::disable)
@@ -52,8 +50,7 @@ public class SecurityConfig {
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(tenantContextFilter, JwtAuthenticationFilter.class)
-                .addFilterBefore(securityExceptionHandler, TenantContextFilter.class)
-                .addFilterAfter(tenantValidationFilter, JwtAuthenticationFilter.class)
+                .addFilterAfter(tenantValidationFilter, ExceptionTranslationFilter.class)
                 .authorizeHttpRequests(authorize -> {
                     for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
                         var matcher = createRequestMatcher(endpoint);

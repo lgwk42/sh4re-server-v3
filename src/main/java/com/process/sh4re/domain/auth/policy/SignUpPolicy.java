@@ -4,7 +4,6 @@ import com.process.sh4re.domain.auth.application.data.SignUpData;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongClassNumberFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongGradeFormatException;
 import com.process.sh4re.domain.auth.exception.badrequest.WrongStudentNumberFormatException;
-import com.process.sh4re.domain.auth.exception.notfound.TenantIdNotFoundException;
 import com.process.sh4re.domain.school.repository.SchoolRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

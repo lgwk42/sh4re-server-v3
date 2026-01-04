@@ -2,7 +2,6 @@ package com.process.sh4re.domain.auth.application.usecase;
 
 import com.process.sh4re.domain.auth.application.data.SignUpData;
 import com.process.sh4re.domain.auth.application.mapper.SignUpDataMapper;
-import com.process.sh4re.domain.auth.exception.notfound.TenantIdNotFoundException;
 import com.process.sh4re.domain.auth.policy.SignUpPolicy;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.school.repository.SchoolRepository;

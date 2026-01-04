@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -40,17 +41,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // jwt 검증만 포함한 try-catch
         try {
             jwtUtil.authenticateUser(request);
-        } catch (Exception e) {
-            log.error("Authentication failed: {}", e.getMessage());
+            filterChain.doFilter(request, response);
+        } catch (AuthenticationException ex) {
             SecurityContextHolder.clearContext();
             TenantContext.clear();
-            throw new AuthenticationFailedException(e);
-        }
-
-        try {
-            filterChain.doFilter(request, response);
-        }
-        finally {
+            throw ex;
+        } catch (Exception ex) {
+            SecurityContextHolder.clearContext();
+            TenantContext.clear();
+            throw new BadCredentialsException("JWT authentication failed", ex);
+        } finally {
             TenantContext.clear();
         }
     }

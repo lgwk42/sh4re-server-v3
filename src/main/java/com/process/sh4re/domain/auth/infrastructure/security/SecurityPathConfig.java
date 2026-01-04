@@ -119,5 +119,7 @@ public class SecurityPathConfig {
             new EndpointConfig("/api/assignments", HttpMethod.PATCH, true, teacher),
             new EndpointConfig("/api/assignments", HttpMethod.DELETE, true, teacher),
             new EndpointConfig("/api/assignments/{id}", HttpMethod.GET, true),
+            // Users
+            new EndpointConfig("/api/users/theme", HttpMethod.PATCH, true),
     };
 }

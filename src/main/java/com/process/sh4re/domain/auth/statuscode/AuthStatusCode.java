@@ -38,7 +38,7 @@ public enum AuthStatusCode implements StatusCode {
     // 404
     USERNAME_NOT_FOUND("USERNAME_NOT_FOUND", "해당 아이디를 가진 유저가 존재하지 않습니다.", ErrorCategory.NOT_FOUND),
     EMAIL_NOT_FOUND("EMAIL_NOT_FOUND", "존재하지 않는 이메일입니다.", ErrorCategory.NOT_FOUND),
-    TENANT_ID_NOT_FOUND("TENANT_ID_NOT_FOUND", "존재하지 않는 테넌트 아이디입니다.", ErrorCategory.NOT_FOUND),
+    INCORRECT_TENANT_ID("INCORRECT_TENANT_ID", "테넌트 아이디가 존재하지 않거나 잘못되었습니다.", ErrorCategory.NOT_FOUND),
     USER_NOT_FOUND("USER_NOT_FOUND", "존재하지 않는 유저입니다.", ErrorCategory.NOT_FOUND),
 
     // 409

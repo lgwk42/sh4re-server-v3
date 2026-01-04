@@ -78,7 +78,9 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<GetUserProfileDto.Response> getUserProfile(@PathVariable Long id) {
+    public ApiResponse<GetUserProfileDto.Response> getUserProfile(
+        @PathVariable Long id
+    ) {
         GetUserProfileData.Command command = new GetUserProfileData.Command(id);
         GetUserProfileData.Result result = getUserProfileUseCase.execute(command);
 

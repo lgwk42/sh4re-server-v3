@@ -5,19 +5,25 @@ import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
+import com.process.sh4re.domain.subject.vo.StudentVo;
+import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
-@Transactional(transactionManager = "tenantTransactionManager")
+@Transactional(transactionManager = "tenantTransactionManager", rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class AddStudentsToSubjectUseCase {
     private final SubjectRepository subjectRepository;
     private final SubjectAccessPolicy subjectAccessPolicy;
+    private final UserRepository userRepository;
 
     public AddStudentsToSubjectData.Result addStudents(Long subjectId, AddStudentsToSubjectData.Command command) {
         // Subject 조회
@@ -27,23 +33,46 @@ public class AddStudentsToSubjectUseCase {
         // 인가 검증: 교사이면서 자신의 과목에만 학생 추가 가능
         subjectAccessPolicy.assertCanModify(command.actor(), subject);
 
-        // 기존 학생 ID 목록 조회
-        List<Long> existingStudentIds = subject.getStudentIds();
+        // 학생 엔티티 일괄 조회
+        List<User> students = userRepository.findAllById(command.studentIds());
+        Map<Long, User> studentMap = students.stream()
+                .collect(Collectors.toMap(User::getId, user -> user));
 
-        // 중복 제거: 새로 추가할 학생들만 필터링
-        List<Long> newStudentIds = command.studentIds().stream()
-                .filter(studentId -> !existingStudentIds.contains(studentId))
-                .distinct()
-                .collect(Collectors.toList());
+        // 학생 추가 및 분류
+        List<User> addedStudents = new ArrayList<>();
+        List<User> duplicatedStudents = new ArrayList<>();
 
-        // studentIds에 추가 (students는 읽기 전용)
-        existingStudentIds.addAll(newStudentIds);
+        for (Long studentId : command.studentIds()) {
+            User student = studentMap.get(studentId);
+            if (student == null) {
+                continue; // 존재하지 않는 학생 ID 무시
+            }
+
+            if (subject.addStudent(studentId)) {
+                addedStudents.add(student);
+            } else {
+                duplicatedStudents.add(student);
+            }
+        }
 
         subjectRepository.save(subject);
 
         return AddStudentsToSubjectData.Result.builder()
                 .subjectId(subjectId)
-                .addedCount(newStudentIds.size())
+                .addedCount(addedStudents.size())
+                .addedStudentIds(convertToStudentVos(addedStudents))
+                .duplicatedCount(duplicatedStudents.size())
+                .duplicatedStudentIds(convertToStudentVos(duplicatedStudents))
                 .build();
+    }
+
+    private List<StudentVo> convertToStudentVos(List<User> users) {
+        return users.stream()
+                .map(user -> StudentVo.builder()
+                        .id(user.getId())
+                        .name(user.getName())
+                        .profileUrl(null) // User 엔티티에 profileUrl 필드가 없으므로 null
+                        .build())
+                .collect(Collectors.toList());
     }
 }

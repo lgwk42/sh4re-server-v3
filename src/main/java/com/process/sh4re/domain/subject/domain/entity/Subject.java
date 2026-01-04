@@ -57,7 +57,7 @@ public class Subject {
 
     @ElementCollection
     @CollectionTable(name = "subject_students", joinColumns = @JoinColumn(name = "fk_sub_id"))
-    @Column(name = "fk_u_id")
+    @Column(name = "fk_student_id")
     @Builder.Default
     private List<Long> studentIds = new ArrayList<>();
 
@@ -65,7 +65,7 @@ public class Subject {
     @JoinTable(
         name = "subject_students",
         joinColumns = @JoinColumn(name = "fk_sub_id", insertable = false, updatable = false),
-        inverseJoinColumns = @JoinColumn(name = "fk_u_id", insertable = false, updatable = false)
+        inverseJoinColumns = @JoinColumn(name = "fk_student_id", insertable = false, updatable = false)
     )
     @Builder.Default
     private List<User> students = new ArrayList<>();
@@ -80,6 +80,14 @@ public class Subject {
 
     public boolean isOwnedBy(Long userId) {
         return this.teacherId != null && this.teacherId.equals(userId);
+    }
+
+    public boolean addStudent(Long studentId) {
+        if (studentId == null || this.studentIds.contains(studentId)) {
+            return false;
+        }
+        this.studentIds.add(studentId);
+        return true;
     }
 
 }

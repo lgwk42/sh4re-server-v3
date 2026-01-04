@@ -6,12 +6,17 @@ import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmen
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.ClassAssignment;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.repository.ClassAssignmentRepository;
+import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.vo.*;
+import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -25,7 +30,9 @@ import java.util.stream.Collectors;
 public class FindAssignmentForStudentUseCase {
     private final AssignmentRepository assignmentRepository;
     private final CheckStudentPolicy checkStudentPolicy;
-    private final MySubmissionRepository mySubmissionRepository;
+    private final ClassAssignmentRepository classAssignmentRepository;
+    private final UserAssignmentRepository userAssignmentRepository;
+    private final ClassPlacementRepository classPlacementRepository;
     private final UserRepository userRepository;
 
     // 단원별 과제 전체 조회
@@ -37,6 +44,11 @@ public class FindAssignmentForStudentUseCase {
         // subjectId 기준 할당된 전체 과제 조회
         List<Assignment> assignments = assignmentRepository.findAllBySubject_id(command.id());
         //TODO: 할당되었는지 확인
+
+        ClassPlacement classPlacement = classPlacementRepository.findByUserId(command.id())
+                .orElseThrow(ClassPlacement);
+
+        ClassAssignment classAssignment = classAssignmentRepository.findById()
 
         // Assignment -> FindAssignmentShallowData.Result 변환
         List<FindAssignmentShallowData.Result> shallowList = assignments.stream()

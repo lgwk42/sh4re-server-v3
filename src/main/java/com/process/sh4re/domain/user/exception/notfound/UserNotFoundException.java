@@ -1,14 +1,14 @@
-package com.process.sh4re.domain.user.exception;
+package com.process.sh4re.domain.user.exception.notfound;
 
 import com.process.sh4re.domain.common.exception.NotFoundException;
 import com.process.sh4re.domain.user.statuscode.UserStatusCode;
 
 public class UserNotFoundException extends NotFoundException {
     public UserNotFoundException() {
-      super(UserStatusCode.DAEHYEON_4_GO);
-      }
+          super(UserStatusCode.USER_NOT_FOUND);
+    }
 
     public UserNotFoundException(Throwable cause) {
-      super(UserStatusCode.DAEHYEON_4_GO, cause);
+        super(UserStatusCode.USER_NOT_FOUND, cause);
     }
 }

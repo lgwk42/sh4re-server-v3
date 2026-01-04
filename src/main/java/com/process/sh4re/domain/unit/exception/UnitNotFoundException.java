@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.unit.exception;
 
-import com.process.sh4re.domain.common.exception.NotFoundException;
+import com.process.sh4re.domain.exception.exception.NotFoundException;
 import com.process.sh4re.domain.unit.statuscode.UnitStatusCode;
 
 public class UnitNotFoundException extends NotFoundException {

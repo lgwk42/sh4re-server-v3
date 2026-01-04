@@ -69,6 +69,7 @@ public class UserController {
         );
     }
 
+    // TODO: 여기도 구현해야하긴 함 (but not MVP)
     @DeleteMapping("/me")
     public ApiResponse<?> withdrawUser() {
         WithdrawUserData.Command command = new WithdrawUserData.Command(0L);

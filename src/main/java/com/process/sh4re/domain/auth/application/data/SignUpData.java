@@ -16,6 +16,6 @@ public class SignUpData {
 
     @Builder
     public record Result(
-        Long id
+        Long userId
     ) {}
 }

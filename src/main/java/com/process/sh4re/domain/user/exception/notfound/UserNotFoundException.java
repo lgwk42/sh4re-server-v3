@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.user.exception.notfound;
 
-import com.process.sh4re.domain.common.exception.NotFoundException;
+import com.process.sh4re.domain.exception.exception.NotFoundException;
 import com.process.sh4re.domain.user.statuscode.UserStatusCode;
 
 public class UserNotFoundException extends NotFoundException {

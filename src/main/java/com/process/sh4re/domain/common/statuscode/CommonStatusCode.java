@@ -19,6 +19,12 @@ public enum CommonStatusCode implements StatusCode {
             ErrorCategory.NOT_FOUND
     ),
 
+    PERMISSION_DENIED(
+        "PERMISSION_DENIED",
+        "해당 작업을 수행할 권한이 없습니다.",
+        ErrorCategory.FORBIDDEN
+    ),
+
     INTERNAL_SERVER_ERROR(
             "INTERNAL_SERVER_ERROR",
             "서버에 오류가 발생했습니다.",

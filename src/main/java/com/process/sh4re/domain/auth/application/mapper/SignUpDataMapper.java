@@ -9,7 +9,7 @@ public class SignUpDataMapper {
 
   public static SignUpData.Result toResult(User user) {
     return SignUpData.Result.builder()
-        .id(user.getId())
+        .userId(user.getId())
         .build();
   }
 }

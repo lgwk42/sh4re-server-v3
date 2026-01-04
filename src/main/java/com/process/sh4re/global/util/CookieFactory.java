@@ -23,7 +23,7 @@ public class CookieFactory {
   }
 
   public Cookie refreshToken(String token) {
-    Cookie cookie = new Cookie("ACCESS_TOKEN", token);
+    Cookie cookie = new Cookie("REFRESH_TOKEN", token);
     cookie.setHttpOnly(true);
     cookie.setSecure(true);
     cookie.setPath("/");

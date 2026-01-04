@@ -24,12 +24,13 @@ public class SignInUseCase {
     public SignInData.Result signIn(SignInData.Command command) {
         signInPolicy.verify(command);
 
+        String tenantId = TenantContext.get();
         User user = userRepository.findUserByUsername(command.username()).orElseThrow(UserNotFoundException::new);
 
         if(!passwordEncoder.matches(command.password(), user.getPassword())) throw new InvalidCredentialsException();
 
-        String accessToken = jwtTokenProvider.generateAccessToken(user, TenantContext.get());
-        String refreshToken = jwtTokenProvider.generateRefreshToken(user, TenantContext.get());
+        String accessToken = jwtTokenProvider.generateAccessToken(user, tenantId);
+        String refreshToken = jwtTokenProvider.generateRefreshToken(user, tenantId);
 
         return SignInData.Result.builder()
                 .id(user.getId())

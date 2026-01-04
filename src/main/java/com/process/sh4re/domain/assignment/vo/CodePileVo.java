@@ -6,8 +6,8 @@ import lombok.Builder;
 @Builder
 public record CodePileVo(
         @NotNull(message = "파일들은 값이 있어야합니다.")
-        FilesVo files,
+        FilesVo.Vo files,
         @NotNull(message = "폴더들은 값이 있어야합니다.")
-        FoldersVo folders
+        FoldersVo.Vo folders
 ) {
 }

@@ -11,9 +11,9 @@ public record MySubmissionVo(
         CodePileVo codePile,
         @JsonProperty("code_pieces")
         @Valid
-        CodePiecesVo codePieces,
+        CodePiecesVo.Vo codePieces,
         @JsonProperty("attached_files")
         @Valid
-        AttachedFilesVo attachedFiles
+        AttachedFilesVo.Vo attachedFiles
 ) {
 }

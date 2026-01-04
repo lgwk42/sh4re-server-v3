@@ -8,7 +8,7 @@ import com.process.sh4re.domain.auth.exception.unauthorized.TokenInvalidExceptio
 import com.process.sh4re.domain.auth.infrastructure.security.jwt.JwtTokenProvider;
 import com.process.sh4re.domain.auth.repository.UserRefreshTokenRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import lombok.RequiredArgsConstructor;

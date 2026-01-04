@@ -25,32 +25,29 @@ import java.time.LocalDateTime;
 public class Unit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "un_id", unique = true, nullable = false)
-    private Long unitId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "un_created_at", nullable = false)
-    private LocalDateTime unitCreatedAt;
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "un_updated_at", nullable = false)
-    private LocalDateTime unitUpdatedAt;
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
 
-    @Column(name = "un_title", nullable = false)
-    private String unitTitle;
+    @Column(nullable = false)
+    private String title;
 
-    @Column(columnDefinition = "TEXT", name = "un_description", nullable = false)
-    private String unitDescription;
+    @Column(columnDefinition = "TEXT", nullable = false)
+    private String description;
 
-    @Column(name = "un_order_index", nullable = false)
-    private Integer unitOrderIndex;
+    @Column(nullable = false)
+    private Integer orderIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_sub_id", referencedColumnName = "sub_id", insertable = false, updatable = false)
+    @JoinColumn(name = "subject_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
-
-    private Long userId;
 }

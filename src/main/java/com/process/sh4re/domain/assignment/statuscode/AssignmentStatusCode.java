@@ -8,7 +8,12 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AssignmentStatusCode implements StatusCode {
-    DAEHYEON_4_GO("4_JOONG_CHOODOL", "대형사고가 발생했습니다.", ErrorCategory.BAD_REQUEST)
+    // 403
+    NOT_PROPER_ROLE("NOT_PROPER_ROLE", "적절하지 않은 역할입니다.", ErrorCategory.FORBIDDEN),
+
+    // 404
+    ASSIGNMENT_NOT_FOUND("ASSIGNMENT_NOT_FOUND", "존재하지 않는 과제입니다.", ErrorCategory.NOT_FOUND),
+    MY_SUBMISSION_NOT_FOUND("MY_SUBMISSION_NOT_FOUND", "존재하지 않는 제출물입니다.", ErrorCategory.NOT_FOUND),
     ;
 
     private final String code;

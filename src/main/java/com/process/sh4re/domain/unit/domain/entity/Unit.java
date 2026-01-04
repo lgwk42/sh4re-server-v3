@@ -55,6 +55,6 @@ public class Unit {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
-    @Column(name = "user_id")
+    @Column(name = "fk_user_id")
     private Long userId;
 }

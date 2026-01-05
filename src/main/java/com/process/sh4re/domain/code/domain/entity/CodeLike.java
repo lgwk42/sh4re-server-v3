@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "code_likes", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"fk_co_id", "user_id"})
+        @UniqueConstraint(columnNames = {"fk_code_id", "fk_user_id"})
     }
 )
 @Getter
@@ -24,7 +24,7 @@ public class CodeLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
-    private Long Id;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore

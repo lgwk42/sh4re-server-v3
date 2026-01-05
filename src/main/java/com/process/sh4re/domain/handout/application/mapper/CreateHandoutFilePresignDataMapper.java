@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component;
 public class CreateHandoutFilePresignDataMapper {
     public CreateHandoutFilePresignData.Result toResult(HandoutFile handoutFile, String uploadUrl) {
         return CreateHandoutFilePresignData.Result.builder()
-                .id(handoutFile.getHandoutFileId())
-                .title(handoutFile.getHandoutFileTitle())
-                .filename(handoutFile.getHandoutFilename())
-                .contentType(handoutFile.getHandoutFileContentType())
-                .size(handoutFile.getHandoutFileSize())
+                .id(handoutFile.getId())
+                .title(handoutFile.getName())
+                .filename(handoutFile.getName())
+                .contentType(handoutFile.getContentType())
+                .size(handoutFile.getSize())
                 .uploadUrl(uploadUrl)
                 .build();
     }

@@ -10,11 +10,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface HandoutRepository extends JpaRepository<Handout, Long> {
 
-    Page<Handout> findBySubject_IdOrderByHandOutOrderIndexAsc(Long subjectId, Pageable pageable);
 
-    @Query("SELECT h FROM Handout h LEFT JOIN FETCH h.attachedFiles WHERE h.subject.id = :subjectId ORDER BY h.handOutOrderIndex ASC")
+    @Query("SELECT h FROM Handout h LEFT JOIN FETCH h.attachedFiles WHERE h.subject.id = :subjectId ORDER BY h.orderIndex ASC")
     Page<Handout> findBySubjectIdWithFiles(Long subjectId, Pageable pageable);
 
-    @Query("SELECT h FROM Handout h LEFT JOIN FETCH h.attachedFiles LEFT JOIN FETCH h.subject WHERE h.handOutId = :handoutId")
+    @Query("SELECT h FROM Handout h LEFT JOIN FETCH h.attachedFiles LEFT JOIN FETCH h.subject WHERE h.id = :handoutId")
     Handout findByIdWithFilesAndSubject(Long handoutId);
 }

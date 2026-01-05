@@ -25,7 +25,7 @@ public class HandoutFileController {
     private final GetHandoutFileAccessDtoMapper getHandoutFileAccessDtoMapper;
 
     @PostMapping("/presign")
-    public ApiResponse<CreateHandoutFilePresignDto.Response> createPresignedUrl(
+    public ResponseEntity<ApiResponse<CreateHandoutFilePresignDto.Response>> createPresignedUrl(
             @Valid @RequestBody CreateHandoutFilePresignDto.Request request) {
 
         CreateHandoutFilePresignData.Command command = request.toCommand();
@@ -36,7 +36,7 @@ public class HandoutFileController {
     }
 
     @GetMapping("/{id}/access")
-    public ApiResponse<GetHandoutFileAccessDto.Response> getFileAccessUrl(
+    public ResponseEntity<ApiResponse<GetHandoutFileAccessDto.Response>> getFileAccessUrl(
             @PathVariable Long id) {
 
         GetHandoutFileAccessData.Command command = GetHandoutFileAccessData.Command.from(id);

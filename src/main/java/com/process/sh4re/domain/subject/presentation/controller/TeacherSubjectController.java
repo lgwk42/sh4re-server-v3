@@ -16,6 +16,7 @@ import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectDtoMapp
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -30,7 +31,7 @@ public class TeacherSubjectController {
     private final DeleteSubjectDtoMapper deleteSubjectDtoMapper;
 
     @PostMapping
-    public ApiResponse<CreateSubjectDto.Response> createSubject(
+    public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
             @Valid @RequestBody CreateSubjectDto.Request request) {
         
         CreateSubjectData.Command command = request.toCommand();
@@ -41,7 +42,7 @@ public class TeacherSubjectController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateSubjectDto.Response> updateSubject(
+    public ResponseEntity<ApiResponse<UpdateSubjectDto.Response>> updateSubject(
             @PathVariable Long id,
             @Valid @RequestBody UpdateSubjectDto.Request request) {
         
@@ -53,7 +54,7 @@ public class TeacherSubjectController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteSubjectDto.Response> deleteSubject(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<DeleteSubjectDto.Response>> deleteSubject(@PathVariable Long id) {
         
         DeleteSubjectData.Command command = DeleteSubjectData.Command.from(id);
         DeleteSubjectData.Result result = deleteSubjectUseCase.deleteSubject(command);

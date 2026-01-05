@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +32,7 @@ public class AuthController {
     private final CookieFactory cookieFactory;
 
     @PostMapping("/signup")
-    public ApiResponse<Void> signUp(
+    public ResponseEntity<ApiResponse<Void>> signUp(
             @Valid @RequestBody SignUpDto.Request request
     ) {
         SignUpData.Command command = request.toCommand();
@@ -41,7 +42,7 @@ public class AuthController {
     }
 
     @PostMapping("/signin")
-    public ApiResponse<SignInDto.Response> signIn(
+    public ResponseEntity<ApiResponse<SignInDto.Response>> signIn(
             @Valid @RequestBody SignInDto.Request request,
             HttpServletResponse response
     ) {
@@ -62,14 +63,14 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ApiResponse<Void> logOut() {
+    public ResponseEntity<ApiResponse<Void>> logOut() {
         logOutUseCase.logOut();
 
         return ApiResponse.success("로그아웃에 성공했습니다.", HttpStatus.OK);
     }
 
     @PostMapping("/reset-password/email")
-    public ApiResponse<Void> sendEmailForResetPassword(
+    public ResponseEntity<ApiResponse<Void>> sendEmailForResetPassword(
             @Valid @RequestBody SendEmailDto.Request request
     ) {
         SendEmailData.Command command = request.toCommand();
@@ -80,7 +81,7 @@ public class AuthController {
     }
 
     @PostMapping("/reset-password/token/verify")
-    public ApiResponse<Void> verifyTokenForResetPassword(
+    public ResponseEntity<ApiResponse<Void>> verifyTokenForResetPassword(
             @Valid @RequestBody VerifyTokenForResetPasswordDto.Request request
     ) {
         VerifyTokenForResetPasswordData.Command command = request.toCommand();
@@ -91,7 +92,7 @@ public class AuthController {
     }
 
     @PostMapping("/find-id/email")
-    public ApiResponse<Void> sendEmailForFindId(
+    public ResponseEntity<ApiResponse<Void>> sendEmailForFindId(
             @Valid @RequestBody SendEmailDto.Request request
     ) {
         SendEmailData.Command command = request.toCommand();
@@ -102,7 +103,7 @@ public class AuthController {
     }
 
     @PostMapping("/find-id/code/verify")
-    public ApiResponse<Void> verifyCodeForFindId(
+    public ResponseEntity<ApiResponse<Void>> verifyCodeForFindId(
             @Valid @RequestBody VerifyCodeForFindIdDto.Request request
     ) {
         VerifyCodeForFindIdData.Command command = request.toCommand();
@@ -113,7 +114,7 @@ public class AuthController {
     }
 
     @PostMapping("/find-id/token/verify")
-    public ApiResponse<Void> verifyTokenForFindId(
+    public ResponseEntity<ApiResponse<Void>> verifyTokenForFindId(
             @Valid @RequestBody VerifyTokenForFindIdDto.Request request
     ) {
         VerifyTokenForFindIdData.Command command = request.toCommand();
@@ -124,7 +125,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ApiResponse<Void> refresh(
+    public ResponseEntity<ApiResponse<Void>> refresh(
             @AuthenticationPrincipal AuthUser authUser
             ) {
         Actor actor = authUser.toActor();

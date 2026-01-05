@@ -11,6 +11,7 @@ import com.process.sh4re.domain.assignment.vo.legacy.StudentsVo;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -24,7 +25,7 @@ public class DashBoardController {
     private final FindStudentsAssignmentsUseCase findStudentsAssignmentsUseCase;
 
     @GetMapping("/classes")
-    public ApiResponse<ClassesVo> findDashboardClasses(
+    public ResponseEntity<ApiResponse<ClassesVo>> findDashboardClasses(
             @ModelAttribute Long subjectId
     ) {
         ClassesVo classes = findDashboardClassesUseCase.findDashboardClasses(subjectId);
@@ -33,7 +34,7 @@ public class DashBoardController {
     }
 
     @GetMapping("/classes/{classNumber}")
-    public ApiResponse<AssignmentsVo> findDashboardClass(
+    public ResponseEntity<ApiResponse<AssignmentsVo>> findDashboardClass(
             @JsonProperty("class_number") @PathVariable Integer classNumber,
             @JsonProperty("subject_id") @ModelAttribute Long subjectId
     ) {
@@ -43,7 +44,7 @@ public class DashBoardController {
     }
 
     @GetMapping("/classes/{classNumber}/assignments/{assignmentId}")
-    public ApiResponse<StudentsVo> findAssignmentsStudents(
+    public ResponseEntity<ApiResponse<StudentsVo>> findAssignmentsStudents(
             @JsonProperty("class_number") @PathVariable Integer classNumber,
             @JsonProperty("assignment_id") @PathVariable Long assignmentId
     ) {
@@ -53,7 +54,7 @@ public class DashBoardController {
     }
 
     @GetMapping("/assignments/{assignmentId}/students/{studentId}")
-    public ApiResponse<FindStudentAssignmentDto.Response> findStudentAssignment(
+    public ResponseEntity<ApiResponse<FindStudentAssignmentDto.Response>> findStudentAssignment(
             @JsonProperty("assignment_id") @PathVariable("assignmentId") Long assignmentId,
             @JsonProperty("student_id") @PathVariable("studentId") Long studentId
     ) {
@@ -64,7 +65,7 @@ public class DashBoardController {
     }
 
     @GetMapping("/students/{studentId}")
-    public ApiResponse<AssignmentsVo> findStudentsAssignments(
+    public ResponseEntity<ApiResponse<AssignmentsVo>> findStudentsAssignments(
             @JsonProperty("student_id") @PathVariable("studentId") Long studentId
     ) {
         AssignmentsVo assignments = findStudentsAssignmentsUseCase.findStudentsAssignments(studentId);

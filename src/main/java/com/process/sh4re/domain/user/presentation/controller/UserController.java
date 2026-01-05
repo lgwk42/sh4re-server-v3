@@ -20,6 +20,7 @@ import com.process.sh4re.domain.user.presentation.mapper.GetUserProfileDtoMapper
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,7 +40,7 @@ public class UserController {
     private final WithdrawUserUseCase withdrawUserUseCase;
 
     @PatchMapping("/theme")
-    public ApiResponse<ChangeThemeDto.Response> changeTheme(
+    public ResponseEntity<ApiResponse<ChangeThemeDto.Response>> changeTheme(
         @Valid @RequestBody ChangeThemeDto.Request request,
         @AuthenticationPrincipal AuthUser authUser
     ) {
@@ -55,7 +56,7 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ApiResponse<GetMyProfileDto.Response> getMyProfile(
+    public ResponseEntity<ApiResponse<GetMyProfileDto.Response>> getMyProfile(
         @AuthenticationPrincipal AuthUser authUser
     ) {
         Actor actor = authUser.toActor();
@@ -71,7 +72,7 @@ public class UserController {
 
     // TODO: 여기도 구현해야하긴 함 (but not MVP)
     @DeleteMapping("/me")
-    public ApiResponse<?> withdrawUser() {
+    public ResponseEntity<ApiResponse<Object>> withdrawUser() {
         WithdrawUserData.Command command = new WithdrawUserData.Command(0L);
         WithdrawUserData.Result result = withdrawUserUseCase.execute(command);
 
@@ -79,7 +80,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<GetUserProfileDto.Response> getUserProfile(
+    public ResponseEntity<ApiResponse<GetUserProfileDto.Response>> getUserProfile(
         @PathVariable Long id
     ) {
         GetUserProfileData.Command command = new GetUserProfileData.Command(id);

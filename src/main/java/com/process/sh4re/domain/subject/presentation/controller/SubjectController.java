@@ -18,6 +18,7 @@ import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectUnitDto
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -31,7 +32,7 @@ public class SubjectController {
     private final DeleteSubjectUnitUseCase deleteSubjectUnitUseCase;
 
     @GetMapping
-    public ApiResponse<GetSubjectsListDto.Response> getSubjectsList() {
+    public ResponseEntity<ApiResponse<GetSubjectsListDto.Response>> getSubjectsList() {
         GetSubjectsListData.Command command = GetSubjectsListData.Command.builder().build();
         GetSubjectsListData.Result result = getSubjectsListUseCase.getSubjectsList(command);
         GetSubjectsListDto.Response response = getSubjectsListDtoMapper.toResponse(result);
@@ -40,7 +41,7 @@ public class SubjectController {
     }
 
     @PostMapping("/{id}/unit")
-    public ApiResponse<CreateSubjectUnitDto.Response> createSubjectUnit(
+    public ResponseEntity<ApiResponse<CreateSubjectUnitDto.Response>> createSubjectUnit(
             @PathVariable Long id,
             @Valid @RequestBody CreateSubjectUnitDto.Request request
     ) {
@@ -52,7 +53,7 @@ public class SubjectController {
     }
 
     @PatchMapping("/{subjectId}/units/{unitId}")
-    public ApiResponse<UpdateSubjectUnitDto.Response> updateSubjectUnit(
+    public ResponseEntity<ApiResponse<UpdateSubjectUnitDto.Response>> updateSubjectUnit(
             @JsonProperty("subject_id") @PathVariable Long subjectId,
             @JsonProperty("unit_id") @PathVariable Long unitId,
             @Valid @RequestBody UpdateSubjectUnitDto.Request request
@@ -65,7 +66,7 @@ public class SubjectController {
     }
 
     @DeleteMapping("/{subjectId}/units/{unitId}")
-    public ApiResponse<Void> deleteSubjectUnit(
+    public ResponseEntity<ApiResponse<Void>> deleteSubjectUnit(
             @JsonProperty("subject_id") @PathVariable Long subjectId,
             @JsonProperty("unit_id") @PathVariable Long unitId
     ) {

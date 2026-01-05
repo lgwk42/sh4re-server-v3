@@ -25,8 +25,7 @@ import java.time.LocalDateTime;
 public class Unit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "un_id", unique = true, nullable = false)
-    private Long unitId;
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
@@ -48,7 +47,7 @@ public class Unit {
     private Integer orderIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_sub_id")
+    @JoinColumn(name = "subject_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 }

@@ -19,36 +19,36 @@ import java.time.LocalDateTime;
 public class Code {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "co_id", nullable = false)
+    @Column(nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "co_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "co_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "co_title", nullable = false)
+    @Column(nullable = false)
     private String title;
 
-    @Column(name = "co_language", nullable = false)
+    @Column(nullable = false)
     private String language;
 
-    @Column(columnDefinition = "TEXT", name = "co_description", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
 
-    @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
-    @Column(name = "co_is_hidden", nullable = false)
+    @Column(nullable = false)
     @Builder.Default
     private Boolean isHidden = false;
 
-    @Column(name = "co_like_count", nullable = false)
+    @Column(nullable = false)
     @ColumnDefault("0")
     @Builder.Default
     private Integer likeCount = 0;

@@ -20,24 +20,24 @@ import java.time.LocalDateTime;
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cm_id", unique = true, nullable = false)
+    @Column(unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "cm_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "cm_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(columnDefinition = "TEXT", name = "cm_content", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", nullable = false)
+    @JoinColumn(name = "fk_code_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 

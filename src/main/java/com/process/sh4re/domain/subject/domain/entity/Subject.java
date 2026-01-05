@@ -22,29 +22,28 @@ import java.util.List;
 public class Subject {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "sub_id", unique = true, nullable = false)
+    @Column(nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "sub_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "sub_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "sub_name", nullable = false)
+    @Column(nullable = false)
     private String name;
 
-    @Column(name = "sub_year", nullable = false)
+    @Column(nullable = false)
     private Integer year;
 
-    @Column(name = "sub_description")
     private String description;
 
-    @Column(name = "sub_grade", nullable = false)
+    @Column(nullable = false)
     @Builder.Default
     private Integer grade = 0;
 
@@ -52,24 +51,14 @@ public class Subject {
     @JoinColumn(name = "fk_teacher_id")
     private User teacher;
 
-    @ElementCollection
-    @CollectionTable(name = "subject_students", joinColumns = @JoinColumn(name = "fk_sub_id"))
-    @Column(name = "fk_student_id")
-    @Builder.Default
-    private List<Long> studentIds = new ArrayList<>();
-
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
         name = "subject_students",
-        joinColumns = @JoinColumn(name = "fk_sub_id", insertable = false, updatable = false),
-        inverseJoinColumns = @JoinColumn(name = "fk_student_id", insertable = false, updatable = false)
+        joinColumns = @JoinColumn(name = "fk_subject_id"),
+        inverseJoinColumns = @JoinColumn(name = "fk_student_id")
     )
     @Builder.Default
     private List<User> students = new ArrayList<>();
-
-    @Transient
-    @Builder.Default
-    private List<Long> unitIds = new ArrayList<>();
 
     @OneToMany(mappedBy = "subject", fetch = FetchType.LAZY)
     @Builder.Default
@@ -79,11 +68,11 @@ public class Subject {
         return this.teacher != null && this.teacher.getId().equals(userId);
     }
 
-    public boolean addStudent(Long studentId) {
-        if (studentId == null || this.studentIds.contains(studentId)) {
+    public boolean addStudent(User student) {
+        if (student == null || this.students.contains(student)) {
             return false;
         }
-        this.studentIds.add(studentId);
+        this.students.add(student);
         return true;
     }
 

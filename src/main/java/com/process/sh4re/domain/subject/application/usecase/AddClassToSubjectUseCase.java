@@ -60,7 +60,7 @@ public class AddClassToSubjectUseCase {
                 continue; // 존재하지 않는 학생 ID 무시
             }
 
-            if (subject.addStudent(studentId)) {
+            if (subject.addStudent(student)) {
                 addedStudents.add(student);
             } else {
                 duplicatedStudents.add(student);

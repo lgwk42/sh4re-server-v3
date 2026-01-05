@@ -23,17 +23,17 @@ import java.time.LocalDateTime;
 public class CodeLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "col_id", unique = true, nullable = false)
+    @Column(nullable = false)
     private Long Id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "col_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "col_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -41,7 +41,7 @@ public class CodeLike {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", nullable = false)
+    @JoinColumn(name = "fk_code_id", referencedColumnName = "fk_code_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 

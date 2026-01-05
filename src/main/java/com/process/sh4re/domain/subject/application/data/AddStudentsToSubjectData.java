@@ -18,9 +18,9 @@ public class AddStudentsToSubjectData {
     public record Result(
             Long subjectId,
             Integer addedCount,
-            List<StudentVo> addedStudentIds,
+            List<StudentVo> addedStudents,
             Integer duplicatedCount,
-            List<StudentVo> duplicatedStudentIds
+            List<StudentVo> duplicatedStudents
     ) {
     }
 }

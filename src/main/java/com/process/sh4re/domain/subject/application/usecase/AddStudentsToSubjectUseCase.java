@@ -60,9 +60,9 @@ public class AddStudentsToSubjectUseCase {
         return AddStudentsToSubjectData.Result.builder()
                 .subjectId(subjectId)
                 .addedCount(addedStudents.size())
-                .addedStudentIds(convertToStudentVos(addedStudents))
+                .addedStudents(convertToStudentVos(addedStudents))
                 .duplicatedCount(duplicatedStudents.size())
-                .duplicatedStudentIds(convertToStudentVos(duplicatedStudents))
+                .duplicatedStudents(convertToStudentVos(duplicatedStudents))
                 .build();
     }
 

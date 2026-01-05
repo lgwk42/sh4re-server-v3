@@ -35,12 +35,12 @@ public class AddClassToSubjectDto {
             Long subjectId,
             @JsonProperty("added_count")
             Integer addedCount,
-            @JsonProperty("added_student_ids")
-            List<StudentVo> addedStudentIds,
+            @JsonProperty("added_students")
+            List<StudentVo> addedStudents,
             @JsonProperty("duplicated_count")
             Integer duplicatedCount,
-            @JsonProperty("duplicated_student_ids")
-            List<StudentVo> duplicatedStudentIds
+            @JsonProperty("duplicated_students")
+            List<StudentVo> duplicatedStudents
     ) {
     }
 }

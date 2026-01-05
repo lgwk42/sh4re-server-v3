@@ -38,4 +38,12 @@ public class SubjectAccessPolicy {
             return subjectRepository.findAllByStudentId(actor.userId());
         }
     }
+
+    public List<Subject> getAccessibleSubjectsWithYear(Actor actor, Integer year) {
+        if (actor.isTeacher()) {
+            return subjectRepository.findAllByTeacherIdAndYear(actor.userId(), year);
+        } else {
+            return subjectRepository.findAllByStudentIdAndYear(actor.userId(), year);
+        }
+    }
 }

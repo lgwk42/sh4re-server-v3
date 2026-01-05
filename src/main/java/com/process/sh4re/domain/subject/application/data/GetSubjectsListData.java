@@ -8,7 +8,8 @@ import java.util.List;
 public class GetSubjectsListData {
     @Builder
     public record Command(
-            Actor actor
+            Actor actor,
+            Integer year
     ) {
     }
 

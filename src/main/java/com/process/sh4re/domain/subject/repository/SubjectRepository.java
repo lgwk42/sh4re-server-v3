@@ -25,4 +25,19 @@ public interface SubjectRepository extends JpaRepository<Subject, Long> {
            "ORDER BY s.createdAt DESC")
     List<Subject> findAllByStudentId(@Param("studentId") Long studentId);
 
+    @Query("SELECT DISTINCT s FROM Subject s " +
+            "LEFT JOIN FETCH s.teacher " +
+            "LEFT JOIN FETCH s.students " +
+            "WHERE s.teacher.id = :teacherId AND s.year = :year " +
+            "ORDER BY s.createdAt DESC")
+    List<Subject> findAllByTeacherIdAndYear(@Param("teacherId") Long teacherId, @Param("year") Integer year);
+
+    @Query("SELECT DISTINCT s FROM Subject s " +
+            "LEFT JOIN FETCH s.teacher " +
+            "LEFT JOIN FETCH s.students " +
+            "JOIN s.students st " +
+            "WHERE st.id = :studentId AND s.year = :year " +
+            "ORDER BY s.createdAt DESC")
+    List<Subject> findAllByStudentIdAndYear(@Param("studentId") Long studentId, @Param("year") Integer year);
+
 }

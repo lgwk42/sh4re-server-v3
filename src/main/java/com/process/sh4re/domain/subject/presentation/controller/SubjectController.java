@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -22,10 +23,12 @@ public class SubjectController {
 
     @GetMapping
     public ApiResponse<GetSubjectsListDto.Response> getSubjectsList(
-            @AuthenticationPrincipal AuthUser authUser) {
-        GetSubjectsListData.Command command = GetSubjectsListData.Command.builder()
-                .actor(authUser.toActor())
-                .build();
+            @AuthenticationPrincipal AuthUser authUser,
+            @RequestParam(required = false) Integer year) {
+        
+        GetSubjectsListDto.Request request = new GetSubjectsListDto.Request(year);
+        GetSubjectsListData.Command command = request.toCommand(authUser.toActor());
+        
         GetSubjectsListData.Result result = getSubjectsListUseCase.getSubjectsList(command);
         GetSubjectsListDto.Response response = getSubjectsListDtoMapper.toResponse(result);
 

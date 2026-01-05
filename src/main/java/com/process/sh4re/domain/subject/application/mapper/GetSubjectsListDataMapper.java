@@ -11,24 +11,24 @@ import java.util.stream.Collectors;
 @Component
 public class GetSubjectsListDataMapper {
     public GetSubjectsListData.Result toResult(List<Subject> subjects) {
-        return GetSubjectsListData.Result.builder()
-                .subjects(subjects.stream()
+        return new GetSubjectsListData.Result(
+                subjects.stream()
                         .map(this::toSubjectResult)
-                        .collect(Collectors.toList()))
-                .build();
+                        .collect(Collectors.toList())
+        );
     }
 
     private GetSubjectsListData.SubjectResult toSubjectResult(Subject subject) {
-        return GetSubjectsListData.SubjectResult.builder()
-                .id(subject.getId())
-                .name(subject.getName())
-                .description(subject.getDescription())
-                .year(subject.getYear())
-                .grade(subject.getGrade())
-                .createdAt(subject.getCreatedAt().toString())
-                .teacher(toTeacherResult(subject))
-                .students(toStudentResults(subject))
-                .build();
+        return new GetSubjectsListData.SubjectResult(
+                subject.getId(),
+                subject.getName(),
+                subject.getDescription(),
+                subject.getYear(),
+                subject.getGrade(),
+                subject.getCreatedAt().toString(),
+                toTeacherResult(subject),
+                toStudentResults(subject)
+        );
     }
 
     private GetSubjectsListData.TeacherResult toTeacherResult(Subject subject) {
@@ -36,11 +36,11 @@ public class GetSubjectsListDataMapper {
             return null;
         }
         User teacher = subject.getTeacher();
-        return GetSubjectsListData.TeacherResult.builder()
-                .id(teacher.getId())
-                .name(teacher.getName())
-                .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
-                .build();
+        return new GetSubjectsListData.TeacherResult(
+                teacher.getId(),
+                teacher.getName(),
+                null // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
+        );
     }
 
     private List<GetSubjectsListData.StudentResult> toStudentResults(Subject subject) {
@@ -53,10 +53,10 @@ public class GetSubjectsListDataMapper {
     }
 
     private GetSubjectsListData.StudentResult toStudentResult(User student) {
-        return GetSubjectsListData.StudentResult.builder()
-                .id(student.getId())
-                .name(student.getName())
-                .profileUrl(null) // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
-                .build();
+        return new GetSubjectsListData.StudentResult(
+                student.getId(),
+                student.getName(),
+                null // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
+        );
     }
 }

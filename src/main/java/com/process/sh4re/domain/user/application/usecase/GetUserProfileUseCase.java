@@ -1,12 +1,12 @@
 package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
 import com.process.sh4re.domain.user.application.data.GetUserProfileData;
 import com.process.sh4re.domain.user.application.mapper.GetUserProfileDataMapper;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

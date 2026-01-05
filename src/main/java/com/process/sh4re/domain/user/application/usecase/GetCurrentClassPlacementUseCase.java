@@ -17,7 +17,7 @@ public class GetCurrentClassPlacementUseCase {
     private final ClassPlacementRepository classPlacementRepository;
 
     public GetCurrentClassPlacementData.Result execute(GetCurrentClassPlacementData.Command command) {
-        List<ClassPlacement> classPlacementList = classPlacementRepository.findByUserId(command.actor().userId());
+        List<ClassPlacement> classPlacementList = classPlacementRepository.findAllByUserId(command.actor().userId());
         ClassPlacement classPlacement = classPlacementList.stream()
             .filter(cp -> cp.getYear() == LocalDateTime.now().getYear())
             .findAny().orElseThrow(ClassPlacementNotFoundException::new);

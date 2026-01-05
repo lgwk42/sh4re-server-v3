@@ -18,6 +18,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,7 +34,7 @@ public class CommentController {
     private final DeleteCommentUseCase deleteCommentUseCase;
 
     @PostMapping
-    public ApiResponse<CreateCommentDto.Response> createComment(
+    public ResponseEntity<ApiResponse<CreateCommentDto.Response>> createComment(
             @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateCommentDto.Request request) {
 
@@ -46,7 +47,7 @@ public class CommentController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateCommentDto.Response> updateComment(
+    public ResponseEntity<ApiResponse<UpdateCommentDto.Response>> updateComment(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody UpdateCommentDto.Request request) {
@@ -60,7 +61,7 @@ public class CommentController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteCommentDto.Response> deleteComment(
+    public ResponseEntity<ApiResponse<DeleteCommentDto.Response>> deleteComment(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
 

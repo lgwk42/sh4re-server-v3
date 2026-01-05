@@ -16,6 +16,7 @@ import com.process.sh4re.domain.user.presentation.mapper.GetAllStudentsDtoMapper
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -34,7 +35,7 @@ public class UserManagementController {
     private final EditStudentUseCase editStudentUseCase;
 
     @GetMapping("/students")
-    public ApiResponse<GetAllStudentsDto.Response> getAllStudents(
+    public ResponseEntity<ApiResponse<GetAllStudentsDto.Response>> getAllStudents(
         @AuthenticationPrincipal AuthUser authUser
     ) {
         Actor actor = authUser.toActor();
@@ -49,7 +50,7 @@ public class UserManagementController {
     }
 
     @PostMapping("/students")
-    public ApiResponse<?> registerStudent(
+    public ResponseEntity<ApiResponse<Object>> registerStudent(
         @Valid @RequestBody RegisterStudentDto.Request request,
         @AuthenticationPrincipal AuthUser authUser
     ) {
@@ -64,7 +65,7 @@ public class UserManagementController {
     }
 
     @PatchMapping("/students")
-    public ApiResponse<?> editStudent(
+    public ResponseEntity<ApiResponse<Object>> editStudent(
         @RequestBody EditStudentDto.Request request,
         @AuthenticationPrincipal AuthUser authUser
     ) {

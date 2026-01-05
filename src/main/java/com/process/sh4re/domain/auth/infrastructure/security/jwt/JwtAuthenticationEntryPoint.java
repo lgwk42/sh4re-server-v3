@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.exception.unauthorized.JwtAuthenticationException;
 import com.process.sh4re.domain.auth.exception.unauthorized.TokenEmptyException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
 import com.process.sh4re.domain.common.dto.ErrorResponse;
@@ -31,30 +32,33 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     // jwt 인증 실패 시 클라이언트에 보낼 에러 응답을 만듬
     @Override
-    public void commence(HttpServletRequest request, HttpServletResponse response,
-                         AuthenticationException authException) throws IOException {
-        // invalid endpoint인 경우 response를 직접 작성하고 종료
-        if(httpRequestEndpointUtil.isInvalidEndpointThenSetResponse(request, response)) return;
-        // 만약 토큰이 없어서 에러가 발생했다면 응답을 설정하고 return
-        if (authException.getCause() instanceof TokenEmptyException) {
-            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            ErrorResponse body = ErrorResponse.of(AuthStatusCode.LOGIN_REQUIRED);
-            objectMapper.writeValue(response.getOutputStream(), body);
-            return;
-        };
+    public void commence(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        AuthenticationException authException
+    ) throws IOException {
 
-        // 반환 타입 설정
+        if (httpRequestEndpointUtil.isInvalidEndpointThenSetResponse(request, response)) {
+            return;
+        }
+
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
-        // body 생성
-        Throwable exception = authException.getCause() != null ? authException.getCause() : authException;
-        ErrorResponse body = getBody(exception);
+        if (authException instanceof JwtAuthenticationException jwtEx) {
+            objectMapper.writeValue(
+                response.getOutputStream(),
+                ErrorResponse.of(jwtEx.getStatusCode())
+            );
+            return;
+        }
 
-        // response에 생성한 body를 직렬화하여 저장한다.
-        objectMapper.writeValue(response.getOutputStream(), body);
+        objectMapper.writeValue(
+            response.getOutputStream(),
+            ErrorResponse.of(AuthStatusCode.AUTHENTICATION_FAILED)
+        );
     }
+
 
     private static ErrorResponse getBody(Throwable exception) {
         StatusCode statusCode = null;
@@ -66,6 +70,8 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
                 exception instanceof IllegalArgumentException
         ) {
             statusCode = AuthStatusCode.INVALID_JWT;
+        } else if (exception instanceof JwtAuthenticationException jwtEx) {
+            return ErrorResponse.of(jwtEx.getStatusCode());
         } else {
             statusCode = AuthStatusCode.AUTHENTICATION_FAILED;
         }

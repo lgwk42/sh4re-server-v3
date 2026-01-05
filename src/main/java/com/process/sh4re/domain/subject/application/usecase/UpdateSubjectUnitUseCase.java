@@ -30,7 +30,7 @@ public class UpdateSubjectUnitUseCase {
         subjectAccessPolicy.assertCanModify(command.actor(), subject);
         
         // Unit 조회 및 Subject와의 연결 확인
-        Unit unit = unitRepository.findByUnitIdAndSubject_Id(unitId, subjectId)
+        Unit unit = unitRepository.findByIdAndSubject_Id(unitId, subjectId)
                 .orElseThrow(UnitNotFoundException::new);
         
         // 업데이트

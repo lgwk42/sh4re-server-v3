@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
-import com.process.sh4re.domain.auth.exception.unauthorized.AuthenticationFailedException;
+import com.process.sh4re.domain.auth.exception.unauthorized.JwtExpiredAuthenticationException;
+import com.process.sh4re.domain.auth.exception.unauthorized.TokenExpiredException;
 import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -14,7 +15,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -42,13 +42,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             jwtUtil.authenticateUser(request);
             filterChain.doFilter(request, response);
+        } catch (TokenExpiredException ex) {
+            throw new JwtExpiredAuthenticationException(ex);
         } catch (AuthenticationException ex) {
-            SecurityContextHolder.clearContext();
-            TenantContext.clear();
             throw ex;
         } catch (Exception ex) {
-            SecurityContextHolder.clearContext();
-            TenantContext.clear();
             throw new BadCredentialsException("JWT authentication failed", ex);
         } finally {
             TenantContext.clear();

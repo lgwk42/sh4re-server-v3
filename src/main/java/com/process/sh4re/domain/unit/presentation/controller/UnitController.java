@@ -17,6 +17,7 @@ import com.process.sh4re.domain.unit.vo.UnitsVo;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -29,7 +30,7 @@ public class UnitController {
     private final FindUnitUseCase findUnitUseCase;
 
     @PostMapping
-    public ApiResponse<Response> createUnit(
+    public ResponseEntity<ApiResponse<Response>> createUnit(
             @Valid @RequestBody CreateUnitDto.Request request
     ) {
         CreateUnitData.Command command = request.toCommand();
@@ -40,7 +41,7 @@ public class UnitController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<FixUnitDto.Response> fixUnit(
+    public ResponseEntity<ApiResponse<FixUnitDto.Response>> fixUnit(
             @PathVariable Long id,
             @Valid @RequestBody FixUnitDto.Request request
     ) {
@@ -52,7 +53,7 @@ public class UnitController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<Void> deleteUnit(
+    public ResponseEntity<ApiResponse<Void>> deleteUnit(
             @PathVariable Long id
     ) {
         deleteUnitUseCase.deleteUnit(id);
@@ -61,14 +62,14 @@ public class UnitController {
     }
 
     @GetMapping
-    public ApiResponse<UnitsVo> findAllUnits() {
+    public ResponseEntity<ApiResponse<UnitsVo>> findAllUnits() {
         UnitsVo units = findUnitUseCase.findAllUnits();
 
         return ApiResponse.success(units, "소단원 조회를 성공했습니다.", HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<UnitVo> findUnit(
+    public ResponseEntity<ApiResponse<UnitVo>> findUnit(
             @PathVariable Long id
     ) {
         UnitVo unit = findUnitUseCase.findUnit(id);

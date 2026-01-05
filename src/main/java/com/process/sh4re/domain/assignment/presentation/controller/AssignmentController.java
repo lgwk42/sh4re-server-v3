@@ -31,6 +31,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -55,7 +56,7 @@ public class AssignmentController {
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
     @PostMapping("/files/presign")
-    public ApiResponse<PresignAssignmentDto.Response> uploadAssignment(
+    public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
             @Valid @RequestBody PresignAssignmentDto.Request request
     ) {
         PresignAssignmentData.Command command = request.toCommand();
@@ -66,7 +67,7 @@ public class AssignmentController {
     }
 
     @GetMapping("files/{id}/access")
-    public ApiResponse<MakeFileAccessUrlDto.Response> makeFileAccessUrl(
+    public ResponseEntity<ApiResponse<MakeFileAccessUrlDto.Response>> makeFileAccessUrl(
             @PathVariable Long id
     ) {
         MakeFileAccessUrlData.Result result = makeFileAccessUrlUseCase.makeFileAccessUrl(id);
@@ -76,7 +77,7 @@ public class AssignmentController {
     }
 
     @GetMapping("/subject/{id}")
-    public ApiResponse<FindUnitAssignmentsDto.Response> findUnitAssignments(
+    public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
@@ -92,7 +93,7 @@ public class AssignmentController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<FindAssignmentDetailedDto.Response> findAssignmentDetailed(
+    public ResponseEntity<ApiResponse<FindAssignmentDetailedDto.Response>> findAssignmentDetailed(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
@@ -108,7 +109,7 @@ public class AssignmentController {
     }
 
     @PostMapping("/{id}/submit")
-    public ApiResponse<SubmitAssignmentsDto.Response> submitAssignments(
+    public ResponseEntity<ApiResponse<SubmitAssignmentsDto.Response>> submitAssignments(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody SubmitAssignmentsDto.Request request
@@ -122,7 +123,7 @@ public class AssignmentController {
     }
 
     @DeleteMapping("/{id}/cancel")
-    public ApiResponse<CancelAssignmentsDto.Response> cancelAssignments(
+    public ResponseEntity<ApiResponse<CancelAssignmentsDto.Response>> cancelAssignments(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
@@ -138,7 +139,7 @@ public class AssignmentController {
     }
 
     @PostMapping("/{id}/testcases")
-    public ApiResponse<CreateTestCaseDto.Response> createTestCase(
+    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
             @PathVariable Long id
     ) {
         CreateTestCaseData.Result result = createTestCaseUseCase.createTestCase(id);
@@ -148,7 +149,7 @@ public class AssignmentController {
     }
 
     @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ApiResponse<FixTestCaseDto.Response> fixTestCase(
+    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
             @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
             @JsonProperty("testcase_id") @PathVariable Long testcaseId
     ) {
@@ -159,7 +160,7 @@ public class AssignmentController {
     }
 
     @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ApiResponse<DeleteTestCaseDto.Response> deleteTestCase(
+    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
             @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
             @JsonProperty("testcase_id") @PathVariable Long testcaseId
     ) {
@@ -170,7 +171,7 @@ public class AssignmentController {
     }
 
     @PostMapping
-    public ApiResponse<CreateAssignmentDto.Response> createAssignment(
+    public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
             @Valid @RequestBody CreateAssignmentDto.Request request
     ) {
         CreateAssignmentData.Command command = request.toCommand();
@@ -181,7 +182,7 @@ public class AssignmentController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<FixAssignmentDto.Response> fixAssignment(
+    public ResponseEntity<ApiResponse<FixAssignmentDto.Response>> fixAssignment(
             @PathVariable Long id,
             @Valid @RequestBody FixAssignmentDto.Request request
     ) {
@@ -193,7 +194,7 @@ public class AssignmentController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<Void> deleteAssignment(
+    public ResponseEntity<ApiResponse<Void>> deleteAssignment(
             @PathVariable Long id
     ) {
         deleteAssignmentUseCase.deleteAssignment(id);
@@ -202,7 +203,7 @@ public class AssignmentController {
     }
 
     @PostMapping("/{assignmentId}/assign")
-    public ApiResponse<Void> assignAssignment(
+    public ResponseEntity<ApiResponse<Void>> assignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @RequestBody AssignAssignmentDto.Request request
     ) {
@@ -213,7 +214,7 @@ public class AssignmentController {
     }
 
     @PatchMapping("/{assignmentId}/assign/{assignId}")
-    public ApiResponse<Void> fixAssignAssignment(
+    public ResponseEntity<ApiResponse<Void>> fixAssignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @JsonProperty("assign_id") @PathVariable Long assignId,
             @Valid @RequestBody FixAssignAssignmentDto.Request request
@@ -225,7 +226,7 @@ public class AssignmentController {
     }
 
     @DeleteMapping("/{assignmentId}/assign/{assignId}")
-    public ApiResponse<Void> deleteAssignAssignment(
+    public ResponseEntity<ApiResponse<Void>> deleteAssignAssignment(
             @JsonProperty("assignment_id") @PathVariable Long assignmentId,
             @JsonProperty("assign_id") @PathVariable Long assignId
     ) {

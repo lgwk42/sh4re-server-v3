@@ -4,10 +4,12 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.handout.application.data.*;
 import com.process.sh4re.domain.handout.application.usecase.*;
 import com.process.sh4re.domain.handout.presentation.dto.*;
+import com.process.sh4re.domain.handout.presentation.dto.UpdateHandoutDto.Response;
 import com.process.sh4re.domain.handout.presentation.mapper.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -26,7 +28,7 @@ public class HandoutController {
     private final DeleteHandoutDtoMapper deleteHandoutDtoMapper;
 
     @PostMapping
-    public ApiResponse<CreateHandoutDto.Response> createHandout(
+    public ResponseEntity<ApiResponse<CreateHandoutDto.Response>> createHandout(
             @Valid @RequestBody CreateHandoutDto.Request request) {
 
         CreateHandoutData.Command command = request.toCommand();
@@ -37,7 +39,7 @@ public class HandoutController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateHandoutDto.Response> updateHandout(
+    public ResponseEntity<ApiResponse<Response>> updateHandout(
             @PathVariable Long id,
             @Valid @RequestBody UpdateHandoutDto.Request request) {
 
@@ -49,7 +51,7 @@ public class HandoutController {
     }
 
     @GetMapping
-    public ApiResponse<GetHandoutsListDto.Response> getHandoutsList(
+    public ResponseEntity<ApiResponse<GetHandoutsListDto.Response>> getHandoutsList(
             @RequestParam(name = "subject_id") Long subjectId,
             @RequestParam(name = "page", required = false, defaultValue = "0") Integer page,
             @RequestParam(name = "size", required = false, defaultValue = "10") Integer size) {
@@ -67,7 +69,7 @@ public class HandoutController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<GetHandoutDetailDto.Response> getHandoutDetail(
+    public ResponseEntity<ApiResponse<GetHandoutDetailDto.Response>> getHandoutDetail(
             @PathVariable Long id) {
 
         GetHandoutDetailData.Command command = GetHandoutDetailData.Command.from(id);
@@ -78,7 +80,7 @@ public class HandoutController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteHandoutDto.Response> deleteHandout(
+    public ResponseEntity<ApiResponse<DeleteHandoutDto.Response>> deleteHandout(
             @PathVariable Long id) {
 
         DeleteHandoutData.Command command = DeleteHandoutData.Command.from(id);

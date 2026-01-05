@@ -10,6 +10,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +32,7 @@ public class CodeController {
     private final GetCodesListDtoMapper getCodesListDtoMapper;
 
     @GetMapping
-    public ApiResponse<GetCodesListDto.Response> getCodesList(
+    public ResponseEntity<ApiResponse<GetCodesListDto.Response>> getCodesList(
             @AuthenticationPrincipal AuthUser authUser,
             @RequestParam(name = "subject_id") Long subjectId,
             @RequestParam(name = "author_id", required = false) Long authorId,
@@ -47,7 +48,7 @@ public class CodeController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<GetCodeDetailDto.Response> getCodeDetail(
+    public ResponseEntity<ApiResponse<GetCodeDetailDto.Response>> getCodeDetail(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
 
@@ -63,7 +64,7 @@ public class CodeController {
     }
 
     @PostMapping
-    public ApiResponse<CreateCodeDto.Response> createCode(
+    public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(
             @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateCodeDto.Request request) {
 
@@ -76,7 +77,7 @@ public class CodeController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateCodeDto.Response> updateCode(
+    public ResponseEntity<ApiResponse<UpdateCodeDto.Response>> updateCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody UpdateCodeDto.Request request) {
@@ -90,7 +91,7 @@ public class CodeController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteCodeDto.Response> deleteCode(
+    public ResponseEntity<ApiResponse<DeleteCodeDto.Response>> deleteCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
 
@@ -106,7 +107,7 @@ public class CodeController {
     }
 
     @PostMapping("/{id}/like")
-    public ApiResponse<LikeCodeDto.Response> likeCode(
+    public ResponseEntity<ApiResponse<LikeCodeDto.Response>> likeCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
 

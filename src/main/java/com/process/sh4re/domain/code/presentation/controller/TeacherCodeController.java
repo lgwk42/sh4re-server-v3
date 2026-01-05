@@ -14,6 +14,7 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class TeacherCodeController {
     private final HideCodeByTeacherDtoMapper hideCodeByTeacherDtoMapper;
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteCodeDto.Response> deleteCodeByTeacher(
+    public ResponseEntity<ApiResponse<DeleteCodeDto.Response>> deleteCodeByTeacher(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
 
@@ -43,7 +44,7 @@ public class TeacherCodeController {
     }
 
     @PatchMapping("/{id}/hide")
-    public ApiResponse<HideCodeByTeacherDto.Response> hideCodeByTeacher(
+    public ResponseEntity<ApiResponse<HideCodeByTeacherDto.Response>> hideCodeByTeacher(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody HideCodeByTeacherDto.Request request) {

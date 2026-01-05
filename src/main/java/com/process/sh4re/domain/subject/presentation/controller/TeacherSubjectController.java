@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.subject.presentation.controller;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.subject.application.data.*;
@@ -9,6 +10,7 @@ import com.process.sh4re.domain.subject.presentation.mapper.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,11 +25,13 @@ public class TeacherSubjectController {
     private final AddClassToSubjectUseCase addClassToSubjectUseCase;
 
     @PostMapping
-    public ApiResponse<CreateSubjectDto.Response> createSubject(
+    public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
             @AuthenticationPrincipal AuthUser authUser,
-            @Valid @RequestBody CreateSubjectDto.Request request) {
-        
-        CreateSubjectData.Command command = request.toCommand(authUser.toActor());
+            @Valid @RequestBody CreateSubjectDto.Request request,
+            @AuthenticationPrincipal AuthUser authUser1
+    ) {
+        Actor actor = authUser.toActor();
+        CreateSubjectData.Command command = request.toCommand(actor);
         CreateSubjectData.Result result = createSubjectUseCase.createSubject(command);
         CreateSubjectDto.Response response = CreateSubjectDtoMapper.toResponse(result);
 
@@ -35,12 +39,12 @@ public class TeacherSubjectController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UpdateSubjectDto.Response> updateSubject(
+    public ResponseEntity<ApiResponse<UpdateSubjectDto.Response>> updateSubject(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody UpdateSubjectDto.Request request) {
-        
-        UpdateSubjectData.Command command = request.toCommand(authUser.toActor(), id);
+        Actor actor = authUser.toActor();
+        UpdateSubjectData.Command command = request.toCommand(actor, id);
         UpdateSubjectData.Result result = updateSubjectUseCase.updateSubject(command);
         UpdateSubjectDto.Response response = UpdateSubjectDtoMapper.toResponse(result);
 
@@ -48,11 +52,11 @@ public class TeacherSubjectController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<DeleteSubjectDto.Response> deleteSubject(
+    public ResponseEntity<ApiResponse<DeleteSubjectDto.Response>> deleteSubject(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
-        
-        DeleteSubjectData.Command command = DeleteSubjectData.Command.from(authUser.toActor(), id);
+        Actor actor = authUser.toActor();
+        DeleteSubjectData.Command command = DeleteSubjectData.Command.from(actor, id);
         DeleteSubjectData.Result result = deleteSubjectUseCase.deleteSubject(command);
         DeleteSubjectDto.Response response = DeleteSubjectDtoMapper.toResponse(result);
 
@@ -60,7 +64,7 @@ public class TeacherSubjectController {
     }
 
     @PostMapping("/{id}/students")
-    public ApiResponse<AddStudentsToSubjectDto.Response> addStudentsToSubject(
+    public ResponseEntity<ApiResponse<AddStudentsToSubjectDto.Response>> addStudentsToSubject(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody AddStudentsToSubjectDto.Request request
@@ -73,7 +77,7 @@ public class TeacherSubjectController {
     }
 
     @PostMapping("/{id}/students/class")
-    public ApiResponse<AddClassToSubjectDto.Response> addClassToSubject(
+    public ResponseEntity<ApiResponse<AddClassToSubjectDto.Response>> addClassToSubject(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
             @Valid @RequestBody AddClassToSubjectDto.Request request

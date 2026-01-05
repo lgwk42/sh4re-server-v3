@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.assignment.presentation.dto.legacy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.time.LocalDateTime;
 import lombok.Builder;
 
 import java.time.LocalDateTime;

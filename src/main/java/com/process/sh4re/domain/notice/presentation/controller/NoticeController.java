@@ -52,7 +52,7 @@ public class NoticeController {
     private final DeleteNoticeUseCase deleteNoticeUseCase;
 
     @GetMapping
-    public ApiResponse<GetAllNoticesDto.Response> getAllNotice(
+    public ResponseEntity<ApiResponse<GetAllNoticesDto.Response>> getAllNotice(
             @RequestParam String subjectId
     ) {
         GetAllNoticesData.Command command =
@@ -72,7 +72,7 @@ public class NoticeController {
 
 
     @GetMapping("/{id}")
-    public ApiResponse<GetNoticeDto.Response> getNotice(
+    public ResponseEntity<ApiResponse<GetNoticeDto.Response>> getNotice(
             @PathVariable Long id
     ) {
         GetNoticeData.Command command =
@@ -92,7 +92,7 @@ public class NoticeController {
 
 
     @GetMapping("/files/{id}/access")
-    public ApiResponse<GetNoticeFileAccessDto.Response> getNoticeFileAccess(
+    public ResponseEntity<ApiResponse<GetNoticeFileAccessDto.Response>> getNoticeFileAccess(
             @PathVariable Long id
     ) {
         GetNoticeFileAccessData.Command command =
@@ -113,7 +113,7 @@ public class NoticeController {
 
 
     @PostMapping("/files/presign")
-    public ApiResponse<IssueNoticeFilePresignDto.Response> issueNoticeFilePresign() {
+    public ResponseEntity<ApiResponse<IssueNoticeFilePresignDto.Response>> issueNoticeFilePresign() {
         IssueNoticeFilePresignData.Command command =
                 IssueNoticeFilePresignData.Command.builder()
                         .userId(0L)
@@ -131,7 +131,7 @@ public class NoticeController {
 
 
     @PostMapping
-    public ApiResponse<?> createNotice(
+    public ResponseEntity<ApiResponse<Object>> createNotice(
             @Valid @RequestBody CreateNoticeDto.Request request
     ) {
         CreateNoticeData.Command command =
@@ -147,7 +147,7 @@ public class NoticeController {
 
 
     @PatchMapping("/{id}")
-    public ApiResponse<?> updateNotice(
+    public ResponseEntity<ApiResponse<Object>> updateNotice(
             @Valid @RequestBody UpdateNoticeDto.Request request,
             @PathVariable Long id
     ) {
@@ -164,7 +164,7 @@ public class NoticeController {
 
 
     @DeleteMapping("/{id}")
-    public ApiResponse<?> deleteNotice(
+    public ResponseEntity<ApiResponse<Object>> deleteNotice(
             @PathVariable Long id
     ) {
         DeleteNoticeData.Command command =

@@ -41,7 +41,7 @@ public class CodeLike {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_code_id", referencedColumnName = "fk_code_id", nullable = false)
+    @JoinColumn(name = "fk_code_id", referencedColumnName = "id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 

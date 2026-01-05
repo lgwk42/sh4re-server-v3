@@ -26,22 +26,15 @@ public class CreateCodeUseCase {
         Subject subject = subjectRepository.findById(command.subjectId())
                 .orElseThrow(SubjectNotFoundException::new);
 
-        // 입력값 trim 처리
-        String title = command.title().trim();
-        String description = command.description().trim();
-        String content = command.code().trim();
-
         // Code 엔티티 생성
-        Code code = Code.builder()
-                .title(title)
-                .language(command.language())
-                .description(description)
-                .content(content)
-                .subject(subject)
-                .user(userRepository.getReferenceById(command.actor().userId()))
-                .isHidden(false)
-                .likeCount(0)
-                .build();
+        Code code = Code.create(
+                command.title(),
+                command.language(),
+                command.description(),
+                command.code(),
+                subject,
+                userRepository.getReferenceById(command.actor().userId())
+        );
 
         Code savedCode = codeRepository.save(code);
         return createCodeDataMapper.toResult(savedCode);

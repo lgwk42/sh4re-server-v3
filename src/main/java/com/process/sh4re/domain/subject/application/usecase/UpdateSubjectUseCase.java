@@ -26,20 +26,7 @@ public class UpdateSubjectUseCase {
         // 인가 검증: 교사이면서 자신의 과목만 수정 가능
         subjectAccessPolicy.assertCanModify(command.actor(), subject);
         
-        if (command.name() != null) {
-            String name = command.name().trim();
-            subject.setName(name);
-        }
-        if (command.description() != null) {
-            String description = command.description().trim();
-            subject.setDescription(description);
-        }
-        if (command.year() != null) {
-            subject.setYear(command.year());
-        }
-        if (command.grade() != null) {
-            subject.setGrade(command.grade());
-        }
+        subject.updateInfo(command.name(), command.year(), command.description(), command.grade());
         
         Subject updatedSubject = subjectRepository.save(subject);
         return updateSubjectDataMapper.toResult(updatedSubject);

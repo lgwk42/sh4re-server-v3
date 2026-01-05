@@ -10,7 +10,7 @@ public class UpdateCodeDtoMapper {
         return UpdateCodeDto.Response.builder()
                 .id(result.id())
                 .title(result.title())
-                .language(result.language())
+                .language(result.language().name())
                 .description(result.description())
                 .subjectId(result.subjectId())
                 .build();

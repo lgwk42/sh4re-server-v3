@@ -25,7 +25,7 @@ public class GetCodesListDtoMapper {
                 .title(codeResult.title())
                 .description(codeResult.description())
                 .author(toAuthorVo(codeResult.author()))
-                .language(codeResult.language())
+                .language(codeResult.language().name())
                 .code(codeResult.code())
                 .likeCount(codeResult.likeCount())
                 .subject(toSubjectVo(codeResult.subject()))

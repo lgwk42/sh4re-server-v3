@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.CreateCodeData;
+import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
@@ -29,7 +29,7 @@ public class CreateCodeDto {
                     .subjectId(this.subjectId())
                     .code(this.code())
                     .description(this.description())
-                    .language(this.language())
+                    .language(LanguageType.fromString(this.language()))
                     .title(this.title())
                     .build();
         }

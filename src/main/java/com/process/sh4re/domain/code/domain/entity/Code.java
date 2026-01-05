@@ -1,12 +1,14 @@
 package com.process.sh4re.domain.code.domain.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
-import jakarta.persistence.Table;
 import lombok.*;
-import org.hibernate.annotations.*;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -35,8 +37,9 @@ public class Code {
     @Column(nullable = false)
     private String title;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String language;
+    private LanguageType language;
 
     @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
@@ -61,18 +64,18 @@ public class Code {
     @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
-    public void update(String title, String language, String description, String content) {
+    public void update(String title, LanguageType language, String description, String content) {
         if (title != null) {
-            this.title = title;
+            this.title = title.trim();
         }
         if (language != null) {
             this.language = language;
         }
         if (description != null) {
-            this.description = description;
+            this.description = description.trim();
         }
         if (content != null) {
-            this.content = content;
+            this.content = content.trim();
         }
     }
 
@@ -94,5 +97,19 @@ public class Code {
 
     public boolean isOwner(Long userId) {
         return this.user != null && this.user.getId().equals(userId);
+    }
+
+    public static Code create(String title, LanguageType language, String description,
+                              String content, Subject subject, User user) {
+        return Code.builder()
+                .title(title.trim())
+                .language(language)
+                .description(description.trim())
+                .content(content.trim())
+                .subject(subject)
+                .user(user)
+                .isHidden(false)
+                .likeCount(0)
+                .build();
     }
 }

@@ -31,15 +31,12 @@ public class CreateCommentUseCase {
         // Code 조회 권한 확인 (댓글을 달려면 코드를 볼 수 있어야 함)
         codeAccessPolicy.assertCanView(command.actor(), code);
 
-        // 입력값 trim 처리
-        String content = command.content().trim();
-
         // Comment 생성
-        Comment comment = Comment.builder()
-                .content(content)
-                .code(code)
-                .user(userRepository.getReferenceById(command.actor().userId()))
-                .build();
+        Comment comment = Comment.create(
+                command.content(),
+                code,
+                userRepository.getReferenceById(command.actor().userId())
+        );
 
         Comment savedComment = commentRepository.save(comment);
         return createCommentDataMapper.toResult(savedComment);

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.legacy;
+package com.process.sh4re.domain.assignment.application.data.all;
 
 import com.process.sh4re.domain.assignment.domain.enums.ContentType;
 import lombok.Builder;
@@ -9,7 +9,7 @@ public class PresignAssignmentData {
             String title,
             String filename,
             ContentType contentType,
-            Integer size
+            Long size
     ) {
     }
 

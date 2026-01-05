@@ -28,7 +28,7 @@ public class RefreshUseCase {
                 .findById(actor.userId())
                 .orElseThrow(TokenExpiredException::new);
 
-        TokenStatus status = jwtTokenProvider.validateToken(refreshToken.getUserRefreshToken());
+        TokenStatus status = jwtTokenProvider.validateToken(refreshToken.getRefreshToken());
         if (status == TokenStatus.EXPIRED) {
             throw new TokenExpiredException();
         } else if (status == TokenStatus.INVALID) {
@@ -42,7 +42,7 @@ public class RefreshUseCase {
 
         String accessToken = jwtTokenProvider.generateAccessToken(user, tenantId);
 
-        refreshToken.setUserRefreshToken(accessToken);
+        refreshToken.setRefreshToken(accessToken);
         userRefreshTokenRepository.save(refreshToken);
     }
 }

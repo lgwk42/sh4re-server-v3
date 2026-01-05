@@ -34,17 +34,7 @@ public class UpdateSubjectUnitUseCase {
                 .orElseThrow(UnitNotFoundException::new);
         
         // 업데이트
-        if (command.title() != null) {
-            String title = command.title().trim();
-            unit.setTitle(title);
-        }
-        if (command.description() != null) {
-            String description = command.description().trim();
-            unit.setDescription(description);
-        }
-        if (command.orderIndex() != null) {
-            unit.setOrderIndex(command.orderIndex());
-        }
+        unit.updateInfo(command.title(), command.description(), command.orderIndex());
         
         Unit updatedUnit = unitRepository.save(unit);
         

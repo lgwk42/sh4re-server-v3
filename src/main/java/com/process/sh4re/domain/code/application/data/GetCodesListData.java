@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.code.application.data;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -28,7 +29,7 @@ public class GetCodesListData {
             String title,
             String description,
             Author author,
-            String language,
+            LanguageType language,
             String code,
             Integer likeCount,
             Subject subject,

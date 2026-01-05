@@ -8,6 +8,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AssignmentStatusCode implements StatusCode {
+    // 400
+    WRONG_FILE_SIZE("WRONG_FILE_SIZE", "잘못된 파일 크기입니다.", ErrorCategory.BAD_REQUEST),
+
     // 403
     NOT_PROPER_ROLE("NOT_PROPER_ROLE", "적절하지 않은 역할입니다.", ErrorCategory.FORBIDDEN),
 

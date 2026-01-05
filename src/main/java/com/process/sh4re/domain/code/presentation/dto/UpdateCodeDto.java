@@ -3,19 +3,15 @@ package com.process.sh4re.domain.code.presentation.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.UpdateCodeData;
-import jakarta.validation.constraints.NotBlank;
+import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import lombok.Builder;
 
 public class UpdateCodeDto {
     @Builder
     public record Request(
-            @NotBlank(message = "제목은 필수 입력값입니다.")
             String title,
-            @NotBlank(message = "언어는 필수 입력값입니다.")
             String language,
-            @NotBlank(message = "설명은 필수 입력값입니다.")
             String description,
-            @NotBlank(message = "코드는 필수 입력값입니다.")
             String code
     ) {
         public UpdateCodeData.Command toCommand(Actor actor, Long codeId) {
@@ -23,7 +19,7 @@ public class UpdateCodeDto {
                     .actor(actor)
                     .codeId(codeId)
                     .title(this.title())
-                    .language(this.language())
+                    .language(this.language() != null ? LanguageType.fromString(this.language()) : null)
                     .description(this.description())
                     .code(this.code())
                     .build();

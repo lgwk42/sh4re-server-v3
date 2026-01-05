@@ -21,7 +21,7 @@ public class GetCodeDetailDtoMapper {
                 .likeCount(result.likeCount())
                 .isLiked(result.isLiked())
                 .author(toAuthorVo(result.author()))
-                .language(result.language())
+                .language(result.language().name())
                 .createdAt(result.createdAt())
                 .subject(toSubjectVo(result.subject()))
                 .comments(result.comments().stream()

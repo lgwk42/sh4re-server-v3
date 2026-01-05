@@ -23,35 +23,29 @@ import java.time.LocalDateTime;
 public class CodeLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "col_id", unique = true, nullable = false)
-    private Long likeId;
+    @Column(nullable = false)
+    private Long Id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "col_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "col_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
-    @Column(name = "fk_co_id", nullable = false)
-    private Long codeId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_co_id", referencedColumnName = "co_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_code_id", referencedColumnName = "id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Code code;
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.user != null && this.user.getId().equals(userId);
     }
 }

@@ -26,12 +26,17 @@ public class UpdateCodeUseCase {
         // 인가 검증
         codeAccessPolicy.assertCanUpdate(command.actor(), code);
 
+        // 입력값 trim 처리
+        String title = command.title().trim();
+        String description = command.description().trim();
+        String content = command.code().trim();
+
         // 업데이트
         code.update(
-                command.title(),
+                title,
                 command.language(),
-                command.description(),
-                command.code()
+                description,
+                content
         );
 
         Code updatedCode = codeRepository.save(code);

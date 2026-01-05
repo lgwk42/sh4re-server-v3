@@ -8,11 +8,11 @@ import org.springframework.stereotype.Component;
 public class GetHandoutFileAccessDataMapper {
     public GetHandoutFileAccessData.Result toResult(HandoutFile handoutFile, String downloadUrl) {
         return GetHandoutFileAccessData.Result.builder()
-                .id(handoutFile.getHandoutFileId())
-                .title(handoutFile.getHandoutFileTitle())
-                .filename(handoutFile.getHandoutFilename())
-                .contentType(handoutFile.getHandoutFileContentType())
-                .size(handoutFile.getHandoutFileSize())
+                .id(handoutFile.getId())
+                .title(handoutFile.getName())
+                .filename(handoutFile.getName())
+                .contentType(handoutFile.getContentType())
+                .size(handoutFile.getSize())
                 .downloadUrl(downloadUrl)
                 .build();
     }

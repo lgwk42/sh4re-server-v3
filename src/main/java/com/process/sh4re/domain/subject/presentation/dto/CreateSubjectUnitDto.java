@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 
 public class CreateSubjectUnitDto {
+
     public record Request(
             @NotBlank(message = "단원 제목은 필수입니다.")
             String title,

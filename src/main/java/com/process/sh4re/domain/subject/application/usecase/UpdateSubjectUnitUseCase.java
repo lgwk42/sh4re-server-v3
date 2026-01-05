@@ -36,22 +36,22 @@ public class UpdateSubjectUnitUseCase {
         // 업데이트
         if (command.title() != null) {
             String title = command.title().trim();
-            unit.setUnitTitle(title);
+            unit.setTitle(title);
         }
         if (command.description() != null) {
             String description = command.description().trim();
-            unit.setUnitDescription(description);
+            unit.setDescription(description);
         }
         if (command.orderIndex() != null) {
-            unit.setUnitOrderIndex(command.orderIndex());
+            unit.setOrderIndex(command.orderIndex());
         }
         
         Unit updatedUnit = unitRepository.save(unit);
         
         return UpdateSubjectUnitData.Result.builder()
-                .title(updatedUnit.getUnitTitle())
-                .description(updatedUnit.getUnitDescription())
-                .orderIndex(updatedUnit.getUnitOrderIndex())
+                .title(updatedUnit.getTitle())
+                .description(updatedUnit.getDescription())
+                .orderIndex(updatedUnit.getOrderIndex())
                 .build();
     }
 }

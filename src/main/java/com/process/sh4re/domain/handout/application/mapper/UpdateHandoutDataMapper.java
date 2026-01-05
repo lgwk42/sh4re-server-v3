@@ -10,9 +10,9 @@ import java.util.List;
 public class UpdateHandoutDataMapper {
     public UpdateHandoutData.Result toResult(Handout handout, List<UpdateHandoutData.AttachedFileResult> attachedFiles) {
         return UpdateHandoutData.Result.builder()
-                .id(handout.getHandOutId())
-                .title(handout.getHandOutTitle())
-                .description(handout.getHandOutDescription())
+                .id(handout.getId())
+                .title(handout.getTitle())
+                .description(handout.getDescription())
                 .subjectId(handout.getSubject() != null ? handout.getSubject().getId() : null)
                 .attachedFiles(attachedFiles)
                 .build();

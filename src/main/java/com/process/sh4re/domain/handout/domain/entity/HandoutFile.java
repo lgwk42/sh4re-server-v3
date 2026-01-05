@@ -4,8 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
@@ -20,40 +18,36 @@ import java.time.LocalDateTime;
 public class HandoutFile {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "hf_id", unique = true, nullable = false)
-    private Long handoutFileId;
+    @Column(nullable = false)
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "hf_created_at", nullable = false)
-    private LocalDateTime handoutFileCreatedAt;
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "hf_updated_at", nullable = false)
-    private LocalDateTime handoutFileUpdatedAt;
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
 
-    @Column(name = "hf_title", nullable = false)
-    private String handoutFileTitle;
+    @Column(nullable = false)
+    private String name;
 
-    @Column(name = "hf_filename", nullable = false)
-    private String handoutFilename;
+    @Column(nullable = false)
+    private String contentType;
 
-    @Column(name = "hf_content_type", nullable = false)
-    private String handoutFileContentType;
+    @Column(nullable = false)
+    private Long size;
 
-    @Column(name = "hf_size", nullable = false)
-    private Long handoutFileSize;
+    @Column(nullable = false)
+    private String s3Key;
 
-    @Column(name = "hf_s3_key", nullable = false)
-    private String handoutFileS3Key;
-
-    @Column(name = "hf_order_index", nullable = false)
+    @Column(nullable = false)
     @Builder.Default
-    private Integer handoutFileOrderIndex = 0;
+    private Integer orderIndex = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_ho_id", referencedColumnName = "ho_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "fk_handout_id")
     private Handout handout;
 }

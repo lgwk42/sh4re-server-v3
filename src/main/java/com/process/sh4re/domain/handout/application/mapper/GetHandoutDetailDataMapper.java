@@ -10,13 +10,13 @@ import java.util.List;
 public class GetHandoutDetailDataMapper {
     public static GetHandoutDetailData.Result toResult(Handout handout, List<GetHandoutDetailData.AttachedFileInfo> attachedFiles, GetHandoutDetailData.SubjectInfo subjectInfo) {
         return GetHandoutDetailData.Result.builder()
-                .id(handout.getHandOutId())
-                .title(handout.getHandOutTitle())
-                .description(handout.getHandOutDescription())
+                .id(handout.getId())
+                .title(handout.getTitle())
+                .description(handout.getDescription())
                 .attachedFiles(attachedFiles)
 //                .authorId(handout.getUser() != null ? handout.getUser().getUserId() : null)
-                .createdAt(handout.getHandOutCreatedAt())
-                .updatedAt(handout.getHandOutUpdatedAt())
+                .createdAt(handout.getCreatedAt())
+                .updatedAt(handout.getUpdatedAt())
                 .subject(subjectInfo)
                 .build();
     }

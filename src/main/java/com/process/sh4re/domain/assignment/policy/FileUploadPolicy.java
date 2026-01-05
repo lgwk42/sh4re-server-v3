@@ -6,9 +6,9 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class FileUploadPolicy {
-    public void check(PresignAssignmentData.Command command) {
-        final int MAX_FILE_SIZE = 100 * 1024 * 1024;
+    private static final int MAX_FILE_SIZE = 100 * 1024 * 1024;
 
+    public void check(PresignAssignmentData.Command command) {
         if (command.size() == null || command.size() <= 0) {
             throw new WrongFileSizeException();
         }

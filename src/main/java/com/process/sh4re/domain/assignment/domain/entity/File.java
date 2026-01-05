@@ -13,20 +13,20 @@ import lombok.*;
 public class File {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column(nullable = false)
-    String title;
+    private String title;
 
     @Column(nullable = false)
-    Long size;
+    private Long size;
 
     @Column(nullable = false)
-    String fileKey;
+    private String fileKey;
 
     @Column(nullable = false)
-    String uploadUrl;
+    private String uploadUrl;
 
     @Column
-    String accessUrl;
+    private String accessUrl;
 }

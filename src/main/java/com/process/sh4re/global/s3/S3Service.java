@@ -104,7 +104,7 @@ public class S3Service {
                     .bucket(bucketName)
                     .key(fileKey)
                     .contentType(contentType.getMimeType())
-                    .contentLength(size.longValue())
+                    .contentLength(size)
                     .build();
 
             PutObjectPresignRequest presignRequest = PutObjectPresignRequest.builder()
@@ -116,7 +116,7 @@ public class S3Service {
 
             return presignedRequest.url().toString();
         } catch (Exception e) {
-            throw new RuntimeException("S3 Presigned URL 생성에 실패했습니다.", e);
+            throw new RuntimeException();
         }
     }
 }

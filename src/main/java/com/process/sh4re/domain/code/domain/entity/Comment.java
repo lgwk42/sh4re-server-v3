@@ -42,7 +42,7 @@ public class Comment {
     private Code code;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", nullable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
     public void updateContent(String content) {

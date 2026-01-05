@@ -10,16 +10,19 @@ import java.util.List;
 
 @Repository
 public interface SubjectRepository extends JpaRepository<Subject, Long> {
-    @Query("SELECT s FROM Subject s " +
+    @Query("SELECT DISTINCT s FROM Subject s " +
            "LEFT JOIN FETCH s.teacher " +
+           "LEFT JOIN FETCH s.students " +
            "WHERE s.teacher.id = :teacherId " +
            "ORDER BY s.createdAt DESC")
     List<Subject> findAllByTeacherId(@Param("teacherId") Long teacherId);
     
     @Query("SELECT DISTINCT s FROM Subject s " +
            "LEFT JOIN FETCH s.teacher " +
+           "LEFT JOIN FETCH s.students " +
            "JOIN s.students st " +
            "WHERE st.id = :studentId " +
            "ORDER BY s.createdAt DESC")
     List<Subject> findAllByStudentId(@Param("studentId") Long studentId);
+
 }

@@ -24,7 +24,7 @@ public class CodeLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "col_id", unique = true, nullable = false)
-    private Long likeId;
+    private Long Id;
 
     @CreationTimestamp
     @JsonIgnore
@@ -37,7 +37,7 @@ public class CodeLike {
     private LocalDateTime updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)

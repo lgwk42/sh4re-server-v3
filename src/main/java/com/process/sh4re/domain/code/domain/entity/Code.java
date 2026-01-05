@@ -61,10 +61,6 @@ public class Code {
     @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id")
-    private User owner;
-
     public void update(String title, String language, String description, String content) {
         if (title != null) {
             this.title = title;

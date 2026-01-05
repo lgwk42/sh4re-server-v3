@@ -63,16 +63,16 @@ public class Code {
 
     public void update(String title, String language, String description, String content) {
         if (title != null) {
-            this.title = title;
+            this.title = title.trim();
         }
         if (language != null) {
-            this.language = language;
+            this.language = language.trim();
         }
         if (description != null) {
-            this.description = description;
+            this.description = description.trim();
         }
         if (content != null) {
-            this.content = content;
+            this.content = content.trim();
         }
     }
 

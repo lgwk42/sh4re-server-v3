@@ -47,7 +47,7 @@ public class Comment {
 
     public void updateContent(String content) {
         if (content != null) {
-            this.content = content;
+            this.content = content.trim();
         }
     }
 

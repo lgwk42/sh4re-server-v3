@@ -14,10 +14,9 @@ import java.util.List;
 
 @Entity
 @Getter
-@Setter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "subjects")
 public class Subject {
     @Id
@@ -41,6 +40,7 @@ public class Subject {
     @Column(nullable = false)
     private Integer year;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false)
@@ -48,7 +48,7 @@ public class Subject {
     private Integer grade = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_teacher_id")
+    @JoinColumn(name = "fk_teacher_id", nullable = false)
     private User teacher;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -66,6 +66,21 @@ public class Subject {
 
     public boolean isOwnedBy(Long userId) {
         return this.teacher != null && this.teacher.getId().equals(userId);
+    }
+
+    public void updateInfo(String name, Integer year, String description, Integer grade) {
+        if (name != null) {
+            this.name = name.trim();
+        }
+        if (year != null) {
+            this.year = year;
+        }
+        if (description != null) {
+            this.description = description.trim();
+        }
+        if (grade != null) {
+            this.grade = grade;
+        }
     }
 
     public boolean addStudent(User student) {

@@ -7,6 +7,7 @@ import com.process.sh4re.domain.handout.application.usecase.CreateHandoutFilePre
 import com.process.sh4re.domain.handout.application.usecase.GetHandoutFileAccessUseCase;
 import com.process.sh4re.domain.handout.presentation.dto.CreateHandoutFilePresignDto;
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto;
+import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto.Response;
 import com.process.sh4re.domain.handout.presentation.mapper.CreateHandoutFilePresignDtoMapper;
 import com.process.sh4re.domain.handout.presentation.mapper.GetHandoutFileAccessDtoMapper;
 import jakarta.validation.Valid;
@@ -36,7 +37,7 @@ public class HandoutFileController {
     }
 
     @GetMapping("/{id}/access")
-    public ResponseEntity<ApiResponse<GetHandoutFileAccessDto.Response>> getFileAccessUrl(
+    public ResponseEntity<ApiResponse<Response>> getFileAccessUrl(
             @PathVariable Long id) {
 
         GetHandoutFileAccessData.Command command = GetHandoutFileAccessData.Command.from(id);

@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.subject.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.subject.application.data.UpdateSubjectUnitData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -16,8 +17,9 @@ public class UpdateSubjectUnitDto {
             @NotNull(message = "단원 순서는 필수입니다.")
             Integer orderIndex
     ) {
-        public UpdateSubjectUnitData.Command toCommand() {
+        public UpdateSubjectUnitData.Command toCommand(Actor actor) {
             return UpdateSubjectUnitData.Command.builder()
+                    .actor(actor)
                     .title(title)
                     .description(description)
                     .orderIndex(orderIndex)

@@ -36,7 +36,7 @@ public class GetCodeDetailDataMapper {
                                 .id(comment.getId())
                                 .content(comment.getContent())
                                 .author(GetCodeDetailData.CommentAuthorInfo.builder()
-                                        .id(comment.getUserId())
+                                        .id(comment.getUser() != null ? comment.getUser().getId() : null)
                                         .name(comment.getUser() != null ? comment.getUser().getName() : "Unknown")
                                         .profileUrl(null) // User 엔티티에 profileImage 필드 없음
                                         .build())

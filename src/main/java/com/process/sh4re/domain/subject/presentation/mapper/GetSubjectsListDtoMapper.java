@@ -2,23 +2,25 @@ package com.process.sh4re.domain.subject.presentation.mapper;
 
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.presentation.dto.GetSubjectsListDto;
-import com.process.sh4re.domain.subject.vo.AuthorVo;
+import com.process.sh4re.domain.subject.vo.StudentVo;
 import com.process.sh4re.domain.subject.vo.SubjectVo;
-import org.springframework.stereotype.Component;
+import com.process.sh4re.domain.subject.vo.TeacherVo;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
-@Component
 public class GetSubjectsListDtoMapper {
-    public GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
+    private GetSubjectsListDtoMapper() {} // 유틸리티 클래스
+
+    public static GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
         return GetSubjectsListDto.Response.builder()
-                .data(result.subjects().stream()
-                        .map(this::toSubjectVo)
+                .subjects(result.subjects().stream()
+                        .map(GetSubjectsListDtoMapper::toSubjectVo)
                         .collect(Collectors.toList()))
                 .build();
     }
 
-    private SubjectVo toSubjectVo(GetSubjectsListData.SubjectResult subjectResult) {
+    private static SubjectVo toSubjectVo(GetSubjectsListData.SubjectResult subjectResult) {
         return SubjectVo.builder()
                 .id(subjectResult.id())
                 .name(subjectResult.name())
@@ -26,17 +28,36 @@ public class GetSubjectsListDtoMapper {
                 .year(subjectResult.year())
                 .grade(subjectResult.grade())
                 .createdAt(subjectResult.createdAt())
-                .author(toAuthorVo(subjectResult.author()))
+                .teacher(toTeacherVo(subjectResult.teacher()))
+                .students(toStudentVos(subjectResult.students()))
                 .build();
     }
 
-    private AuthorVo toAuthorVo(GetSubjectsListData.AuthorResult authorResult) {
-        if (authorResult == null) {
+    private static TeacherVo toTeacherVo(GetSubjectsListData.TeacherResult teacherResult) {
+        if (teacherResult == null) {
             return null;
         }
-        return AuthorVo.builder()
-                .name(authorResult.name())
-                .profileUrl(authorResult.profileUrl())
+        return TeacherVo.builder()
+                .id(teacherResult.id())
+                .name(teacherResult.name())
+                .profileUrl(teacherResult.profileUrl())
+                .build();
+    }
+
+    private static List<StudentVo> toStudentVos(List<GetSubjectsListData.StudentResult> studentResults) {
+        if (studentResults == null || studentResults.isEmpty()) {
+            return List.of();
+        }
+        return studentResults.stream()
+                .map(GetSubjectsListDtoMapper::toStudentVo)
+                .collect(Collectors.toList());
+    }
+
+    private static StudentVo toStudentVo(GetSubjectsListData.StudentResult studentResult) {
+        return StudentVo.builder()
+                .id(studentResult.id())
+                .name(studentResult.name())
+                .profileUrl(studentResult.profileUrl())
                 .build();
     }
 }

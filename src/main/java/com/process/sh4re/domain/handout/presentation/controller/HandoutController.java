@@ -4,14 +4,13 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.handout.application.data.*;
 import com.process.sh4re.domain.handout.application.usecase.*;
 import com.process.sh4re.domain.handout.presentation.dto.*;
+import com.process.sh4re.domain.handout.presentation.dto.UpdateHandoutDto.Response;
 import com.process.sh4re.domain.handout.presentation.mapper.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/handouts")
@@ -40,7 +39,7 @@ public class HandoutController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ApiResponse<UpdateHandoutDto.Response>> updateHandout(
+    public ResponseEntity<ApiResponse<Response>> updateHandout(
             @PathVariable Long id,
             @Valid @RequestBody UpdateHandoutDto.Request request) {
 

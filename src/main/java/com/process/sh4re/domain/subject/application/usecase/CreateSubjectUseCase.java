@@ -24,17 +24,14 @@ public class CreateSubjectUseCase {
         // 인가 검증: 교사만 과목 생성 가능
         subjectAccessPolicy.assertCanCreate(command.actor());
         
-        // 입력값 trim 처리
-        String name = command.name().trim();
-        String description = command.description().trim();
-        
-        Subject subject = Subject.builder()
-                .name(name)
-                .description(description)
-                .year(command.year())
-                .grade(command.grade())
-                .teacher(userRepository.getReferenceById(command.actor().userId()))
-                .build();
+        // Subject 엔티티 생성
+        Subject subject = Subject.create(
+                command.name(),
+                command.description(),
+                command.year(),
+                command.grade(),
+                userRepository.getReferenceById(command.actor().userId())
+        );
         
         Subject savedSubject = subjectRepository.save(subject);
         return createSubjectDataMapper.toResult(savedSubject);

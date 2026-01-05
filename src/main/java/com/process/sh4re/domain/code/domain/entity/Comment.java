@@ -3,7 +3,10 @@ package com.process.sh4re.domain.code.domain.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -53,5 +56,13 @@ public class Comment {
 
     public boolean isOwner(Long userId) {
         return this.user != null && this.user.getId().equals(userId);
+    }
+
+    public static Comment create(String content, Code code, User user) {
+        return Comment.builder()
+                .content(content.trim())
+                .code(code)
+                .user(user)
+                .build();
     }
 }

@@ -91,4 +91,15 @@ public class Subject {
         return true;
     }
 
+    public static Subject create(String name, String description, Integer year,
+                                 Integer grade, User teacher) {
+        return Subject.builder()
+                .name(name.trim())
+                .description(description.trim())
+                .year(year)
+                .grade(grade)
+                .teacher(teacher)
+                .build();
+    }
+
 }

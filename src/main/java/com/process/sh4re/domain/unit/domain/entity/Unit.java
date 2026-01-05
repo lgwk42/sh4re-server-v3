@@ -62,4 +62,13 @@ public class Unit {
             this.orderIndex = orderIndex;
         }
     }
+
+    public static Unit create(String title, String description, Integer orderIndex, Subject subject) {
+        return Unit.builder()
+                .title(title.trim())
+                .description(description.trim())
+                .orderIndex(orderIndex)
+                .subject(subject)
+                .build();
+    }
 }

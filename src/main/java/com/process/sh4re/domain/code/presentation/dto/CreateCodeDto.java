@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.code.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.code.application.data.CreateCodeData;
 import com.process.sh4re.domain.code.domain.enums.LanguageType;

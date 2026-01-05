@@ -5,9 +5,10 @@ import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
-import jakarta.persistence.Table;
 import lombok.*;
-import org.hibernate.annotations.*;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -96,5 +97,19 @@ public class Code {
 
     public boolean isOwner(Long userId) {
         return this.user != null && this.user.getId().equals(userId);
+    }
+
+    public static Code create(String title, LanguageType language, String description,
+                              String content, Subject subject, User user) {
+        return Code.builder()
+                .title(title.trim())
+                .language(language)
+                .description(description.trim())
+                .content(content.trim())
+                .subject(subject)
+                .user(user)
+                .isHidden(false)
+                .likeCount(0)
+                .build();
     }
 }

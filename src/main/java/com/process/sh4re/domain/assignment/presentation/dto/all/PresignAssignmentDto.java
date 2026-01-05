@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.dto.legacy;
+package com.process.sh4re.domain.assignment.presentation.dto.all;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.legacy.PresignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.all.PresignAssignmentData;
 import com.process.sh4re.domain.assignment.domain.enums.ContentType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +17,7 @@ public class PresignAssignmentDto {
             @NotBlank(message = "내용 타입은 필수 입력값입니다.")
             ContentType contentType,
             @NotNull(message = "크기는 필수 입력값입니다.")
-            Integer size
+            Long size
     ) {
         public PresignAssignmentData.Command toCommand() {
             return PresignAssignmentData.Command.builder()

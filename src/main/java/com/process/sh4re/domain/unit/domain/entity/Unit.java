@@ -47,8 +47,8 @@ public class Unit {
     private Integer orderIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_subject_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "fk_subject_id")
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
     public void updateInfo(String title, String description, Integer orderIndex) {

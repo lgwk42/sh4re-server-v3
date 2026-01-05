@@ -3,6 +3,7 @@ package com.process.sh4re.domain.assignment.presentation.dto.legacy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class FindAssignmentShallowDto {
@@ -15,7 +16,7 @@ public class FindAssignmentShallowDto {
             Long unitId,
             String title,
             String description,
-            Date deadline,
+            LocalDateTime deadline,
             String status,
             @JsonProperty("created_at")
             Date createdAt

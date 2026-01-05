@@ -1,16 +1,16 @@
 package com.process.sh4re.domain.user.application.mapper;
 
-import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 
 public class GetCurrentClassPlacementDataMapper {
 
     private GetCurrentClassPlacementDataMapper() {}
 
-    public static GetCurrentClassPlacementData.Result toResult(ClassPlacement classPlacement) {
-        return GetCurrentClassPlacementData.Result.builder()
-            .userId(classPlacement.getUserId())
-            .classPlacement(classPlacement)
+    public static GetCurrentStudentInfoData.Result toResult(StudentInfo studentInfo) {
+        return GetCurrentStudentInfoData.Result.builder()
+            .userId(studentInfo.getUser().getId())
+            .studentInfo(studentInfo)
             .build();
     }
 }

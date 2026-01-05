@@ -5,9 +5,13 @@ import com.process.sh4re.domain.auth.application.mapper.SignUpDataMapper;
 import com.process.sh4re.domain.auth.policy.SignUpPolicy;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.school.repository.SchoolRepository;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
+import com.process.sh4re.domain.user.application.usecase.GetOrCreateClassInfoUseCase;
+import com.process.sh4re.domain.user.domain.entity.ClassInfo;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
+import com.process.sh4re.domain.user.repository.ClassInfoRepository;
+import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -20,10 +24,11 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class SignUpUseCase {
     private final UserRepository userRepository;
-    private final ClassPlacementRepository classPlacementRepository;
+    private final StudentInfoRepository studentInfoRepository;
     private final SchoolRepository schoolRepository;
     private final SignUpPolicy signUpPolicy;
     private final PasswordEncoder passwordEncoder;
+    private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
 
     // 회원가입
     @Transactional
@@ -38,20 +43,28 @@ public class SignUpUseCase {
                 .email(command.email())
                 .name(command.name())
                 .admissionYear(LocalDateTime.now().getYear())
-                .schoolId(school.getId())
+                .school(school)
                 .build();
 
         userRepository.save(user);
 
-        ClassPlacement classPlacement = ClassPlacement.builder()
+        ClassInfo classInfo = getOrCreateClassInfoUseCase.execute(
+            GetOrCreateClassInfoData.Command.builder()
+                .year(LocalDateTime.now().getYear())
+                .grade(command.grade())
+                .classNumber(command.classNumber())
+                .build()
+        ).classInfo();
+
+        StudentInfo studentInfo = StudentInfo.builder()
             .grade(command.grade())
-            .classNumber(command.classNumber())
+            .classInfo(classInfo)
             .studentNumber(command.studentNumber())
-            .userId(user.getId())
+            .user(user)
             .year(LocalDateTime.now().getYear())
             .build();
 
-        classPlacementRepository.save(classPlacement);
+        studentInfoRepository.save(studentInfo);
 
         return SignUpDataMapper.toResult(user);
     }

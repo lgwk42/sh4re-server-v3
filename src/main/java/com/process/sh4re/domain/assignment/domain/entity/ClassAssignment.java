@@ -1,7 +1,8 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.ClassInfo;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -12,7 +13,7 @@ import java.time.LocalDateTime;
 @Table(
         name = "class_assignment",
         uniqueConstraints = @UniqueConstraint(
-                columnNames = {"classplacement_id", "assignment_id"}
+                columnNames = {"classinfo_id", "assignment_id"}
         )
 )
 @NoArgsConstructor
@@ -32,8 +33,8 @@ public class ClassAssignment {
     private LocalDateTime deadline;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "classplacement_id", nullable = false)
-    private ClassPlacement classPlacement;
+    @JoinColumn(name = "classinfo_id", nullable = false)
+    private ClassInfo classInfo;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assignment_id", nullable = false)

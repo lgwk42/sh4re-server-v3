@@ -45,7 +45,7 @@ public class CreateSubjectUnitUseCase {
         Unit savedUnit = unitRepository.save(unit);
         
         return new CreateSubjectUnitData.Result(
-                savedUnit.getUnitId(),
+                savedUnit.getId(),
                 savedUnit.getTitle(),
                 savedUnit.getOrderIndex()
         );

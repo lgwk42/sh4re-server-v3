@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.subject.exception;
 
-import com.process.sh4re.domain.common.exception.ConflictException;
+import com.process.sh4re.domain.exception.exception.ConflictException;
 import com.process.sh4re.domain.subject.statuscode.SubjectStatusCode;
 
 public class StudentAlreadyInSubjectException extends ConflictException {

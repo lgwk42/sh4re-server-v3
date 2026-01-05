@@ -36,19 +36,18 @@ public class CreateSubjectUnitUseCase {
         Integer maxOrderIndex = unitRepository.findMaxOrderIndexBySubjectId(subjectId);
         
         Unit unit = Unit.builder()
-                .unitTitle(title)
-                .unitDescription(description)
-                .unitOrderIndex(maxOrderIndex + 1) // 최대 orderIndex + 1
+                .title(title)
+                .description(description)
+                .orderIndex(maxOrderIndex + 1) // 최대 orderIndex + 1
                 .subject(subject)
-                .userId(command.actor().userId())
                 .build();
         
         Unit savedUnit = unitRepository.save(unit);
         
-        return CreateSubjectUnitData.Result.builder()
-                .id(savedUnit.getUnitId())
-                .title(savedUnit.getUnitTitle())
-                .orderIndex(savedUnit.getUnitOrderIndex())
-                .build();
+        return new CreateSubjectUnitData.Result(
+                savedUnit.getUnitId(),
+                savedUnit.getTitle(),
+                savedUnit.getOrderIndex()
+        );
     }
 }

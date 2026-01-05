@@ -1,13 +1,11 @@
 package com.process.sh4re.domain.user.application.usecase;
 
-import com.process.sh4re.domain.auth.application.data.SignUpData;
+import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.EditStudentData;
 import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
-import com.process.sh4re.domain.user.application.data.RegisterStudentData;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.ClassPlacementNotFoundException;
-import com.process.sh4re.domain.user.exception.UserNotFoundException;
 import com.process.sh4re.domain.user.policy.UserManagementPolicy;
 import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;

@@ -10,6 +10,8 @@ import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
+import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
+import com.process.sh4re.domain.user.application.usecase.GetCurrentClassPlacementUseCase;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.ClassPlacementNotFoundException;
@@ -27,6 +29,7 @@ public class SubmitAssignmentForStudentUseCase {
     private final UserRepository userRepository;
     private final ClassAssignmentRepository classAssignmentRepository;
     private final ClassPlacementRepository classPlacementRepository;
+    private final GetCurrentClassPlacementUseCase getCurrentClassPlacementUseCase;
 
     // 과제 제출
     public SubmitAssignmentsData.Result execute(SubmitAssignmentsData.Command command) {
@@ -38,8 +41,9 @@ public class SubmitAssignmentForStudentUseCase {
         User user = userRepository.findById(command.actor().userId())
                 .orElseThrow(UserNotFoundException::new);
 
-        ClassPlacement classPlacement = classPlacementRepository.findByUserId(user.getId())
-                .orElseThrow(ClassPlacementNotFoundException::new);
+        ClassPlacement classPlacement = getCurrentClassPlacementUseCase.execute(
+            new GetCurrentClassPlacementData.Command(command.actor())
+        ).classPlacement();
 
         ClassAssignment classAssignment = classAssignmentRepository
                 .findByClassPlacement_IdAndAssignment_Id(classPlacement.getId(), assignment.getId())

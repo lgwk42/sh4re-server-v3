@@ -6,8 +6,8 @@ import com.process.sh4re.domain.exception.exception.UnAuthorizedException;
 public class TokenExpiredException extends UnAuthorizedException {
 
   public TokenExpiredException() {
-    super(AuthStatusCode.EXPIRED_JWT);
+    super(AuthStatusCode.JWT_EXPIRED);
   }
 
-  public TokenExpiredException(Throwable cause) { super(AuthStatusCode.EXPIRED_JWT, cause); }
+  public TokenExpiredException(Throwable cause) { super(AuthStatusCode.JWT_EXPIRED, cause); }
 }

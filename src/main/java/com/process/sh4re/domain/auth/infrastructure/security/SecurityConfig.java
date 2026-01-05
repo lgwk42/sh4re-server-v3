@@ -48,9 +48,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(tenantContextFilter, JwtAuthenticationFilter.class)
-                .addFilterAfter(tenantValidationFilter, ExceptionTranslationFilter.class)
+                .addFilterBefore(tenantContextFilter, ExceptionTranslationFilter.class)
+                .addFilterAfter(jwtAuthenticationFilter, ExceptionTranslationFilter.class)
+                .addFilterAfter(tenantValidationFilter, JwtAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> {
                     for (EndpointConfig endpoint : SecurityPathConfig.endpointConfigs) {
                         var matcher = createRequestMatcher(endpoint);

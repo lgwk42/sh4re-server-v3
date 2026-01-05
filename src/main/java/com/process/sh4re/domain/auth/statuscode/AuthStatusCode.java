@@ -20,7 +20,7 @@ public enum AuthStatusCode implements StatusCode {
 
     // 401
     INVALID_JWT("INVALID_TOKEN", "유효하지 않은 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
-    EXPIRED_JWT("EXPIRED_TOKEN", "만료된 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
+    JWT_EXPIRED("EXPIRED_TOKEN", "만료된 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
     UNSUPPORTED_JWT("UNSUPPORTED_JWT", "지원되지 않는 JWT 토큰입니다.", ErrorCategory.UNAUTHORIZED),
     EMPTY_JWT("EMPTY_JWT", "JWT 토큰이 비어있습니다.", ErrorCategory.UNAUTHORIZED),
     JWT_CLAIMS_EMPTY("JWT_CLAIMS_EMPTY", "JWT 클레임이 비어있습니다.", ErrorCategory.UNAUTHORIZED),

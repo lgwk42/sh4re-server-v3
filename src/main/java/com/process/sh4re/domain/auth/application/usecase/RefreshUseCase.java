@@ -3,6 +3,7 @@ package com.process.sh4re.domain.auth.application.usecase;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.domain.entity.UserRefreshToken;
 import com.process.sh4re.domain.auth.domain.enums.TokenStatus;
+import com.process.sh4re.domain.auth.exception.unauthorized.JwtExpiredAuthenticationException;
 import com.process.sh4re.domain.auth.exception.unauthorized.TokenExpiredException;
 import com.process.sh4re.domain.auth.exception.unauthorized.TokenInvalidException;
 import com.process.sh4re.domain.auth.infrastructure.security.jwt.JwtTokenProvider;

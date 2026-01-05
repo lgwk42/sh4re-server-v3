@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.code.application.data;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.code.domain.enums.LanguageType;
 import lombok.Builder;
 
 public class CreateCodeData {
@@ -9,7 +10,7 @@ public class CreateCodeData {
             Actor actor,
             Long subjectId,
             String title,
-            String language,
+            LanguageType language,
             String description,
             String code
     ) {
@@ -19,7 +20,7 @@ public class CreateCodeData {
     public record Result(
             Long codeId,
             String title,
-            String language,
+            LanguageType language,
             String description,
             Long subjectId
     ) {

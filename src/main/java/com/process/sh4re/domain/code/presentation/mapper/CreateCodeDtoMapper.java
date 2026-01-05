@@ -10,7 +10,7 @@ public class CreateCodeDtoMapper {
         return CreateCodeDto.Response.builder()
                 .id(result.codeId())
                 .title(result.title())
-                .language(result.language())
+                .language(result.language().name())
                 .description(result.description())
                 .subjectId(result.subjectId())
                 .build();

@@ -1,9 +1,6 @@
 package com.process.sh4re.domain.handout.presentation.dto;
 
 import com.process.sh4re.domain.handout.application.data.UpdateHandoutData;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 import java.util.List;
@@ -12,25 +9,15 @@ import java.util.stream.Collectors;
 public class UpdateHandoutDto {
     @Builder
     public record AttachedFileRequest(
-            @NotNull(message = "파일 ID는 필수입니다.")
             Long id,
-
-            @NotBlank(message = "파일 제목은 필수입니다.")
             String title
     ) {}
 
     @Builder
     public record Request(
-            @NotBlank(message = "제목은 필수입니다.")
             String title,
-
-            @NotBlank(message = "설명은 필수입니다.")
             String description,
-
-            @NotNull(message = "과목 ID는 필수입니다.")
             Long subjectId,
-
-            @Valid
             List<AttachedFileRequest> attachedFiles
     ) {
         public UpdateHandoutData.Command toCommand(Long handoutId) {

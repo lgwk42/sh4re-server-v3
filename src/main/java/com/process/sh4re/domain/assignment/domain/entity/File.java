@@ -22,5 +22,11 @@ public class File {
     Long size;
 
     @Column(nullable = false)
-    String url;
+    String fileKey;
+
+    @Column(nullable = false)
+    String uploadUrl;
+
+    @Column
+    String accessUrl;
 }

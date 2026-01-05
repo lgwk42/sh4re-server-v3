@@ -9,6 +9,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class PresignAssignmentUseCase {
@@ -22,17 +24,21 @@ public class PresignAssignmentUseCase {
         fileUploadPolicy.check(command);
 
         // S3 Presigned URL 생성
-        String uploadUrl = s3Service.generatePresignedUploadUrl(
+        List<String> result = s3Service.generatePresignedUploadUrl(
                 command.title(),
                 command.filename(),
                 command.contentType(),
                 command.size()
         );
 
+        String uploadUrl = result.get(0);
+        String fileKey = result.get(1);
+
         File file = File.builder()
                 .title(command.title())
                 .size(command.size())
-                .url(uploadUrl)
+                .fileKey(fileKey)
+                .uploadUrl(uploadUrl)
                 .build();
 
         fileRepository.save(file);

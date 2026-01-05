@@ -7,6 +7,7 @@ import com.process.sh4re.domain.assignment.application.data.student.cancel.Cance
 import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.usecase.all.MakeFileAccessUrlUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.all.PresignAssignmentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.student.CancelAssignmentForStudentUseCase;

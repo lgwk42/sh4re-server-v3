@@ -7,8 +7,13 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PresignedPutObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
+
 
 import java.time.Duration;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -25,7 +30,29 @@ public class S3Service {
         this.s3Presigner = s3Presigner;
     }
 
-    public String generatePresignedUploadUrl(
+    public String generatePresignedAccessUrl(String fileKey) {
+        try {
+            GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+                    .bucket(bucketName)
+                    .key(fileKey)
+                    .build();
+
+            GetObjectPresignRequest presignRequest = GetObjectPresignRequest.builder()
+                    .signatureDuration(Duration.ofMinutes(uploadExpirationMinutes))
+                    .getObjectRequest(getObjectRequest)
+                    .build();
+
+            PresignedGetObjectRequest presignedRequest =
+                    s3Presigner.presignGetObject(presignRequest);
+
+            return presignedRequest.url().toString();
+        } catch (Exception e) {
+            throw new RuntimeException("S3 Access URL 생성에 실패했습니다.", e);
+        }
+    }
+
+
+    public List<String> generatePresignedUploadUrl(
             String title,
             String filename,
             ContentType contentType,
@@ -34,7 +61,7 @@ public class S3Service {
         String fileKey = generateFileKey(title, filename);
         String uploadUrl = createPresignedUploadUrl(fileKey, contentType, size);
 
-        return uploadUrl;
+        return List.of(uploadUrl, fileKey);
     }
 
     private String generateFileKey(String title, String filename) {

@@ -9,7 +9,7 @@ public class PresignAssignmentData {
             String title,
             String filename,
             ContentType contentType,
-            Integer size
+            Long size
     ) {
     }
 

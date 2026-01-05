@@ -1,7 +1,9 @@
 package com.process.sh4re.domain.assignment.application.usecase.all;
 
 import com.process.sh4re.domain.assignment.application.data.all.PresignAssignmentData;
+import com.process.sh4re.domain.assignment.domain.entity.File;
 import com.process.sh4re.domain.assignment.policy.FileUploadPolicy;
+import com.process.sh4re.domain.assignment.repository.FileRepository;
 import com.process.sh4re.global.s3.S3Service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Component;
 public class PresignAssignmentUseCase {
     private final S3Service s3Service;
     private final FileUploadPolicy fileUploadPolicy;
+    private final FileRepository fileRepository;
 
     // 과제 업로드
     @Transactional
@@ -25,6 +28,14 @@ public class PresignAssignmentUseCase {
                 command.contentType(),
                 command.size()
         );
+
+        File file = File.builder()
+                .title(command.title())
+                .size(command.size())
+                .url(uploadUrl)
+                .build();
+
+        fileRepository.save(file);
 
         return PresignAssignmentData.Result.builder()
                 .uploadUrl(uploadUrl)

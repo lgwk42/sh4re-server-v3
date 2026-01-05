@@ -17,7 +17,7 @@ public class PresignAssignmentDto {
             @NotBlank(message = "내용 타입은 필수 입력값입니다.")
             ContentType contentType,
             @NotNull(message = "크기는 필수 입력값입니다.")
-            Integer size
+            Long size
     ) {
         public PresignAssignmentData.Command toCommand() {
             return PresignAssignmentData.Command.builder()

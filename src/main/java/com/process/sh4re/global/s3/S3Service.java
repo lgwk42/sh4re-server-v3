@@ -29,7 +29,7 @@ public class S3Service {
             String title,
             String filename,
             ContentType contentType,
-            Integer size
+            Long size
     ) {
         String fileKey = generateFileKey(title, filename);
         String uploadUrl = createPresignedUploadUrl(fileKey, contentType, size);
@@ -70,7 +70,7 @@ public class S3Service {
     private String createPresignedUploadUrl(
             String fileKey,
             ContentType contentType,
-            Integer size
+            Long size
     ) {
         try {
             PutObjectRequest putObjectRequest = PutObjectRequest.builder()

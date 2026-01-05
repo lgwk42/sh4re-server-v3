@@ -6,7 +6,7 @@ import com.process.sh4re.domain.user.application.data.GetMyProfileData;
 import com.process.sh4re.domain.user.application.mapper.GetMyProfileDataMapper;
 import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

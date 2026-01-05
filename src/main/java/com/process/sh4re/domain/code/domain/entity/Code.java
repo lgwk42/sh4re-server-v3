@@ -19,70 +19,60 @@ import java.time.LocalDateTime;
 public class Code {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "co_id", nullable = false)
+    @Column(nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "co_created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "co_updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "co_title", nullable = false)
+    @Column(nullable = false)
     private String title;
 
-    @Column(name = "co_language", nullable = false)
+    @Column(nullable = false)
     private String language;
 
-    @Column(columnDefinition = "TEXT", name = "co_description", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
 
-    @Column(columnDefinition = "TEXT", name = "co_content", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
-    @Column(name = "co_is_hidden", nullable = false)
+    @Column(nullable = false)
     @Builder.Default
     private Boolean isHidden = false;
 
-    @Column(name = "co_like_count", nullable = false)
+    @Column(nullable = false)
     @ColumnDefault("0")
     @Builder.Default
     private Integer likeCount = 0;
 
-    @Column(name = "fk_subject_id", nullable = false)
-    private Long subjectId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_subject_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_subject_id", nullable = false)
     private Subject subject;
 
-    @Column(name = "fk_user_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_user_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", insertable = false, updatable = false)
-    private User owner;
-
     public void update(String title, String language, String description, String content) {
-        if (title != null && !title.isBlank()) {
-            this.title = title.trim();
+        if (title != null) {
+            this.title = title;
         }
-        if (language != null && !language.isBlank()) {
-            this.language = language.trim();
+        if (language != null) {
+            this.language = language;
         }
-        if (description != null && !description.isBlank()) {
-            this.description = description.trim();
+        if (description != null) {
+            this.description = description;
         }
-        if (content != null && !content.isBlank()) {
-            this.content = content.trim();
+        if (content != null) {
+            this.content = content;
         }
     }
 
@@ -103,6 +93,6 @@ public class Code {
     }
 
     public boolean isOwner(Long userId) {
-        return this.userId != null && this.userId.equals(userId);
+        return this.user != null && this.user.getId().equals(userId);
     }
 }

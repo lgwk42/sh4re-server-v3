@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.exception.notfound;
 
 import com.process.sh4re.domain.assignment.statuscode.ClassAssignmentStatusCode;
-import com.process.sh4re.domain.common.exception.NotFoundException;
+import com.process.sh4re.domain.exception.exception.NotFoundException;
 
 public class ClassAssignmentNotFoundException extends NotFoundException {
     public ClassAssignmentNotFoundException() {

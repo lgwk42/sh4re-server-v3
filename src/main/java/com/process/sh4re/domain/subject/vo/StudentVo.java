@@ -4,7 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
 @Builder
-public record AuthorVo(
+public record StudentVo(
+    Long id,
     String name,
     @JsonProperty("profile_url")
     String profileUrl

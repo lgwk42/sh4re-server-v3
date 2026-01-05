@@ -1,0 +1,18 @@
+package com.process.sh4re.domain.subject.presentation.mapper;
+
+import com.process.sh4re.domain.subject.application.data.AddClassToSubjectData;
+import com.process.sh4re.domain.subject.presentation.dto.AddClassToSubjectDto;
+
+public class AddClassToSubjectDtoMapper {
+    private AddClassToSubjectDtoMapper() {} // 유틸리티 클래스
+
+    public static AddClassToSubjectDto.Response toResponse(AddClassToSubjectData.Result result) {
+        return AddClassToSubjectDto.Response.builder()
+                .subjectId(result.subjectId())
+                .addedCount(result.addedCount())
+                .addedStudents(result.addedStudents())
+                .duplicatedCount(result.duplicatedCount())
+                .duplicatedStudents(result.duplicatedStudents())
+                .build();
+    }
+}

@@ -47,7 +47,7 @@ public class Unit {
     private Integer orderIndex;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id")
+    @JoinColumn(name = "fk_subject_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 }

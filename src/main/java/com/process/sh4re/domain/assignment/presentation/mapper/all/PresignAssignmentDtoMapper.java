@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+package com.process.sh4re.domain.assignment.presentation.mapper.all;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.PresignAssignmentData;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.PresignAssignmentDto;
+import com.process.sh4re.domain.assignment.application.data.all.PresignAssignmentData;
+import com.process.sh4re.domain.assignment.presentation.dto.all.PresignAssignmentDto;
 import org.springframework.stereotype.Component;
 
 @Component

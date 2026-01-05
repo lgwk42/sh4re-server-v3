@@ -1,10 +1,10 @@
 package com.process.sh4re.domain.user.application.data;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import lombok.Builder;
 
-public class GetCurrentClassPlacementData {
+public class GetCurrentStudentInfoData {
 
     @Builder
     public record Command(
@@ -14,6 +14,6 @@ public class GetCurrentClassPlacementData {
     @Builder
     public record Result(
         Long userId,
-        ClassPlacement classPlacement
+        StudentInfo studentInfo
     ) {}
 }

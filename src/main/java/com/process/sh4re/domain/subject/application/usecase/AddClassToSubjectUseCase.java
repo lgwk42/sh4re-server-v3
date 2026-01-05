@@ -6,10 +6,9 @@ import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import com.process.sh4re.domain.subject.vo.StudentVo;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.application.data.GetAllStudentsByClassData;
+import com.process.sh4re.domain.user.application.usecase.GetAllStudentsByClass;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
-import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,13 +19,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
-@Transactional(transactionManager = "tenantTransactionManager", rollbackFor = Exception.class)
+@Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class AddClassToSubjectUseCase {
     private final SubjectRepository subjectRepository;
-    private final ClassPlacementRepository classPlacementRepository;
     private final SubjectAccessPolicy subjectAccessPolicy;
-    private final UserRepository userRepository;
+    private final GetAllStudentsByClass getAllStudentsByClass;
 
     public AddClassToSubjectData.Result addClass(Long subjectId, AddClassToSubjectData.Command command) {
         // Subject 조회
@@ -37,16 +35,10 @@ public class AddClassToSubjectUseCase {
         subjectAccessPolicy.assertCanModify(command.actor(), subject);
 
         // 해당 반의 모든 학생 조회
-        List<ClassPlacement> classStudents = classPlacementRepository
-                .findAllByYearAndGradeAndClassNumber(command.year(), command.grade(), command.classNumber());
-
-        // 학생 ID 추출
-        List<Long> classStudentIds = classStudents.stream()
-                .map(ClassPlacement::getUserId)
-                .collect(Collectors.toList());
-
-        // 학생 엔티티 일괄 조회
-        List<User> students = userRepository.findAllById(classStudentIds);
+        List<User> students = getAllStudentsByClass.execute(
+            new GetAllStudentsByClassData.Command(command.year(), command.grade(), command.classNumber())
+        ).students();
+        List<Long> classStudentIds = students.stream().map(User::getId).toList();
         Map<Long, User> studentMap = students.stream()
                 .collect(Collectors.toMap(User::getId, user -> user));
 

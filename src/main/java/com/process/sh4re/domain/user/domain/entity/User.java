@@ -14,8 +14,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -35,51 +37,51 @@ import org.hibernate.annotations.UpdateTimestamp;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "u_id", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "u_created_at", nullable = false)
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "u_updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "u_username", nullable = false, length = 12, unique = true)
+    @Column(name = "username", nullable = false, length = 12, unique = true)
     private String username;
 
     @JsonIgnore
-    @Column(name = "u_password", nullable = false, length = 255)
+    @Column(name = "password", nullable = false, length = 255)
     private String password;
 
-    @Column(name = "u_email", nullable = false, length = 255, unique = true)
+    @Column(name = "email", nullable = false, length = 255, unique = true)
     private String email;
 
-    @Column(name = "u_name", nullable = false, length = 10)
+    @Column(name = "name", nullable = false, length = 10)
     private String name;
 
-    @Column(name = "u_admission_year", nullable = false)
+    @Column(name = "admission_year", nullable = false)
     private Integer admissionYear;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "u_role", nullable = false)
+    @Column(name = "role", nullable = false)
     @Builder.Default
     private Role role = Role.STUDENT;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "u_theme", nullable = false)
+    @Column(name = "theme", nullable = false)
     @Builder.Default
     private Theme theme = Theme.LIGHT;
 
-    @Column(name = "fk_sch_id", nullable = false)
-    private Long schoolId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_sch_id", insertable = false, updatable = false)
+    @JoinColumn(name = "fk_school_id")
     private School school;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "user", orphanRemoval = true)
+    List<StudentInfo> studentInfos;
 
     public boolean isAdmin() {
         return role == Role.ADMIN;

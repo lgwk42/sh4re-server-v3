@@ -2,7 +2,7 @@ package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.user.application.data.GetAllStudentsData;
-import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
+import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.mapper.GetAllStudentsDataMapper;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.enums.Role;
@@ -10,7 +10,6 @@ import com.process.sh4re.domain.user.policy.UserManagementPolicy;
 import com.process.sh4re.domain.user.presentation.vo.ManagedStudentVo;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import java.util.List;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +21,7 @@ public class GetAllStudentsUseCase {
 
     private final UserRepository userRepository;
     private final UserManagementPolicy userManagementPolicy;
-    private final GetCurrentClassPlacementUseCase getCurrentClassPlacementUseCase;
+    private final GetCurrentStudentInfoUseCase getCurrentClassPlacementUseCase;
 
     public GetAllStudentsData.Result execute(GetAllStudentsData.Command command) {
         userManagementPolicy.canRead(command.actor());
@@ -33,10 +32,10 @@ public class GetAllStudentsUseCase {
             .map(u -> ManagedStudentVo.from(
                 u,
                 getCurrentClassPlacementUseCase.execute(
-                    new GetCurrentClassPlacementData.Command(
+                    new GetCurrentStudentInfoData.Command(
                         new Actor(u.getId(), u.getRole())
                     )
-                ).classPlacement()
+                ).studentInfo()
             ))
             .toList();
 

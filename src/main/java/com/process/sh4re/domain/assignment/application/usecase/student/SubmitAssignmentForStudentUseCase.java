@@ -10,12 +10,12 @@ import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
-import com.process.sh4re.domain.user.application.data.GetCurrentClassPlacementData;
-import com.process.sh4re.domain.user.application.usecase.GetCurrentClassPlacementUseCase;
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
+import com.process.sh4re.domain.user.application.usecase.GetCurrentStudentInfoUseCase;
+import com.process.sh4re.domain.user.domain.entity.ClassInfo;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.notfound.ClassPlacementNotFoundException;
-import com.process.sh4re.domain.user.repository.ClassPlacementRepository;
+import com.process.sh4re.domain.user.repository.ClassInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -28,8 +28,8 @@ public class SubmitAssignmentForStudentUseCase {
     private final UserAssignmentRepository userAssignmentRepository;
     private final UserRepository userRepository;
     private final ClassAssignmentRepository classAssignmentRepository;
-    private final ClassPlacementRepository classPlacementRepository;
-    private final GetCurrentClassPlacementUseCase getCurrentClassPlacementUseCase;
+    private final ClassInfoRepository classPlacementRepository;
+    private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
 
     // 과제 제출
     public SubmitAssignmentsData.Result execute(SubmitAssignmentsData.Command command) {
@@ -41,12 +41,12 @@ public class SubmitAssignmentForStudentUseCase {
         User user = userRepository.findById(command.actor().userId())
                 .orElseThrow(UserNotFoundException::new);
 
-        ClassPlacement classPlacement = getCurrentClassPlacementUseCase.execute(
-            new GetCurrentClassPlacementData.Command(command.actor())
-        ).classPlacement();
+        ClassInfo classInfo = getCurrentStudentInfoUseCase.execute(
+            new GetCurrentStudentInfoData.Command(command.actor())
+        ).studentInfo().getClassInfo();
 
         ClassAssignment classAssignment = classAssignmentRepository
-                .findByClassPlacement_IdAndAssignment_Id(classPlacement.getId(), assignment.getId())
+                .findByClassInfo_IdAndAssignment_Id(classInfo.getId(), assignment.getId())
                 .orElseThrow(ClassAssignmentNotFoundException::new);
 
         UserAssignment userAssignment = UserAssignment.builder()

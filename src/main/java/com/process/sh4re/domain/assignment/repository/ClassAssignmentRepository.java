@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface ClassAssignmentRepository extends JpaRepository<ClassAssignment, Long> {
-    Optional<ClassAssignment> findByClassPlacement_IdAndAssignment_Id(Long classPlacementId, Long assignmentId);
+    Optional<ClassAssignment> findByClassInfo_IdAndAssignment_Id(Long classPlacementId, Long assignmentId);
 }

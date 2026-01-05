@@ -7,8 +7,6 @@ import java.time.LocalDateTime;
 
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
@@ -16,49 +14,45 @@ import org.hibernate.annotations.UpdateTimestamp;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "classplacements")
-public class ClassPlacement {
+@Table(name = "student_info")
+public class StudentInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cp_id", unique = true, nullable = false)
+    @Column(name = "id", unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "cp_created_at", nullable = false)
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "cp_updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "cp_year", nullable = false)
+    @Column(name = "year", nullable = false)
     private Integer year;
 
-    @Column(name = "cp_grade", nullable = false)
+    @Column(name = "grade", nullable = false)
     private Integer grade;
 
-    @Column(name = "cp_class_number", nullable = false)
-    private Integer classNumber;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private ClassInfo classInfo;
 
-    @Column(name = "cp_student_number", nullable = false)
+    @Column(name = "student_number", nullable = false)
     private Integer studentNumber;
 
-    @Column(name = "fk_u_id", nullable = false)
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id", insertable = false, updatable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "fk_u_id")
     private User user;
 
     public void changeGrade(Integer grade) {
         this.grade = grade;
     }
 
-    public void changeClassNumber(Integer classNumber) {
-        this.classNumber = classNumber;
+    public void changeClassInfo(ClassInfo classInfo) {
+        this.classInfo = classInfo;
     }
 
     public void changeStudentNumber(Integer studentNumber) {

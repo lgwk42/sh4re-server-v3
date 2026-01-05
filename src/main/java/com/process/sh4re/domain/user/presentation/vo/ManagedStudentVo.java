@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.user.presentation.vo;
 
-import com.process.sh4re.domain.user.domain.entity.ClassPlacement;
+import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import lombok.Builder;
 
@@ -15,15 +15,15 @@ public record ManagedStudentVo(
     Integer studentNumber
 ) {
 
-    public static ManagedStudentVo from(User user, ClassPlacement classPlacement) {
+    public static ManagedStudentVo from(User user, StudentInfo studentInfo) {
         return ManagedStudentVo.builder()
             .id(user.getId())
             .username(user.getUsername())
             .email(user.getEmail())
             .name(user.getName())
-            .grade(classPlacement.getGrade())
-            .classNumber(classPlacement.getClassNumber())
-            .studentNumber(classPlacement.getStudentNumber())
+            .grade(studentInfo.getGrade())
+            .classNumber(studentInfo.getClassInfo().getClassNumber())
+            .studentNumber(studentInfo.getStudentNumber())
             .build();
     }
 }

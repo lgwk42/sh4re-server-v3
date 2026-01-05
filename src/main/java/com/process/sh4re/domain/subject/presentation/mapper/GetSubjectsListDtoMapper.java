@@ -5,22 +5,22 @@ import com.process.sh4re.domain.subject.presentation.dto.GetSubjectsListDto;
 import com.process.sh4re.domain.subject.vo.StudentVo;
 import com.process.sh4re.domain.subject.vo.SubjectVo;
 import com.process.sh4re.domain.subject.vo.TeacherVo;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Component
 public class GetSubjectsListDtoMapper {
-    public GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
+    private GetSubjectsListDtoMapper() {} // 유틸리티 클래스
+
+    public static GetSubjectsListDto.Response toResponse(GetSubjectsListData.Result result) {
         return GetSubjectsListDto.Response.builder()
                 .subjects(result.subjects().stream()
-                        .map(this::toSubjectVo)
+                        .map(GetSubjectsListDtoMapper::toSubjectVo)
                         .collect(Collectors.toList()))
                 .build();
     }
 
-    private SubjectVo toSubjectVo(GetSubjectsListData.SubjectResult subjectResult) {
+    private static SubjectVo toSubjectVo(GetSubjectsListData.SubjectResult subjectResult) {
         return SubjectVo.builder()
                 .id(subjectResult.id())
                 .name(subjectResult.name())
@@ -33,7 +33,7 @@ public class GetSubjectsListDtoMapper {
                 .build();
     }
 
-    private TeacherVo toTeacherVo(GetSubjectsListData.TeacherResult teacherResult) {
+    private static TeacherVo toTeacherVo(GetSubjectsListData.TeacherResult teacherResult) {
         if (teacherResult == null) {
             return null;
         }
@@ -44,16 +44,16 @@ public class GetSubjectsListDtoMapper {
                 .build();
     }
 
-    private List<StudentVo> toStudentVos(List<GetSubjectsListData.StudentResult> studentResults) {
+    private static List<StudentVo> toStudentVos(List<GetSubjectsListData.StudentResult> studentResults) {
         if (studentResults == null || studentResults.isEmpty()) {
             return List.of();
         }
         return studentResults.stream()
-                .map(this::toStudentVo)
+                .map(GetSubjectsListDtoMapper::toStudentVo)
                 .collect(Collectors.toList());
     }
 
-    private StudentVo toStudentVo(GetSubjectsListData.StudentResult studentResult) {
+    private static StudentVo toStudentVo(GetSubjectsListData.StudentResult studentResult) {
         return StudentVo.builder()
                 .id(studentResult.id())
                 .name(studentResult.name())

@@ -21,9 +21,6 @@ public class TeacherSubjectController {
     private final DeleteSubjectUseCase deleteSubjectUseCase;
     private final AddStudentsToSubjectUseCase addStudentsToSubjectUseCase;
     private final AddClassToSubjectUseCase addClassToSubjectUseCase;
-    private final CreateSubjectDtoMapper createSubjectDtoMapper;
-    private final UpdateSubjectDtoMapper updateSubjectDtoMapper;
-    private final DeleteSubjectDtoMapper deleteSubjectDtoMapper;
 
     @PostMapping
     public ApiResponse<CreateSubjectDto.Response> createSubject(
@@ -32,7 +29,7 @@ public class TeacherSubjectController {
         
         CreateSubjectData.Command command = request.toCommand(authUser.toActor());
         CreateSubjectData.Result result = createSubjectUseCase.createSubject(command);
-        CreateSubjectDto.Response response = createSubjectDtoMapper.toResponse(result);
+        CreateSubjectDto.Response response = CreateSubjectDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과목 생성을 성공했습니다.", HttpStatus.OK);
     }
@@ -45,7 +42,7 @@ public class TeacherSubjectController {
         
         UpdateSubjectData.Command command = request.toCommand(authUser.toActor(), id);
         UpdateSubjectData.Result result = updateSubjectUseCase.updateSubject(command);
-        UpdateSubjectDto.Response response = updateSubjectDtoMapper.toResponse(result);
+        UpdateSubjectDto.Response response = UpdateSubjectDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과목 수정을 성공했습니다.", HttpStatus.OK);
     }
@@ -57,7 +54,7 @@ public class TeacherSubjectController {
         
         DeleteSubjectData.Command command = DeleteSubjectData.Command.from(authUser.toActor(), id);
         DeleteSubjectData.Result result = deleteSubjectUseCase.deleteSubject(command);
-        DeleteSubjectDto.Response response = deleteSubjectDtoMapper.toResponse(result);
+        DeleteSubjectDto.Response response = DeleteSubjectDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과목 삭제를 성공했습니다.", HttpStatus.OK);
     }

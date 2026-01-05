@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class SubjectController {
     private final GetSubjectsListUseCase getSubjectsListUseCase;
-    private final GetSubjectsListDtoMapper getSubjectsListDtoMapper;
 
     @GetMapping
     public ApiResponse<GetSubjectsListDto.Response> getSubjectsList(
@@ -30,7 +29,7 @@ public class SubjectController {
         GetSubjectsListData.Command command = request.toCommand(authUser.toActor());
         
         GetSubjectsListData.Result result = getSubjectsListUseCase.getSubjectsList(command);
-        GetSubjectsListDto.Response response = getSubjectsListDtoMapper.toResponse(result);
+        GetSubjectsListDto.Response response = GetSubjectsListDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과목 목록 조회를 성공했습니다.", HttpStatus.OK);
     }

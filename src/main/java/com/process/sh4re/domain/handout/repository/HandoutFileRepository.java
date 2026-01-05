@@ -9,5 +9,5 @@ import java.util.List;
 @Repository
 public interface HandoutFileRepository extends JpaRepository<HandoutFile, Long> {
     
-    List<HandoutFile> findByHandout_idOrderByHandoutOrderIndexAsc(Long handoutId);
+    List<HandoutFile> findByHandout_idOrderByOrderIndexAsc(Long handoutId);
 }

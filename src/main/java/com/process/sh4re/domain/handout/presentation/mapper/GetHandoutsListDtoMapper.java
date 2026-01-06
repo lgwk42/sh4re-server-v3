@@ -21,8 +21,7 @@ public class GetHandoutsListDtoMapper {
                                 .attachedFiles(handout.attachedFiles().stream()
                                         .map(file -> AttachedFileVo.builder()
                                                 .id(file.id())
-                                                .title(file.title())
-                                                .filename(file.filename())
+                                                .filename(file.filename())  // 원본 파일명
                                                 .contentType(file.contentType())
                                                 .size(file.size())
                                                 .accessUrl(file.accessUrl())

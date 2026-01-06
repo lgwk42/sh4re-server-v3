@@ -9,11 +9,8 @@ import lombok.Builder;
 public class CreateHandoutFilePresignDto {
     @Builder
     public record Request(
-            @NotBlank(message = "제목은 필수입니다.")
-            String title,
-
             @NotBlank(message = "파일명은 필수입니다.")
-            String filename,
+            String filename,  // 원본 파일명
 
             @NotBlank(message = "파일 형식은 필수입니다.")
             String contentType,
@@ -24,7 +21,6 @@ public class CreateHandoutFilePresignDto {
     ) {
         public CreateHandoutFilePresignData.Command toCommand() {
             return CreateHandoutFilePresignData.Command.builder()
-                    .title(this.title)
                     .filename(this.filename)
                     .contentType(this.contentType)
                     .size(this.size)
@@ -35,8 +31,7 @@ public class CreateHandoutFilePresignDto {
     @Builder
     public record Response(
             Long id,
-            String title,
-            String filename,
+            String filename,  // 원본 파일명
             String contentType,
             Long size,
             String uploadUrl

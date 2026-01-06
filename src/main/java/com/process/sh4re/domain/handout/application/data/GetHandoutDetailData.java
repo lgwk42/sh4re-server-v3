@@ -20,7 +20,6 @@ public class GetHandoutDetailData {
     @Builder
     public record AttachedFileInfo(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

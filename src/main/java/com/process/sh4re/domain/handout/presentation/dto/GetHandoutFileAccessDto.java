@@ -6,7 +6,6 @@ public class GetHandoutFileAccessDto {
     @Builder
     public record Response(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

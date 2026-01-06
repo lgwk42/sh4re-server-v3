@@ -32,7 +32,7 @@ public class HandoutFile {
     private LocalDateTime updatedAt;
 
     @Column(nullable = false)
-    private String name;
+    private String filename;  // 원본 파일명 (예: "자료구조_학습지.pdf")
 
     @Column(nullable = false)
     private String contentType;

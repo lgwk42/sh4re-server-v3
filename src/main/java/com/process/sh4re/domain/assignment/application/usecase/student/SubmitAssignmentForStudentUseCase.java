@@ -28,6 +28,7 @@ public class SubmitAssignmentForStudentUseCase {
     private final UserAssignmentRepository userAssignmentRepository;
     private final UserRepository userRepository;
     private final ClassAssignmentRepository classAssignmentRepository;
+    private final ClassInfoRepository classPlacementRepository;
     private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
 
     // 과제 제출

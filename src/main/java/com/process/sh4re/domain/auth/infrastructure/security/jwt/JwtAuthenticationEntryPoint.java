@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.infrastructure.security.jwt;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.process.sh4re.domain.auth.exception.notfound.IncorrectTenantIdException;
 import com.process.sh4re.domain.auth.exception.unauthorized.JwtAuthenticationException;
 import com.process.sh4re.domain.auth.exception.unauthorized.TokenEmptyException;
 import com.process.sh4re.domain.auth.statuscode.AuthStatusCode;
@@ -37,7 +38,6 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         HttpServletResponse response,
         AuthenticationException authException
     ) throws IOException {
-
         if (httpRequestEndpointUtil.isInvalidEndpointThenSetResponse(request, response)) {
             return;
         }
@@ -45,6 +45,12 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
+        if(authException.getCause() instanceof IncorrectTenantIdException ex) {
+            objectMapper.writeValue(
+                    response.getOutputStream(),
+                    ErrorResponse.of(ex.getStatusCode())
+            );
+        }
         if (authException instanceof JwtAuthenticationException jwtEx) {
             objectMapper.writeValue(
                 response.getOutputStream(),

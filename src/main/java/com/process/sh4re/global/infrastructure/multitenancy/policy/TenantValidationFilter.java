@@ -22,6 +22,11 @@ public class TenantValidationFilter extends OncePerRequestFilter {
       HttpServletResponse response,
       FilterChain filterChain
   ) throws ServletException, IOException {
+    String path = request.getRequestURI();
+    if (path.startsWith("/swagger-ui") || path.startsWith("/api-docs")) {
+      filterChain.doFilter(request, response);
+      return;
+    }
 
     String tenantId = TenantContext.get();
 

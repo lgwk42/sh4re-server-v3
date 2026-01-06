@@ -10,7 +10,6 @@ import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
-import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;

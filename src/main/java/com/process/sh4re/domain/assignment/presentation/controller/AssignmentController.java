@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.assignment.application.data.all.MakeFileAccessUrlData;
 import com.process.sh4re.domain.assignment.application.data.all.PresignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.legacy.*;
 import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
@@ -13,12 +14,14 @@ import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.student.CancelAssignmentForStudentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.student.FindAssignmentForStudentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.student.SubmitAssignmentForStudentUseCase;
+import com.process.sh4re.domain.assignment.presentation.dto.all.MakeFileAccessUrlDto;
 import com.process.sh4re.domain.assignment.presentation.dto.all.PresignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.dto.student.cancel.CancelAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindAssignmentDetailedDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindUnitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.submit.SubmitAssignmentsDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.all.MakeFileAccessUrlDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.all.PresignAssignmentDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.legacy.*;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.cancel.CancelAssignmentsDtoMapper;

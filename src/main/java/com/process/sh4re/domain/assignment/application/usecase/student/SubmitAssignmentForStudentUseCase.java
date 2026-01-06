@@ -13,9 +13,7 @@ import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.usecase.GetCurrentStudentInfoUseCase;
 import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -28,7 +26,6 @@ public class SubmitAssignmentForStudentUseCase {
     private final UserAssignmentRepository userAssignmentRepository;
     private final UserRepository userRepository;
     private final ClassAssignmentRepository classAssignmentRepository;
-    private final ClassInfoRepository classPlacementRepository;
     private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
 
     // 과제 제출

@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+package com.process.sh4re.domain.assignment.presentation.mapper.all;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.MakeFileAccessUrlData;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.MakeFileAccessUrlDto;
+import com.process.sh4re.domain.assignment.application.data.all.MakeFileAccessUrlData;
+import com.process.sh4re.domain.assignment.presentation.dto.all.MakeFileAccessUrlDto;
 import org.springframework.stereotype.Component;
 
 @Component

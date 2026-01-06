@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.usecase.all;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.MakeFileAccessUrlData;
+import com.process.sh4re.domain.assignment.application.data.all.MakeFileAccessUrlData;
 import com.process.sh4re.domain.assignment.domain.entity.File;
 import com.process.sh4re.domain.assignment.exception.notfound.FileNotFoundException;
 import com.process.sh4re.domain.assignment.repository.FileRepository;

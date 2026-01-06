@@ -25,7 +25,6 @@ import java.util.stream.Collectors;
 @Component
 @RequiredArgsConstructor
 public class FindAssignmentForStudentUseCase {
-    private final AssignmentRepository assignmentRepository;
     private final CheckStudentPolicy checkStudentPolicy;
     private final UserAssignmentRepository userAssignmentRepository;
     private final UserRepository userRepository;

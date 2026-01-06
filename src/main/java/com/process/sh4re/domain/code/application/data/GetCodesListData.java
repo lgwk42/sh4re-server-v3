@@ -13,13 +13,16 @@ public class GetCodesListData {
             Actor actor,
             Long subjectId,
             Long authorId,
-            String sort
+            String sort,
+            Long lastCodeId
     ) {
     }
 
     @Builder
     public record Result(
-            List<Code> codes
+            List<Code> codes,
+            Boolean hasNext,
+            Long lastId
     ) {
     }
 

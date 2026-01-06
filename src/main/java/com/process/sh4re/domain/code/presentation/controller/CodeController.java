@@ -36,10 +36,11 @@ public class CodeController {
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable(name = "subject_id") Long subjectId,
             @RequestParam(name = "author_id", required = false) Long authorId,
-            @RequestParam(name = "sort", required = false, defaultValue = "RECENT") String sort) {
+            @RequestParam(name = "sort", required = false, defaultValue = "RECENT") String sort,
+            @RequestParam(name = "last_code_id", required = false) Long lastCodeId) {
 
         Actor actor = authUser.toActor();
-        GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort);
+        GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort, lastCodeId);
         GetCodesListData.Command command = request.toCommand(actor);
         GetCodesListData.Result result = getCodesListUseCase.execute(command);
         GetCodesListDto.Response response = getCodesListDtoMapper.toResponse(result);

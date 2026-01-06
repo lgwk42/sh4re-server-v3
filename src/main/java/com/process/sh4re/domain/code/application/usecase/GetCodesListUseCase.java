@@ -8,10 +8,13 @@ import com.process.sh4re.domain.code.repository.CodeRepository;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import java.time.LocalDateTime;
 
 @Component
 @Transactional(readOnly = true)
@@ -30,14 +33,32 @@ public class GetCodesListUseCase {
         // 학생의 경우 isHidden 필터링을 위해 currentUserId 전달
         Boolean isHidden = command.actor().isStudent() ? false : null;
         Long currentUserId = command.actor().userId();
+        Pageable pageable = PageRequest.of(0, 20);
+
+        // 1. 커서(Cursor) 데이터 준비
+        Integer lastLikeCount = null;
+        LocalDateTime lastCreatedAt = null;
+
+        // lastCodeId가 있다면, DB에서 그 글의 정보를 미리 가져옴 (쿼리 1회 발생)
+        if (command.lastCodeId() != null) {
+            Code lastCode = codeRepository.findById(command.lastCodeId())
+                    .orElseThrow(CodeNotFoundException::new);
+
+            lastLikeCount = lastCode.getLikeCount();
+            lastCreatedAt = lastCode.getCreatedAt();
+        }
         
-        // DB 레벨에서 필터링 및 정렬 수행
-        List<Code> codes = codeRepository.findCodesWithFilters(
+        // 2. 검색 쿼리 실행 (최적화된 쿼리)
+        Slice<Code> codes = codeRepository.findCodesWithFilters(
                 command.subjectId(),
                 command.authorId(),
                 isHidden,
                 currentUserId,
-                command.sort()
+                command.sort(),
+                command.lastCodeId(),
+                lastLikeCount,
+                lastCreatedAt,
+                pageable
         );
         
         return getCodesListDataMapper.toResult(codes);

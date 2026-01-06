@@ -70,10 +70,6 @@ public class Assignment {
     @Column(columnDefinition = "jsonb")
     private AttachedFilesVo.Vo attachedFiles;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
-    private TestCasesVo.Vo testCases;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subject_id", nullable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)

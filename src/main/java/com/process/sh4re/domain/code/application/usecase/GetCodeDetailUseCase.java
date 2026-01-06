@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Component
-@Transactional(transactionManager = "tenantTransactionManager", readOnly = true)
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class GetCodeDetailUseCase {
     private final GetCodeDetailDataMapper getCodeDetailDataMapper;

@@ -48,11 +48,10 @@ public class CreateHandoutDto {
         }
     }
 
-    @Builder
+@Builder
     public record AttachedFileResponse(
             Long id,
-            String title,
-            String filename,
+            String filename,  // 원본 파일명
             String contentType,
             Long size,
             String accessUrl

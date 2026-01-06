@@ -8,7 +8,7 @@ public class UpdateHandoutData {
     @Builder
     public record AttachedFileInfo(
             Long id,
-            String title
+            String filename
     ) {}
 
     @Builder
@@ -23,7 +23,6 @@ public class UpdateHandoutData {
     @Builder
     public record AttachedFileResult(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

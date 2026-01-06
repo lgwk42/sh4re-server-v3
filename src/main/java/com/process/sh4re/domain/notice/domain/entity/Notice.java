@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -21,31 +20,38 @@ import java.time.LocalDateTime;
 public class Notice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "an_id", unique = true, nullable = false)
-    private Long announcementId;
+    @Column(name = "id", unique = true, nullable = false)
+    private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "an_created_at", nullable = false)
-    private LocalDateTime announcementCreatedAt;
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "an_updated_at", nullable = false)
-    private LocalDateTime announcementUpdatedAt;
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 
-    @Column(name = "an_label", nullable = false)
-    private String announcementLabel;
+    @Column(name = "label", nullable = false)
+    private String label;
 
-    @Column(name = "an_title", nullable = false)
-    private String announcementTitle;
+    @Column(name = "title", nullable = false)
+    private String title;
 
-    @Column(name = "an_content", nullable = false)
-    private String announcementContent;
+    @Column(name = "content", nullable = false)
+    private String content;
 
-    private Long announcementAuthorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User author;
 
     public boolean isAuthor(Long userId) {
-        return announcementAuthorId.equals(userId);
+        return author.getId().equals(userId);
     }
+
+    public void changeLabel(String label) { this.label = label; }
+
+    public void changeTitle(String title) { this.title = title; }
+
+    public void changeContent(String content) { this.content = content; }
 }

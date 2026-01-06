@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.dto.legacy;
+package com.process.sh4re.domain.assignment.presentation.dto.teacher;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.teacher.CreateTestCaseData;
@@ -11,6 +11,7 @@ public class CreateTestCaseDto {
             String input,
             String output,
             @JsonProperty("is_public")
+            @NotNull(message = "공개 여부는 필수 입력값입니다.")
             Boolean isPublic
     ) {
         public CreateTestCaseData.Command toCommand(Actor actor, Long id) {

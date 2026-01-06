@@ -18,7 +18,7 @@ public class CreateTestCaseForTeacherUseCase {
     private final CheckTeacherPolicy checkTeacherPolicy;
 
     // 테스트 케이스 생성
-    public CreateTestCaseData.Result createTestCase(CreateTestCaseData.Command command) {
+    public CreateTestCaseData.Result execute(CreateTestCaseData.Command command) {
         checkTeacherPolicy.check(command.actor());
 
         Assignment assignment = assignmentRepository.findById(command.id())

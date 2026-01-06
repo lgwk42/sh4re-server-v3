@@ -5,7 +5,6 @@ import lombok.Builder;
 public class CreateHandoutFilePresignData {
     @Builder
     public record Command(
-            String title,
             String filename,
             String contentType,
             Long size
@@ -14,7 +13,6 @@ public class CreateHandoutFilePresignData {
     @Builder
     public record Result(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

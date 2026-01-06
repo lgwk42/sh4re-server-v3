@@ -17,7 +17,6 @@ public class GetHandoutFileAccessData {
     @Builder
     public record Result(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

@@ -9,8 +9,7 @@ public class CreateHandoutFilePresignDataMapper {
     public CreateHandoutFilePresignData.Result toResult(HandoutFile handoutFile, String uploadUrl) {
         return CreateHandoutFilePresignData.Result.builder()
                 .id(handoutFile.getId())
-                .title(handoutFile.getName())
-                .filename(handoutFile.getName())
+                .filename(handoutFile.getFilename())
                 .contentType(handoutFile.getContentType())
                 .size(handoutFile.getSize())
                 .uploadUrl(uploadUrl)

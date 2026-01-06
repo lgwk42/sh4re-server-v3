@@ -9,7 +9,6 @@ public class GetHandoutFileAccessDtoMapper {
     public GetHandoutFileAccessDto.Response toResponse(GetHandoutFileAccessData.Result result) {
         return GetHandoutFileAccessDto.Response.builder()
                 .id(result.id())
-                .title(result.title())
                 .filename(result.filename())
                 .contentType(result.contentType())
                 .size(result.size())

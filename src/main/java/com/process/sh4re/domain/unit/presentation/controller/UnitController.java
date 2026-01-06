@@ -1,5 +1,18 @@
 package com.process.sh4re.domain.unit.presentation.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.assignment.application.data.legacy.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.legacy.DeleteTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.legacy.FixTestCaseData;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.CreateTestCaseUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.DeleteTestCaseUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FixTestCaseUseCase;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.CreateTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.DeleteTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.FixTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.CreateTestCaseDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.DeleteTestCaseDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.legacy.FixTestCaseDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.unit.application.data.CreateUnitData;
 import com.process.sh4re.domain.unit.application.data.FixUnitData;
@@ -28,6 +41,10 @@ public class UnitController {
     private final FixUnitUseCase fixUnitUseCase;
     private final DeleteUnitUseCase deleteUnitUseCase;
     private final FindUnitUseCase findUnitUseCase;
+
+    private final CreateTestCaseUseCase createTestCaseUseCase;
+    private final FixTestCaseUseCase fixTestCaseUseCase;
+    private final DeleteTestCaseUseCase deleteTestCaseUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<Response>> createUnit(
@@ -75,5 +92,37 @@ public class UnitController {
         UnitVo unit = findUnitUseCase.findUnit(id);
 
         return ApiResponse.success(unit, "소단원 조회를 성공했습니다.", HttpStatus.OK);
+    }
+
+    @PostMapping("/{id}/testcases")
+    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
+            @PathVariable Long id
+    ) {
+        CreateTestCaseData.Result result = createTestCaseUseCase.createTestCase(id);
+        CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        FixTestCaseData.Result result = fixTestCaseUseCase.fixTestCase(assignmentsId, testcaseId);
+        FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        DeleteTestCaseData.Result result = deleteTestCaseUseCase.deleteTestCase(assignmentsId, testcaseId);
+        DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
     }
 }

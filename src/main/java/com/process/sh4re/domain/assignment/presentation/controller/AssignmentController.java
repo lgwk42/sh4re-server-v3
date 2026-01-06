@@ -47,10 +47,7 @@ public class AssignmentController {
     private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
     private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
-    private final CreateTestCaseUseCase createTestCaseUseCase;
     private final FixAssignmentUseCase fixAssignmentUseCase;
-    private final FixTestCaseUseCase fixTestCaseUseCase;
-    private final DeleteTestCaseUseCase deleteTestCaseUseCase;
     private final DeleteAssignmentUseCase deleteAssignmentUseCase;
     private final AssignAssignmentUseCase assignAssignmentUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
@@ -139,38 +136,6 @@ public class AssignmentController {
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
-    }
-
-    @PostMapping("/{id}/testcases")
-    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
-            @PathVariable Long id
-    ) {
-        CreateTestCaseData.Result result = createTestCaseUseCase.createTestCase(id);
-        CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
-
-        return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
-    }
-
-    @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
-            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
-            @JsonProperty("testcase_id") @PathVariable Long testcaseId
-    ) {
-        FixTestCaseData.Result result = fixTestCaseUseCase.fixTestCase(assignmentsId, testcaseId);
-        FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
-
-        return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
-    }
-
-    @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
-    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
-            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
-            @JsonProperty("testcase_id") @PathVariable Long testcaseId
-    ) {
-        DeleteTestCaseData.Result result = deleteTestCaseUseCase.deleteTestCase(assignmentsId, testcaseId);
-        DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
-
-        return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
     }
 
     @PostMapping

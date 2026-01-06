@@ -8,12 +8,14 @@ import com.process.sh4re.domain.assignment.application.data.student.cancel.Cance
 import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.teacher.CreateTestCaseData;
 import com.process.sh4re.domain.assignment.application.usecase.all.MakeFileAccessUrlUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.all.PresignAssignmentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.student.CancelAssignmentForStudentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.student.FindAssignmentForStudentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.student.SubmitAssignmentForStudentUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.presentation.dto.all.MakeFileAccessUrlDto;
 import com.process.sh4re.domain.assignment.presentation.dto.all.PresignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
@@ -44,16 +46,21 @@ import org.springframework.web.bind.annotation.*;
 public class AssignmentController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
-    private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
     private final CreateAssignmentUseCase createAssignmentUseCase;
-    private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
+
     private final FixAssignmentUseCase fixAssignmentUseCase;
     private final DeleteAssignmentUseCase deleteAssignmentUseCase;
     private final AssignAssignmentUseCase assignAssignmentUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
+    private final CreateTestCaseForTeacherUseCase createTestCaseForTeacherUseCase;
+    private final FixTestCaseUseCase fixTestCaseUseCase;
+    private final DeleteTestCaseUseCase deleteTestCaseUseCase;
+
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
+    private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
+    private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
 
     @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
@@ -136,6 +143,42 @@ public class AssignmentController {
         CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
+    }
+
+    @PostMapping("/{id}/testcases")
+    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody CreateTestCaseDto.Request request
+    ) {
+        Actor actor = authUser.toActor();
+        CreateTestCaseData.Command command = request.toCommand(actor, id);
+        CreateTestCaseData.Result result = createTestCaseForTeacherUseCase.createTestCase(command);
+        CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        FixTestCaseData.Result result = fixTestCaseUseCase.fixTestCase(assignmentsId, testcaseId);
+        FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
+    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentsId,
+            @JsonProperty("testcase_id") @PathVariable Long testcaseId
+    ) {
+        DeleteTestCaseData.Result result = deleteTestCaseUseCase.deleteTestCase(assignmentsId, testcaseId);
+        DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
     }
 
     @PostMapping

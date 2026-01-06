@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.teacher.CreateTestCaseData;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.CreateTestCaseDto;
 import org.springframework.stereotype.Component;
 

@@ -17,10 +17,10 @@ public class TestCase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    @Column(nullable = false)
+    @Column
     String input;
 
-    @Column(nullable = false)
+    @Column
     String output;
 
     @Column(nullable = false)

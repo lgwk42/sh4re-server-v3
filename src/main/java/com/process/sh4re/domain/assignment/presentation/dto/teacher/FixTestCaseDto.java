@@ -16,7 +16,7 @@ public class FixTestCaseDto {
             Boolean isPublic
     ) {
         public FixTestCaseData.Command toCommand(Actor actor, Long id) {
-            return CreateTestCaseData.Command.builder()
+            return FixTestCaseData.Command.builder()
                     .input(input)
                     .output(output)
                     .isPublic(isPublic)

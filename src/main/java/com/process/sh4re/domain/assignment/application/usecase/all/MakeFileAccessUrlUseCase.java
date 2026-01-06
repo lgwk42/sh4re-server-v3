@@ -21,10 +21,6 @@ public class MakeFileAccessUrlUseCase {
 
         String accessUrl = s3Service.generatePresignedAccessUrl(file.getFileKey());
 
-        file.setAccessUrl(accessUrl);
-
-        fileRepository.save(file);
-
         return MakeFileAccessUrlData.Result.builder()
                 .url(accessUrl)
                 .build();

@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.presentation.mapper.teacher;
 
-import com.process.sh4re.domain.assignment.application.data.teacher.CreateTestCaseData;
-import com.process.sh4re.domain.assignment.presentation.dto.teacher.CreateTestCaseDto;
+import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.CreateTestCaseDto;
 import org.springframework.stereotype.Component;
 
 @Component

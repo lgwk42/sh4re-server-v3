@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.teacher;
+package com.process.sh4re.domain.assignment.application.data.teacher.testcase;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;

@@ -1,6 +1,6 @@
-package com.process.sh4re.domain.assignment.application.usecase.teacher;
+package com.process.sh4re.domain.assignment.application.usecase.teacher.testcase;
 
-import com.process.sh4re.domain.assignment.application.data.teacher.DeleteTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.teacher.testcase.DeleteTestCaseData;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
 import com.process.sh4re.domain.assignment.policy.ModifyTestCasePolicy;

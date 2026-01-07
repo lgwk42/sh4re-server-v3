@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.dto.teacher;
+package com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;

@@ -29,7 +29,7 @@ public class ModifyTestCasePolicy {
         TestCase testCase = testCaseRepository.findById(id)
                 .orElseThrow(TestCaseNotFoundException::new);
 
-        if (!testCase.getAssignment().getAuthorId().equals(user.getId()))
+        if (!testCase.getAssignment().getUser().getId().equals(user.getId()))
             throw new NoAuthorityForTestCaseException();
     }
 }

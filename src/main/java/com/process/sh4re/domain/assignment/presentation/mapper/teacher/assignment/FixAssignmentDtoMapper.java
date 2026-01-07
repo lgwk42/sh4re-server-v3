@@ -12,6 +12,8 @@ public class FixAssignmentDtoMapper {
                 .subjectId(result.subjectId())
                 .title(result.title())
                 .description(result.description())
+                .inputDescription(result.inputDescription())
+                .outputDescription(result.outputDescription())
                 .attachedFiles(result.attachedFiles())
                 .testCases(result.testCases())
                 .deadline(result.deadline())

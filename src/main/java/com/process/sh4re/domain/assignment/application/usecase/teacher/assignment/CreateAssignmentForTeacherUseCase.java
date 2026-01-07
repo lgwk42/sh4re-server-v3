@@ -44,7 +44,7 @@ public class CreateAssignmentForTeacherUseCase {
                 .inputDescription(command.inputDescription())
                 .outputDescription(command.outputDescription())
                 .defaultDeadline(command.deadline())
-                .authorId(user.getId())
+                .user(user)
                 .attachedFiles(command.attachedFiles())
                 .subject(unit.getSubject())
                 .unit(unit)

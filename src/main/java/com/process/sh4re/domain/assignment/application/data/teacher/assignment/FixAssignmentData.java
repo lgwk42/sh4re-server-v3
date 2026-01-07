@@ -30,6 +30,8 @@ public class FixAssignmentData {
             Long subjectId,
             String title,
             String description,
+            String inputDescription,
+            String outputDescription,
             AttachedFilesVo.Vo attachedFiles,
             TestCasesVo.Vo testCases,
             LocalDateTime deadline,

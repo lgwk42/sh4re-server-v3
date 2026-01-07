@@ -78,7 +78,7 @@ public class FindAssignmentForStudentUseCase {
         AttachedFilesVo.Vo attachedFiles = assignment.getAttachedFiles();
 
         // 작성자 정보
-        User author = userRepository.findById(assignment.getAuthorId())
+        User author = userRepository.findById(assignment.getUser().getId())
                 .orElseThrow(UserNotFoundException::new);
 
         // 최종 Result 반환

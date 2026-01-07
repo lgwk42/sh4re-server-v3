@@ -116,7 +116,7 @@ public class AssignmentTeacherController {
     ) {
         Actor actor = authUser.toActor();
         FixAssignmentData.Command command = request.toCommand(actor, id);
-        FixAssignmentData.Result result = fixAssignmentUseCase.fixAssignment(command);
+        FixAssignmentData.Result result = fixAssignmentUseCase.execute(command);
         FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK);

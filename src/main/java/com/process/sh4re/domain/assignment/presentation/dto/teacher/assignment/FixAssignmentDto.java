@@ -64,6 +64,8 @@ public class FixAssignmentDto {
             Long subjectId,
             String title,
             String description,
+            String inputDescription,
+            String outputDescription,
             @JsonProperty("attached_files")
             AttachedFilesVo.Vo attachedFiles,
             @JsonProperty("test_cases")

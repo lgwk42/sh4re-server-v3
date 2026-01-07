@@ -5,8 +5,6 @@ import com.process.sh4re.domain.assignment.domain.entity.*;
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.repository.ClassAssignmentRepository;
-import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;

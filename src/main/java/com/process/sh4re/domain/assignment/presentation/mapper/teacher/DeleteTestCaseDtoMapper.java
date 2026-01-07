@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+package com.process.sh4re.domain.assignment.presentation.mapper.teacher;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.DeleteTestCaseData;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.DeleteTestCaseDto;
+import com.process.sh4re.domain.assignment.application.data.teacher.DeleteTestCaseData;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.DeleteTestCaseDto;
 import org.springframework.stereotype.Component;
 
 @Component

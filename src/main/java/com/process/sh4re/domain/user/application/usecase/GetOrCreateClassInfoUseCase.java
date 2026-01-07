@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class GetOrCreateClassInfoUseCase {
 
-    private ClassInfoRepository classInfoRepository;
+    private final ClassInfoRepository classInfoRepository;
 
     public GetOrCreateClassInfoData.Result execute(GetOrCreateClassInfoData.Command command) {
         Optional<ClassInfo> classInfo = classInfoRepository.findByYearAndGradeAndClassNumber(

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.legacy;
+package com.process.sh4re.domain.assignment.application.data.all;
 
 import lombok.Builder;
 

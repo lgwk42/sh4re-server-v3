@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.usecase.all;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.MakeFileAccessUrlData;
+import com.process.sh4re.domain.assignment.application.data.all.MakeFileAccessUrlData;
 import com.process.sh4re.domain.assignment.domain.entity.File;
 import com.process.sh4re.domain.assignment.exception.notfound.FileNotFoundException;
 import com.process.sh4re.domain.assignment.repository.FileRepository;
@@ -20,10 +20,6 @@ public class MakeFileAccessUrlUseCase {
                     .orElseThrow(FileNotFoundException::new);
 
         String accessUrl = s3Service.generatePresignedAccessUrl(file.getFileKey());
-
-        file.setAccessUrl(accessUrl);
-
-        fileRepository.save(file);
 
         return MakeFileAccessUrlData.Result.builder()
                 .url(accessUrl)

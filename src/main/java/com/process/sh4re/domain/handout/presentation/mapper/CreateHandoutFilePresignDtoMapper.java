@@ -9,7 +9,6 @@ public class CreateHandoutFilePresignDtoMapper {
     public CreateHandoutFilePresignDto.Response toResponse(CreateHandoutFilePresignData.Result result) {
         return CreateHandoutFilePresignDto.Response.builder()
                 .id(result.id())
-                .title(result.title())
                 .filename(result.filename())
                 .contentType(result.contentType())
                 .size(result.size())

@@ -38,7 +38,6 @@ public class PresignAssignmentUseCase {
                 .title(command.title())
                 .size(command.size())
                 .fileKey(fileKey)
-                .uploadUrl(uploadUrl)
                 .build();
 
         fileRepository.save(file);

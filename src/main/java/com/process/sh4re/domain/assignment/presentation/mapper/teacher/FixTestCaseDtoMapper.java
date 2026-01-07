@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+package com.process.sh4re.domain.assignment.presentation.mapper.teacher;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.FixTestCaseData;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.FixTestCaseDto;
+import com.process.sh4re.domain.assignment.application.data.teacher.FixTestCaseData;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.FixTestCaseDto;
 import org.springframework.stereotype.Component;
 
 @Component

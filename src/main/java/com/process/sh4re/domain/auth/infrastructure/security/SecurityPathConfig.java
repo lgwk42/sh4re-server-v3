@@ -123,6 +123,8 @@ public class SecurityPathConfig {
             new EndpointConfig("/api/assignments", HttpMethod.POST, true, teacher),
             new EndpointConfig("/api/assignments", HttpMethod.PATCH, true, teacher),
             new EndpointConfig("/api/assignments", HttpMethod.DELETE, true, teacher),
-            new EndpointConfig("/api/assignments/{id}", HttpMethod.GET, true),
+            // Swagger
+            new EndpointConfig("/swagger-ui.html"),
+            new EndpointConfig("/api-docs"),
     };
 }

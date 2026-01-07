@@ -9,8 +9,7 @@ public class GetHandoutFileAccessDataMapper {
     public GetHandoutFileAccessData.Result toResult(HandoutFile handoutFile, String downloadUrl) {
         return GetHandoutFileAccessData.Result.builder()
                 .id(handoutFile.getId())
-                .title(handoutFile.getName())
-                .filename(handoutFile.getName())
+                .filename(handoutFile.getFilename())
                 .contentType(handoutFile.getContentType())
                 .size(handoutFile.getSize())
                 .downloadUrl(downloadUrl)

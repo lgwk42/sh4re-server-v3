@@ -10,7 +10,7 @@ public class UpdateHandoutDto {
     @Builder
     public record AttachedFileRequest(
             Long id,
-            String title
+            String filename
     ) {}
 
     @Builder
@@ -25,7 +25,7 @@ public class UpdateHandoutDto {
                     ? attachedFiles.stream()
                         .map(file -> UpdateHandoutData.AttachedFileInfo.builder()
                                 .id(file.id())
-                                .title(file.title())
+                                .filename(file.filename())
                                 .build())
                         .collect(Collectors.toList())
                     : List.of();
@@ -43,8 +43,7 @@ public class UpdateHandoutDto {
     @Builder
     public record AttachedFileResponse(
             Long id,
-            String title,
-            String filename,
+            String filename,  // 원본 파일명
             String contentType,
             Long size,
             String accessUrl

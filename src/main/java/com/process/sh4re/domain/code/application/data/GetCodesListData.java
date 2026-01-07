@@ -44,8 +44,7 @@ public class GetCodesListData {
     @Builder
     public record Author(
             Long id,
-            String name,
-            String profileUrl
+            String name
     ) {
     }
 

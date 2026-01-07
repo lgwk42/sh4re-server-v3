@@ -4,6 +4,7 @@ import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.code.application.data.*;
 import com.process.sh4re.domain.code.application.usecase.*;
+import com.process.sh4re.domain.code.presentation.docs.controller.CodeControllerDocument;
 import com.process.sh4re.domain.code.presentation.dto.*;
 import com.process.sh4re.domain.code.presentation.mapper.*;
 import com.process.sh4re.domain.common.dto.ApiResponse;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-public class CodeController {
+public class CodeController implements CodeControllerDocument {
     private final CreateCodeUseCase createCodeUseCase;
     private final UpdateCodeUseCase updateCodeUseCase;
     private final LikeCodeUseCase likeCodeUseCase;
@@ -106,7 +107,7 @@ public class CodeController {
 
         return ApiResponse.success(response, "코드 삭제를 성공했습니다.", HttpStatus.OK);
     }
-
+    
     @PostMapping("/codes/{id}/like")
     public ResponseEntity<ApiResponse<LikeCodeDto.Response>> likeCode(
             @AuthenticationPrincipal AuthUser authUser,

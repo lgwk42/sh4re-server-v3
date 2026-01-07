@@ -21,7 +21,6 @@ public class CreateHandoutData {
     @Builder
     public record AttachedFileResult(
             Long id,
-            String title,
             String filename,
             String contentType,
             Long size,

@@ -26,7 +26,6 @@ public interface UserAssignmentRepository extends JpaRepository<UserAssignment, 
             "JOIN FETCH ua.user u " +
             "JOIN FETCH ua.classAssignment ca " +
             "JOIN FETCH ca.assignment a " +
-            "LEFT JOIN FETCH a.testCases tc " +
             "LEFT JOIN FETCH a.attachedFiles af " +
             "WHERE a.id = :assignmentId and u.id = :userId")
     Optional<UserAssignment> findByAssignmentIdAndUserId(

@@ -17,7 +17,6 @@ public class CreateHandoutDtoMapper {
                 .attachedFiles(result.attachedFiles().stream()
                         .map(file -> CreateHandoutDto.AttachedFileResponse.builder()
                                 .id(file.id())
-                                .title(file.title())
                                 .filename(file.filename())
                                 .contentType(file.contentType())
                                 .size(file.size())

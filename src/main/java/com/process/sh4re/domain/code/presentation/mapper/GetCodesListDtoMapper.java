@@ -40,7 +40,6 @@ public class GetCodesListDtoMapper {
         return AuthorVo.builder()
                 .id(authorResult.id())
                 .name(authorResult.name())
-                .profileUrl(authorResult.profileUrl())
                 .build();
     }
 

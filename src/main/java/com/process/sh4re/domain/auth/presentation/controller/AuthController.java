@@ -1,14 +1,13 @@
 package com.process.sh4re.domain.auth.presentation.controller;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.application.data.*;
 import com.process.sh4re.domain.auth.application.usecase.*;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
+import com.process.sh4re.domain.auth.presentation.docs.controller.AuthControllerDocument;
 import com.process.sh4re.domain.auth.presentation.dto.*;
 import com.process.sh4re.domain.auth.presentation.mapper.SignInDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
-import com.process.sh4re.global.infrastructure.multitenancy.context.TenantContext;
 import com.process.sh4re.global.util.CookieFactory;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthController implements AuthControllerDocument {
     private final SignUpUseCase signUpUseCase;
     private final SignInUseCase signInUseCase;
     private final LogOutUseCase logOutUseCase;
@@ -32,8 +31,9 @@ public class AuthController {
     private final CookieFactory cookieFactory;
 
     @PostMapping("/signup")
+    @Override
     public ResponseEntity<ApiResponse<Void>> signUp(
-            @Valid @RequestBody SignUpDto.Request request
+        @Valid @RequestBody SignUpDto.Request request
     ) {
         SignUpData.Command command = request.toCommand();
         SignUpData.Result result = signUpUseCase.signUp(command);

@@ -48,7 +48,7 @@ public class CreateHandoutDto {
         }
     }
 
-@Builder
+    @Builder
     public record AttachedFileResponse(
             Long id,
             String filename,  // 원본 파일명

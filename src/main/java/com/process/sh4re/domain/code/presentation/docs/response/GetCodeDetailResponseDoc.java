@@ -25,8 +25,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
             "is_liked": true,
             "author": {
                 "id": 1,
-                "name": "김철수",
-                
+                "name": "김철수"
             },
             "language": "HTML",
             "created_at": "2026-01-07T12:34:56",

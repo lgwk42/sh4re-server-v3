@@ -8,9 +8,8 @@ import com.process.sh4re.domain.school.repository.SchoolRepository;
 import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
 import com.process.sh4re.domain.user.application.usecase.GetOrCreateClassInfoUseCase;
 import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
 import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
@@ -56,7 +55,7 @@ public class SignUpUseCase {
                 .build()
         ).classInfo();
 
-        StudentInfo studentInfo = StudentInfo.builder()
+        UserInfo userInfo = UserInfo.builder()
             .grade(command.grade())
             .classInfo(classInfo)
             .studentNumber(command.studentNumber())
@@ -64,7 +63,7 @@ public class SignUpUseCase {
             .year(LocalDateTime.now().getYear())
             .build();
 
-        studentInfoRepository.save(studentInfo);
+        studentInfoRepository.save(userInfo);
 
         return SignUpDataMapper.toResult(user);
     }

@@ -1,11 +1,11 @@
 package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.data.GetUserProfileData;
 import com.process.sh4re.domain.user.application.mapper.GetUserProfileDataMapper;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,8 +24,8 @@ public class GetUserProfileUseCase {
     Actor actor = new Actor(user.getId(), user.getRole());
 
     GetCurrentStudentInfoData.Result studentInfoResult = getCurrentStudentInfoUseCase.execute(new GetCurrentStudentInfoData.Command(actor));
-    StudentInfo studentInfo = studentInfoResult.studentInfo();
+    UserInfo userInfo = studentInfoResult.userInfo();
 
-    return GetUserProfileDataMapper.toResult(user, studentInfo);
+    return GetUserProfileDataMapper.toResult(user, userInfo);
   }
 }

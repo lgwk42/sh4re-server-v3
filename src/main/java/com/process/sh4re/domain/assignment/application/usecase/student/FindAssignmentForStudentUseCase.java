@@ -7,10 +7,8 @@ import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
-import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
-import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.user.domain.entity.User;
@@ -78,7 +76,7 @@ public class FindAssignmentForStudentUseCase {
         AttachedFilesVo.Vo attachedFiles = assignment.getAttachedFiles();
 
         // 작성자 정보
-        User author = userRepository.findById(assignment.getAuthorId())
+        User author = userRepository.findById(assignment.getUser().getId())
                 .orElseThrow(UserNotFoundException::new);
 
         // 최종 Result 반환

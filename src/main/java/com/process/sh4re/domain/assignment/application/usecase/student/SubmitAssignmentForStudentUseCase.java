@@ -2,12 +2,9 @@ package com.process.sh4re.domain.assignment.application.usecase.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.domain.entity.*;
-import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.repository.ClassAssignmentRepository;
-import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
@@ -40,7 +37,7 @@ public class SubmitAssignmentForStudentUseCase {
 
         ClassInfo classInfo = getCurrentStudentInfoUseCase.execute(
             new GetCurrentStudentInfoData.Command(command.actor())
-        ).studentInfo().getClassInfo();
+        ).userInfo().getClassInfo();
 
         ClassAssignment classAssignment = classAssignmentRepository
                 .findByClassInfo_IdAndAssignment_Id(classInfo.getId(), assignment.getId())

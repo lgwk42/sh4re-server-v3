@@ -1,15 +1,14 @@
 package com.process.sh4re.domain.user.application.usecase;
 
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.EditStudentData;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
 import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.ClassInfoNotFoundException;
 import com.process.sh4re.domain.user.policy.UserManagementPolicy;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
 import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import java.time.LocalDateTime;
@@ -27,7 +26,6 @@ public class EditStudentUseCase {
     private final StudentInfoRepository studentInfoRepository;
     private final UserManagementPolicy userManagementPolicy;
     private final GetCurrentStudentInfoUseCase getCurrentClassPlacementUseCase;
-    private final ClassInfoRepository classInfoRepository;
     private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
 
     public EditStudentData.Result execute(EditStudentData.Command command) {
@@ -42,16 +40,16 @@ public class EditStudentUseCase {
 
         userRepository.save(user);
 
-        StudentInfo studentInfo;
+        UserInfo userInfo;
         try {
             GetCurrentStudentInfoData.Result classPlacementResult = getCurrentClassPlacementUseCase.execute(
                 GetCurrentStudentInfoData.Command.builder()
                     .actor(command.actor())
                     .build()
             );
-            studentInfo = classPlacementResult.studentInfo();
+            userInfo = classPlacementResult.userInfo();
         } catch(ClassInfoNotFoundException e) {
-            studentInfo = StudentInfo.builder()
+            userInfo = UserInfo.builder()
                 .user(user)
                 .year(LocalDateTime.now().getYear())
                 .build();
@@ -64,11 +62,11 @@ public class EditStudentUseCase {
             )
         ).classInfo();
 
-        studentInfo.changeGrade(command.grade());
-        studentInfo.changeClassInfo(classInfo);
-        studentInfo.changeStudentNumber(command.studentNumber());
+        userInfo.changeGrade(command.grade());
+        userInfo.changeClassInfo(classInfo);
+        userInfo.changeStudentNumber(command.studentNumber());
 
-        studentInfoRepository.save(studentInfo);
+        studentInfoRepository.save(userInfo);
 
         return EditStudentData.Result.builder()
             .userId(user.getId())

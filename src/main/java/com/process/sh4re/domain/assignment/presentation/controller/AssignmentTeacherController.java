@@ -1,0 +1,175 @@
+package com.process.sh4re.domain.assignment.presentation.controller;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.assignment.application.data.legacy.AssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.legacy.FixAssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.DeleteAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.teacher.testcase.DeleteTestCaseData;
+import com.process.sh4re.domain.assignment.application.data.teacher.testcase.FixTestCaseData;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.CreateAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.DeleteAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.FixTestCaseForTeacherUseCase;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.AssignAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.CreateAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.legacy.FixAssignAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.FixAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.CreateTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.DeleteTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.FixTestCaseDto;
+import com.process.sh4re.domain.assignment.presentation.mapper.teacher.assignment.CreateAssignmentDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.teacher.assignment.FixAssignmentDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.teacher.testcase.CreateTestCaseDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.teacher.testcase.DeleteTestCaseDtoMapper;
+import com.process.sh4re.domain.assignment.presentation.mapper.teacher.testcase.FixTestCaseDtoMapper;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
+import com.process.sh4re.domain.common.dto.ApiResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/assignments")
+@RequiredArgsConstructor
+public class AssignmentTeacherController {
+    private final CreateTestCaseForTeacherUseCase createTestCaseForTeacherUseCase;
+    private final FixTestCaseForTeacherUseCase fixTestCaseForTeacherUseCase;
+    private final DeleteTestCaseForTeacherUseCase deleteTestCaseForTeacherUseCase;
+
+    private final CreateAssignmentForTeacherUseCase createAssignmentForTeacherUseCase;
+    private final FixAssignmentForTeacherUseCase fixAssignmentForTeacherUseCase;
+    private final DeleteAssignmentForTeacherUseCase deleteAssignmentForTeacherUseCase;
+
+    private final AssignAssignmentUseCase assignAssignmentUseCase;
+    private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
+    private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
+
+    @PostMapping("/{id}/testcases")
+    public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody CreateTestCaseDto.Request request
+    ) {
+        Actor actor = authUser.toActor();
+        CreateTestCaseData.Command command = request.toCommand(actor, id);
+        CreateTestCaseData.Result result = createTestCaseForTeacherUseCase.execute(command);
+        CreateTestCaseDto.Response response = CreateTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/testcase/{id}")
+    public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody FixTestCaseDto.Request request
+    ) {
+        Actor actor = authUser.toActor();
+        FixTestCaseData.Command command = request.toCommand(actor, id);
+        FixTestCaseData.Result result = fixTestCaseForTeacherUseCase.execute(command);
+        FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
+    }
+
+    @DeleteMapping("/testcase/{id}")
+    public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        DeleteTestCaseData.Command command = DeleteTestCaseData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        DeleteTestCaseData.Result result = deleteTestCaseForTeacherUseCase.execute(command);
+        DeleteTestCaseDto.Response response = DeleteTestCaseDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @Valid @RequestBody CreateAssignmentDto.Request request
+    ) {
+        Actor actor = authUser.toActor();
+        CreateAssignmentData.Command command = request.toCommand(actor);
+        CreateAssignmentData.Result result = createAssignmentForTeacherUseCase.execute(command);
+        CreateAssignmentDto.Response response = CreateAssignmentDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<FixAssignmentDto.Response>> fixAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
+            @Valid @RequestBody FixAssignmentDto.Request request
+    ) {
+        Actor actor = authUser.toActor();
+        FixAssignmentData.Command command = request.toCommand(actor, id);
+        FixAssignmentData.Result result = fixAssignmentForTeacherUseCase.execute(command);
+        FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        DeleteAssignmentData.Command command = DeleteAssignmentData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        deleteAssignmentForTeacherUseCase.execute(command);
+
+        return ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK);
+    }
+
+    @PostMapping("/{assignmentId}/assign")
+    public ResponseEntity<ApiResponse<Void>> assignAssignment(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
+            @RequestBody AssignAssignmentDto.Request request
+    ) {
+        AssignAssignmentData.Command command = request.toCommand();
+        assignAssignmentUseCase.assignAssignment(assignmentId, command);
+
+        return ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK);
+    }
+
+    @PatchMapping("/{assignmentId}/assign/{assignId}")
+    public ResponseEntity<ApiResponse<Void>> fixAssignAssignment(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
+            @JsonProperty("assign_id") @PathVariable Long assignId,
+            @Valid @RequestBody FixAssignAssignmentDto.Request request
+    ) {
+        FixAssignAssignmentData.Command command = request.toCommand();
+        fixAssignAssignmentUseCase.fixAssignAssignment(assignmentId, assignId, command);
+
+        return ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{assignmentId}/assign/{assignId}")
+    public ResponseEntity<ApiResponse<Void>> deleteAssignAssignment(
+            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
+            @JsonProperty("assign_id") @PathVariable Long assignId
+    ) {
+        deleteAssignAssignmentUseCase.deleteAssignAssignment(assignmentId, assignId);
+
+        return ApiResponse.success("과제 할당이 성공적으로 취소되었습니다.", HttpStatus.OK);
+    }
+}

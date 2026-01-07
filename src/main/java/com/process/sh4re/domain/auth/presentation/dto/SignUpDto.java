@@ -2,6 +2,7 @@ package com.process.sh4re.domain.auth.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.application.data.SignUpData;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

@@ -35,16 +35,14 @@ public class GetSubjectsListData {
     @Builder
     public record TeacherResult(
             Long id,
-            String name,
-            String profileUrl
+            String name
     ) {
     }
 
     @Builder
     public record StudentResult(
             Long id,
-            String name,
-            String profileUrl
+            String name
     ) {
     }
 }

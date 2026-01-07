@@ -40,7 +40,6 @@ public class GetSubjectsListDtoMapper {
         return TeacherVo.builder()
                 .id(teacherResult.id())
                 .name(teacherResult.name())
-                .profileUrl(teacherResult.profileUrl())
                 .build();
     }
 
@@ -57,7 +56,6 @@ public class GetSubjectsListDtoMapper {
         return StudentVo.builder()
                 .id(studentResult.id())
                 .name(studentResult.name())
-                .profileUrl(studentResult.profileUrl())
                 .build();
     }
 }

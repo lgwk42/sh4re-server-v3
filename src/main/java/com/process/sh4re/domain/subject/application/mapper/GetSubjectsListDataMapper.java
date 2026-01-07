@@ -38,8 +38,7 @@ public class GetSubjectsListDataMapper {
         User teacher = subject.getTeacher();
         return new GetSubjectsListData.TeacherResult(
                 teacher.getId(),
-                teacher.getName(),
-                null // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
+            teacher.getName()
         );
     }
 
@@ -55,8 +54,7 @@ public class GetSubjectsListDataMapper {
     private GetSubjectsListData.StudentResult toStudentResult(User student) {
         return new GetSubjectsListData.StudentResult(
                 student.getId(),
-                student.getName(),
-                null // TODO: User 엔티티에 프로필 이미지 필드 추가 필요
+            student.getName()
         );
     }
 }

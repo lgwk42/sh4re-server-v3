@@ -20,7 +20,6 @@ public class GetCodeDetailDataMapper {
                 .isLiked(isLiked)
                 .author(GetCodeDetailData.AuthorInfo.builder()
                         .name(code.getUser() != null ? code.getUser().getName() : "Unknown")
-                        .profileUrl(null) // User 엔티티에 profileImage 필드 없음
                         .build())
                 .language(code.getLanguage())
                 .createdAt(code.getCreatedAt())
@@ -37,7 +36,7 @@ public class GetCodeDetailDataMapper {
                                 .author(GetCodeDetailData.CommentAuthorInfo.builder()
                                         .id(comment.getUser() != null ? comment.getUser().getId() : null)
                                         .name(comment.getUser() != null ? comment.getUser().getName() : "Unknown")
-                                        .profileUrl(null) // User 엔티티에 profileImage 필드 없음
+                                        // profileUrl removed from CommentAuthorInfo
                                         .build())
                                 .createdAt(comment.getCreatedAt())
                                 .updatedAt(comment.getUpdatedAt())

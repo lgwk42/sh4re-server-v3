@@ -71,7 +71,7 @@ public class AddStudentsToSubjectUseCase {
                 .map(user -> StudentVo.builder()
                         .id(user.getId())
                         .name(user.getName())
-                        .profileUrl(null) // User 엔티티에 profileUrl 필드가 없으므로 null
+                    // profileUrl removed from StudentVo
                         .build())
                 .collect(Collectors.toList());
     }

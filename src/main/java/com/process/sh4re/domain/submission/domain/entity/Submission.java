@@ -4,6 +4,7 @@ import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import com.process.sh4re.domain.assignment.vo.CodePileVo;
+import com.process.sh4re.domain.submission.domain.enums.SubmissionStatus;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import jakarta.persistence.*;
 import lombok.*;
@@ -45,6 +46,9 @@ public class Submission {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private CodePiecesVo.Vo codePieces;
+
+    @Column(nullable = false)
+    private SubmissionStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_user_info_id")

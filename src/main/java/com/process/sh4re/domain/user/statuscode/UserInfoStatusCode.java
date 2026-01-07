@@ -7,8 +7,8 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum StudentInfoStatusCode implements StatusCode {
-    STUDENT_INFO_NOT_FOUND("STUDENT_INFO_NOT_FOUND", "학생 정보를 찾을 수 없습니다.", ErrorCategory.NOT_FOUND),
+public enum UserInfoStatusCode implements StatusCode {
+    USER_INFO_STATUS_CODE("USER_INFO_STATUS_CODE", "학생 정보를 찾을 수 없습니다.", ErrorCategory.NOT_FOUND),
     ;
 
     private final String code;

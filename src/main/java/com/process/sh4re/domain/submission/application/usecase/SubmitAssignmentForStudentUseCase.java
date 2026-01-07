@@ -1,6 +1,6 @@
-package com.process.sh4re.domain.assignment.application.usecase.student;
+package com.process.sh4re.domain.submission.application.usecase;
 
-import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
+import com.process.sh4re.domain.submission.application.data.SubmitAssignmentsData;
 import com.process.sh4re.domain.assignment.domain.entity.*;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
@@ -20,9 +20,7 @@ import org.springframework.stereotype.Component;
 public class SubmitAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
     private final AssignmentRepository assignmentRepository;
-    private final UserAssignmentRepository userAssignmentRepository;
     private final UserRepository userRepository;
-    private final ClassAssignmentRepository classAssignmentRepository;
     private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
 
     // 과제 제출

@@ -1,33 +1,32 @@
-package com.process.sh4re.domain.assignment.application.data.student.find;
+package com.process.sh4re.domain.assignment.presentation.dto.student;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.MySubmissionVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
-import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
 
-public class FindAssignmentDetailedData {
+public class FindAssignmentDetailedDto {
     @Builder
-    public record Command(
-            Actor actor,
-            Long id
-    ) {
-    }
-
-    @Builder
-    public record Result(
+    public record Response(
             Long id,
+            @JsonProperty("subject_id")
             Long subjectId,
+            @JsonProperty("unit_id")
             Long unitId,
             String title,
             String description,
+            @JsonProperty("test_cases")
             TestCasesVo.Vo testCases,
+            @JsonProperty("my_submission")
             MySubmissionVo mySubmission,
             LocalDateTime deadline,
-            AssignmentStatus status,
+            String status,
+            @JsonProperty("author_name")
             String authorName,
+            @JsonProperty("attached_files")
             AttachedFilesVo.Vo attachedFiles
     ) {
     }

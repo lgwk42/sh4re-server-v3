@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.assignment.application.usecase.student;
 
-import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
-import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
+import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;

@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.mapper.student.find;
 
-import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.MySubmissionVo;

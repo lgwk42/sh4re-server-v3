@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.dto.student.cancel;
+package com.process.sh4re.domain.submission.presentation.dto;
 
 import lombok.Builder;
 

@@ -22,6 +22,7 @@ public class AssignmentAllController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
 
+    // 파일 업로드 - uploadUrl 생성
     @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
             @Valid @RequestBody PresignAssignmentDto.Request request
@@ -33,6 +34,7 @@ public class AssignmentAllController {
         return ApiResponse.success(response, "첨부 파일이 성공적으로 업로드됐습니다.", HttpStatus.CREATED);
     }
 
+    // 파일 접근 - accessUrl 생성
     @GetMapping("files/{id}/access")
     public ResponseEntity<ApiResponse<MakeFileAccessUrlDto.Response>> makeFileAccessUrl(
             @PathVariable Long id

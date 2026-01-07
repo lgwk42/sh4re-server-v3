@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.student.find;
+package com.process.sh4re.domain.assignment.application.data.student;
 
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.auth.domain.actor.Actor;

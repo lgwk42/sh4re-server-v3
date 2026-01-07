@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.student.submit;
+package com.process.sh4re.domain.submission.application.data;
 
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;

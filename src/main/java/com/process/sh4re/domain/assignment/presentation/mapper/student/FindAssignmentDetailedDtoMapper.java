@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.student.find;
+package com.process.sh4re.domain.assignment.presentation.mapper.student;
 
-import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
-import com.process.sh4re.domain.assignment.presentation.dto.student.find.FindAssignmentDetailedDto;
+import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.presentation.dto.student.FindAssignmentDetailedDto;
 import org.springframework.stereotype.Component;
 
 @Component

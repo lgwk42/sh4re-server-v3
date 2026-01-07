@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.student.cancel;
+package com.process.sh4re.domain.submission.presentation.mapper;
 
-import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
-import com.process.sh4re.domain.assignment.presentation.dto.student.cancel.CancelAssignmentsDto;
+import com.process.sh4re.domain.submission.application.data.CancelAssignmentsData;
+import com.process.sh4re.domain.submission.presentation.dto.CancelAssignmentsDto;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.student.cancel;
+package com.process.sh4re.domain.submission.application.data;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;

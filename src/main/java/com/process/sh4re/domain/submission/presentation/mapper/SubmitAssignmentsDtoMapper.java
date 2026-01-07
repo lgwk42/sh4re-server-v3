@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.student.submit;
+package com.process.sh4re.domain.submission.presentation.mapper;
 
-import com.process.sh4re.domain.assignment.application.data.student.submit.SubmitAssignmentsData;
-import com.process.sh4re.domain.assignment.presentation.dto.student.submit.SubmitAssignmentsDto;
+import com.process.sh4re.domain.submission.application.data.SubmitAssignmentsData;
+import com.process.sh4re.domain.submission.presentation.dto.SubmitAssignmentsDto;
 import org.springframework.stereotype.Component;
 
 @Component

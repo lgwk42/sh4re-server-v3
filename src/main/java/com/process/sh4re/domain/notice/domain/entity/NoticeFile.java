@@ -29,30 +29,27 @@ public class NoticeFile {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", unique = true, nullable = false)
+    @Column(unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
     @Column(nullable = false)
     private String filename;  // 원본 파일명 (예: "자료구조_학습지.pdf")
 
     @Column(nullable = false)
-    private String contentType;
-
-    @Column(nullable = false)
     private Long size;
 
     @Column(nullable = false)
-    private String s3Key;
+    private String fileKey;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "fk_notice_id")

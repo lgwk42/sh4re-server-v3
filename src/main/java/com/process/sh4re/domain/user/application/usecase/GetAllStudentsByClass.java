@@ -2,7 +2,7 @@ package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.user.application.data.GetAllStudentsByClassData;
 import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.ClassInfoNotFoundException;
 import com.process.sh4re.domain.user.repository.ClassInfoRepository;
@@ -29,8 +29,8 @@ public class GetAllStudentsByClass {
             command.year(), command.grade(), command.classNumber()
         ).orElseThrow(ClassInfoNotFoundException::new);
 
-        List<StudentInfo> studentInfoList = studentInfoRepository.findAllByClassInfo(classInfo);
-        List<User> userList = studentInfoList.stream().map(StudentInfo::getUser).toList();
+        List<UserInfo> userInfoList = studentInfoRepository.findAllByClassInfo(classInfo);
+        List<User> userList = userInfoList.stream().map(UserInfo::getUser).toList();
 
         return new GetAllStudentsByClassData.Result(userList);
     }

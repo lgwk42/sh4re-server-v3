@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.assignment.repository;
 
-import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

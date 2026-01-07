@@ -64,19 +64,9 @@ public class Assignment {
     @Builder.Default
     private AssignmentStatus status = AssignmentStatus.PENDING;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private User user;
-
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private AttachedFilesVo.Vo attachedFiles;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "subject_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
-    private Subject subject;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "unit_id", nullable = false)

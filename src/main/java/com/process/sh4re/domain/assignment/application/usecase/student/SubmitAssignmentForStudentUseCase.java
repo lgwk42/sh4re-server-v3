@@ -40,7 +40,7 @@ public class SubmitAssignmentForStudentUseCase {
 
         ClassInfo classInfo = getCurrentStudentInfoUseCase.execute(
             new GetCurrentStudentInfoData.Command(command.actor())
-        ).studentInfo().getClassInfo();
+        ).userInfo().getClassInfo();
 
         ClassAssignment classAssignment = classAssignmentRepository
                 .findByClassInfo_IdAndAssignment_Id(classInfo.getId(), assignment.getId())

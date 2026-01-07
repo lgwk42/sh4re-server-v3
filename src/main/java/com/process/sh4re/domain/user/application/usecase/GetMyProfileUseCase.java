@@ -5,7 +5,7 @@ import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.data.GetMyProfileData;
 import com.process.sh4re.domain.user.application.mapper.GetMyProfileDataMapper;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,8 +26,8 @@ public class GetMyProfileUseCase {
         UserNotFoundException::new);
 
     GetCurrentStudentInfoData.Result studentInfoResult = getCurrentClassPlacementUseCase.execute(new GetCurrentStudentInfoData.Command(actor));
-    StudentInfo studentInfo = studentInfoResult.studentInfo();
+    UserInfo userInfo = studentInfoResult.userInfo();
 
-    return GetMyProfileDataMapper.toResult(user, studentInfo);
+    return GetMyProfileDataMapper.toResult(user, userInfo);
   }
 }

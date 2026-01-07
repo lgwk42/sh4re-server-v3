@@ -2,7 +2,6 @@ package com.process.sh4re.domain.assignment.application.usecase.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.cancel.CancelAssignmentsData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
-import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;

@@ -14,8 +14,8 @@ import org.hibernate.annotations.UpdateTimestamp;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "student_info")
-public class StudentInfo {
+@Table(name = "user_infos")
+public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", unique = true, nullable = false)
@@ -44,7 +44,7 @@ public class StudentInfo {
     private Integer studentNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "fk_u_id")
+    @JoinColumn(name = "fk_user_id")
     private User user;
 
     public void changeGrade(Integer grade) {

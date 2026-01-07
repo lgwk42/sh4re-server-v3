@@ -1,44 +1,39 @@
-package com.process.sh4re.domain.assignment.domain.entity;
+package com.process.sh4re.domain.submission.domain;
 
-import com.process.sh4re.domain.assignment.domain.enums.AssignmentStatus;
+import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
 import com.process.sh4re.domain.assignment.vo.CodePileVo;
-import com.process.sh4re.domain.user.domain.entity.User;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
+import org.springframework.cglib.core.Local;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
-@Table(
-        name = "user_assignment",
-        uniqueConstraints = @UniqueConstraint(
-                columnNames = {"user_id", "class_assignment_id"}
-        )
-)
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserAssignment {
+@Table(name = "submissions")
+public class Submission {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_assignment_id", nullable = false)
-    private ClassAssignment classAssignment;
-
-    @Enumerated(EnumType.STRING)
+    @CreationTimestamp
     @Column(nullable = false)
-    @Builder.Default
-    private AssignmentStatus status = AssignmentStatus.PENDING;
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
@@ -51,4 +46,12 @@ public class UserAssignment {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private CodePiecesVo.Vo codePieces;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_user_info_id")
+    UserInfo userInfo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_group_assignment_id")
+    GroupAssignment groupAssignment;
 }

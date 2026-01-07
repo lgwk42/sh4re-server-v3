@@ -3,7 +3,6 @@ package com.process.sh4re.domain.assignment.application.mapper.student.find;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
 import com.process.sh4re.domain.assignment.application.data.student.find.FindUnitAssignmentsData;
-import com.process.sh4re.domain.assignment.domain.entity.UserAssignment;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

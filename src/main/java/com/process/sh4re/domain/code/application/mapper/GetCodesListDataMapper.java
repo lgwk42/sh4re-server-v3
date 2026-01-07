@@ -2,6 +2,7 @@ package com.process.sh4re.domain.code.application.mapper;
 
 import com.process.sh4re.domain.code.application.data.GetCodesListData;
 import com.process.sh4re.domain.code.domain.entity.Code;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -9,11 +10,17 @@ import java.util.stream.Collectors;
 
 @Component
 public class GetCodesListDataMapper {
-    public GetCodesListData.Result toResult(List<Code> codes) {
+    public GetCodesListData.Result toResult(Slice<Code> codes) {
+        List<GetCodesListData.Code> codeList = codes.stream()
+                .map(this::toCodeResult)
+                .collect(Collectors.toList());
+        
+        Long lastId = codeList.isEmpty() ? null : codeList.get(codeList.size() - 1).id();
+        
         return GetCodesListData.Result.builder()
-                .codes(codes.stream()
-                        .map(this::toCodeResult)
-                        .collect(Collectors.toList()))
+                .codes(codeList)
+                .hasNext(codes.hasNext())
+                .lastId(lastId)
                 .build();
     }
 

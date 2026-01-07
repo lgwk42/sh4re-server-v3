@@ -23,10 +23,4 @@ public class File {
 
     @Column(nullable = false)
     private String fileKey;
-
-    @Column(nullable = false)
-    private String uploadUrl;
-
-    @Column
-    private String accessUrl;
 }

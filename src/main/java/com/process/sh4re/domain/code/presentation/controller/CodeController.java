@@ -15,7 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/codes")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class CodeController {
     private final CreateCodeUseCase createCodeUseCase;
@@ -31,15 +31,16 @@ public class CodeController {
     private final GetCodeDetailDtoMapper getCodeDetailDtoMapper;
     private final GetCodesListDtoMapper getCodesListDtoMapper;
 
-    @GetMapping
+    @GetMapping("/subjects/{subject_id}/codes")
     public ResponseEntity<ApiResponse<GetCodesListDto.Response>> getCodesList(
             @AuthenticationPrincipal AuthUser authUser,
-            @RequestParam(name = "subject_id") Long subjectId,
+            @PathVariable(name = "subject_id") Long subjectId,
             @RequestParam(name = "author_id", required = false) Long authorId,
-            @RequestParam(name = "sort", required = false, defaultValue = "RECENT") String sort) {
+            @RequestParam(name = "sort", required = false, defaultValue = "RECENT") String sort,
+            @RequestParam(name = "last_code_id", required = false) Long lastCodeId) {
 
         Actor actor = authUser.toActor();
-        GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort);
+        GetCodesListDto.Request request = new GetCodesListDto.Request(subjectId, authorId, sort, lastCodeId);
         GetCodesListData.Command command = request.toCommand(actor);
         GetCodesListData.Result result = getCodesListUseCase.execute(command);
         GetCodesListDto.Response response = getCodesListDtoMapper.toResponse(result);
@@ -47,7 +48,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 목록 조회를 성공했습니다.", HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<GetCodeDetailDto.Response>> getCodeDetail(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
@@ -63,7 +64,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 상세 조회를 성공했습니다.", HttpStatus.OK);
     }
 
-    @PostMapping
+    @PostMapping("/codes")
     public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(
             @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateCodeDto.Request request) {
@@ -76,7 +77,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED);
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<UpdateCodeDto.Response>> updateCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
@@ -90,7 +91,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 수정을 성공했습니다.", HttpStatus.OK);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<DeleteCodeDto.Response>> deleteCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {
@@ -106,7 +107,7 @@ public class CodeController {
         return ApiResponse.success(response, "코드 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
-    @PostMapping("/{id}/like")
+    @PostMapping("/codes/{id}/like")
     public ResponseEntity<ApiResponse<LikeCodeDto.Response>> likeCode(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id) {

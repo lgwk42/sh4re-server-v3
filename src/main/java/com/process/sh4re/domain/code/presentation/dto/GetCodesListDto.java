@@ -13,7 +13,8 @@ public class GetCodesListDto {
     public record Request(
             Long subjectId,
             Long authorId,
-            String sort
+            String sort,
+            Long lastCodeId
     ) {
         public GetCodesListData.Command toCommand(Actor actor) {
             // Validate sort type
@@ -29,13 +30,16 @@ public class GetCodesListDto {
                     .subjectId(subjectId)
                     .authorId(authorId)
                     .sort(sortType.getValue())
+                    .lastCodeId(lastCodeId)
                     .build();
         }
     }
 
     @Builder
     public record Response(
-            List<CodeVo> codes
+            List<CodeVo> codes,
+            Boolean hasNext,
+            Long lastId
     ) {
     }
 }

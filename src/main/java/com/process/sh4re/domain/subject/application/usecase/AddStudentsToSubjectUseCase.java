@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
-@Transactional(transactionManager = "tenantTransactionManager", rollbackFor = Exception.class)
+@Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class AddStudentsToSubjectUseCase {
     private final SubjectRepository subjectRepository;

@@ -16,6 +16,8 @@ public class GetCodesListDtoMapper {
                 .codes(result.codes().stream()
                         .map(this::toCodeVo)
                         .collect(Collectors.toList()))
+                .hasNext(result.hasNext())
+                .lastId(result.lastId())
                 .build();
     }
 

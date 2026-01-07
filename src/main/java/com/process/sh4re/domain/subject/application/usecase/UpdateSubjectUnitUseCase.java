@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-@Transactional(transactionManager = "tenantTransactionManager")
+@Transactional
 @RequiredArgsConstructor
 public class UpdateSubjectUnitUseCase {
     private final SubjectRepository subjectRepository;

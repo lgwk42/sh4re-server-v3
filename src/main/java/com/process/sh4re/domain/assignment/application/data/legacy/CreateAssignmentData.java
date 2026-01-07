@@ -2,10 +2,10 @@ package com.process.sh4re.domain.assignment.application.data.legacy;
 
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
-import java.util.Date;
-import java.util.List;
+import java.time.LocalDateTime;
 
 public class CreateAssignmentData {
     @Builder
@@ -13,10 +13,13 @@ public class CreateAssignmentData {
             Long subjectId,
             String title,
             String description,
-            List<AttachedFilesVo> attachedFiles,
-            TestCasesVo testCases,
-            Date deadline,
-            Long unitId
+            String inputDescription,
+            String outputDescription,
+            AttachedFilesVo.Vo attachedFiles,
+            TestCasesVo.Vo testCases,
+            LocalDateTime deadline,
+            Long unitId,
+            Actor actor
     ) {
     }
 
@@ -26,9 +29,9 @@ public class CreateAssignmentData {
             Long subjectId,
             String title,
             String description,
-            List<AttachedFilesVo> attachedFiles,
-            TestCasesVo testCases,
-            Date deadline,
+            AttachedFilesVo.Vo attachedFiles,
+            TestCasesVo.Vo testCases,
+            LocalDateTime deadline,
             Long unitId
     ) {
     }

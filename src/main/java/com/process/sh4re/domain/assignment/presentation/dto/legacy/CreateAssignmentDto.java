@@ -4,13 +4,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.CreateAssignmentData;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
-import java.util.Date;
-import java.util.List;
+import java.time.LocalDateTime;
 
 public class CreateAssignmentDto {
     public record Request(
@@ -21,19 +21,25 @@ public class CreateAssignmentDto {
             String title,
             @NotBlank(message = "과제 설명은 필수입니다.")
             String description,
+            @JsonProperty("input_description")
+            @NotBlank(message = "입력 설명은 필수입니다.")
+            String inputDescription,
+            @JsonProperty("output_description")
+            @NotBlank(message = "출력 설명은 필수입니다.")
+            String outputDescription,
             @Valid
             @JsonProperty("attached_files")
-            List<AttachedFilesVo> attachedFiles,
+            AttachedFilesVo.Vo attachedFiles,
             @Valid
             @JsonProperty("test_cases")
-            TestCasesVo testCases,
+            TestCasesVo.Vo testCases,
             @NotNull(message = "마감일은 필수입니다.")
-            Date deadline,
+            LocalDateTime deadline,
             @JsonProperty("unit_id")
             @NotNull(message = "단원 ID는 필수입니다.")
             Long unitId
     ) {
-        public CreateAssignmentData.Command toCommand() {
+        public CreateAssignmentData.Command toCommand(Actor actor) {
             return CreateAssignmentData.Command.builder()
                     .subjectId(subjectId)
                     .title(title)
@@ -42,6 +48,7 @@ public class CreateAssignmentDto {
                     .testCases(testCases)
                     .deadline(deadline)
                     .unitId(unitId)
+                    .actor(actor)
                     .build();
         }
     }
@@ -54,10 +61,10 @@ public class CreateAssignmentDto {
             String title,
             String description,
             @JsonProperty("attached_files")
-            List<AttachedFilesVo> attachedFiles,
+            AttachedFilesVo.Vo attachedFiles,
             @JsonProperty("test_cases")
-            TestCasesVo testCases,
-            Date deadline,
+            TestCasesVo.Vo testCases,
+            LocalDateTime deadline,
             @JsonProperty("unit_id")
             Long unitId
     ) {

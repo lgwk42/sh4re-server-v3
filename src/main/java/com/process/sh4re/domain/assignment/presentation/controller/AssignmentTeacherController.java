@@ -77,7 +77,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
-    @DeleteMapping("/{assignmentId}/testcase/{testcaseId}")
+    @DeleteMapping("/testcase/{id}")
     public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
@@ -95,10 +95,12 @@ public class AssignmentTeacherController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody CreateAssignmentDto.Request request
     ) {
-        CreateAssignmentData.Command command = request.toCommand();
-        CreateAssignmentData.Result result = createAssignmentUseCase.createAssignment(command);
+        Actor actor = authUser.toActor();
+        CreateAssignmentData.Command command = request.toCommand(actor);
+        CreateAssignmentData.Result result = createAssignmentUseCase.execute(command);
         CreateAssignmentDto.Response response = CreateAssignmentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK);

@@ -6,7 +6,7 @@ import com.process.sh4re.domain.assignment.vo.CodePileVo;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
-public class SubmitAssignmentsData {
+public class SubmitSubmissionData {
     @Builder
     public record Command(
             CodePileVo codePile,

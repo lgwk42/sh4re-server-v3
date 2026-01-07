@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.submission.application.usecase;
 
-import com.process.sh4re.domain.submission.application.data.CancelAssignmentsData;
+import com.process.sh4re.domain.submission.application.data.CancelSubmissionData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
@@ -14,14 +14,14 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class CancelAssignmentForStudentUseCase {
+public class CancelSubmissionUseCase {
     private final AssignmentRepository assignmentRepository;
     private final CheckStudentPolicy checkStudentPolicy;
     private final UserRepository userRepository;
     private final UserAssignmentRepository userAssignmentRepository;
 
     // 제출 취소
-    public CancelAssignmentsData.Result execute(CancelAssignmentsData.Command command) {
+    public CancelSubmissionData.Result execute(CancelSubmissionData.Command command) {
         checkStudentPolicy.check(command.actor());
 
         Assignment assignment = assignmentRepository.findById(command.id())
@@ -36,7 +36,7 @@ public class CancelAssignmentForStudentUseCase {
 
         userAssignment.setStatus(AssignmentStatus.PENDING);
 
-        return CancelAssignmentsData.Result.builder()
+        return CancelSubmissionData.Result.builder()
                 .id(userAssignment.getClassAssignment().getAssignment().getId())
                 .build();
     }

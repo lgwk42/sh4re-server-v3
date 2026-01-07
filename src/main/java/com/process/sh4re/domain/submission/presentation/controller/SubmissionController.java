@@ -1,13 +1,13 @@
 package com.process.sh4re.domain.submission.presentation.controller;
 
-import com.process.sh4re.domain.submission.application.data.CancelAssignmentsData;
-import com.process.sh4re.domain.submission.application.data.SubmitAssignmentsData;
-import com.process.sh4re.domain.submission.application.usecase.CancelAssignmentForStudentUseCase;
-import com.process.sh4re.domain.submission.application.usecase.SubmitAssignmentForStudentUseCase;
-import com.process.sh4re.domain.submission.presentation.dto.CancelAssignmentsDto;
-import com.process.sh4re.domain.submission.presentation.dto.SubmitAssignmentsDto;
-import com.process.sh4re.domain.submission.presentation.mapper.CancelAssignmentsDtoMapper;
-import com.process.sh4re.domain.submission.presentation.mapper.SubmitAssignmentsDtoMapper;
+import com.process.sh4re.domain.submission.application.data.CancelSubmissionData;
+import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
+import com.process.sh4re.domain.submission.application.usecase.CancelSubmissionUseCase;
+import com.process.sh4re.domain.submission.application.usecase.SubmitSubmissionUseCase;
+import com.process.sh4re.domain.submission.presentation.dto.CancelSubmissionDto;
+import com.process.sh4re.domain.submission.presentation.dto.SubmitSubmissionDto;
+import com.process.sh4re.domain.submission.presentation.mapper.CancelSubmissionDtoMapper;
+import com.process.sh4re.domain.submission.presentation.mapper.SubmitSubmissionDtoMapper;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
@@ -22,36 +22,36 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/submission")
 public class SubmissionController {
-    private final CancelAssignmentForStudentUseCase cancelAssignmentForStudentUseCase;
-    private final SubmitAssignmentForStudentUseCase submitAssignmentForStudentUseCase;
+    private final SubmitSubmissionUseCase submitSubmissionUseCase;
+    private final CancelSubmissionUseCase cancelSubmissionUseCase;
 
     // 과제 제출 - Submission에서 관리합니다
     @PostMapping("/group-assignment/{id}/submit")
-    public ResponseEntity<ApiResponse<SubmitAssignmentsDto.Response>> submitAssignments(
+    public ResponseEntity<ApiResponse<SubmitSubmissionDto.Response>> submitSubmission(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
-            @Valid @RequestBody SubmitAssignmentsDto.Request request
+            @Valid @RequestBody SubmitSubmissionDto.Request request
     ) {
         Actor actor = authUser.toActor();
-        SubmitAssignmentsData.Command command = request.toCommand(actor, id);
-        SubmitAssignmentsData.Result result = submitAssignmentForStudentUseCase.execute(command);
-        SubmitAssignmentsDto.Response response = SubmitAssignmentsDtoMapper.toResponse(result);
+        SubmitSubmissionData.Command command = request.toCommand(actor, id);
+        SubmitSubmissionData.Result result = submitSubmissionUseCase.execute(command);
+        SubmitSubmissionDto.Response response = SubmitSubmissionDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}/cancel")
-    public ResponseEntity<ApiResponse<CancelAssignmentsDto.Response>> cancelAssignments(
+    public ResponseEntity<ApiResponse<CancelSubmissionDto.Response>> cancelSubmission(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
         Actor actor = authUser.toActor();
-        CancelAssignmentsData.Command command = CancelAssignmentsData.Command.builder()
+        CancelSubmissionData.Command command = CancelSubmissionData.Command.builder()
                 .actor(actor)
                 .id(id)
                 .build();
-        CancelAssignmentsData.Result result = cancelAssignmentForStudentUseCase.execute(command);
-        CancelAssignmentsDto.Response response = CancelAssignmentsDtoMapper.toResponse(result);
+        CancelSubmissionData.Result result = cancelSubmissionUseCase.execute(command);
+        CancelSubmissionDto.Response response = CancelSubmissionDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
     }

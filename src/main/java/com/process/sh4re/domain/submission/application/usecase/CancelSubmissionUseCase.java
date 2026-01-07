@@ -3,7 +3,6 @@ package com.process.sh4re.domain.submission.application.usecase;
 import com.process.sh4re.domain.submission.application.data.CancelSubmissionData;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;

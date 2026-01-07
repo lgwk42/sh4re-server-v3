@@ -7,7 +7,6 @@ import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
-import com.process.sh4re.domain.assignment.exception.notfound.UserAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;

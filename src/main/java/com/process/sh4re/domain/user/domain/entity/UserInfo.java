@@ -14,7 +14,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "user_infos")
+@Table(
+        name = "user_infos",
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {"grade", "fk_user_id"}
+        )
+)
 public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

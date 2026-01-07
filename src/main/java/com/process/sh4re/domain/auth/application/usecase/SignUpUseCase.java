@@ -7,10 +7,9 @@ import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.school.repository.SchoolRepository;
 import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
 import com.process.sh4re.domain.user.application.usecase.GetOrCreateClassInfoUseCase;
-import com.process.sh4re.domain.user.domain.entity.ClassInfo;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +22,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class SignUpUseCase {
     private final UserRepository userRepository;
-    private final StudentInfoRepository studentInfoRepository;
+    private final UserInfoRepository userInfoRepository;
     private final SchoolRepository schoolRepository;
     private final SignUpPolicy signUpPolicy;
     private final PasswordEncoder passwordEncoder;
@@ -63,7 +62,7 @@ public class SignUpUseCase {
             .year(LocalDateTime.now().getYear())
             .build();
 
-        studentInfoRepository.save(userInfo);
+        userInfoRepository.save(userInfo);
 
         return SignUpDataMapper.toResult(user);
     }

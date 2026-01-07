@@ -7,9 +7,9 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum ClassAssignmentStatusCode implements StatusCode {
+public enum GroupAssignmentStatusCode implements StatusCode {
     // 404
-    CLASS_ASSIGNMENT_NOT_FOUND("CLASS_ASSIGNMENT_NOT_FOUND", "존재하지 않는 반 과제입니다.", ErrorCategory.NOT_FOUND),
+    GROUP_ASSIGNMENT_NOT_FOUND("GROUP_ASSIGNMENT_NOT_FOUND", "존재하지 않는 그룹 과제입니다.", ErrorCategory.NOT_FOUND),
     ;
 
     private final String code;

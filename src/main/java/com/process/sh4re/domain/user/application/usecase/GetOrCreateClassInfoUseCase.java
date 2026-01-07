@@ -1,8 +1,7 @@
 package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
-import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
+
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

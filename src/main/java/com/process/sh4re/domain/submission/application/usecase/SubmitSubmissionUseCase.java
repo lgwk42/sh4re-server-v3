@@ -1,17 +1,15 @@
 package com.process.sh4re.domain.submission.application.usecase;
 
+import com.process.sh4re.domain.assignment.exception.notfound.GroupAssignmentNotFoundException;
+import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
 import com.process.sh4re.domain.assignment.domain.entity.*;
-import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
-import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
-import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
-import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
-import com.process.sh4re.domain.user.application.usecase.GetCurrentStudentInfoUseCase;
-import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.UserRepository;
+import com.process.sh4re.domain.submission.application.mapper.SubmitSubmissionDataMapper;
+import com.process.sh4re.domain.submission.domain.entity.Submission;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
+import com.process.sh4re.domain.user.exception.notfound.UserInfoNotFoundException;
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,41 +17,29 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SubmitSubmissionUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
-    private final AssignmentRepository assignmentRepository;
-    private final UserRepository userRepository;
-    private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
+    private final GroupAssignmentRepository groupAssignmentRepository;
+    private final UserInfoRepository userInfoRepository;
 
     // 과제 제출
     public SubmitSubmissionData.Result execute(SubmitSubmissionData.Command command) {
         checkStudentPolicy.check(command.actor());
 
-        Assignment assignment = assignmentRepository.findById(command.id())
-                .orElseThrow(AssignmentNotFoundException::new);
+        GroupAssignment groupAssignment = groupAssignmentRepository.findById(command.id())
+                .orElseThrow(GroupAssignmentNotFoundException::new);
 
-        User user = userRepository.findById(command.actor().userId())
-                .orElseThrow(UserNotFoundException::new);
+        Integer grade = groupAssignment.getGroup().getSubject().getGrade();
 
-        ClassInfo classInfo = getCurrentStudentInfoUseCase.execute(
-            new GetCurrentStudentInfoData.Command(command.actor())
-        ).userInfo().getClassInfo();
+        UserInfo userInfo = userInfoRepository.findAllByUser_IdAndGrade(command.actor().userId(), grade)
+                .orElseThrow(UserInfoNotFoundException::new);
 
-        ClassAssignment classAssignment = classAssignmentRepository
-                .findByClassInfo_IdAndAssignment_Id(classInfo.getId(), assignment.getId())
-                .orElseThrow(ClassAssignmentNotFoundException::new);
-
-        UserAssignment userAssignment = UserAssignment.builder()
-                .user(user)
-                .classAssignment(classAssignment)
-                .status(AssignmentStatus.SUBMITTED)
-                .codePile(command.codePile())
+        Submission submission = Submission.builder()
                 .codePieces(command.codePieces())
+                .codePile(command.codePile())
                 .attachedFiles(command.attachedFiles())
+                .groupAssignment(groupAssignment)
+                .userInfo(userInfo)
                 .build();
 
-        userAssignmentRepository.save(userAssignment);
-
-        return SubmitSubmissionData.Result.builder()
-                .id(userAssignment.getClassAssignment().getAssignment().getId())
-                .build();
+        return SubmitSubmissionDataMapper.toResult(submission);
     }
 }

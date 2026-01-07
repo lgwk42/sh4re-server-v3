@@ -4,13 +4,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.AssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.legacy.FixAssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.DeleteAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.DeleteTestCaseData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.FixTestCaseData;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.CreateAssignmentForTeacherUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.DeleteAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.FixTestCaseForTeacherUseCase;
@@ -45,8 +47,9 @@ public class AssignmentTeacherController {
     private final DeleteTestCaseForTeacherUseCase deleteTestCaseForTeacherUseCase;
 
     private final CreateAssignmentForTeacherUseCase createAssignmentForTeacherUseCase;
-    private final FixAssignmentUseCase fixAssignmentUseCase;
-    private final DeleteAssignmentUseCase deleteAssignmentUseCase;
+    private final FixAssignmentForTeacherUseCase fixAssignmentForTeacherUseCase;
+    private final DeleteAssignmentForTeacherUseCase deleteAssignmentForTeacherUseCase;
+
     private final AssignAssignmentUseCase assignAssignmentUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
@@ -116,7 +119,7 @@ public class AssignmentTeacherController {
     ) {
         Actor actor = authUser.toActor();
         FixAssignmentData.Command command = request.toCommand(actor, id);
-        FixAssignmentData.Result result = fixAssignmentUseCase.execute(command);
+        FixAssignmentData.Result result = fixAssignmentForTeacherUseCase.execute(command);
         FixAssignmentDto.Response response = FixAssignmentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK);
@@ -124,9 +127,15 @@ public class AssignmentTeacherController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
-        deleteAssignmentUseCase.deleteAssignment(id);
+        Actor actor = authUser.toActor();
+        DeleteAssignmentData.Command command = DeleteAssignmentData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        deleteAssignmentForTeacherUseCase.execute(command);
 
         return ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK);
     }

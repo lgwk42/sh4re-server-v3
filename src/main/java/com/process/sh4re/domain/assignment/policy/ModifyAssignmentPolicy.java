@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class ModifyApplicationPolicy {
+public class ModifyAssignmentPolicy {
     private final CheckTeacherPolicy checkTeacherPolicy;
     private final AssignmentRepository assignmentRepository;
     private final UserRepository userRepository;

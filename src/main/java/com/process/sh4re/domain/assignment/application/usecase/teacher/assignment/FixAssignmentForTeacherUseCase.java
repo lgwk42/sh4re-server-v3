@@ -5,7 +5,7 @@ import com.process.sh4re.domain.assignment.application.mapper.vo.TestCasesVoMapp
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
-import com.process.sh4re.domain.assignment.policy.ModifyApplicationPolicy;
+import com.process.sh4re.domain.assignment.policy.ModifyAssignmentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
@@ -25,16 +25,16 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class FixAssignmentUseCase {
+public class FixAssignmentForTeacherUseCase {
     private final AssignmentRepository assignmentRepository;
-    private final ModifyApplicationPolicy modifyApplicationPolicy;
+    private final ModifyAssignmentPolicy modifyAssignmentPolicy;
     private final UserRepository userRepository;
     private final UnitRepository unitRepository;
     private final TestCaseRepository testCaseRepository;
 
     // 과제 수정
     public FixAssignmentData.Result execute(FixAssignmentData.Command command) {
-        modifyApplicationPolicy.check(command.actor(), command.assignmentId());
+        modifyAssignmentPolicy.check(command.actor(), command.assignmentId());
 
         User user = userRepository.findById(command.actor().userId())
                 .orElseThrow(UserNotFoundException::new);

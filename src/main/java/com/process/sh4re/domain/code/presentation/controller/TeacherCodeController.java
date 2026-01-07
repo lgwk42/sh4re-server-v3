@@ -6,6 +6,7 @@ import com.process.sh4re.domain.code.application.data.DeleteCodeData;
 import com.process.sh4re.domain.code.application.data.HideCodeByTeacherData;
 import com.process.sh4re.domain.code.application.usecase.DeleteCodeByTeacherUseCase;
 import com.process.sh4re.domain.code.application.usecase.HideCodeByTeacherUseCase;
+import com.process.sh4re.domain.code.presentation.docs.controller.TeacherCodeControllerDocument;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCodeDto;
 import com.process.sh4re.domain.code.presentation.dto.HideCodeByTeacherDto;
 import com.process.sh4re.domain.code.presentation.mapper.DeleteCodeDtoMapper;
@@ -21,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/teacher/codes")
 @RequiredArgsConstructor
-public class TeacherCodeController {
+public class TeacherCodeController implements TeacherCodeControllerDocument {
     private final DeleteCodeByTeacherUseCase deleteCodeByTeacherUseCase;
     private final DeleteCodeDtoMapper deleteCodeDtoMapper;
     private final HideCodeByTeacherUseCase hideCodeByTeacherUseCase;
@@ -58,6 +59,6 @@ public class TeacherCodeController {
         HideCodeByTeacherData.Result result = hideCodeByTeacherUseCase.execute(command);
         HideCodeByTeacherDto.Response response = hideCodeByTeacherDtoMapper.toResponse(result);
 
-        return ApiResponse.success(response, "코드 숨김 처리를 성공했습니다.", HttpStatus.OK);
+        return ApiResponse.success(response, "코드 숨김 혹은 보임 처리를 성공했습니다.", HttpStatus.OK);
     }
 }

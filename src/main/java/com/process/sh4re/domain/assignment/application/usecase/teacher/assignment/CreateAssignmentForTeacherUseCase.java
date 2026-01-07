@@ -6,7 +6,7 @@ import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckTeacherPolicy;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
 import com.process.sh4re.domain.unit.exception.UnitNotFoundException;

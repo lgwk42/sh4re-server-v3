@@ -7,7 +7,7 @@ import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFound
 import com.process.sh4re.domain.assignment.exception.notfound.ClassAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.ClassAssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.UserAssignmentRepository;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;

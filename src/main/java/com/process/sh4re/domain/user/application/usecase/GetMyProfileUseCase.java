@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.user.application.usecase;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.data.GetMyProfileData;
 import com.process.sh4re.domain.user.application.mapper.GetMyProfileDataMapper;

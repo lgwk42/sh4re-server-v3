@@ -5,7 +5,7 @@ import com.process.sh4re.domain.assignment.exception.forbidden.NoAuthorityForAss
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.common.policy.CheckTeacherPolicy;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.repository.UserRepository;

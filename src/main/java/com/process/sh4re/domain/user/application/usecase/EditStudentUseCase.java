@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.user.application.usecase;
 
-import com.process.sh4re.domain.auth.exception.notfound.UserNotFoundException;
+import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.EditStudentData;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
 import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
@@ -9,7 +9,6 @@ import com.process.sh4re.domain.user.domain.entity.StudentInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.ClassInfoNotFoundException;
 import com.process.sh4re.domain.user.policy.UserManagementPolicy;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
 import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import java.time.LocalDateTime;
@@ -27,7 +26,6 @@ public class EditStudentUseCase {
     private final StudentInfoRepository studentInfoRepository;
     private final UserManagementPolicy userManagementPolicy;
     private final GetCurrentStudentInfoUseCase getCurrentClassPlacementUseCase;
-    private final ClassInfoRepository classInfoRepository;
     private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
 
     public EditStudentData.Result execute(EditStudentData.Command command) {

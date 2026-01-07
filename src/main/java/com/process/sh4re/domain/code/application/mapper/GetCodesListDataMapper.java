@@ -11,7 +11,8 @@ import java.util.stream.Collectors;
 @Component
 public class GetCodesListDataMapper {
     public GetCodesListData.Result toResult(Slice<Code> codes) {
-        List<GetCodesListData.Code> codeList = codes.getContent().stream()
+
+        List<GetCodesListData.Code> codeList = codes.stream()
                 .map(this::toCodeResult)
                 .collect(Collectors.toList());
         

@@ -32,7 +32,6 @@ public class CodeController implements CodeControllerDocument {
     private final GetCodeDetailDtoMapper getCodeDetailDtoMapper;
     private final GetCodesListDtoMapper getCodesListDtoMapper;
 
-    @Override
     @GetMapping("/subjects/{subject_id}/codes")
     public ResponseEntity<ApiResponse<GetCodesListDto.Response>> getCodesList(
             @AuthenticationPrincipal AuthUser authUser,
@@ -50,7 +49,6 @@ public class CodeController implements CodeControllerDocument {
         return ApiResponse.success(response, "코드 목록 조회를 성공했습니다.", HttpStatus.OK);
     }
 
-    @Override
     @GetMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<GetCodeDetailDto.Response>> getCodeDetail(
             @AuthenticationPrincipal AuthUser authUser,
@@ -67,7 +65,6 @@ public class CodeController implements CodeControllerDocument {
         return ApiResponse.success(response, "코드 상세 조회를 성공했습니다.", HttpStatus.OK);
     }
 
-    @Override
     @PostMapping("/codes")
     public ResponseEntity<ApiResponse<CreateCodeDto.Response>> createCode(
             @AuthenticationPrincipal AuthUser authUser,
@@ -80,7 +77,7 @@ public class CodeController implements CodeControllerDocument {
 
         return ApiResponse.success(response, "코드 등록을 성공했습니다.", HttpStatus.CREATED);
     }
-    @Override
+
     @PatchMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<UpdateCodeDto.Response>> updateCode(
             @AuthenticationPrincipal AuthUser authUser,
@@ -95,7 +92,6 @@ public class CodeController implements CodeControllerDocument {
         return ApiResponse.success(response, "코드 수정을 성공했습니다.", HttpStatus.OK);
     }
 
-    @Override
     @DeleteMapping("/codes/{id}")
     public ResponseEntity<ApiResponse<DeleteCodeDto.Response>> deleteCode(
             @AuthenticationPrincipal AuthUser authUser,
@@ -112,7 +108,6 @@ public class CodeController implements CodeControllerDocument {
         return ApiResponse.success(response, "코드 삭제를 성공했습니다.", HttpStatus.OK);
     }
     
-    @Override
     @PostMapping("/codes/{id}/like")
     public ResponseEntity<ApiResponse<LikeCodeDto.Response>> likeCode(
             @AuthenticationPrincipal AuthUser authUser,

@@ -3,20 +3,20 @@ package com.process.sh4re.domain.assignment.application.usecase.teacher;
 import com.process.sh4re.domain.assignment.application.data.teacher.FixTestCaseData;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
+import com.process.sh4re.domain.assignment.policy.ModifyTestCasePolicy;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
-import com.process.sh4re.domain.common.policy.CheckTeacherPolicy;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class FixTestCaseForStudentUseCase {
+public class FixTestCaseForTeacherUseCase {
     private final TestCaseRepository testCaseRepository;
-    private final CheckTeacherPolicy checkTeacherPolicy;
+    private final ModifyTestCasePolicy modifyTestCasePolicy;
 
     // 테스트 케이스 수정
     public FixTestCaseData.Result execute(FixTestCaseData.Command command) {
-        checkTeacherPolicy.check(command.actor());
+        modifyTestCasePolicy.check(command.actor(), command.id());
 
         TestCase testCase = testCaseRepository.findById(command.id())
                 .orElseThrow(TestCaseNotFoundException::new);

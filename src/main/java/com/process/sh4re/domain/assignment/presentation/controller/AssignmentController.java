@@ -19,7 +19,7 @@ import com.process.sh4re.domain.assignment.application.usecase.student.FindAssig
 import com.process.sh4re.domain.assignment.application.usecase.student.SubmitAssignmentForStudentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.DeleteTestCaseForTeacherUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.teacher.FixTestCaseForStudentUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.FixTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.presentation.dto.all.MakeFileAccessUrlDto;
 import com.process.sh4re.domain.assignment.presentation.dto.all.PresignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.*;
@@ -65,7 +65,7 @@ public class AssignmentController {
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
     private final CreateTestCaseForTeacherUseCase createTestCaseForTeacherUseCase;
-    private final FixTestCaseForStudentUseCase fixTestCaseForStudentUseCase;
+    private final FixTestCaseForTeacherUseCase fixTestCaseForTeacherUseCase;
     private final DeleteTestCaseForTeacherUseCase deleteTestCaseForTeacherUseCase;
 
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
@@ -177,7 +177,7 @@ public class AssignmentController {
     ) {
         Actor actor = authUser.toActor();
         FixTestCaseData.Command command = request.toCommand(actor, id);
-        FixTestCaseData.Result result = fixTestCaseForStudentUseCase.execute(command);
+        FixTestCaseData.Result result = fixTestCaseForTeacherUseCase.execute(command);
         FixTestCaseDto.Response response = FixTestCaseDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);

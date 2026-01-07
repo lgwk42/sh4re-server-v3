@@ -1,13 +1,13 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.legacy;
+package com.process.sh4re.domain.assignment.presentation.mapper.teacher.assignment;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.CreateAssignmentData;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.CreateAssignmentDto;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.FixAssignmentDto;
 import org.springframework.stereotype.Component;
 
 @Component
-public class CreateAssignmentDtoMapper {
-    public static CreateAssignmentDto.Response toResponse(CreateAssignmentData.Result result) {
-        return CreateAssignmentDto.Response.builder()
+public class FixAssignmentDtoMapper {
+    public static FixAssignmentDto.Response toResponse(FixAssignmentData.Result result) {
+        return FixAssignmentDto.Response.builder()
                 .id(result.id())
                 .subjectId(result.subjectId())
                 .title(result.title())

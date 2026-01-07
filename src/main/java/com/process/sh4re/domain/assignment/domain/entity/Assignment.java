@@ -6,6 +6,7 @@ import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Table;
@@ -63,8 +64,10 @@ public class Assignment {
     @Builder.Default
     private AssignmentStatus status = AssignmentStatus.PENDING;
 
-    @Column(nullable = false)
-    private Long authorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private User user;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")

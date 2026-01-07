@@ -1,7 +1,7 @@
-package com.process.sh4re.domain.assignment.presentation.dto.legacy;
+package com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.legacy.CreateAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
@@ -11,8 +11,9 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
-public class CreateAssignmentDto {
+public class FixAssignmentDto {
     public record Request(
             @JsonProperty("subject_id")
             @NotNull(message = "과목 ID는 필수입니다.")
@@ -39,16 +40,19 @@ public class CreateAssignmentDto {
             @NotNull(message = "단원 ID는 필수입니다.")
             Long unitId
     ) {
-        public CreateAssignmentData.Command toCommand(Actor actor) {
-            return CreateAssignmentData.Command.builder()
+        public FixAssignmentData.Command toCommand(Actor actor, Long id) {
+            return FixAssignmentData.Command.builder()
                     .subjectId(subjectId)
                     .title(title)
                     .description(description)
+                    .inputDescription(inputDescription)
+                    .outputDescription(outputDescription)
                     .attachedFiles(attachedFiles)
                     .testCases(testCases)
                     .deadline(deadline)
                     .unitId(unitId)
                     .actor(actor)
+                    .assignmentId(id)
                     .build();
         }
     }

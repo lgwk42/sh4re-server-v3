@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.data.legacy;
+package com.process.sh4re.domain.assignment.application.data.teacher.assignment;
 
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
@@ -7,7 +7,7 @@ import lombok.Builder;
 
 import java.time.LocalDateTime;
 
-public class CreateAssignmentData {
+public class FixAssignmentData {
     @Builder
     public record Command(
             Long subjectId,
@@ -19,7 +19,8 @@ public class CreateAssignmentData {
             TestCasesVo.Vo testCases,
             LocalDateTime deadline,
             Long unitId,
-            Actor actor
+            Actor actor,
+            Long assignmentId
     ) {
     }
 

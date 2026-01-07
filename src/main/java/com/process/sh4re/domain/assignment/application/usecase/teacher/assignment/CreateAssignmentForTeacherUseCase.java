@@ -1,6 +1,6 @@
-package com.process.sh4re.domain.assignment.application.usecase.legacy;
+package com.process.sh4re.domain.assignment.application.usecase.teacher.assignment;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.CreateAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
 import com.process.sh4re.domain.assignment.application.mapper.vo.TestCasesVoMapper;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
@@ -21,7 +21,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class CreateAssignmentUseCase {
+public class CreateAssignmentForTeacherUseCase {
     private final AssignmentRepository assignmentRepository;
     private final UserRepository userRepository;
     private final CheckTeacherPolicy checkTeacherPolicy;

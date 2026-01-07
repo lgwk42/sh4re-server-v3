@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.presentation.mapper.teacher;
+package com.process.sh4re.domain.assignment.presentation.mapper.teacher.testcase;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.FixTestCaseData;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.FixTestCaseDto;

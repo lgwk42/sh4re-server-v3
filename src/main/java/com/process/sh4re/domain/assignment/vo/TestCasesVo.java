@@ -11,7 +11,6 @@ import java.util.List;
 public class TestCasesVo {
         @Builder
         public record TestCase(
-                @NotNull(message = "테스트케이스 ID는 필수입니다.")
                 Long id,
 
                 @NotBlank(message = "입력값은 필수입니다.")

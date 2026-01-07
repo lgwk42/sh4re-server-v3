@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.submission.domain;
+package com.process.sh4re.domain.submission.domain.entity;
 
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
@@ -11,7 +11,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDateTime;
 

@@ -6,6 +6,5 @@ import lombok.Builder;
 public record SubjectVo(
     Long id,
     String name,
-    Integer grade,
     Integer classNumber
 ) {}

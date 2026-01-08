@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/groups")
 @RequiredArgsConstructor
-public class GroupController {
+public class GroupController implements com.process.sh4re.domain.group.presentation.docs.controller.GroupControllerDocument {
 
     private final GetMyGroupsUseCase getMyGroupsUseCase;
 

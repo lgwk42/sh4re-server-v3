@@ -50,7 +50,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/teacher/subjects")
 @RequiredArgsConstructor
-public class TeacherSubjectController {
+public class TeacherSubjectController implements com.process.sh4re.domain.subject.presentation.docs.controller.TeacherSubjectControllerDocument {
     private final CreateSubjectUseCase createSubjectUseCase;
     private final UpdateSubjectUseCase updateSubjectUseCase;
     private final DeleteSubjectUseCase deleteSubjectUseCase;

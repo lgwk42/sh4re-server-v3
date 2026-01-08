@@ -31,7 +31,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/teacher/groups")
 @RequiredArgsConstructor
-public class TeacherGroupController {
+public class TeacherGroupController implements com.process.sh4re.domain.group.presentation.docs.controller.TeacherGroupControllerDocument {
 
     private final AddStudentsToGroupUseCase addStudentsToGroupUseCase;
     private final AddClassToGroupUseCase addClassToGroupUseCase;

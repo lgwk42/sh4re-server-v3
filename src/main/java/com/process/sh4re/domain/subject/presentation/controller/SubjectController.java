@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/subjects")
 @RequiredArgsConstructor
-public class SubjectController {
+public class SubjectController implements com.process.sh4re.domain.subject.presentation.docs.controller.SubjectControllerDocument {
     private final GetSubjectsListUseCase getSubjectsListUseCase;
 
     @GetMapping
@@ -28,7 +28,7 @@ public class SubjectController {
             @AuthenticationPrincipal AuthUser authUser,
             @RequestParam(required = false) Integer year) {
 
-        GetSubjectsListDto.Request request = new GetSubjectsListDto.Request(year);
+        GetSubjectsListDto.Request request = new GetSubjectsListDto.Request();
         GetSubjectsListData.Command command = request.toCommand(authUser.toActor());
 
         GetSubjectsListData.Result result = getSubjectsListUseCase.getSubjectsList(command);

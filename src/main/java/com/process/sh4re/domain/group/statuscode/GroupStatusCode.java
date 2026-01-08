@@ -2,6 +2,7 @@ package com.process.sh4re.domain.group.statuscode;
 
 import com.process.sh4re.domain.common.statuscode.ErrorCategory;
 import com.process.sh4re.domain.common.statuscode.StatusCode;
+
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

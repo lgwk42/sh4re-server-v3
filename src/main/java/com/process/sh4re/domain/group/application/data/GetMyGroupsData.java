@@ -1,8 +1,9 @@
 package com.process.sh4re.domain.group.application.data;
 
-import com.process.sh4re.domain.auth.domain.actor.Actor;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 
 public class GetMyGroupsData {
     public record Command(

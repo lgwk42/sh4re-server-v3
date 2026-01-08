@@ -1,10 +1,11 @@
 package com.process.sh4re.domain.group.presentation.dto;
 
-import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.group.application.data.GetMyGroupsData;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.group.application.data.GetMyGroupsData;
 
 public class GetMyGroupsDto {
     public record Request(

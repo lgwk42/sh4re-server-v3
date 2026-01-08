@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.group.application.data;
 
+import java.util.List;
+
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.subject.vo.StudentVo;
-
-import java.util.List;
 
 public class AddStudentsToGroupData {
     public record Command(

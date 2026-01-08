@@ -51,15 +51,6 @@ public class Subject {
     @JoinColumn(name = "fk_teacher_id", nullable = false)
     private User teacher;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "subject_students",
-        joinColumns = @JoinColumn(name = "fk_subject_id"),
-        inverseJoinColumns = @JoinColumn(name = "fk_student_id")
-    )
-    @Builder.Default
-    private List<User> students = new ArrayList<>();
-
     @OneToMany(mappedBy = "subject", fetch = FetchType.LAZY)
     @Builder.Default
     private List<Unit> units = new ArrayList<>();
@@ -81,14 +72,6 @@ public class Subject {
         if (grade != null) {
             this.grade = grade;
         }
-    }
-
-    public boolean addStudent(User student) {
-        if (student == null || this.students.contains(student)) {
-            return false;
-        }
-        this.students.add(student);
-        return true;
     }
 
     public static Subject create(String name, String description, Integer year,

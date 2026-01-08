@@ -12,5 +12,7 @@ public interface StudentInfoRepository extends JpaRepository<UserInfo, Long> {
 
     List<UserInfo> findAllByUser_Id(Long userId);
 
+    List<UserInfo> findAllByUser_IdInAndYear(List<Long> userIds, Integer year);
+
     List<UserInfo> findAllByClassInfo(ClassInfo classInfo);
 }

@@ -21,8 +21,6 @@ public class TeacherSubjectController {
     private final CreateSubjectUseCase createSubjectUseCase;
     private final UpdateSubjectUseCase updateSubjectUseCase;
     private final DeleteSubjectUseCase deleteSubjectUseCase;
-    private final AddStudentsToSubjectUseCase addStudentsToSubjectUseCase;
-    private final AddClassToSubjectUseCase addClassToSubjectUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
@@ -61,31 +59,5 @@ public class TeacherSubjectController {
         DeleteSubjectDto.Response response = DeleteSubjectDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과목 삭제를 성공했습니다.", HttpStatus.OK);
-    }
-
-    @PostMapping("/{id}/students")
-    public ResponseEntity<ApiResponse<AddStudentsToSubjectDto.Response>> addStudentsToSubject(
-            @AuthenticationPrincipal AuthUser authUser,
-            @PathVariable Long id,
-            @Valid @RequestBody AddStudentsToSubjectDto.Request request
-    ) {
-        AddStudentsToSubjectData.Command command = request.toCommand(authUser.toActor());
-        AddStudentsToSubjectData.Result result = addStudentsToSubjectUseCase.addStudents(id, command);
-        AddStudentsToSubjectDto.Response response = AddStudentsToSubjectDtoMapper.toResponse(result);
-
-        return ApiResponse.success(response, "학생을 성공적으로 추가했습니다.", HttpStatus.OK);
-    }
-
-    @PostMapping("/{id}/students/class")
-    public ResponseEntity<ApiResponse<AddClassToSubjectDto.Response>> addClassToSubject(
-            @AuthenticationPrincipal AuthUser authUser,
-            @PathVariable Long id,
-            @Valid @RequestBody AddClassToSubjectDto.Request request
-    ) {
-        AddClassToSubjectData.Command command = request.toCommand(authUser.toActor());
-        AddClassToSubjectData.Result result = addClassToSubjectUseCase.addClass(id, command);
-        AddClassToSubjectDto.Response response = AddClassToSubjectDtoMapper.toResponse(result);
-
-        return ApiResponse.success(response, "반 전체 학생을 성공적으로 추가했습니다.", HttpStatus.OK);
     }
 }

@@ -45,20 +45,9 @@ public class FindAssignmentForStudentUseCase {
         List<GroupAssignment> groupAssignments = groupAssignmentRepository
                 .findAllByGroup_IdAndGroup_Subject_Id(command.id(), group.getSubject().getId());
 
-        UnitAssignmentVo
+        List<UnitAssignmentVo> unitAssignmentsVo = UnitAssignmentsVoMapper.toVoList(groupAssignments);
 
-        // 단원(Unit)별로 과제 묶기
-        Map<Long, List<FindAssignmentShallowData.Result>> unitMap = shallowList.stream()
-                .collect(Collectors.groupingBy(FindAssignmentShallowData.Result::unitId));
-
-        // 단원별 DTO 변환
-        List<FindUnitAssignmentsData.UnitAssignment> unitAssignments =
-                FindUnitAssignmentsDataMapper.toUnitAssignments(unitMap, userAssignments);
-
-        // 최종 Result 반환
-        return FindUnitAssignmentsData.Result.builder()
-                .unitAssignments(unitAssignments)
-                .build();
+        return FindUnitAssignmentsDataMapper.toResult(unitAssignmentsVo);
     }
 
     // 과제 상세 정보 검색

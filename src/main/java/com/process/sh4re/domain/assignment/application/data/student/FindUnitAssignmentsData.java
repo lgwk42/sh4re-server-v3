@@ -1,13 +1,12 @@
 package com.process.sh4re.domain.assignment.application.data.student;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentsShallowData;
+import com.process.sh4re.domain.assignment.vo.UnitAssignmentVo;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;
 
 import java.util.List;
 
 public class FindUnitAssignmentsData {
-
     @Builder
     public record Command(
             Actor actor,
@@ -16,17 +15,8 @@ public class FindUnitAssignmentsData {
     }
 
     @Builder
-    public record UnitAssignment(
-            Long unitId,
-            String unitName,
-            Integer orderIndex,
-            FindAssignmentsShallowData.Result assignments
-    ) {
-    }
-
-    @Builder
     public record Result(
-            List<UnitAssignment> unitAssignments
+            List<UnitAssignmentVo> unitAssignments
     ) {
     }
 }

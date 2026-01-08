@@ -3,7 +3,6 @@ package com.process.sh4re.domain.subject.presentation.dto;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 public class CreateSubjectDto {

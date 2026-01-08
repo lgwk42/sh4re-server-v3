@@ -1,15 +1,5 @@
 package com.process.sh4re.domain.group.presentation.controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.group.application.data.AddClassToGroupData;
@@ -24,9 +14,12 @@ import com.process.sh4re.domain.group.presentation.dto.AddClassToGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.AddStudentsToGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.DeleteGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.RemoveStudentsFromGroupDto;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/teacher/groups")

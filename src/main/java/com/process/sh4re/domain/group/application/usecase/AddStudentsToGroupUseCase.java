@@ -1,13 +1,5 @@
 package com.process.sh4re.domain.group.application.usecase;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.process.sh4re.domain.group.application.data.AddStudentsToGroupData;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import com.process.sh4re.domain.group.domain.entity.UserGroup;
@@ -20,8 +12,15 @@ import com.process.sh4re.domain.subject.vo.StudentVo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.repository.StudentInfoRepository;
-
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 @Transactional
@@ -52,11 +51,13 @@ public class AddStudentsToGroupUseCase {
         List<StudentVo> duplicatedStudents = new ArrayList<>();
         List<Long> notFoundStudentIds = new ArrayList<>();
 
-        // N+1 문제 해결: 미리 그룹에 속한 모든 UserInfo id 조회
-        List<UserGroup> existingUserGroups = userGroupRepository.findAllByGroupId(group.getId());
-        java.util.Set<Long> existingUserInfoIds = existingUserGroups.stream()
+        // N+1과 중복을 피하기 위해 이 그룹의 기존 가입 레코드를 로드합니다
+        List<UserGroup> existingMemberships = userGroupRepository.findAllByGroup_Id(group.getId());
+        Set<Long> existingUserInfoIds = existingMemberships.stream()
                 .map(ug -> ug.getUserInfo().getId())
                 .collect(Collectors.toSet());
+
+        List<UserGroup> toCreate = new java.util.ArrayList<>();
 
         for (Long studentId : requestedStudentIds) {
             UserInfo userInfo = userInfoMap.get(studentId);
@@ -66,25 +67,23 @@ public class AddStudentsToGroupUseCase {
                 continue;
             }
 
-            // 이미 그룹에 속해있는지 확인 (in-memory)
             if (existingUserInfoIds.contains(userInfo.getId())) {
                 User user = userInfo.getUser();
                 duplicatedStudents.add(StudentVo.builder().id(user.getId()).name(user.getName()).build());
                 continue;
             }
 
-            // 그룹에 추가
-            UserGroup userGroup = UserGroup.builder()
-                    .group(group)
-                    .userInfo(userInfo)
-                    .build();
-            userGroupRepository.save(userGroup);
+            UserGroup ug = UserGroup.builder().group(group).userInfo(userInfo).build();
+            toCreate.add(ug);
 
             User user = userInfo.getUser();
             addedStudents.add(StudentVo.builder().id(user.getId()).name(user.getName()).build());
 
-            // 추가된 학생은 Set에도 반영 (동일 트랜잭션 내 중복 방지)
             existingUserInfoIds.add(userInfo.getId());
+        }
+
+        if (!toCreate.isEmpty()) {
+            userGroupRepository.saveAll(toCreate);
         }
 
         return new AddStudentsToGroupData.Result(addedStudents, duplicatedStudents, notFoundStudentIds);

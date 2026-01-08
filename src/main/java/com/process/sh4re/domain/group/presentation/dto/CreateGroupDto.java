@@ -2,7 +2,6 @@ package com.process.sh4re.domain.group.presentation.dto;
 
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.group.application.data.CreateGroupData;
-
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

@@ -1,11 +1,5 @@
 package com.process.sh4re.domain.group.application.usecase;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.process.sh4re.domain.group.application.data.GetGroupsBySubjectData;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import com.process.sh4re.domain.group.repository.GroupRepository;
@@ -13,8 +7,12 @@ import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.exception.SubjectNotFoundException;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 import com.process.sh4re.domain.subject.repository.SubjectRepository;
-
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @Transactional(readOnly = true)

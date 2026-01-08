@@ -1,15 +1,10 @@
 package com.process.sh4re.domain.group.presentation.docs.controller;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PathVariable;
-
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
-import com.process.sh4re.domain.group.presentation.dto.AddStudentsToGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.AddClassToGroupDto;
+import com.process.sh4re.domain.group.presentation.dto.AddStudentsToGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.DeleteGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.RemoveStudentsFromGroupDto;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -17,6 +12,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Tag(name = "Teacher Group API", description = "Teacher 전용 Group 관련 API")
 public interface TeacherGroupControllerDocument {

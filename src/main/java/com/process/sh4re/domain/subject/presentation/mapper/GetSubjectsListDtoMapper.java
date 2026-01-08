@@ -1,11 +1,11 @@
 package com.process.sh4re.domain.subject.presentation.mapper;
 
-import java.util.stream.Collectors;
-
 import com.process.sh4re.domain.subject.application.data.GetSubjectsListData;
 import com.process.sh4re.domain.subject.presentation.dto.GetSubjectsListDto;
 import com.process.sh4re.domain.subject.vo.SubjectVo;
 import com.process.sh4re.domain.subject.vo.TeacherVo;
+
+import java.util.stream.Collectors;
 
 public class GetSubjectsListDtoMapper {
     private GetSubjectsListDtoMapper() {} // 유틸리티 클래스

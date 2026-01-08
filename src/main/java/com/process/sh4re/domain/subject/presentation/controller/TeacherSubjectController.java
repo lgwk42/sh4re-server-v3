@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,8 +17,11 @@ import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.group.application.data.CreateGroupData;
+import com.process.sh4re.domain.group.application.data.GetGroupsBySubjectData;
 import com.process.sh4re.domain.group.application.usecase.CreateGroupUseCase;
+import com.process.sh4re.domain.group.application.usecase.GetGroupsBySubjectUseCase;
 import com.process.sh4re.domain.group.presentation.dto.CreateGroupDto;
+import com.process.sh4re.domain.group.presentation.dto.GetGroupsBySubjectDto;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
 import com.process.sh4re.domain.subject.application.data.CreateSubjectUnitData;
 import com.process.sh4re.domain.subject.application.data.DeleteSubjectData;
@@ -56,6 +60,7 @@ public class TeacherSubjectController {
     private final DeleteSubjectUnitUseCase deleteSubjectUnitUseCase;
     
     private final CreateGroupUseCase createGroupUseCase;
+    private final GetGroupsBySubjectUseCase getGroupsBySubjectUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
@@ -146,5 +151,15 @@ public class TeacherSubjectController {
         CreateGroupData.Command command = request.toCommand(authUser.toActor(), subjectId);
         CreateGroupData.Result result = createGroupUseCase.createGroup(command);
         return ApiResponse.success(CreateGroupDto.Response.from(result), "그룹 생성을 성공했습니다.", HttpStatus.OK);
+    }
+
+    @GetMapping("/{subjectId}/groups")
+    public ResponseEntity<ApiResponse<GetGroupsBySubjectDto.Response>> getGroupsBySubject(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long subjectId
+    ) {
+        GetGroupsBySubjectData.Command command = new GetGroupsBySubjectData.Command(authUser.toActor(), subjectId);
+        GetGroupsBySubjectData.Result result = getGroupsBySubjectUseCase.getGroups(command);
+        return ApiResponse.success(GetGroupsBySubjectDto.Response.from(result), "그룹 목록 조회를 성공했습니다.", HttpStatus.OK);
     }
 }

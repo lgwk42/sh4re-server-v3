@@ -12,4 +12,6 @@ import com.process.sh4re.domain.user.domain.entity.UserInfo;
 public interface UserGroupRepository extends JpaRepository<UserGroup, Long> {
     Optional<UserGroup> findByGroupIdAndUserInfo(Long groupId, UserInfo userInfo);
     boolean existsByGroupIdAndUserInfo(Long groupId, UserInfo userInfo);
+    Long countByGroupId(Long groupId);
+    void deleteByGroupIdAndUserInfoId(Long groupId, Long userInfoId);
 }

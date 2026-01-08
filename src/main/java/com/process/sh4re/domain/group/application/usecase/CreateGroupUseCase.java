@@ -14,7 +14,7 @@ import com.process.sh4re.domain.subject.repository.SubjectRepository;
 import lombok.RequiredArgsConstructor;
 
 @Component
-@Transactional(rollbackFor = Exception.class)
+@Transactional
 @RequiredArgsConstructor
 public class CreateGroupUseCase {
     private final GroupRepository groupRepository;

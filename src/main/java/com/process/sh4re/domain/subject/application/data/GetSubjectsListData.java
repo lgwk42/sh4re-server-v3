@@ -27,20 +27,12 @@ public class GetSubjectsListData {
             Integer year,
             Integer grade,
             String createdAt,
-            TeacherResult teacher,
-            List<StudentResult> students
+            TeacherResult teacher
     ) {
     }
 
     @Builder
     public record TeacherResult(
-            Long id,
-            String name
-    ) {
-    }
-
-    @Builder
-    public record StudentResult(
             Long id,
             String name
     ) {

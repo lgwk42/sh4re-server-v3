@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
-@Transactional(rollbackFor = Exception.class)
+@Transactional
 @RequiredArgsConstructor
 public class AddStudentsToGroupUseCase {
     private final GroupRepository groupRepository;

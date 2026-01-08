@@ -1,7 +1,6 @@
 package com.process.sh4re.domain.assignment.application.data.student;
 
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
-import com.process.sh4re.domain.assignment.vo.MySubmissionVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import lombok.Builder;

@@ -15,19 +15,19 @@ import org.hibernate.annotations.OnDeleteAction;
 public class TestCase {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column
-    String input;
+    private String input;
 
     @Column
-    String output;
+    private String output;
 
     @Column(nullable = false)
-    Boolean isPublic;
+    private Boolean isPublic;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assignment_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
-    Assignment assignment;
+    private Assignment assignment;
 }

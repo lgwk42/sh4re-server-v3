@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.assignment.domain.entity;
 
+import com.process.sh4re.domain.assignment.domain.enums.GroupAssignmentStatus;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import jakarta.persistence.*;
 import lombok.*;
@@ -18,24 +19,28 @@ import java.time.LocalDateTime;
 public class GroupAssignment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @CreationTimestamp
     @Column(nullable = false)
-    LocalDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @Column(nullable = false)
-    LocalDateTime updatedAt;
+    private LocalDateTime updatedAt;
 
     @Column(nullable = false)
-    LocalDateTime deadline;
+    private LocalDateTime deadline;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private GroupAssignmentStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_group_id")
-    Group group;
+    private Group group;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_assignment_id")
-    Assignment assignment;
+    private Assignment assignment;
 }

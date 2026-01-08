@@ -13,6 +13,7 @@ import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.group.domain.entity.Group;
+import com.process.sh4re.domain.group.exception.GroupNotFoundException;
 import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
@@ -39,13 +40,12 @@ public class FindAssignmentForStudentUseCase {
         checkStudentPolicy.check(command.actor());
 
         Group group = groupRepository.findById(command.id())
-                .orElseThrow();
+                .orElseThrow(GroupNotFoundException::new);
 
         List<GroupAssignment> groupAssignments = groupAssignmentRepository
-                .findAllByGroup_IdAndGroup_Subject_Id(command.id(), );
+                .findAllByGroup_IdAndGroup_Subject_Id(command.id(), group.getSubject().getId());
 
-        // UserAssignment -> FindAssignmentShallowData.Result 변환
-        List<FindAssignmentShallowData.Result> shallowList = FindAssignmentShallowDataMapper.toResultList(userAssignments);
+
 
         // 단원(Unit)별로 과제 묶기
         Map<Long, List<FindAssignmentShallowData.Result>> unitMap = shallowList.stream()
@@ -76,9 +76,6 @@ public class FindAssignmentForStudentUseCase {
         // 테스트케이스 VO 변환
         List<TestCase> testCases = testCaseRepository.findAllByAssignment_Id(command.id());
         TestCasesVo.Vo testCasesVo = TestCasesVoMapper.toVo(testCases);
-
-        // 내 제출 정보는 UserAssignment에 이미 있음
-        MySubmissionVo mySubmissionVo = MySubmissionVoMapper.toVo(userAssignment);
 
         AttachedFilesVo.Vo attachedFiles = assignment.getAttachedFiles();
 

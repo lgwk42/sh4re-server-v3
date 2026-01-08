@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.AssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.FixAssignAssignmentData;
@@ -54,7 +53,7 @@ public class AssignmentTeacherController {
 
     private final AssignAssignmentForTeacherUseCase assignAssignmentForTeacherUseCase;
     private final FixAssignAssignmentForTeacherUseCase fixAssignAssignmentForTeacherUseCase;
-    private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
+    private final DeleteAssignAssignmentForTeacherUseCase deleteAssignAssignmentForTeacherUseCase;
 
     // 테스트 케이스 생성
     @PostMapping("/{id}/testcases")
@@ -177,12 +176,18 @@ public class AssignmentTeacherController {
         return ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
-    @DeleteMapping("/{assignmentId}/assign/{assignId}")
+    // 그룹 과제 삭제 (과제 할당 삭제)
+    @DeleteMapping("/group-assignments/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteAssignAssignment(
-            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
-            @JsonProperty("assign_id") @PathVariable Long assignId
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
     ) {
-        deleteAssignAssignmentUseCase.deleteAssignAssignment(assignmentId, assignId);
+        Actor actor = authUser.toActor();
+        DeleteAssignmentData.Command command = DeleteAssignmentData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        deleteAssignAssignmentForTeacherUseCase.execute(command);
 
         return ApiResponse.success("과제 할당이 성공적으로 취소되었습니다.", HttpStatus.OK);
     }

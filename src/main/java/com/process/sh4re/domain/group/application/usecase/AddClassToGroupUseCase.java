@@ -3,6 +3,7 @@ package com.process.sh4re.domain.group.application.usecase;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
@@ -60,7 +61,7 @@ public class AddClassToGroupUseCase {
 
         // N+1 문제 해결: 미리 그룹에 속한 모든 UserInfo id 조회
         List<UserGroup> existingUserGroups = userGroupRepository.findAllByGroupId(group.getId());
-        java.util.Set<Long> existingUserInfoIds = existingUserGroups.stream()
+        Set<Long> existingUserInfoIds = existingUserGroups.stream()
                 .map(ug -> ug.getUserInfo().getId())
                 .collect(Collectors.toSet());
 

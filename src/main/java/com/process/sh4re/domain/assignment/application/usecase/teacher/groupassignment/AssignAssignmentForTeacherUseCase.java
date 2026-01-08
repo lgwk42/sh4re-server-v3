@@ -29,7 +29,7 @@ public class AssignAssignmentForTeacherUseCase {
     private final UserRepository userRepository;
 
     // 과제 할당
-    public void assignAssignment(AssignAssignmentData.Command command) {
+    public void execute(AssignAssignmentData.Command command) {
         checkTeacherPolicy.check(command.actor());
 
         User user = userRepository.findById(command.actor().userId())

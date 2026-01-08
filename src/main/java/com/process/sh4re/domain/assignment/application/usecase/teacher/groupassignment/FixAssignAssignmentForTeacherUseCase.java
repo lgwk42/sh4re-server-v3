@@ -12,12 +12,12 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 @Transactional
-public class FixAssignAssignmentUseCase {
+public class FixAssignAssignmentForTeacherUseCase {
     private final GroupAssignmentRepository groupAssignmentRepository;
     private final ModifyGroupAssignmentPolicy modifyGroupAssignmentPolicy;
 
     // 과제 할당 수정
-    public void fixAssignAssignment(FixAssignAssignmentData.Command command) {
+    public void execute(FixAssignAssignmentData.Command command) {
         modifyGroupAssignmentPolicy.check(command.actor(), command.id());
 
         GroupAssignment groupAssignment = groupAssignmentRepository.findById(command.id())

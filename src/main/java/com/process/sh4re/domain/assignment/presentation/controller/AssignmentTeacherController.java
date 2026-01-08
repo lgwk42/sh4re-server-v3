@@ -14,7 +14,7 @@ import com.process.sh4re.domain.assignment.application.usecase.teacher.assignmen
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.DeleteAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.AssignAssignmentForTeacherUseCase;
-import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.FixAssignAssignmentUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.FixAssignAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.FixTestCaseForTeacherUseCase;
@@ -53,7 +53,7 @@ public class AssignmentTeacherController {
     private final DeleteAssignmentForTeacherUseCase deleteAssignmentForTeacherUseCase;
 
     private final AssignAssignmentForTeacherUseCase assignAssignmentForTeacherUseCase;
-    private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
+    private final FixAssignAssignmentForTeacherUseCase fixAssignAssignmentForTeacherUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
     // 테스트 케이스 생성
@@ -158,7 +158,7 @@ public class AssignmentTeacherController {
     ) {
         Actor actor = authUser.toActor();
         AssignAssignmentData.Command command = request.toCommand(actor, assignmentId, groupId);
-        assignAssignmentForTeacherUseCase.assignAssignment(command);
+        assignAssignmentForTeacherUseCase.execute(command);
 
         return ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK);
     }
@@ -172,7 +172,7 @@ public class AssignmentTeacherController {
     ) {
         Actor actor = authUser.toActor();
         FixAssignAssignmentData.Command command = request.toCommand(actor, id);
-        fixAssignAssignmentUseCase.fixAssignAssignment(command);
+        fixAssignAssignmentForTeacherUseCase.execute(command);
 
         return ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }

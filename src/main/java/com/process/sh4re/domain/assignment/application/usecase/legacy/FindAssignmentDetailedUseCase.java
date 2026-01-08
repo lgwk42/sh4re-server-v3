@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.assignment.application.usecase.legacy;
 
-import com.process.sh4re.domain.assignment.application.data.student.find.FindAssignmentDetailedData;
+import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

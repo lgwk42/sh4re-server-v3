@@ -1,0 +1,42 @@
+package com.process.sh4re.domain.submission.presentation.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
+import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
+import com.process.sh4re.domain.assignment.vo.CodePileVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import jakarta.validation.Valid;
+import lombok.Builder;
+
+public class SubmitSubmissionDto {
+    public record Request(
+            @Valid
+            @JsonProperty("code_pile")
+            CodePileVo codePile,
+            @Valid
+            @JsonProperty("code_pieces")
+            CodePiecesVo.Vo codePieces,
+            @Valid
+            @JsonProperty("attached_files")
+            AttachedFilesVo.Vo attachedFiles,
+            Actor actor,
+            Long id
+    ) {
+        public SubmitSubmissionData.Command toCommand(Actor actor, Long id) {
+            return SubmitSubmissionData.Command.builder()
+                    .codePile(codePile)
+                    .codePieces(codePieces)
+                    .attachedFiles(attachedFiles)
+                    .actor(actor)
+                    .id(id)
+                    .build();
+        }
+    }
+
+    @Builder
+    public record Response(
+            Long id
+    ) {
+    }
+}

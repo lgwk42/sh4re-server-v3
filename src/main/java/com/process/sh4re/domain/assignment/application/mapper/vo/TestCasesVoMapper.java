@@ -8,10 +8,10 @@ import java.util.List;
 
 @Component
 public class TestCasesVoMapper {
-    public static TestCasesVo.Vo toVo(List<TestCase> testCases) {
+    public static TestCasesVo toVo(List<TestCase> testCases) {
         if (testCases == null) return null;
 
-        return TestCasesVo.Vo.builder()
+        return TestCasesVo.builder()
                 .testCases(
                         testCases.stream()
                                 .map(TestCasesVoMapper::toTestCaseVo)

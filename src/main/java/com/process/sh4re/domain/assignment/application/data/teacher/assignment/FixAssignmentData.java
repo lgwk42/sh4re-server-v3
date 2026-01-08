@@ -15,8 +15,8 @@ public class FixAssignmentData {
             String description,
             String inputDescription,
             String outputDescription,
-            AttachedFilesVo.Vo attachedFiles,
-            TestCasesVo.Vo testCases,
+            AttachedFilesVo attachedFiles,
+            TestCasesVo testCases,
             LocalDateTime deadline,
             Long unitId,
             Actor actor,
@@ -32,8 +32,8 @@ public class FixAssignmentData {
             String description,
             String inputDescription,
             String outputDescription,
-            AttachedFilesVo.Vo attachedFiles,
-            TestCasesVo.Vo testCases,
+            AttachedFilesVo attachedFiles,
+            TestCasesVo testCases,
             LocalDateTime deadline,
             Long unitId
     ) {

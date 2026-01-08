@@ -18,7 +18,6 @@ public class FixAssignmentDtoMapper {
                 .testCases(result.testCases())
                 .deadline(result.deadline())
                 .unitId(result.unitId())
-                .unitId(result.unitId())
                 .build();
     }
 }

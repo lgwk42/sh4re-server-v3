@@ -1,6 +1,5 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.student.FindAssignmentForStudentUseCase;
@@ -23,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 public class AssignmentStudentController {
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
+    // 단원별 과제 전체 조회
     @GetMapping("/group/{id}")
     public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments(
             @AuthenticationPrincipal AuthUser authUser,
@@ -39,6 +39,7 @@ public class AssignmentStudentController {
         return ApiResponse.success(response, "과제 조회를 성공했습니다.", HttpStatus.OK);
     }
 
+    // 특정 과제 상세 조회
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<FindAssignmentDetailedDto.Response>> findAssignmentDetailed(
             @AuthenticationPrincipal AuthUser authUser,

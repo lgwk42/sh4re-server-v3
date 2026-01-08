@@ -30,7 +30,7 @@ public class SubmissionController {
     private final FindSubmissionUseCase findSubmissionUseCase;
     private final CancelSubmissionUseCase cancelSubmissionUseCase;
 
-    // 과제 제출 - Submission에서 관리합니다
+    // 과제 제출
     @PostMapping("/group-assignment/{id}/submit")
     public ResponseEntity<ApiResponse<SubmitSubmissionDto.Response>> submitSubmission(
             @AuthenticationPrincipal AuthUser authUser,
@@ -45,6 +45,7 @@ public class SubmissionController {
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
     }
 
+    // 과제 제출 조회
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<FindSubmissionDto.Response>> findSubmission(
             @AuthenticationPrincipal AuthUser authUser,
@@ -61,6 +62,7 @@ public class SubmissionController {
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
     }
 
+    // 과제 제출 취소
     @DeleteMapping("/{id}/cancel")
     public ResponseEntity<ApiResponse<CancelSubmissionDto.Response>> cancelSubmission(
             @AuthenticationPrincipal AuthUser authUser,

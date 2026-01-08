@@ -4,6 +4,7 @@ import com.process.sh4re.domain.submission.application.data.CancelSubmissionData
 import com.process.sh4re.domain.submission.application.data.FindSubmissionData;
 import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
 import com.process.sh4re.domain.submission.application.usecase.CancelSubmissionUseCase;
+import com.process.sh4re.domain.submission.application.usecase.FindSubmissionUseCase;
 import com.process.sh4re.domain.submission.application.usecase.SubmitSubmissionUseCase;
 import com.process.sh4re.domain.submission.presentation.dto.CancelSubmissionDto;
 import com.process.sh4re.domain.submission.presentation.dto.FindSubmissionDto;
@@ -26,6 +27,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/submission")
 public class SubmissionController {
     private final SubmitSubmissionUseCase submitSubmissionUseCase;
+    private final FindSubmissionUseCase findSubmissionUseCase;
     private final CancelSubmissionUseCase cancelSubmissionUseCase;
 
     // 과제 제출 - Submission에서 관리합니다
@@ -53,7 +55,7 @@ public class SubmissionController {
                 .actor(actor)
                 .id(id)
                 .build();
-        FindSubmissionData.Result result = null;
+        FindSubmissionData.Result result = findSubmissionUseCase.execute(command);
         FindSubmissionDto.Response response = FindSubmissionDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);

@@ -10,8 +10,8 @@ public class SubmitSubmissionData {
     @Builder
     public record Command(
             CodePileVo codePile,
-            CodePiecesVo.Vo codePieces,
-            AttachedFilesVo.Vo attachedFiles,
+            CodePiecesVo codePieces,
+            AttachedFilesVo attachedFiles,
             Actor actor,
             Long id
     ) {

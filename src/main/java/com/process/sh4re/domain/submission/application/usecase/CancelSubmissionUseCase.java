@@ -13,11 +13,13 @@ import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@Transactional
 public class CancelSubmissionUseCase {
     private final ModifySubmissionPolicy modifySubmissionPolicy;
     private final SubmissionRepository submissionRepository;

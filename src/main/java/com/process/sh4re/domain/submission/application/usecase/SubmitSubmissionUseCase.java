@@ -12,6 +12,7 @@ import com.process.sh4re.domain.submission.repository.SubmissionRepository;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.exception.notfound.UserInfoNotFoundException;
 import com.process.sh4re.domain.user.repository.UserInfoRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,6 +20,7 @@ import java.time.LocalDateTime;
 
 @Component
 @RequiredArgsConstructor
+@Transactional
 public class SubmitSubmissionUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
     private final GroupAssignmentRepository groupAssignmentRepository;

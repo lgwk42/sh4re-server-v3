@@ -8,11 +8,9 @@ import lombok.Builder;
 import java.util.List;
 
 public class GetSubjectsListDto {
-    public record Request(
-            Integer year
-    ) {
+    public record Request() {
         public GetSubjectsListData.Command toCommand(Actor actor) {
-            return new GetSubjectsListData.Command(actor, year);
+            return new GetSubjectsListData.Command(actor);
         }
     }
 

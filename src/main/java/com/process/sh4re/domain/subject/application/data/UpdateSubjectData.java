@@ -9,9 +9,7 @@ public class UpdateSubjectData {
             Actor actor,
             Long subjectId,
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
     }
 
@@ -19,9 +17,7 @@ public class UpdateSubjectData {
     public record Result(
             Long id,
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
     }
 }

@@ -6,7 +6,9 @@ public class CreateGroupData {
     public record Command(
             Actor actor,
             Long subjectId,
-            String name
+            String name,
+            Integer year,
+            Integer grade
     ) {}
 
     public record Result(

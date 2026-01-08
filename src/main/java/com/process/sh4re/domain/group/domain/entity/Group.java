@@ -25,6 +25,12 @@ public class Group {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
+    private Integer year;
+
+    @Column(nullable = false)
+    private Integer grade;
+
     @CreationTimestamp
     @Column(nullable = false)
     private LocalDateTime createdAt;

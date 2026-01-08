@@ -40,7 +40,7 @@ public class AddStudentsToGroupUseCase {
 
         // 요청된 학생들의 해당 연도 UserInfo 조회
         List<Long> requestedStudentIds = command.studentIds();
-        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(requestedStudentIds, subject.getYear());
+        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(requestedStudentIds, group.getYear());
         
         // 조회된 UserInfo들을 Map으로 변환 (User ID -> UserInfo)
         Map<Long, UserInfo> userInfoMap = userInfos.stream()

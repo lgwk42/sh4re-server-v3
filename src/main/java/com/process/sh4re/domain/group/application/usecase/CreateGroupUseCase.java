@@ -30,6 +30,8 @@ public class CreateGroupUseCase {
 
         Group group = Group.builder()
                 .name(command.name())
+                .year(command.year())
+                .grade(command.grade())
                 .subject(subject)
                 .build();
 

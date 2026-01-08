@@ -8,9 +8,7 @@ public class UpdateSubjectDto {
     @Builder
     public record Request(
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
         public UpdateSubjectData.Command toCommand(Actor actor, Long subjectId) {
             return UpdateSubjectData.Command.builder()
@@ -18,8 +16,6 @@ public class UpdateSubjectDto {
                     .subjectId(subjectId)
                     .name(this.name())
                     .description(this.description())
-                    .year(this.year())
-                    .grade(this.grade())
                     .build();
         }
     }
@@ -28,9 +24,7 @@ public class UpdateSubjectDto {
     public record Response(
             Long id,
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
     }
 }

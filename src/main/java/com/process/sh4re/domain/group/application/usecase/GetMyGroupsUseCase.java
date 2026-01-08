@@ -40,8 +40,8 @@ public class GetMyGroupsUseCase {
                         group.getId(),
                         group.getName(),
                         group.getSubject().getName(),
-                        group.getSubject().getYear(),
-                        group.getSubject().getGrade(),
+                        group.getYear(),
+                        group.getGrade(),
                         group.getCreatedAt(),
                         group.getUpdatedAt()
                 ))

@@ -17,13 +17,12 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
            "WHERE g.subject.id = :subjectId")
     List<Group> findAllBySubjectId(@Param("subjectId") Long subjectId);
 
-    // 교사별 그룹 조회 (년도/학년 필터)
-    // 인덱스: subjects(fk_teacher_id, year, grade), groups(fk_subject_id)
-    @Query("SELECT DISTINCT g FROM Group g " +
-           "JOIN FETCH g.subject s " +
+    // 교사별 그룹 조회 (년도/학년 필터) - Subject JOIN 제거하여 성능 개선
+    @Query("SELECT g FROM Group g " +
+           "LEFT JOIN FETCH g.subject s " +
            "WHERE s.teacher.id = :teacherId " +
-           "AND (:year IS NULL OR s.year = :year) " +
-           "AND (:grade IS NULL OR s.grade = :grade) " +
+           "AND (:year IS NULL OR g.year = :year) " +
+           "AND (:grade IS NULL OR g.grade = :grade) " +
            "ORDER BY g.createdAt DESC")
     List<Group> findAllByTeacherIdAndYearAndGrade(
             @Param("teacherId") Long teacherId, 
@@ -31,15 +30,14 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
             @Param("grade") Integer grade
     );
 
-    // 학생별 그룹 조회 (년도/학년 필터)
-    // 인덱스: user_info(fk_user_id, year), user_groups(fk_user_info_id, fk_group_id)
+    // 학생별 그룹 조회 (년도/학년 필터) - Subject JOIN 제거하여 성능 개선
     @Query("SELECT DISTINCT g FROM UserGroup ug " +
            "JOIN ug.group g " +
-           "JOIN FETCH g.subject s " +
+           "LEFT JOIN FETCH g.subject s " +
            "JOIN ug.userInfo ui " +
            "WHERE ui.user.id = :studentId " +
-           "AND (:year IS NULL OR s.year = :year) " +
-           "AND (:grade IS NULL OR s.grade = :grade) " +
+           "AND (:year IS NULL OR g.year = :year) " +
+           "AND (:grade IS NULL OR g.grade = :grade) " +
            "ORDER BY g.createdAt DESC")
     List<Group> findAllByStudentIdAndYearAndGrade(
             @Param("studentId") Long studentId, 

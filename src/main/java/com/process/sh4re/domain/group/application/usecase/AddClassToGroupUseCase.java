@@ -51,7 +51,7 @@ public class AddClassToGroupUseCase {
         List<Long> studentIds = students.stream().map(User::getId).collect(Collectors.toList());
 
         // 해당 연도의 UserInfo 조회
-        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(studentIds, subject.getYear());
+        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(studentIds, group.getYear());
         Map<Long, UserInfo> userInfoMap = userInfos.stream()
                 .collect(Collectors.toMap(ui -> ui.getUser().getId(), ui -> ui));
 

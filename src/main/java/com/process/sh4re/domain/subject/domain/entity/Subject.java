@@ -37,15 +37,8 @@ public class Subject {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
-    private Integer year;
-
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    @Column(nullable = false)
-    @Builder.Default
-    private Integer grade = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_teacher_id", nullable = false)
@@ -59,28 +52,19 @@ public class Subject {
         return this.teacher != null && this.teacher.getId().equals(userId);
     }
 
-    public void updateInfo(String name, Integer year, String description, Integer grade) {
+    public void updateInfo(String name, String description) {
         if (name != null) {
             this.name = name.trim();
-        }
-        if (year != null) {
-            this.year = year;
         }
         if (description != null) {
             this.description = description.trim();
         }
-        if (grade != null) {
-            this.grade = grade;
-        }
     }
 
-    public static Subject create(String name, String description, Integer year,
-                                 Integer grade, User teacher) {
+    public static Subject create(String name, String description, User teacher) {
         return Subject.builder()
                 .name(name.trim())
                 .description(description.trim())
-                .year(year)
-                .grade(grade)
                 .teacher(teacher)
                 .build();
     }

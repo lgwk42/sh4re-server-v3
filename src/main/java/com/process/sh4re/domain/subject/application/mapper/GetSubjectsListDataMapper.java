@@ -23,8 +23,6 @@ public class GetSubjectsListDataMapper {
                 subject.getId(),
                 subject.getName(),
                 subject.getDescription(),
-                subject.getYear(),
-                subject.getGrade(),
                 subject.getCreatedAt().toString(),
                 toTeacherResult(subject)
         );

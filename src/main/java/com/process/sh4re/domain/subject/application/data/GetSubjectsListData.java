@@ -8,8 +8,7 @@ import java.util.List;
 public class GetSubjectsListData {
     @Builder
     public record Command(
-            Actor actor,
-            Integer year
+            Actor actor
     ) {
     }
 
@@ -24,8 +23,6 @@ public class GetSubjectsListData {
             Long id,
             String name,
             String description,
-            Integer year,
-            Integer grade,
             String createdAt,
             TeacherResult teacher
     ) {

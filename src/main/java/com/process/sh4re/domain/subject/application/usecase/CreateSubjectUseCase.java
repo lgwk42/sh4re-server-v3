@@ -28,8 +28,6 @@ public class CreateSubjectUseCase {
         Subject subject = Subject.create(
                 command.name(),
                 command.description(),
-                command.year(),
-                command.grade(),
                 userRepository.getReferenceById(command.actor().userId())
         );
         

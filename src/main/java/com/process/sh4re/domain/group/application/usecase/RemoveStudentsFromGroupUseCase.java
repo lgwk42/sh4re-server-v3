@@ -35,8 +35,8 @@ public class RemoveStudentsFromGroupUseCase {
 
         // 해당 연도의 학생 UserInfo ID 조회
         List<Long> userInfoIds = studentInfoRepository.findUserInfoIdsByUserIdsAndYear(
-                command.studentIds(), 
-                subject.getYear()
+            command.studentIds(), 
+            group.getYear()
         );
 
         // 각 UserInfo에 대해 UserGroup 삭제

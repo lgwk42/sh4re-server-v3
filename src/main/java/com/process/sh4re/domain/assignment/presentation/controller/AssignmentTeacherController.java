@@ -1,9 +1,9 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.assignment.application.data.legacy.AssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.AssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
-import com.process.sh4re.domain.assignment.application.data.legacy.FixAssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.FixAssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.DeleteAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
@@ -13,12 +13,14 @@ import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.CreateAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.DeleteAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.AssignAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.FixAssignAssignmentUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.FixTestCaseForTeacherUseCase;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.AssignAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.groupassignment.AssignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.CreateAssignmentDto;
-import com.process.sh4re.domain.assignment.presentation.dto.legacy.FixAssignAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.dto.teacher.groupassignment.FixAssignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.FixAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.CreateTestCaseDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.testcase.DeleteTestCaseDto;
@@ -50,7 +52,7 @@ public class AssignmentTeacherController {
     private final FixAssignmentForTeacherUseCase fixAssignmentForTeacherUseCase;
     private final DeleteAssignmentForTeacherUseCase deleteAssignmentForTeacherUseCase;
 
-    private final AssignAssignmentUseCase assignAssignmentUseCase;
+    private final AssignAssignmentForTeacherUseCase assignAssignmentForTeacherUseCase;
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
@@ -146,6 +148,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
+    // 그룹 과제 생성 (과제 할당)
     @PostMapping("/{assignment_id}/group/{group_id}")
     public ResponseEntity<ApiResponse<Void>> assignAssignment(
             @AuthenticationPrincipal AuthUser authUser,
@@ -155,19 +158,21 @@ public class AssignmentTeacherController {
     ) {
         Actor actor = authUser.toActor();
         AssignAssignmentData.Command command = request.toCommand(actor, assignmentId, groupId);
-        assignAssignmentUseCase.assignAssignment(command);
+        assignAssignmentForTeacherUseCase.assignAssignment(command);
 
         return ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK);
     }
 
-    @PatchMapping("/{assignmentId}/assign/{assignId}")
+    // 그룹 과제 수정 (과제 할당 수정)
+    @PatchMapping("/group-assignments/{id}")
     public ResponseEntity<ApiResponse<Void>> fixAssignAssignment(
-            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
-            @JsonProperty("assign_id") @PathVariable Long assignId,
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id,
             @Valid @RequestBody FixAssignAssignmentDto.Request request
     ) {
-        FixAssignAssignmentData.Command command = request.toCommand();
-        fixAssignAssignmentUseCase.fixAssignAssignment(assignmentId, assignId, command);
+        Actor actor = authUser.toActor();
+        FixAssignAssignmentData.Command command = request.toCommand(actor, id);
+        fixAssignAssignmentUseCase.fixAssignAssignment(command);
 
         return ApiResponse.success("과제 할당 정보가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }

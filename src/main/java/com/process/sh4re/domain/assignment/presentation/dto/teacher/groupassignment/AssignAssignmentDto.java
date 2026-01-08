@@ -1,6 +1,6 @@
-package com.process.sh4re.domain.assignment.presentation.dto.legacy;
+package com.process.sh4re.domain.assignment.presentation.dto.teacher.groupassignment;
 
-import com.process.sh4re.domain.assignment.application.data.legacy.AssignAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.AssignAssignmentData;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import jakarta.validation.constraints.NotNull;
 

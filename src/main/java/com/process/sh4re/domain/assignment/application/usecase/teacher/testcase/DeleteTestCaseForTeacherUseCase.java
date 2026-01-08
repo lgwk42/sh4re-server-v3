@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.assignment.application.usecase.teacher.testcase;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.DeleteTestCaseData;
+import com.process.sh4re.domain.assignment.application.mapper.teacher.testcase.DeleteTestCaseDataMapper;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
 import com.process.sh4re.domain.assignment.policy.ModifyTestCasePolicy;
@@ -25,9 +26,6 @@ public class DeleteTestCaseForTeacherUseCase {
 
         testCaseRepository.deleteById(command.id());
 
-        return DeleteTestCaseData.Result.builder()
-                .assignmentId(testCase.getAssignment().getId())
-                .testcaseId(testCase.getId())
-                .build();
+        return DeleteTestCaseDataMapper.toResult(testCase);
     }
 }

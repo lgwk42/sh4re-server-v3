@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.assignment.application.usecase.teacher.testcase;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.FixTestCaseData;
+import com.process.sh4re.domain.assignment.application.mapper.teacher.testcase.FixTestCaseDataMapper;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
 import com.process.sh4re.domain.assignment.policy.ModifyTestCasePolicy;
@@ -29,11 +30,6 @@ public class FixTestCaseForTeacherUseCase {
 
         testCaseRepository.save(testCase);
 
-        return FixTestCaseData.Result.builder()
-                .id(testCase.getAssignment().getId())
-                .input(testCase.getInput())
-                .output(testCase.getOutput())
-                .isPublic(testCase.getIsPublic())
-                .build();
+        return FixTestCaseDataMapper.toResult(testCase);
     }
 }

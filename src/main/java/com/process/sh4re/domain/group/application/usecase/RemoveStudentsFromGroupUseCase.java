@@ -12,7 +12,6 @@ import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.group.repository.UserGroupRepository;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 
 import lombok.RequiredArgsConstructor;
 

@@ -21,7 +21,6 @@ import com.process.sh4re.domain.user.application.data.GetAllStudentsByClassData;
 import com.process.sh4re.domain.user.application.usecase.GetAllStudentsByClass;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
 
 import lombok.RequiredArgsConstructor;
 

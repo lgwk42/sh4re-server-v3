@@ -1,7 +1,9 @@
 package com.process.sh4re.domain.assignment.application.mapper.vo;
 
+import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
-import com.process.sh4re.domain.assignment.vo.UnitAssignmentsVo;
+import com.process.sh4re.domain.assignment.vo.UnitAssignmentVo;
+import com.process.sh4re.domain.unit.domain.entity.Unit;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -10,58 +12,69 @@ import java.util.stream.Collectors;
 
 @Component
 public class UnitAssignmentsVoMapper {
-    public static UnitAssignmentsVo toVo(List<GroupAssignment> groupAssignments) {
-        if (groupAssignments == null) return null;
+    public static List<UnitAssignmentVo> toVoList(List<GroupAssignment> groupAssignments) {
+        if (groupAssignments == null || groupAssignments.isEmpty()) {
+            return List.of();
+        }
 
         // Unit별로 GroupAssignment를 그룹핑
         Map<Long, List<GroupAssignment>> groupedByUnit = groupAssignments.stream()
                 .filter(ga -> ga.getAssignment() != null && ga.getAssignment().getUnit() != null)
                 .collect(Collectors.groupingBy(ga -> ga.getAssignment().getUnit().getId()));
 
-        List<UnitAssignmentsVo.UnitAssignment> unitAssignments = groupedByUnit.entrySet().stream()
-                .map(entry -> toUnitAssignmentVo(entry.getValue()))
-                .sorted((a, b) -> Integer.compare(a.orderIndex(), b.orderIndex()))
+        return groupedByUnit.entrySet().stream()
+                .map(entry -> {
+                    List<GroupAssignment> gas = entry.getValue();
+                    if (gas.isEmpty()) return null;
+
+                    Unit unit = gas.get(0).getAssignment().getUnit();
+                    return toUnitAssignmentVo(unit, gas);
+                })
+                .filter(ua -> ua != null)
+                .sorted((a, b) -> Integer.compare(
+                        a.unitAssignment().orderIndex(),
+                        b.unitAssignment().orderIndex()
+                ))
                 .toList();
-
-        return new UnitAssignmentsVo(unitAssignments);
     }
 
-    private static UnitAssignmentsVo.UnitAssignment toUnitAssignmentVo(List<GroupAssignment> groupAssignments) {
-        if (groupAssignments == null || groupAssignments.isEmpty()) return null;
+    private static UnitAssignmentVo toUnitAssignmentVo(
+            Unit unit,
+            List<GroupAssignment> groupAssignments
+    ) {
+        if (unit == null || groupAssignments == null || groupAssignments.isEmpty()) {
+            return null;
+        }
 
-        GroupAssignment first = groupAssignments.get(0);
+        UnitAssignmentVo.UnitAssignmentResponseVo unitAssignmentResponseVo =
+                new UnitAssignmentVo.UnitAssignmentResponseVo(
+                        unit.getId(),
+                        unit.getTitle(),
+                        unit.getOrderIndex(),
+                        groupAssignments.stream()
+                                .map(UnitAssignmentsVoMapper::toGroupAssignmentVo)
+                                .toList()
+                );
 
-        return new UnitAssignmentsVo.UnitAssignment(
-                first.getAssignment().getUnit().getId(),
-                first.getAssignment().getUnit().getTitle(),
-                first.getAssignment().getUnit().getOrderIndex(),
-                toGroupAssignmentsVo(groupAssignments)
-        );
+        return new UnitAssignmentVo(unitAssignmentResponseVo);
     }
 
-    private static UnitAssignmentsVo.GroupAssignmentsVo toGroupAssignmentsVo(List<GroupAssignment> groupAssignments) {
-        if (groupAssignments == null) return null;
-
-        return new UnitAssignmentsVo.GroupAssignmentsVo(
-                groupAssignments.stream()
-                        .map(UnitAssignmentsVoMapper::toGroupAssignmentVo)
-                        .toList()
-        );
-    }
-
-    private static UnitAssignmentsVo.GroupAssignmentsVo.GroupAssignment toGroupAssignmentVo(GroupAssignment groupAssignment) {
+    private static UnitAssignmentVo.GroupAssignmentVo toGroupAssignmentVo(
+            GroupAssignment groupAssignment
+    ) {
         if (groupAssignment == null) return null;
 
-        return new UnitAssignmentsVo.GroupAssignmentsVo.GroupAssignment(
+        Assignment assignment = groupAssignment.getAssignment();
+        Unit unit = assignment != null ? assignment.getUnit() : null;
+        Long subjectId = unit != null && unit.getSubject() != null ?
+                unit.getSubject().getId() : null;
+
+        return new UnitAssignmentVo.GroupAssignmentVo(
                 groupAssignment.getId(),
-                groupAssignment.getGroup() != null ?
-                        groupAssignment.getGroup().getSubject().getId() : null,
-                groupAssignment.getAssignment() != null ?
-                        groupAssignment.getAssignment().getUnit().getId() : null,
-                groupAssignment.getAssignment() != null ?
-                        groupAssignment.getAssignment().getTitle() : null,
-                groupAssignment.getAssignment() != null ?
-                        groupAssignment.getAssignment().getDescription() : null,
+                subjectId,
+                unit != null ? unit.getId() : null,
+                assignment != null ? assignment.getTitle() : null,
+                assignment != null ? assignment.getDescription() : null,
                 groupAssignment.getDeadline(),
                 groupAssignment.getCreatedAt()
         );

@@ -45,7 +45,7 @@ public class FindAssignmentForStudentUseCase {
         List<GroupAssignment> groupAssignments = groupAssignmentRepository
                 .findAllByGroup_IdAndGroup_Subject_Id(command.id(), group.getSubject().getId());
 
-        GroupAssignmentsVo groupAssignmentsVo = GroupAssignmentsVoMapper.toVo(groupAssignments);
+        UnitAssignmentVo
 
         // 단원(Unit)별로 과제 묶기
         Map<Long, List<FindAssignmentShallowData.Result>> unitMap = shallowList.stream()

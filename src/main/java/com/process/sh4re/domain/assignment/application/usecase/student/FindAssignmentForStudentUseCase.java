@@ -6,10 +6,14 @@ import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmen
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
+import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
+import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;
+import com.process.sh4re.domain.group.domain.entity.Group;
+import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.repository.UserRepository;
@@ -24,8 +28,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class FindAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
-    private final UserAssignmentRepository userAssignmentRepository;
+    private final GroupRepository groupRepository;
     private final UserRepository userRepository;
+    private final GroupAssignmentRepository groupAssignmentRepository;
     private final TestCaseRepository testCaseRepository;
 
     // 단원별 과제 전체 조회
@@ -33,11 +38,14 @@ public class FindAssignmentForStudentUseCase {
         // 학생 권한 체크
         checkStudentPolicy.check(command.actor());
 
-        List<UserAssignment> userAssignments = userAssignmentRepository.findByUserIdAndSubjectId(command.id(), command.actor().userId());
+        Group group = groupRepository.findById(command.id())
+                .orElseThrow();
+
+        List<GroupAssignment> groupAssignments = groupAssignmentRepository
+                .findAllByGroup_IdAndGroup_Subject_Id(command.id(), );
 
         // UserAssignment -> FindAssignmentShallowData.Result 변환
         List<FindAssignmentShallowData.Result> shallowList = FindAssignmentShallowDataMapper.toResultList(userAssignments);
-
 
         // 단원(Unit)별로 과제 묶기
         Map<Long, List<FindAssignmentShallowData.Result>> unitMap = shallowList.stream()

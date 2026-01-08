@@ -1,5 +1,6 @@
 package com.process.sh4re.domain.assignment.presentation.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.student.FindAssignmentForStudentUseCase;
@@ -22,15 +23,15 @@ import org.springframework.web.bind.annotation.*;
 public class AssignmentStudentController {
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
-    @GetMapping("/subject/{id}")
+    @GetMapping("/group/{id}")
     public ResponseEntity<ApiResponse<FindUnitAssignmentsDto.Response>> findUnitAssignments(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id
     ) {
         Actor actor = authUser.toActor();
         FindUnitAssignmentsData.Command command = FindUnitAssignmentsData.Command.builder()
-                .id(id)
                 .actor(actor)
+                .id(id)
                 .build();
         FindUnitAssignmentsData.Result result = findAssignmentForStudentUseCase.execute(command);
         FindUnitAssignmentsDto.Response response = FindUnitAssignmentsDtoMapper.toResponse(result);

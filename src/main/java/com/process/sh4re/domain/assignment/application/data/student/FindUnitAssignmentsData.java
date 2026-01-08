@@ -10,8 +10,8 @@ public class FindUnitAssignmentsData {
 
     @Builder
     public record Command(
-            Long id,
-            Actor actor
+            Actor actor,
+            Long id
     ) {
     }
 

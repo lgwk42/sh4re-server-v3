@@ -1,19 +1,47 @@
 package com.process.sh4re.domain.subject.presentation.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
 import com.process.sh4re.domain.common.dto.ApiResponse;
-import com.process.sh4re.domain.subject.application.data.*;
-import com.process.sh4re.domain.subject.application.usecase.*;
-import com.process.sh4re.domain.subject.presentation.dto.*;
-import com.process.sh4re.domain.subject.presentation.mapper.*;
+import com.process.sh4re.domain.group.application.data.CreateGroupData;
+import com.process.sh4re.domain.group.application.usecase.CreateGroupUseCase;
+import com.process.sh4re.domain.group.presentation.dto.CreateGroupDto;
+import com.process.sh4re.domain.subject.application.data.CreateSubjectData;
+import com.process.sh4re.domain.subject.application.data.CreateSubjectUnitData;
+import com.process.sh4re.domain.subject.application.data.DeleteSubjectData;
+import com.process.sh4re.domain.subject.application.data.UpdateSubjectData;
+import com.process.sh4re.domain.subject.application.data.UpdateSubjectUnitData;
+import com.process.sh4re.domain.subject.application.usecase.CreateSubjectUnitUseCase;
+import com.process.sh4re.domain.subject.application.usecase.CreateSubjectUseCase;
+import com.process.sh4re.domain.subject.application.usecase.DeleteSubjectUnitUseCase;
+import com.process.sh4re.domain.subject.application.usecase.DeleteSubjectUseCase;
+import com.process.sh4re.domain.subject.application.usecase.UpdateSubjectUnitUseCase;
+import com.process.sh4re.domain.subject.application.usecase.UpdateSubjectUseCase;
+import com.process.sh4re.domain.subject.presentation.dto.CreateSubjectDto;
+import com.process.sh4re.domain.subject.presentation.dto.CreateSubjectUnitDto;
+import com.process.sh4re.domain.subject.presentation.dto.DeleteSubjectDto;
+import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectDto;
+import com.process.sh4re.domain.subject.presentation.dto.UpdateSubjectUnitDto;
+import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectDtoMapper;
+import com.process.sh4re.domain.subject.presentation.mapper.CreateSubjectUnitDtoMapper;
+import com.process.sh4re.domain.subject.presentation.mapper.DeleteSubjectDtoMapper;
+import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectDtoMapper;
+import com.process.sh4re.domain.subject.presentation.mapper.UpdateSubjectUnitDtoMapper;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/teacher/subjects")
@@ -26,6 +54,8 @@ public class TeacherSubjectController {
     private final CreateSubjectUnitUseCase createSubjectUnitUseCase;
     private final UpdateSubjectUnitUseCase updateSubjectUnitUseCase;
     private final DeleteSubjectUnitUseCase deleteSubjectUnitUseCase;
+    
+    private final CreateGroupUseCase createGroupUseCase;
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateSubjectDto.Response>> createSubject(
@@ -105,5 +135,16 @@ public class TeacherSubjectController {
         deleteSubjectUnitUseCase.deleteSubjectUnit(actor, subjectId, unitId);
 
         return ApiResponse.success(null, "단원 정보를 성공적으로 삭제했습니다.", HttpStatus.OK);
+    }
+
+    @PostMapping("/{subjectId}/groups")
+    public ResponseEntity<ApiResponse<CreateGroupDto.Response>> createGroup(
+            @PathVariable Long subjectId,
+            @AuthenticationPrincipal AuthUser authUser,
+            @Valid @RequestBody CreateGroupDto.Request request
+    ) {
+        CreateGroupData.Command command = request.toCommand(authUser.toActor(), subjectId);
+        CreateGroupData.Result result = createGroupUseCase.createGroup(command);
+        return ApiResponse.success(CreateGroupDto.Response.from(result), "그룹 생성을 성공했습니다.", HttpStatus.OK);
     }
 }

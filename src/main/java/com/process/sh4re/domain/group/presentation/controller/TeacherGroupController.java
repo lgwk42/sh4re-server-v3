@@ -18,11 +18,9 @@ import com.process.sh4re.domain.group.application.data.CreateGroupData;
 import com.process.sh4re.domain.group.application.data.GetGroupsBySubjectData;
 import com.process.sh4re.domain.group.application.usecase.AddClassToGroupUseCase;
 import com.process.sh4re.domain.group.application.usecase.AddStudentsToGroupUseCase;
-import com.process.sh4re.domain.group.application.usecase.CreateGroupUseCase;
 import com.process.sh4re.domain.group.application.usecase.GetGroupsBySubjectUseCase;
 import com.process.sh4re.domain.group.presentation.dto.AddClassToGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.AddStudentsToGroupDto;
-import com.process.sh4re.domain.group.presentation.dto.CreateGroupDto;
 import com.process.sh4re.domain.group.presentation.dto.GetGroupsBySubjectDto;
 
 import jakarta.validation.Valid;
@@ -33,20 +31,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TeacherGroupController {
 
-    private final CreateGroupUseCase createGroupUseCase;
     private final AddStudentsToGroupUseCase addStudentsToGroupUseCase;
     private final AddClassToGroupUseCase addClassToGroupUseCase;
     private final GetGroupsBySubjectUseCase getGroupsBySubjectUseCase;
-
-    @PostMapping
-    public ResponseEntity<ApiResponse<CreateGroupDto.Response>> createGroup(
-            @AuthenticationPrincipal AuthUser authUser,
-            @Valid @RequestBody CreateGroupDto.Request request
-    ) {
-        CreateGroupData.Command command = request.toCommand(authUser.toActor());
-        CreateGroupData.Result result = createGroupUseCase.createGroup(command);
-        return ApiResponse.success(CreateGroupDto.Response.from(result), "그룹 생성을 성공했습니다.", HttpStatus.OK);
-    }
 
     @GetMapping("/subject/{subjectId}")
     public ResponseEntity<ApiResponse<GetGroupsBySubjectDto.Response>> getGroupsBySubject(

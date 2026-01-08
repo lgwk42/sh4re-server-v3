@@ -25,7 +25,7 @@ public class UserGroup {
     @JoinColumn(name = "fk_user_info_id")
     UserInfo userInfo;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
     @JoinColumn(name = "fk_group_id")
     Group group;
 }

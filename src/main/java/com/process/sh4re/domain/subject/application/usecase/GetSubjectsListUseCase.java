@@ -19,14 +19,7 @@ public class GetSubjectsListUseCase {
     private final GetSubjectsListDataMapper getSubjectsListDataMapper;
 
     public GetSubjectsListData.Result getSubjectsList(GetSubjectsListData.Command command) {
-
-        if (command.year() != null) {
-            List<Subject> subjects = subjectAccessPolicy.getAccessibleSubjectsWithYear(command.actor(), command.year());
-            return getSubjectsListDataMapper.toResult(subjects);
-        } else {
-            List<Subject> subjects = subjectAccessPolicy.getAccessibleSubjects(command.actor());
-            return getSubjectsListDataMapper.toResult(subjects);
-        }
-
+        List<Subject> subjects = subjectAccessPolicy.getAccessibleSubjects(command.actor());
+        return getSubjectsListDataMapper.toResult(subjects);
     }
 }

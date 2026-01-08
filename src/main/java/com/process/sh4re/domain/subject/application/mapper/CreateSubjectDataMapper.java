@@ -11,12 +11,6 @@ public class CreateSubjectDataMapper {
                 .id(subject.getId())
                 .name(subject.getName())
                 .description(subject.getDescription())
-                .year(getYearFromSubject(subject))
-                .grade(subject.getGrade())
                 .build();
-    }
-
-    private Integer getYearFromSubject(Subject subject) {
-        return subject.getYear();
     }
 }

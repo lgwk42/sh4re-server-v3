@@ -23,11 +23,8 @@ public class GetSubjectsListDataMapper {
                 subject.getId(),
                 subject.getName(),
                 subject.getDescription(),
-                subject.getYear(),
-                subject.getGrade(),
                 subject.getCreatedAt().toString(),
-                toTeacherResult(subject),
-                toStudentResults(subject)
+                toTeacherResult(subject)
         );
     }
 
@@ -39,22 +36,6 @@ public class GetSubjectsListDataMapper {
         return new GetSubjectsListData.TeacherResult(
                 teacher.getId(),
             teacher.getName()
-        );
-    }
-
-    private List<GetSubjectsListData.StudentResult> toStudentResults(Subject subject) {
-        if (subject.getStudents() == null || subject.getStudents().isEmpty()) {
-            return List.of();
-        }
-        return subject.getStudents().stream()
-                .map(this::toStudentResult)
-                .collect(Collectors.toList());
-    }
-
-    private GetSubjectsListData.StudentResult toStudentResult(User student) {
-        return new GetSubjectsListData.StudentResult(
-                student.getId(),
-            student.getName()
         );
     }
 }

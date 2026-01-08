@@ -59,7 +59,7 @@ public class SubmissionController {
         FindSubmissionData.Result result = findSubmissionUseCase.execute(command);
         FindSubmissionDto.Response response = FindSubmissionDtoMapper.toResponse(result);
 
-        return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
+        return ApiResponse.success(response, "과제를 성공적으로 조회했습니다.", HttpStatus.OK);
     }
 
     // 과제 제출 취소

@@ -22,7 +22,7 @@ public class ModifySubmissionPolicy {
         Submission submission = submissionRepository.findById(id)
                 .orElseThrow(SubmissionNotFoundException::new);
 
-        if (!submission.getId().equals(id)) {
+        if (!submission.getUserInfo().getUser().getId().equals(actor.userId())) {
             throw new NoAuthorityForSubmissionException();
         }
     }

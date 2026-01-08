@@ -36,7 +36,7 @@ public class SubmitSubmissionUseCase {
 
         Integer grade = groupAssignment.getGroup().getSubject().getGrade();
 
-        UserInfo userInfo = userInfoRepository.findAllByUser_IdAndGrade(command.actor().userId(), grade)
+        UserInfo userInfo = userInfoRepository.findByUser_IdAndGrade(command.actor().userId(), grade)
                 .orElseThrow(UserInfoNotFoundException::new);
 
         SubmissionStatus status;

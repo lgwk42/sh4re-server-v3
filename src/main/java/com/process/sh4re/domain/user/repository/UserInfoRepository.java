@@ -10,5 +10,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserInfoRepository extends JpaRepository<UserInfo, Long> {
 
-    Optional<UserInfo> findAllByUser_IdAndGrade(Long userId, Integer grade);
+    Optional<UserInfo> findByUser_IdAndGrade(Long userId, Integer grade);
 }

@@ -59,7 +59,7 @@ public class FindAssignmentForStudentUseCase {
         GroupAssignment groupAssignment = groupAssignmentRepository.findById(command.id())
                 .orElseThrow(GroupAssignmentNotFoundException::new);
 
-        UserGroup userGroup = userGroupRepository.findByUserInfo_User_Id(command.actor().userId())
+        UserGroup userGroup = userGroupRepository.findByGroup_IdAndUserInfo_User_Id(groupAssignment.getGroup().getId(), command.actor().userId())
                 .orElseThrow(UserGroupNotFoundException::new);
 
         // 예외처리 패스

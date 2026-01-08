@@ -8,6 +8,7 @@ import lombok.Builder;
 
 import java.util.List;
 
+@Builder
 public record AttachedFilesVo(
         @JsonProperty("attached_files")
         @NotEmpty(message = "첨부 파일 목록은 비어 있을 수 없습니다.")

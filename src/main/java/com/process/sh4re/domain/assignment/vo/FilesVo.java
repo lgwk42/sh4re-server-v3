@@ -7,6 +7,7 @@ import lombok.Builder;
 
 import java.util.List;
 
+@Builder
 public record FilesVo(
         @NotEmpty(message = "파일 목록은 비어 있을 수 없습니다.")
         List<File> files

@@ -8,6 +8,7 @@ import lombok.Builder;
 
 import java.util.List;
 
+@Builder
 public record FoldersVo(
         @NotEmpty(message = "폴더 목록은 비어 있을 수 없습니다.")
         List<Folder> folders

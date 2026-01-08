@@ -41,11 +41,11 @@ public class Submission {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private AttachedFilesVo.Vo attachedFiles;
+    private AttachedFilesVo attachedFiles;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private CodePiecesVo.Vo codePieces;
+    private CodePiecesVo codePieces;
 
     @Column(nullable = false)
     private SubmissionStatus status;

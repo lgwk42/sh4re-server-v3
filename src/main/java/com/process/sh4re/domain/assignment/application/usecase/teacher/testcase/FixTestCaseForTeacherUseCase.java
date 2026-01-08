@@ -5,11 +5,13 @@ import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.TestCaseNotFoundException;
 import com.process.sh4re.domain.assignment.policy.ModifyTestCasePolicy;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@Transactional
 public class FixTestCaseForTeacherUseCase {
     private final TestCaseRepository testCaseRepository;
     private final ModifyTestCasePolicy modifyTestCasePolicy;

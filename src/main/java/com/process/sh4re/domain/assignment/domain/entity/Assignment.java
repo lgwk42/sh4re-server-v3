@@ -51,12 +51,13 @@ public class Assignment {
     private String outputDescription;
 
     @Column(nullable = false)
-    private LocalDateTime defaultDeadline;
+    private LocalDateTime deadline;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private AttachedFilesVo attachedFiles;
 
+    // 교사라 UserInfo가 없으므로 User 매핑
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_user_id", nullable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)

@@ -54,6 +54,7 @@ public class AssignmentTeacherController {
     private final FixAssignAssignmentUseCase fixAssignAssignmentUseCase;
     private final DeleteAssignAssignmentUseCase deleteAssignAssignmentUseCase;
 
+    // 테스트 케이스 생성
     @PostMapping("/{id}/testcases")
     public ResponseEntity<ApiResponse<CreateTestCaseDto.Response>> createTestCase(
             @AuthenticationPrincipal AuthUser authUser,
@@ -68,6 +69,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
     }
 
+    // 테스트 케이스 수정
     @PatchMapping("/testcases/{id}")
     public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
             @AuthenticationPrincipal AuthUser authUser,
@@ -82,6 +84,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
+    // 테스트 케이스 삭제
     @DeleteMapping("/testcases/{id}")
     public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
             @AuthenticationPrincipal AuthUser authUser,
@@ -98,6 +101,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 삭제되었습니다.", HttpStatus.OK);
     }
 
+    // 과제 생성
     @PostMapping
     public ResponseEntity<ApiResponse<CreateAssignmentDto.Response>> createAssignment(
             @AuthenticationPrincipal AuthUser authUser,

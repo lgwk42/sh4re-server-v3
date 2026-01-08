@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.mapper.student.find;
+package com.process.sh4re.domain.assignment.application.mapper.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.vo.UnitAssignmentVo;

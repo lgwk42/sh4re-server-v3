@@ -2,7 +2,8 @@ package com.process.sh4re.domain.assignment.application.usecase.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
-import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
+import com.process.sh4re.domain.assignment.application.mapper.student.FindAssignmentDetailedDataMapper;
+import com.process.sh4re.domain.assignment.application.mapper.student.FindUnitAssignmentsDataMapper;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
@@ -18,7 +19,6 @@ import com.process.sh4re.domain.group.exception.notfound.UserGroupNotFoundExcept
 import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.group.repository.UserGroupRepository;
 import com.process.sh4re.domain.submission.domain.entity.Submission;
-import com.process.sh4re.domain.submission.exception.notfound.SubmissionNotFoundException;
 import com.process.sh4re.domain.submission.repository.SubmissionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

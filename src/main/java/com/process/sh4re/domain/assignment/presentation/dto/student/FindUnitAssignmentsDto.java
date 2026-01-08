@@ -2,6 +2,7 @@ package com.process.sh4re.domain.assignment.presentation.dto.student;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.FindAssignmentsShallowDto;
+import com.process.sh4re.domain.assignment.vo.UnitAssignmentVo;
 import lombok.Builder;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class FindUnitAssignmentsDto {
     @Builder
     public record Response(
             @JsonProperty("unit_assignments")
-            List<UnitAssignment> unitAssignments
+            List<UnitAssignmentVo> unitAssignments
     ) {
     }
 }

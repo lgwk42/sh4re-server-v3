@@ -9,24 +9,7 @@ import org.springframework.stereotype.Component;
 public class FindUnitAssignmentsDtoMapper {
     public static FindUnitAssignmentsDto.Response toResponse(FindUnitAssignmentsData.Result result) {
         return FindUnitAssignmentsDto.Response.builder()
-                .unitAssignments(
-                        result.unitAssignments().stream()
-                                .map(FindUnitAssignmentsDtoMapper::toUnitAssignment)
-                                .toList()
-                )
-                .build();
-    }
-
-    private static FindUnitAssignmentsDto.UnitAssignment toUnitAssignment(
-            FindUnitAssignmentsData.UnitAssignment unitAssignmentData
-    ) {
-        return FindUnitAssignmentsDto.UnitAssignment.builder()
-                .unitId(unitAssignmentData.unitId())
-                .unitName(unitAssignmentData.unitName())
-                .orderIndex(unitAssignmentData.orderIndex())
-                .assignments(
-                        FindAssignmentsShallowDtoMapper.toResponse(unitAssignmentData.assignments())
-                )
+                .unitAssignments(result.unitAssignments())
                 .build();
     }
 }

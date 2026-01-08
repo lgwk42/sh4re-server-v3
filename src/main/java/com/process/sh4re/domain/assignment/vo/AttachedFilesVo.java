@@ -8,7 +8,11 @@ import lombok.Builder;
 
 import java.util.List;
 
-public class AttachedFilesVo {
+public record AttachedFilesVo(
+        @JsonProperty("attached_files")
+        @NotEmpty(message = "첨부 파일 목록은 비어 있을 수 없습니다.")
+        List<AttachedFile> attachedFiles
+) {
         @Builder
         public record AttachedFile(
                 @NotNull(message = "첨부 파일 ID는 필수입니다.")
@@ -19,14 +23,5 @@ public class AttachedFilesVo {
 
                 @NotBlank(message = "파일 URL은 필수입니다.")
                 String url
-        ) {
-        }
-
-        @Builder
-        public record Vo(
-                @JsonProperty("attached_files")
-                @NotEmpty(message = "첨부 파일 목록은 비어 있을 수 없습니다.")
-                List<AttachedFile> attachedFiles
-        ) {
-        }
+        ) {}
 }

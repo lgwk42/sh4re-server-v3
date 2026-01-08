@@ -7,7 +7,10 @@ import lombok.Builder;
 
 import java.util.List;
 
-public class FilesVo {
+public record FilesVo(
+        @NotEmpty(message = "파일 목록은 비어 있을 수 없습니다.")
+        List<File> files
+) {
         @Builder
         public record File(
                 @JsonProperty("file_name")
@@ -17,13 +20,5 @@ public class FilesVo {
                 @JsonProperty("file_content")
                 @NotBlank(message = "파일 내용은 값이 있어야 합니다.")
                 String fileContent
-        ) {
-        }
-
-        @Builder
-        public record Vo(
-                @NotEmpty(message = "파일 목록은 비어 있을 수 없습니다.")
-                List<File> files
-        ) {
-        }
+        ) {}
 }

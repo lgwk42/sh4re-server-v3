@@ -8,7 +8,10 @@ import lombok.Builder;
 
 import java.util.List;
 
-public class FoldersVo {
+public record FoldersVo(
+        @NotEmpty(message = "폴더 목록은 비어 있을 수 없습니다.")
+        List<Folder> folders
+) {
         @Builder
         public record Folder(
                 @JsonProperty("folder_name")
@@ -16,17 +19,9 @@ public class FoldersVo {
                 String folderName,
 
                 @NotNull(message = "파일들은 값이 있어야 합니다.")
-                FilesVo.Vo files,
+                FilesVo files,
 
                 @NotNull(message = "하위 폴더들은 값이 있어야 합니다.")
-                Vo folders
-        ) {
-        }
-
-        @Builder
-        public record Vo(
-                @NotEmpty(message = "폴더 목록은 비어 있을 수 없습니다.")
-                List<Folder> folders
-        ) {
-        }
+                FoldersVo folders
+        ) {}
 }

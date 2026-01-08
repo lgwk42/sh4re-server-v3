@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.submission.presentation.controller;
 
 import com.process.sh4re.domain.submission.application.data.CancelSubmissionData;
+import com.process.sh4re.domain.submission.application.data.FindSubmissionData;
 import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
 import com.process.sh4re.domain.submission.application.usecase.CancelSubmissionUseCase;
 import com.process.sh4re.domain.submission.application.usecase.SubmitSubmissionUseCase;
@@ -38,6 +39,22 @@ public class SubmissionController {
         SubmitSubmissionDto.Response response = SubmitSubmissionDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출했습니다.", HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<FindSubmissionDto.Response>> findSubmission(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        FindSubmissionData.Command command = CancelSubmissionData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        CancelSubmissionData.Result result = cancelSubmissionUseCase.execute(command);
+        CancelSubmissionDto.Response response = CancelSubmissionDtoMapper.toResponse(result);
+
+        return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}/cancel")

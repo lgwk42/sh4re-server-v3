@@ -3,6 +3,7 @@ package com.process.sh4re.domain.assignment.presentation.dto.student;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.assignment.vo.TestCasesVo;
+import com.process.sh4re.domain.submission.vo.MySubmissionVo;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -18,7 +19,7 @@ public class FindAssignmentDetailedDto {
             String title,
             String description,
             @JsonProperty("test_cases")
-            TestCasesVo.Vo testCases,
+            TestCasesVo testCases,
             @JsonProperty("my_submission")
             MySubmissionVo mySubmission,
             LocalDateTime deadline,
@@ -26,7 +27,7 @@ public class FindAssignmentDetailedDto {
             @JsonProperty("author_name")
             String authorName,
             @JsonProperty("attached_files")
-            AttachedFilesVo.Vo attachedFiles
+            AttachedFilesVo attachedFiles
     ) {
     }
 }

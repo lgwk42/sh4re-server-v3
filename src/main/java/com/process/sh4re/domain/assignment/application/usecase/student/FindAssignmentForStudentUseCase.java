@@ -5,6 +5,7 @@ import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssi
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
+import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.GroupAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
@@ -12,10 +13,12 @@ import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import com.process.sh4re.domain.group.domain.entity.UserGroup;
-import com.process.sh4re.domain.group.exception.GroupNotFoundException;
+import com.process.sh4re.domain.group.exception.notfound.GroupNotFoundException;
+import com.process.sh4re.domain.group.exception.notfound.UserGroupNotFoundException;
 import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.group.repository.UserGroupRepository;
 import com.process.sh4re.domain.submission.domain.entity.Submission;
+import com.process.sh4re.domain.submission.exception.notfound.SubmissionNotFoundException;
 import com.process.sh4re.domain.submission.repository.SubmissionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -57,8 +60,16 @@ public class FindAssignmentForStudentUseCase {
                 .orElseThrow(GroupAssignmentNotFoundException::new);
 
         UserGroup userGroup = userGroupRepository.findByUserInfo_User_Id(command.actor().userId())
-                .orElseThrow();
+                .orElseThrow(UserGroupNotFoundException::new);
 
-        Submission submission = submissionRepository.findByUserInfo_User_IdAndGroupAssignment_Id()
+        // 예외처리 패스
+        Submission submission = submissionRepository
+                .findByUserInfo_User_IdAndGroupAssignment_Id(command.actor().userId(), userGroup.getId())
+                .get();
+
+        List<TestCase> testCases = testCaseRepository
+                .findAllByAssignment_Id(groupAssignment.getAssignment().getId());
+
+        return FindAssignmentDetailedDataMapper.toResult(groupAssignment, submission, testCases);
     }
 }

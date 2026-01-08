@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.group.exception;
+package com.process.sh4re.domain.group.exception.notfound;
 
 import com.process.sh4re.domain.exception.exception.NotFoundException;
 import com.process.sh4re.domain.group.statuscode.GroupStatusCode;

@@ -3,6 +3,7 @@ package com.process.sh4re.domain.assignment.domain.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
 import com.process.sh4re.domain.unit.domain.entity.Unit;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -57,7 +58,12 @@ public class Assignment {
     private AttachedFilesVo attachedFiles;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "unit_id", nullable = false)
+    @JoinColumn(name = "fk_user_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_unit_id", nullable = false)
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Unit unit;
 }

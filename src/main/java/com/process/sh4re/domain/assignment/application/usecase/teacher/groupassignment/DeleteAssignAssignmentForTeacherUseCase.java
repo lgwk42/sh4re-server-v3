@@ -1,4 +1,4 @@
-package com.process.sh4re.domain.assignment.application.usecase.legacy;
+package com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.DeleteAssignmentData;
 import com.process.sh4re.domain.assignment.policy.ModifyGroupAssignmentPolicy;
@@ -6,7 +6,6 @@ import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
 
 @Component
 @RequiredArgsConstructor

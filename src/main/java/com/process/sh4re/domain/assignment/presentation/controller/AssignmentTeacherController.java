@@ -2,17 +2,19 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.AssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.CreateAssignmentData;
+import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.ExpireAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.groupassignment.FixAssignAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.DeleteAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.assignment.FixAssignmentData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.DeleteTestCaseData;
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.FixTestCaseData;
-import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.CreateAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.DeleteAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.assignment.FixAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.AssignAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.DeleteAssignAssignmentForTeacherUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.ExpireAssignAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassignment.FixAssignAssignmentForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
@@ -54,6 +56,7 @@ public class AssignmentTeacherController {
     private final AssignAssignmentForTeacherUseCase assignAssignmentForTeacherUseCase;
     private final FixAssignAssignmentForTeacherUseCase fixAssignAssignmentForTeacherUseCase;
     private final DeleteAssignAssignmentForTeacherUseCase deleteAssignAssignmentForTeacherUseCase;
+    private final ExpireAssignAssignmentForTeacherUseCase expireAssignAssignmentForTeacherUseCase;
 
     // 테스트 케이스 생성
     @PostMapping("/{id}/testcases")
@@ -190,5 +193,21 @@ public class AssignmentTeacherController {
         deleteAssignAssignmentForTeacherUseCase.execute(command);
 
         return ApiResponse.success("과제 할당이 성공적으로 취소되었습니다.", HttpStatus.OK);
+    }
+
+    // 그룹 과제 만료
+    @PostMapping("/group-assignments/{id}/expire")
+    public ResponseEntity<ApiResponse<Void>> expireAssignAssignment(
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable Long id
+    ) {
+        Actor actor = authUser.toActor();
+        ExpireAssignmentData.Command command = ExpireAssignmentData.Command.builder()
+                .actor(actor)
+                .id(id)
+                .build();
+        expireAssignAssignmentForTeacherUseCase.execute(command);
+
+        return ApiResponse.success("과제 할당이 성공적으로 만료되었습니다.", HttpStatus.OK);
     }
 }

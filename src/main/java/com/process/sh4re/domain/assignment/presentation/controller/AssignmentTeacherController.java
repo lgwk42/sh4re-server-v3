@@ -68,7 +68,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 생성되었습니다.", HttpStatus.CREATED);
     }
 
-    @PatchMapping("/testcase/{id}")
+    @PatchMapping("/testcases/{id}")
     public ResponseEntity<ApiResponse<FixTestCaseDto.Response>> fixTestCase(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,
@@ -82,7 +82,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "테스트케이스가 성공적으로 수정되었습니다.", HttpStatus.OK);
     }
 
-    @DeleteMapping("/testcase/{id}")
+    @DeleteMapping("/testcases/{id}")
     public ResponseEntity<ApiResponse<DeleteTestCaseDto.Response>> deleteTestCase(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id

@@ -24,14 +24,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/submission")
+@RequestMapping("/api/submissions")
 public class SubmissionController {
     private final SubmitSubmissionUseCase submitSubmissionUseCase;
     private final FindSubmissionUseCase findSubmissionUseCase;
     private final CancelSubmissionUseCase cancelSubmissionUseCase;
 
     // 과제 제출
-    @PostMapping("/group-assignment/{id}/submit")
+    @PostMapping("/group-assignments/{id}/submit")
     public ResponseEntity<ApiResponse<SubmitSubmissionDto.Response>> submitSubmission(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id,

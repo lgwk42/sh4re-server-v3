@@ -31,7 +31,7 @@ public class CancelSubmissionUseCase {
         Submission submission = submissionRepository.findById(command.id())
                 .orElseThrow(SubmissionNotFoundException::new);
 
-        submission.setStatus(SubmissionStatus.CANCELED);
+        submission.setStatus(SubmissionStatus.PENDING);
 
         submissionRepository.save(submission);
 

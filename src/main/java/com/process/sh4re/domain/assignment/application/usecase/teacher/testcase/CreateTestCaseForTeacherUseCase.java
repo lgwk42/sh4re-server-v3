@@ -7,11 +7,13 @@ import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFound
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckTeacherPolicy;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@Transactional
 public class CreateTestCaseForTeacherUseCase {
     private final AssignmentRepository assignmentRepository;
     private final TestCaseRepository testCaseRepository;

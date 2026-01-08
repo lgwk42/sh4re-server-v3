@@ -4,5 +4,5 @@ public enum SubmissionStatus {
     SUBMITTED,
     MISSING,
     LATE_SUBMITTED,
-    CANCELED
+    PENDING
 }

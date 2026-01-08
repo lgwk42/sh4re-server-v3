@@ -6,8 +6,10 @@ import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData
 import com.process.sh4re.domain.submission.application.usecase.CancelSubmissionUseCase;
 import com.process.sh4re.domain.submission.application.usecase.SubmitSubmissionUseCase;
 import com.process.sh4re.domain.submission.presentation.dto.CancelSubmissionDto;
+import com.process.sh4re.domain.submission.presentation.dto.FindSubmissionDto;
 import com.process.sh4re.domain.submission.presentation.dto.SubmitSubmissionDto;
 import com.process.sh4re.domain.submission.presentation.mapper.CancelSubmissionDtoMapper;
+import com.process.sh4re.domain.submission.presentation.mapper.FindSubmissionDtoMapper;
 import com.process.sh4re.domain.submission.presentation.mapper.SubmitSubmissionDtoMapper;
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.auth.infrastructure.principal.AuthUser;
@@ -47,12 +49,12 @@ public class SubmissionController {
             @PathVariable Long id
     ) {
         Actor actor = authUser.toActor();
-        FindSubmissionData.Command command = CancelSubmissionData.Command.builder()
+        FindSubmissionData.Command command = FindSubmissionData.Command.builder()
                 .actor(actor)
                 .id(id)
                 .build();
-        CancelSubmissionData.Result result = cancelSubmissionUseCase.execute(command);
-        CancelSubmissionDto.Response response = CancelSubmissionDtoMapper.toResponse(result);
+        FindSubmissionData.Result result = null;
+        FindSubmissionDto.Response response = FindSubmissionDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "과제를 성공적으로 제출 취소했습니다.", HttpStatus.OK);
     }

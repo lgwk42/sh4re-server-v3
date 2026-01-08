@@ -11,6 +11,6 @@ public class MySubmissionVoMapper {
                 .codePieces(submission.getCodePieces())
                 .codePileVo(submission.getCodePile())
                 .attachedFiles(submission.getAttachedFiles())
-                .build()
+                .build();
     }
 }

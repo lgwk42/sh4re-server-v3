@@ -2,22 +2,21 @@ package com.process.sh4re.domain.assignment.application.usecase.student;
 
 import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
-import com.process.sh4re.domain.assignment.application.data.legacy.FindAssignmentShallowData;
 import com.process.sh4re.domain.assignment.application.mapper.student.find.*;
 import com.process.sh4re.domain.assignment.application.mapper.vo.*;
-import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
-import com.process.sh4re.domain.assignment.domain.entity.TestCase;
+import com.process.sh4re.domain.assignment.exception.notfound.GroupAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.assignment.vo.*;
 import com.process.sh4re.domain.group.domain.entity.Group;
+import com.process.sh4re.domain.group.domain.entity.UserGroup;
 import com.process.sh4re.domain.group.exception.GroupNotFoundException;
 import com.process.sh4re.domain.group.repository.GroupRepository;
-import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
-import com.process.sh4re.domain.user.repository.UserRepository;
+import com.process.sh4re.domain.group.repository.UserGroupRepository;
+import com.process.sh4re.domain.submission.domain.entity.Submission;
+import com.process.sh4re.domain.submission.repository.SubmissionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -28,8 +27,9 @@ import java.util.List;
 public class FindAssignmentForStudentUseCase {
     private final CheckStudentPolicy checkStudentPolicy;
     private final GroupRepository groupRepository;
-    private final UserRepository userRepository;
     private final GroupAssignmentRepository groupAssignmentRepository;
+    private final SubmissionRepository submissionRepository;
+    private final UserGroupRepository userGroupRepository;
     private final TestCaseRepository testCaseRepository;
 
     // 단원별 과제 전체 조회
@@ -53,30 +53,12 @@ public class FindAssignmentForStudentUseCase {
         // 학생 권한 체크
         checkStudentPolicy.check(command.actor());
 
-        // UserAssignment 조회 (JOIN FETCH로 필요한 모든 데이터 가져오기)
-        UserAssignment userAssignment = userAssignmentRepository.findByAssignmentIdAndUserId(command.id(), command.actor().userId())
-                .orElseThrow(UserAssignmentNotFoundException::new);
+        GroupAssignment groupAssignment = groupAssignmentRepository.findById(command.id())
+                .orElseThrow(GroupAssignmentNotFoundException::new);
 
-        // Assignment 가져오기
-        Assignment assignment = userAssignment.getClassAssignment().getAssignment();
+        UserGroup userGroup = userGroupRepository.findByUserInfo_User_Id(command.actor().userId())
+                .orElseThrow();
 
-        // 테스트케이스 VO 변환
-        List<TestCase> testCases = testCaseRepository.findAllByAssignment_Id(command.id());
-        TestCasesVo.Vo testCasesVo = TestCasesVoMapper.toVo(testCases);
-
-        AttachedFilesVo.Vo attachedFiles = assignment.getAttachedFiles();
-
-        // 작성자 정보
-        User author = userRepository.findById(assignment.getUser().getId())
-                .orElseThrow(UserNotFoundException::new);
-
-        // 최종 Result 반환
-        return FindAssignmentDetailedDataMapper.toResult(
-                assignment,
-                testCasesVo,
-                mySubmissionVo,
-                author.getName(),
-                attachedFiles
-        );
+        Submission submission = submissionRepository.findByUserInfo_User_IdAndGroupAssignment_Id()
     }
 }

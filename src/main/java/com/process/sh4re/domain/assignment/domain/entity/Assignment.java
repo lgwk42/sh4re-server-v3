@@ -54,7 +54,7 @@ public class Assignment {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private AttachedFilesVo.Vo attachedFiles;
+    private AttachedFilesVo attachedFiles;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "unit_id", nullable = false)

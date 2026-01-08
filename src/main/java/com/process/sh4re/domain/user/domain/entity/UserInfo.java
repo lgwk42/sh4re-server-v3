@@ -42,9 +42,6 @@ public class UserInfo {
     @Column(name = "grade", nullable = false)
     private Integer grade;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    private ClassInfo classInfo;
-
     @Column(name = "student_number", nullable = false)
     private Integer studentNumber;
 
@@ -54,10 +51,6 @@ public class UserInfo {
 
     public void changeGrade(Integer grade) {
         this.grade = grade;
-    }
-
-    public void changeClassInfo(ClassInfo classInfo) {
-        this.classInfo = classInfo;
     }
 
     public void changeStudentNumber(Integer studentNumber) {

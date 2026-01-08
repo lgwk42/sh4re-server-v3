@@ -40,7 +40,7 @@ public class AssignmentStudentController {
     }
 
     // 특정 과제 상세 조회
-    @GetMapping("/{id}")
+    @GetMapping("/group-assignment/{id}")
     public ResponseEntity<ApiResponse<FindAssignmentDetailedDto.Response>> findAssignmentDetailed(
             @AuthenticationPrincipal AuthUser authUser,
             @PathVariable Long id

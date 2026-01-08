@@ -130,6 +130,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "과제 정보 수정에 성공했습니다.", HttpStatus.OK);
     }
 
+    // 과제 삭제
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteAssignment(
             @AuthenticationPrincipal AuthUser authUser,
@@ -145,13 +146,16 @@ public class AssignmentTeacherController {
         return ApiResponse.success( "과제 삭제를 성공했습니다.", HttpStatus.OK);
     }
 
-    @PostMapping("/{assignmentId}/assign")
+    @PostMapping("/{assignment_id}/group/{group_id}")
     public ResponseEntity<ApiResponse<Void>> assignAssignment(
-            @JsonProperty("assignment_id") @PathVariable Long assignmentId,
-            @RequestBody AssignAssignmentDto.Request request
+            @AuthenticationPrincipal AuthUser authUser,
+            @PathVariable("assignment_id") Long assignmentId,
+            @PathVariable("group_id") Long groupId,
+            @Valid @RequestBody AssignAssignmentDto.Request request
     ) {
-        AssignAssignmentData.Command command = request.toCommand();
-        assignAssignmentUseCase.assignAssignment(assignmentId, command);
+        Actor actor = authUser.toActor();
+        AssignAssignmentData.Command command = request.toCommand(actor, assignmentId, groupId);
+        assignAssignmentUseCase.assignAssignment(command);
 
         return ApiResponse.success("과제가 성공적으로 할당되었습니다.", HttpStatus.OK);
     }

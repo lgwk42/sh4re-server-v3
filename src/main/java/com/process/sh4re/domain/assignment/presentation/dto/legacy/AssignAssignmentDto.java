@@ -1,22 +1,21 @@
 package com.process.sh4re.domain.assignment.presentation.dto.legacy;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.AssignAssignmentData;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
 import jakarta.validation.constraints.NotNull;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class AssignAssignmentDto {
     public record Request(
-            @JsonProperty("class_number")
-            @NotNull(message = "반 번호는 필수입니다.")
-            Integer classNumber,
             @NotNull(message = "마감일은 필수입니다.")
-            Date deadline
+            LocalDateTime deadline
     ) {
-        public AssignAssignmentData.Command toCommand() {
+        public AssignAssignmentData.Command toCommand(Actor actor, Long assignmentId, Long groupId) {
             return AssignAssignmentData.Command.builder()
-                    .classNumber(classNumber)
+                    .actor(actor)
+                    .assignmentId(assignmentId)
+                    .groupId(groupId)
                     .deadline(deadline)
                     .build();
         }

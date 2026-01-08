@@ -14,4 +14,7 @@ public interface UserGroupRepository extends JpaRepository<UserGroup, Long> {
     boolean existsByGroupIdAndUserInfo(Long groupId, UserInfo userInfo);
     Long countByGroupId(Long groupId);
     void deleteByGroupIdAndUserInfoId(Long groupId, Long userInfoId);
+
+    // N+1 문제 해결용: 그룹에 속한 모든 UserGroup 조회
+    List<UserGroup> findAllByGroupId(Long groupId);
 }

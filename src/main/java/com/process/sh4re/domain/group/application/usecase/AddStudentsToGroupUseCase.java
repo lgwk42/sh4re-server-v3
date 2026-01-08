@@ -50,6 +50,12 @@ public class AddStudentsToGroupUseCase {
         List<StudentVo> duplicatedStudents = new ArrayList<>();
         List<Long> notFoundStudentIds = new ArrayList<>();
 
+        // N+1 문제 해결: 미리 그룹에 속한 모든 UserInfo id 조회
+        List<UserGroup> existingUserGroups = userGroupRepository.findAllByGroupId(group.getId());
+        java.util.Set<Long> existingUserInfoIds = existingUserGroups.stream()
+                .map(ug -> ug.getUserInfo().getId())
+                .collect(Collectors.toSet());
+
         for (Long studentId : requestedStudentIds) {
             UserInfo userInfo = userInfoMap.get(studentId);
 
@@ -58,11 +64,11 @@ public class AddStudentsToGroupUseCase {
                 continue;
             }
 
-            // 이미 그룹에 속해있는지 확인
-            if (userGroupRepository.existsByGroupIdAndUserInfo(group.getId(), userInfo)) {
-                 User user = userInfo.getUser();
-                 duplicatedStudents.add(StudentVo.builder().id(user.getId()).name(user.getName()).build());
-                 continue;
+            // 이미 그룹에 속해있는지 확인 (in-memory)
+            if (existingUserInfoIds.contains(userInfo.getId())) {
+                User user = userInfo.getUser();
+                duplicatedStudents.add(StudentVo.builder().id(user.getId()).name(user.getName()).build());
+                continue;
             }
 
             // 그룹에 추가
@@ -74,6 +80,9 @@ public class AddStudentsToGroupUseCase {
 
             User user = userInfo.getUser();
             addedStudents.add(StudentVo.builder().id(user.getId()).name(user.getName()).build());
+
+            // 추가된 학생은 Set에도 반영 (동일 트랜잭션 내 중복 방지)
+            existingUserInfoIds.add(userInfo.getId());
         }
 
         return new AddStudentsToGroupData.Result(addedStudents, duplicatedStudents, notFoundStudentIds);

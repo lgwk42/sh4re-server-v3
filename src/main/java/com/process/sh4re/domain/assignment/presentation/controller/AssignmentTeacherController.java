@@ -115,6 +115,7 @@ public class AssignmentTeacherController {
         return ApiResponse.success(response, "과제 생성을 성공했습니다.", HttpStatus.OK);
     }
 
+    // 과제 수정
     @PatchMapping("/{id}")
     public ResponseEntity<ApiResponse<FixAssignmentDto.Response>> fixAssignment(
             @AuthenticationPrincipal AuthUser authUser,

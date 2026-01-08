@@ -11,31 +11,38 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 public class FixAssignmentDto {
     public record Request(
             @JsonProperty("subject_id")
             @NotNull(message = "과목 ID는 필수입니다.")
             Long subjectId,
+
             @NotBlank(message = "과제 제목은 필수입니다.")
             String title,
+
             @NotBlank(message = "과제 설명은 필수입니다.")
             String description,
+
             @JsonProperty("input_description")
             @NotBlank(message = "입력 설명은 필수입니다.")
             String inputDescription,
+
             @JsonProperty("output_description")
             @NotBlank(message = "출력 설명은 필수입니다.")
             String outputDescription,
+
             @Valid
             @JsonProperty("attached_files")
-            AttachedFilesVo.Vo attachedFiles,
+            AttachedFilesVo attachedFiles,
+
             @Valid
             @JsonProperty("test_cases")
-            TestCasesVo.Vo testCases,
+            TestCasesVo testCases,
+
             @NotNull(message = "마감일은 필수입니다.")
             LocalDateTime deadline,
+
             @JsonProperty("unit_id")
             @NotNull(message = "단원 ID는 필수입니다.")
             Long unitId
@@ -60,19 +67,28 @@ public class FixAssignmentDto {
     @Builder
     public record Response(
             Long id,
+
             @JsonProperty("subject_id")
             Long subjectId,
+
             String title,
             String description,
+
+            @JsonProperty("input_description")
             String inputDescription,
+
+            @JsonProperty("output_description")
             String outputDescription,
+
             @JsonProperty("attached_files")
-            AttachedFilesVo.Vo attachedFiles,
+            AttachedFilesVo attachedFiles,
+
             @JsonProperty("test_cases")
-            TestCasesVo.Vo testCases,
+            TestCasesVo testCases,
+
             LocalDateTime deadline,
+
             @JsonProperty("unit_id")
             Long unitId
-    ) {
-    }
+    ) {}
 }

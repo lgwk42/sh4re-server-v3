@@ -8,7 +8,7 @@ import com.process.sh4re.domain.group.policy.GroupAccessPolicy;
 import com.process.sh4re.domain.group.repository.GroupRepository;
 import com.process.sh4re.domain.group.repository.UserGroupRepository;
 import com.process.sh4re.domain.subject.domain.entity.Subject;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import com.process.sh4re.domain.subject.policy.SubjectAccessPolicy;
 
 import lombok.RequiredArgsConstructor;
@@ -25,7 +25,7 @@ public class RemoveStudentsFromGroupUseCase {
     private final GroupRepository groupRepository;
     private final UserGroupRepository userGroupRepository;
     private final GroupAccessPolicy groupAccessPolicy;
-    private final StudentInfoRepository studentInfoRepository;
+    private final UserInfoRepository userInfoRepository;
 
     public RemoveStudentsFromGroupData.Result removeStudents(Long groupId, RemoveStudentsFromGroupData.Command command) {
         Group group = groupRepository.findById(groupId)
@@ -37,8 +37,8 @@ public class RemoveStudentsFromGroupUseCase {
         groupAccessPolicy.assertCanModify(command.actor(), group);
 
         // 해당 연도의 학생 UserInfo ID 조회
-        List<Long> userInfoIds = studentInfoRepository.findUserInfoIdsByUserIdsAndYear(
-            command.studentIds(), 
+        List<Long> userInfoIds = userInfoRepository.findUserInfoIdsByUserIdsAndYear(
+            command.studentIds(),
             group.getYear()
         );
 

@@ -52,6 +52,7 @@ public class Group {
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
 
+    @Builder.Default
     @OneToMany(mappedBy = "group", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<UserGroup> userGroups = new ArrayList<>();
 }

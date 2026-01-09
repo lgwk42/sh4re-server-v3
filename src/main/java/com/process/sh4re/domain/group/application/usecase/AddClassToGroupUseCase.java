@@ -13,7 +13,7 @@ import com.process.sh4re.domain.user.application.data.GetAllStudentsByClassData;
 import com.process.sh4re.domain.user.application.usecase.GetAllStudentsByClass;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,7 +31,7 @@ public class AddClassToGroupUseCase {
     private final GroupRepository groupRepository;
     private final UserGroupRepository userGroupRepository;
     private final SubjectAccessPolicy subjectAccessPolicy;
-    private final StudentInfoRepository studentInfoRepository;
+        private final UserInfoRepository userInfoRepository;
     private final GetAllStudentsByClass getAllStudentsByClass;
 
     public AddClassToGroupData.Result addClass(Long groupId, AddClassToGroupData.Command command) {
@@ -54,7 +54,7 @@ public class AddClassToGroupUseCase {
         List<Long> studentIds = students.stream().map(User::getId).collect(Collectors.toList());
 
         // 해당 연도의 UserInfo 조회
-        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(studentIds, group.getYear());
+        List<UserInfo> userInfos = userInfoRepository.findAllByUser_IdInAndYear(studentIds, group.getYear());
         Map<Long, UserInfo> userInfoMap = userInfos.stream()
                 .collect(Collectors.toMap(ui -> ui.getUser().getId(), ui -> ui));
 

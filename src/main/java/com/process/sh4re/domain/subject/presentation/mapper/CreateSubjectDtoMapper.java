@@ -11,8 +11,6 @@ public class CreateSubjectDtoMapper {
                 .id(result.id())
                 .name(result.name())
                 .description(result.description())
-                .year(result.year())
-                .grade(result.grade())
                 .build();
     }
 }

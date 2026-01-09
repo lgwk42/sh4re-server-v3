@@ -1,12 +1,13 @@
 package com.process.sh4re.domain.handout.presentation.mapper;
 
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Component;
+
 import com.process.sh4re.domain.handout.application.data.GetHandoutDetailData;
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutDetailDto;
 import com.process.sh4re.domain.handout.vo.AttachedFileVo;
 import com.process.sh4re.domain.handout.vo.SubjectVo;
-import org.springframework.stereotype.Component;
-
-import java.util.stream.Collectors;
 
 @Component
 public class GetHandoutDetailDtoMapper {
@@ -16,7 +17,6 @@ public class GetHandoutDetailDtoMapper {
             subjectVo = SubjectVo.builder()
                     .id(result.subject().id())
                     .name(result.subject().name())
-                    .grade(result.subject().grade())
                     .classNumber(result.subject().classNumber())
                     .build();
         }

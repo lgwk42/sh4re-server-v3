@@ -30,10 +30,10 @@ public class SubjectAccessPolicy {
         }
     }
 
-    // Actor가 조회 가능한 과목 목록 반환 (교사: 자신이 생성한 과목, 학생: 자신이 속한 과목)
+    // Actor가 조회 가능한 과목 목록 반환 (교사: 모든 과목, 학생: 자신이 속한 과목)
     public List<Subject> getAccessibleSubjects(Actor actor) {
         if (actor.isTeacher()) {
-            return subjectRepository.findAllByTeacherId(actor.userId());
+            return subjectRepository.findAll();
         } else {
             return subjectRepository.findAllByStudentId(actor.userId());
         }

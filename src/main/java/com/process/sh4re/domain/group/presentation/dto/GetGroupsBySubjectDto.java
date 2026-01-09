@@ -1,11 +1,11 @@
 package com.process.sh4re.domain.group.presentation.dto;
 
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import com.process.sh4re.domain.group.application.data.GetGroupsBySubjectData;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import com.process.sh4re.domain.auth.domain.actor.Actor;
-import com.process.sh4re.domain.group.application.data.GetGroupsBySubjectData;
 
 public class GetGroupsBySubjectDto {
     // Request는 Query param이나 Path Variable로 받으므로 DTO 필요 없음. 하지만 Command 변환용으로 사용 가능.

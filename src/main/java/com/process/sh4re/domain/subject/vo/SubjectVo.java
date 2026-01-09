@@ -8,8 +8,6 @@ public record SubjectVo(
     Long id,
     String name,
     String description,
-    Integer year,
-    Integer grade,
     @JsonProperty("created_at")
     String createdAt,
     TeacherVo teacher

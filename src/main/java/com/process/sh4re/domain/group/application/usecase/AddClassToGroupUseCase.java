@@ -1,13 +1,5 @@
 package com.process.sh4re.domain.group.application.usecase;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.process.sh4re.domain.group.application.data.AddClassToGroupData;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import com.process.sh4re.domain.group.domain.entity.UserGroup;
@@ -21,8 +13,16 @@ import com.process.sh4re.domain.user.application.data.GetAllStudentsByClassData;
 import com.process.sh4re.domain.user.application.usecase.GetAllStudentsByClass;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
-
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 @Transactional
@@ -31,7 +31,7 @@ public class AddClassToGroupUseCase {
     private final GroupRepository groupRepository;
     private final UserGroupRepository userGroupRepository;
     private final SubjectAccessPolicy subjectAccessPolicy;
-    private final StudentInfoRepository studentInfoRepository;
+        private final UserInfoRepository userInfoRepository;
     private final GetAllStudentsByClass getAllStudentsByClass;
 
     public AddClassToGroupData.Result addClass(Long groupId, AddClassToGroupData.Command command) {
@@ -47,34 +47,43 @@ public class AddClassToGroupUseCase {
                 new GetAllStudentsByClassData.Command(command.year(), command.grade(), command.classNumber())
         ).students();
 
+        if (students.isEmpty()) {
+                return new AddClassToGroupData.Result(List.of(), List.of());
+        }
+
         List<Long> studentIds = students.stream().map(User::getId).collect(Collectors.toList());
 
         // 해당 연도의 UserInfo 조회
-        List<UserInfo> userInfos = studentInfoRepository.findAllByUser_IdInAndYear(studentIds, group.getYear());
+        List<UserInfo> userInfos = userInfoRepository.findAllByUser_IdInAndYear(studentIds, group.getYear());
         Map<Long, UserInfo> userInfoMap = userInfos.stream()
                 .collect(Collectors.toMap(ui -> ui.getUser().getId(), ui -> ui));
 
         List<StudentVo> addedStudents = new ArrayList<>();
         List<StudentVo> duplicatedStudents = new ArrayList<>();
 
+        // 이 그룹의 기존 가입 레코드를 로드하고 누락된 항목을 일괄 생성합니다
+        List<UserGroup> existingMemberships = userGroupRepository.findAllByGroup_Id(group.getId());
+        Set<Long> existingUserInfoIds = existingMemberships.stream()
+                .map(ug -> ug.getUserInfo().getId())
+                .collect(Collectors.toSet());
+
+        List<UserGroup> newMemberships = new ArrayList<>();
         for (User student : students) {
             UserInfo userInfo = userInfoMap.get(student.getId());
-            
-            // 해당 연도에 등록된 정보가 없으면 스킵 (혹은 에러처리, 여기선 스킵)
             if (userInfo == null) continue;
 
-            if (userGroupRepository.existsByGroupIdAndUserInfo(group.getId(), userInfo)) {
+            if (existingUserInfoIds.contains(userInfo.getId())) {
                 duplicatedStudents.add(StudentVo.builder().id(student.getId()).name(student.getName()).build());
                 continue;
             }
 
-            UserGroup userGroup = UserGroup.builder()
-                    .group(group)
-                    .userInfo(userInfo)
-                    .build();
-            userGroupRepository.save(userGroup);
-
+            newMemberships.add(UserGroup.builder().group(group).userInfo(userInfo).build());
             addedStudents.add(StudentVo.builder().id(student.getId()).name(student.getName()).build());
+            existingUserInfoIds.add(userInfo.getId());
+        }
+
+        if (!newMemberships.isEmpty()) {
+                userGroupRepository.saveAll(newMemberships);
         }
 
         return new AddClassToGroupData.Result(addedStudents, duplicatedStudents);

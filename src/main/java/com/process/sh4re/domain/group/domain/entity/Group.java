@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.group.domain.entity;
 
 import com.process.sh4re.domain.subject.domain.entity.Subject;
+import com.process.sh4re.domain.user.domain.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -9,6 +10,8 @@ import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -18,6 +21,11 @@ import java.time.LocalDateTime;
 @Builder
 @Table(name = "groups")
 public class Group {
+    // 그룹 소유자(생성자, 교사)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_owner_id", nullable = false)
+    private User owner;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -43,4 +51,8 @@ public class Group {
     @JoinColumn(name = "fk_subject_id")
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private Subject subject;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "group", fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private List<UserGroup> userGroups = new ArrayList<>();
 }

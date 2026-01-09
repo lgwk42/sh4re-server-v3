@@ -23,8 +23,6 @@ public class GetSubjectsListDtoMapper {
                 .id(subjectResult.id())
                 .name(subjectResult.name())
                 .description(subjectResult.description())
-                .year(subjectResult.year())
-                .grade(subjectResult.grade())
                 .createdAt(subjectResult.createdAt())
                 .teacher(toTeacherVo(subjectResult.teacher()))
                 .build();

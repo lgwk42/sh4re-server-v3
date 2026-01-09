@@ -1,11 +1,10 @@
 package com.process.sh4re.domain.group.presentation.dto;
 
-import java.util.List;
-
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.group.application.data.RemoveStudentsFromGroupData;
-
 import jakarta.validation.constraints.NotEmpty;
+
+import java.util.List;
 
 public class RemoveStudentsFromGroupDto {
     public record Request(

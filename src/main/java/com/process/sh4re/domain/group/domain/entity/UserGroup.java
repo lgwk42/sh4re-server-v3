@@ -10,12 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(
-        name = "user_groups",
-        uniqueConstraints = @UniqueConstraint(
-                columnNames = {"fk_user_info_id", "fk_group_id"}
-        )
-)
+@Table(name = "user_groups")
 public class UserGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,9 +18,9 @@ public class UserGroup {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_user_info_id")
-    UserInfo userInfo;
+    private UserInfo userInfo;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_group_id")
-    Group group;
+    private Group group;
 }

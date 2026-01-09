@@ -1,12 +1,11 @@
 package com.process.sh4re.domain.group.presentation.dto;
 
-import java.util.List;
-
 import com.process.sh4re.domain.auth.domain.actor.Actor;
 import com.process.sh4re.domain.group.application.data.AddClassToGroupData;
 import com.process.sh4re.domain.subject.vo.StudentVo;
-
 import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
 
 public class AddClassToGroupDto {
     public record Request(

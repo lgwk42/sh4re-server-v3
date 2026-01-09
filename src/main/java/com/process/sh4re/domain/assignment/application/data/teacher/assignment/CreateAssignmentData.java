@@ -15,8 +15,8 @@ public class CreateAssignmentData {
             String description,
             String inputDescription,
             String outputDescription,
-            AttachedFilesVo.Vo attachedFiles,
-            TestCasesVo.Vo testCases,
+            AttachedFilesVo attachedFiles,
+            TestCasesVo testCases,
             LocalDateTime deadline,
             Long unitId,
             Actor actor
@@ -29,8 +29,10 @@ public class CreateAssignmentData {
             Long subjectId,
             String title,
             String description,
-            AttachedFilesVo.Vo attachedFiles,
-            TestCasesVo.Vo testCases,
+            String inputDescription,
+            String outputDescription,
+            AttachedFilesVo attachedFiles,
+            TestCasesVo testCases,
             LocalDateTime deadline,
             Long unitId
     ) {

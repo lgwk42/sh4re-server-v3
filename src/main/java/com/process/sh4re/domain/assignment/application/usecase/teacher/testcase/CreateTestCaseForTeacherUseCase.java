@@ -1,17 +1,20 @@
 package com.process.sh4re.domain.assignment.application.usecase.teacher.testcase;
 
 import com.process.sh4re.domain.assignment.application.data.teacher.testcase.CreateTestCaseData;
+import com.process.sh4re.domain.assignment.application.mapper.teacher.testcase.CreateTestCaseDataMapper;
 import com.process.sh4re.domain.assignment.domain.entity.Assignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.AssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.AssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckTeacherPolicy;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
+@Transactional
 public class CreateTestCaseForTeacherUseCase {
     private final AssignmentRepository assignmentRepository;
     private final TestCaseRepository testCaseRepository;
@@ -33,11 +36,6 @@ public class CreateTestCaseForTeacherUseCase {
 
         testCaseRepository.save(testCase);
 
-        return CreateTestCaseData.Result.builder()
-                .id(assignment.getId())
-                .input(testCase.getInput())
-                .output(testCase.getOutput())
-                .isPublic(testCase.getIsPublic())
-                .build();
+        return CreateTestCaseDataMapper.toResult(assignment, testCase);
     }
 }

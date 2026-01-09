@@ -22,22 +22,24 @@ public class AssignmentAllController {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
 
+    // 파일 업로드 - uploadUrl 생성
     @PostMapping("/files/presign")
     public ResponseEntity<ApiResponse<PresignAssignmentDto.Response>> uploadAssignment(
             @Valid @RequestBody PresignAssignmentDto.Request request
     ) {
         PresignAssignmentData.Command command = request.toCommand();
-        PresignAssignmentData.Result result = presignAssignmentUseCase.presignAssignment(command);
+        PresignAssignmentData.Result result = presignAssignmentUseCase.execute(command);
         PresignAssignmentDto.Response response = PresignAssignmentDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "첨부 파일이 성공적으로 업로드됐습니다.", HttpStatus.CREATED);
     }
 
+    // 파일 접근 - accessUrl 생성
     @GetMapping("files/{id}/access")
     public ResponseEntity<ApiResponse<MakeFileAccessUrlDto.Response>> makeFileAccessUrl(
             @PathVariable Long id
     ) {
-        MakeFileAccessUrlData.Result result = makeFileAccessUrlUseCase.makeFileAccessUrl(id);
+        MakeFileAccessUrlData.Result result = makeFileAccessUrlUseCase.execute(id);
         MakeFileAccessUrlDto.Response response = MakeFileAccessUrlDtoMapper.toResponse(result);
 
         return ApiResponse.success(response, "첨부 파일 조회 URL을 성공적으로 발급했습니다.", HttpStatus.OK);

@@ -15,7 +15,7 @@ public class MakeFileAccessUrlUseCase {
     private final FileRepository fileRepository;
 
     // 파일 접근 url 생성
-    public MakeFileAccessUrlData.Result makeFileAccessUrl(Long id) {
+    public MakeFileAccessUrlData.Result execute(Long id) {
         File file = fileRepository.findById(id)
                     .orElseThrow(FileNotFoundException::new);
 

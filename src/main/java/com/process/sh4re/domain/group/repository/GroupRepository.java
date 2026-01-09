@@ -10,7 +10,7 @@ import java.util.List;
 
 @Repository
 public interface GroupRepository extends JpaRepository<Group, Long> {
-    
+
     // N+1 문제 해결: JOIN FETCH로 Subject 함께 조회
     @Query("SELECT g FROM Group g " +
            "LEFT JOIN FETCH g.subject " +
@@ -25,8 +25,8 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
            "AND (:grade IS NULL OR g.grade = :grade) " +
            "ORDER BY g.createdAt DESC")
     List<Group> findAllByTeacherIdAndYearAndGrade(
-            @Param("teacherId") Long teacherId, 
-            @Param("year") Integer year, 
+            @Param("teacherId") Long teacherId,
+            @Param("year") Integer year,
             @Param("grade") Integer grade
     );
 
@@ -40,8 +40,8 @@ public interface GroupRepository extends JpaRepository<Group, Long> {
            "AND (:grade IS NULL OR g.grade = :grade) " +
            "ORDER BY g.createdAt DESC")
     List<Group> findAllByStudentIdAndYearAndGrade(
-            @Param("studentId") Long studentId, 
-            @Param("year") Integer year, 
+            @Param("studentId") Long studentId,
+            @Param("year") Integer year,
             @Param("grade") Integer grade
     );
 }

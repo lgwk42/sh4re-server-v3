@@ -14,7 +14,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "user_infos")
+@Table(
+        name = "user_infos",
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {"grade", "fk_user_id"}
+        )
+)
 public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,9 +42,6 @@ public class UserInfo {
     @Column(name = "grade", nullable = false)
     private Integer grade;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    private ClassInfo classInfo;
-
     @Column(name = "student_number", nullable = false)
     private Integer studentNumber;
 
@@ -49,10 +51,6 @@ public class UserInfo {
 
     public void changeGrade(Integer grade) {
         this.grade = grade;
-    }
-
-    public void changeClassInfo(ClassInfo classInfo) {
-        this.classInfo = classInfo;
     }
 
     public void changeStudentNumber(Integer studentNumber) {

@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class GetAllStudentsByClass {
-
     public ClassInfoRepository classInfoRepository;
     public UserInfoRepository userInfoRepository;
     public UserRepository userRepository;

@@ -23,26 +23,29 @@ import org.hibernate.annotations.UpdateTimestamp;
 public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", unique = true, nullable = false)
+    @Column(unique = true, nullable = false)
     private Long id;
 
     @CreationTimestamp
     @JsonIgnore
-    @Column(name = "created_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @JsonIgnore
-    @Column(name = "updated_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "year", nullable = false)
+    @Column(nullable = false)
     private Integer year;
 
-    @Column(name = "grade", nullable = false)
+    @Column(nullable = false)
     private Integer grade;
 
-    @Column(name = "student_number", nullable = false)
+    @Column(nullable = false)
+    private Integer classNumber;
+
+    @Column(nullable = false)
     private Integer studentNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)

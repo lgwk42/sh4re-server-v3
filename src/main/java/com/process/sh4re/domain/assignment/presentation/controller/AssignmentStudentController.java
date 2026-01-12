@@ -3,6 +3,7 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 import com.process.sh4re.domain.assignment.application.data.student.FindAssignmentDetailedData;
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.usecase.student.FindAssignmentForStudentUseCase;
+import com.process.sh4re.domain.assignment.presentation.docs.controller.AssignmentStudentControllerDocument;
 import com.process.sh4re.domain.assignment.presentation.dto.student.FindAssignmentDetailedDto;
 import com.process.sh4re.domain.assignment.presentation.dto.student.FindUnitAssignmentsDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.student.FindAssignmentDetailedDtoMapper;
@@ -19,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/assignments")
 @RequiredArgsConstructor
-public class AssignmentStudentController {
+public class AssignmentStudentController implements AssignmentStudentControllerDocument {
     private final FindAssignmentForStudentUseCase findAssignmentForStudentUseCase;
 
     // 단원별 과제 전체 조회

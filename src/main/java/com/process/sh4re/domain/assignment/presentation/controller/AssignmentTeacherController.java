@@ -19,6 +19,7 @@ import com.process.sh4re.domain.assignment.application.usecase.teacher.groupassi
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.CreateTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.DeleteTestCaseForTeacherUseCase;
 import com.process.sh4re.domain.assignment.application.usecase.teacher.testcase.FixTestCaseForTeacherUseCase;
+import com.process.sh4re.domain.assignment.presentation.docs.controller.AssignmentTeacherControllerDocument;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.groupassignment.AssignAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.assignment.CreateAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.dto.teacher.groupassignment.FixAssignAssignmentDto;
@@ -44,7 +45,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/assignments")
 @RequiredArgsConstructor
-public class AssignmentTeacherController {
+public class AssignmentTeacherController implements AssignmentTeacherControllerDocument {
     private final CreateTestCaseForTeacherUseCase createTestCaseForTeacherUseCase;
     private final FixTestCaseForTeacherUseCase fixTestCaseForTeacherUseCase;
     private final DeleteTestCaseForTeacherUseCase deleteTestCaseForTeacherUseCase;

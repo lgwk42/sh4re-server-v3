@@ -6,6 +6,7 @@ import com.process.sh4re.domain.assignment.application.usecase.all.MakeFileAcces
 import com.process.sh4re.domain.assignment.application.usecase.all.PresignAssignmentUseCase;
 import com.process.sh4re.domain.assignment.presentation.dto.all.MakeFileAccessUrlDto;
 import com.process.sh4re.domain.assignment.presentation.dto.all.PresignAssignmentDto;
+import com.process.sh4re.domain.assignment.presentation.docs.controller.AssignmentAllControllerDocument;
 import com.process.sh4re.domain.assignment.presentation.mapper.all.MakeFileAccessUrlDtoMapper;
 import com.process.sh4re.domain.assignment.presentation.mapper.all.PresignAssignmentDtoMapper;
 import com.process.sh4re.domain.common.dto.ApiResponse;
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/assignments")
 @RequiredArgsConstructor
-public class AssignmentAllController {
+public class AssignmentAllController implements AssignmentAllControllerDocument {
     private final PresignAssignmentUseCase presignAssignmentUseCase;
     private final MakeFileAccessUrlUseCase makeFileAccessUrlUseCase;
 

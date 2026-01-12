@@ -28,7 +28,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @Tag(name = "Notice API", description = "공지사항 관련 API")
-public interface NoticeControllerDocs {
+public interface NoticeControllerDocument {
 
     @Operation(
             summary = "공지사항 목록 조회",

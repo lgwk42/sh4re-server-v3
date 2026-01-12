@@ -16,10 +16,10 @@ public class SubmitSubmissionDto {
             CodePileVo codePile,
             @Valid
             @JsonProperty("code_pieces")
-            CodePiecesVo.Vo codePieces,
+            CodePiecesVo codePieces,
             @Valid
             @JsonProperty("attached_files")
-            AttachedFilesVo.Vo attachedFiles,
+            AttachedFilesVo attachedFiles,
             Actor actor,
             Long id
     ) {

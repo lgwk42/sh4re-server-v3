@@ -14,18 +14,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 @RequiredArgsConstructor
 public class GetAllStudentsByClass {
-    public ClassInfoRepository classInfoRepository;
     public UserInfoRepository userInfoRepository;
     public UserRepository userRepository;
 
     public GetAllStudentsByClassData.Result execute(
         GetAllStudentsByClassData.Command command
     ) {
-        ClassInfo classInfo = classInfoRepository.findByYearAndGradeAndClassNumber(
-            command.year(), command.grade(), command.classNumber()
-        ).orElseThrow(ClassInfoNotFoundException::new);
-
-        List<UserInfo> userInfoList = userInfoRepository.findAllByClassInfo(classInfo);
+        List<UserInfo> userInfoList = userInfoRepository.findAllByClassNumber(command.classNumber());
         List<User> userList = userInfoList.stream().map(UserInfo::getUser).toList();
 
         return new GetAllStudentsByClassData.Result(userList);

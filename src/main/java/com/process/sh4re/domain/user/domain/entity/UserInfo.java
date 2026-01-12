@@ -56,6 +56,10 @@ public class UserInfo {
         this.grade = grade;
     }
 
+    public void changeClassNumber(Integer classNumber) {
+        this.classNumber = classNumber;
+    }
+
     public void changeStudentNumber(Integer studentNumber) {
         this.studentNumber = studentNumber;
     }

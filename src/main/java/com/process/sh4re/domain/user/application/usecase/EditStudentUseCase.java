@@ -3,13 +3,11 @@ package com.process.sh4re.domain.user.application.usecase;
 import com.process.sh4re.domain.user.exception.notfound.UserNotFoundException;
 import com.process.sh4re.domain.user.application.data.EditStudentData;
 import com.process.sh4re.domain.user.application.data.GetCurrentStudentInfoData;
-import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.policy.UserManagementPolicy;
 import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
-import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,8 +21,7 @@ public class EditStudentUseCase {
     private final UserRepository userRepository;
     private final UserInfoRepository userInfoRepository;
     private final UserManagementPolicy userManagementPolicy;
-    private final GetCurrentStudentInfoUseCase getCurrentClassPlacementUseCase;
-    private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
+    private final GetCurrentStudentInfoUseCase getCurrentStudentInfoUseCase;
 
     public EditStudentData.Result execute(EditStudentData.Command command) {
         userManagementPolicy.canWrite(command.actor());
@@ -38,30 +35,15 @@ public class EditStudentUseCase {
 
         userRepository.save(user);
 
-        UserInfo userInfo;
-        try {
-            GetCurrentStudentInfoData.Result classPlacementResult = getCurrentClassPlacementUseCase.execute(
-                GetCurrentStudentInfoData.Command.builder()
-                    .actor(command.actor())
-                    .build()
-            );
-            userInfo = classPlacementResult.userInfo();
-        } catch(ClassInfoNotFoundException e) {
-            userInfo = UserInfo.builder()
-                .user(user)
-                .year(LocalDateTime.now().getYear())
-                .build();
-
-        }
-
-        ClassInfo classInfo = getOrCreateClassInfoUseCase.execute(
-            new GetOrCreateClassInfoData.Command(
-                LocalDateTime.now().getYear(), command.grade(), command.classNumber()
-            )
-        ).classInfo();
+        GetCurrentStudentInfoData.Result classPlacementResult = getCurrentStudentInfoUseCase.execute(
+            GetCurrentStudentInfoData.Command.builder()
+                .actor(command.actor())
+                .build()
+        );
+        UserInfo userInfo = classPlacementResult.userInfo();
 
         userInfo.changeGrade(command.grade());
-        userInfo.changeClassInfo(classInfo);
+        userInfo.changeClassNumber(command.classNumber());
         userInfo.changeStudentNumber(command.studentNumber());
 
         userInfoRepository.save(userInfo);

@@ -5,8 +5,6 @@ import com.process.sh4re.domain.auth.application.mapper.SignUpDataMapper;
 import com.process.sh4re.domain.auth.policy.SignUpPolicy;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.school.repository.SchoolRepository;
-import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
-import com.process.sh4re.domain.user.application.usecase.GetOrCreateClassInfoUseCase;
 import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
 import com.process.sh4re.domain.user.repository.UserInfoRepository;
@@ -26,7 +24,6 @@ public class SignUpUseCase {
     private final SchoolRepository schoolRepository;
     private final SignUpPolicy signUpPolicy;
     private final PasswordEncoder passwordEncoder;
-    private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
 
     // 회원가입
     @Transactional
@@ -46,17 +43,9 @@ public class SignUpUseCase {
 
         userRepository.save(user);
 
-        ClassInfo classInfo = getOrCreateClassInfoUseCase.execute(
-            GetOrCreateClassInfoData.Command.builder()
-                .year(LocalDateTime.now().getYear())
-                .grade(command.grade())
-                .classNumber(command.classNumber())
-                .build()
-        ).classInfo();
-
         UserInfo userInfo = UserInfo.builder()
             .grade(command.grade())
-            .classInfo(classInfo)
+            .classNumber(command.classNumber())
             .studentNumber(command.studentNumber())
             .user(user)
             .year(LocalDateTime.now().getYear())

@@ -34,7 +34,7 @@ public class SubmitSubmissionUseCase {
         GroupAssignment groupAssignment = groupAssignmentRepository.findById(command.id())
                 .orElseThrow(GroupAssignmentNotFoundException::new);
 
-        Integer grade = groupAssignment.getGroup().getSubject().getGrade();
+        Integer grade = groupAssignment.getGroup().getGrade();
 
         UserInfo userInfo = userInfoRepository.findByUser_IdAndGrade(command.actor().userId(), grade)
                 .orElseThrow(UserInfoNotFoundException::new);

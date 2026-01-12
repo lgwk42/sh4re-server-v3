@@ -15,7 +15,7 @@ public class GetUserProfileDataMapper {
             .email(user.getEmail())
             .name(user.getName())
             .grade(userInfo.getGrade())
-            .classNumber(userInfo.getClassInfo().getClassNumber())
+            .classNumber(userInfo.getClassNumber())
             .studentNumber(userInfo.getStudentNumber())
             .admissionYear(user.getAdmissionYear())
             .role(user.getRole())

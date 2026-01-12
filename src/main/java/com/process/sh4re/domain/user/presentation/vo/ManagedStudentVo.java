@@ -22,7 +22,7 @@ public record ManagedStudentVo(
             .email(user.getEmail())
             .name(user.getName())
             .grade(userInfo.getGrade())
-            .classNumber(userInfo.getClassInfo().getClassNumber())
+            .classNumber(userInfo.getClassNumber())
             .studentNumber(userInfo.getStudentNumber())
             .build();
     }

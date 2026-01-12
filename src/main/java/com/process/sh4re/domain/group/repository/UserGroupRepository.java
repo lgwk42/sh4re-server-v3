@@ -2,6 +2,8 @@ package com.process.sh4re.domain.group.repository;
 
 import com.process.sh4re.domain.group.domain.entity.UserGroup;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -39,4 +41,18 @@ public interface UserGroupRepository extends JpaRepository<UserGroup, Long> {
     // (옵션) User의 계정 ID(User_Id)로 가입된 그룹들을 찾고 싶을 경우를 위해 유지
     // develop 브랜치의 의도를 살리되, 1명이 여러 그룹에 속할 수 있으므로 List로 변경
     List<UserGroup> findAllByUserInfo_User_Id(Long userId);
+
+    boolean existsByGroup_Id(Long groupId);
+
+    @Query("""
+        SELECT e
+        FROM UserGroup e
+        WHERE e.group.id = :groupId
+          AND e.userInfo.user.id = :userId
+    """)
+    Optional<UserGroup> findByGroupIdAndUserId(
+            @Param("groupId") Long groupId,
+            @Param("userId") Long userId
+    );
+
 }

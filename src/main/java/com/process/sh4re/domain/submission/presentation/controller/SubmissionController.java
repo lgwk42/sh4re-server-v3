@@ -6,6 +6,7 @@ import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData
 import com.process.sh4re.domain.submission.application.usecase.CancelSubmissionUseCase;
 import com.process.sh4re.domain.submission.application.usecase.FindSubmissionUseCase;
 import com.process.sh4re.domain.submission.application.usecase.SubmitSubmissionUseCase;
+import com.process.sh4re.domain.submission.presentation.docs.controller.SubmissionControllerDocument;
 import com.process.sh4re.domain.submission.presentation.dto.CancelSubmissionDto;
 import com.process.sh4re.domain.submission.presentation.dto.FindSubmissionDto;
 import com.process.sh4re.domain.submission.presentation.dto.SubmitSubmissionDto;
@@ -25,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/submissions")
-public class SubmissionController {
+public class SubmissionController implements SubmissionControllerDocument {
     private final SubmitSubmissionUseCase submitSubmissionUseCase;
     private final FindSubmissionUseCase findSubmissionUseCase;
     private final CancelSubmissionUseCase cancelSubmissionUseCase;

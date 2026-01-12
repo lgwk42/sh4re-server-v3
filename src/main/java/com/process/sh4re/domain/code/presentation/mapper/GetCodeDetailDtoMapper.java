@@ -33,7 +33,6 @@ public class GetCodeDetailDtoMapper {
     private AuthorVo toAuthorVo(GetCodeDetailData.AuthorInfo authorInfo) {
         return AuthorVo.builder()
                 .name(authorInfo.name())
-                .profileUrl(authorInfo.profileUrl())
                 .build();
     }
 
@@ -58,7 +57,6 @@ public class GetCodeDetailDtoMapper {
         return CommentAuthorVo.builder()
                 .id(authorInfo.id())
                 .name(authorInfo.name())
-                .profileUrl(authorInfo.profileUrl())
                 .build();
     }
 

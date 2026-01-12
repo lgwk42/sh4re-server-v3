@@ -8,9 +8,7 @@ public class CreateSubjectData {
     public record Command(
             Actor actor,
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
     }
 
@@ -18,9 +16,7 @@ public class CreateSubjectData {
     public record Result(
             Long id,
             String name,
-            String description,
-            Integer year,
-            Integer grade
+            String description
     ) {
     }
 }

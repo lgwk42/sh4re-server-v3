@@ -3,6 +3,7 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindStudentAssignmentData;
 import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
+import com.process.sh4re.domain.assignment.presentation.docs.controller.DashBoardControllerDocument;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.FindStudentAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.legacy.FindStudentAssignmentDtoMapper;
 import com.process.sh4re.domain.assignment.vo.legacy.AssignmentsVo;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/dashboard")
 @RequiredArgsConstructor
-public class DashBoardController {
+public class DashBoardController implements DashBoardControllerDocument {
     private final FindDashboardClassesUseCase findDashboardClassesUseCase;
     private final FindDashboardClassUseCase findDashboardClassUseCase;
     private final FindAssignmentsStudentsUseCase findAssignmentsStudentsUseCase;

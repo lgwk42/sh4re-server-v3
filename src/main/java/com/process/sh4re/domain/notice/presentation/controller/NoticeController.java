@@ -15,6 +15,7 @@ import com.process.sh4re.domain.notice.application.usecase.GetAllNoticesUseCase;
 import com.process.sh4re.domain.notice.application.usecase.GetNoticeUseCase;
 import com.process.sh4re.domain.notice.application.usecase.IssueNoticeFilePresignUseCase;
 import com.process.sh4re.domain.notice.application.usecase.UpdateNoticeUseCase;
+import com.process.sh4re.domain.notice.presentation.docs.controller.NoticeControllerDocument;
 import com.process.sh4re.domain.notice.presentation.dto.CreateNoticeDto;
 import com.process.sh4re.domain.notice.presentation.dto.GetNoticeFileAccessDto;
 import com.process.sh4re.domain.notice.presentation.dto.GetAllNoticesDto;
@@ -42,7 +43,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/notices")
 @RequiredArgsConstructor
-public class NoticeController {
+public class NoticeController implements NoticeControllerDocument {
     private final GetAllNoticesUseCase getAllNoticesUseCase;
     private final GetNoticeUseCase getNoticeUseCase;
     private final GetNoticeFileAccessUseCase getNoticeFileAccessUseCase;

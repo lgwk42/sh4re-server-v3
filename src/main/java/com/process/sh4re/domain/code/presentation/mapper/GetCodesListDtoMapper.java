@@ -16,6 +16,8 @@ public class GetCodesListDtoMapper {
                 .codes(result.codes().stream()
                         .map(this::toCodeVo)
                         .collect(Collectors.toList()))
+                .hasNext(result.hasNext())
+                .lastId(result.lastId())
                 .build();
     }
 
@@ -38,7 +40,6 @@ public class GetCodesListDtoMapper {
         return AuthorVo.builder()
                 .id(authorResult.id())
                 .name(authorResult.name())
-                .profileUrl(authorResult.profileUrl())
                 .build();
     }
 

@@ -8,10 +8,14 @@ import lombok.Builder;
 
 import java.util.List;
 
-public class TestCasesVo {
+@Builder
+public record TestCasesVo(
+        @JsonProperty("test_cases")
+        @NotEmpty(message = "테스트케이스 목록은 비어 있을 수 없습니다.")
+        List<TestCase> testCases
+) {
         @Builder
         public record TestCase(
-                @NotNull(message = "테스트케이스 ID는 필수입니다.")
                 Long id,
 
                 @NotBlank(message = "입력값은 필수입니다.")
@@ -23,14 +27,5 @@ public class TestCasesVo {
                 @JsonProperty("is_public")
                 @NotNull(message = "공개 여부는 필수입니다.")
                 Boolean isPublic
-        ) {
-        }
-
-        @Builder
-        public record Vo(
-                @JsonProperty("test_cases")
-                @NotEmpty(message = "테스트케이스 목록은 비어 있을 수 없습니다.")
-                List<TestCase> testCases
-        ) {
-        }
+        ) {}
 }

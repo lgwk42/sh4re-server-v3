@@ -1,16 +1,14 @@
 package com.process.sh4re.domain.user.repository;
 
-import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
-import java.util.List;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-
+/**
+ * @deprecated Methods moved to {@link UserInfoRepository}. Keep this shim temporarily
+ * for backwards compatibility; remove after migration is confirmed.
+ */
 @Repository
-public interface StudentInfoRepository extends JpaRepository<StudentInfo, Long> {
-
-    List<StudentInfo> findAllByUser_Id(Long userId);
-
-    List<StudentInfo> findAllByClassInfo(ClassInfo classInfo);
+@Deprecated
+public interface StudentInfoRepository extends JpaRepository<UserInfo, Long> {
 }

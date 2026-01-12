@@ -35,7 +35,7 @@ public class GetAllStudentsUseCase {
                     new GetCurrentStudentInfoData.Command(
                         new Actor(u.getId(), u.getRole())
                     )
-                ).studentInfo()
+                ).userInfo()
             ))
             .toList();
 

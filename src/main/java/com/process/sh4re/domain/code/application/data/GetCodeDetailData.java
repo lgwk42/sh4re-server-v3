@@ -33,8 +33,7 @@ public class GetCodeDetailData {
 
     @Builder
     public record AuthorInfo(
-            String name,
-            String profileUrl
+            String name
     ) {
     }
 
@@ -58,8 +57,7 @@ public class GetCodeDetailData {
     @Builder
     public record CommentAuthorInfo(
             Long id,
-            String name,
-            String profileUrl
+            String name
     ) {
     }
 }

@@ -5,13 +5,9 @@ import com.process.sh4re.domain.auth.application.mapper.SignUpDataMapper;
 import com.process.sh4re.domain.auth.policy.SignUpPolicy;
 import com.process.sh4re.domain.school.domain.School;
 import com.process.sh4re.domain.school.repository.SchoolRepository;
-import com.process.sh4re.domain.user.application.data.GetOrCreateClassInfoData;
-import com.process.sh4re.domain.user.application.usecase.GetOrCreateClassInfoUseCase;
-import com.process.sh4re.domain.user.domain.entity.ClassInfo;
-import com.process.sh4re.domain.user.domain.entity.StudentInfo;
+import com.process.sh4re.domain.user.domain.entity.UserInfo;
 import com.process.sh4re.domain.user.domain.entity.User;
-import com.process.sh4re.domain.user.repository.ClassInfoRepository;
-import com.process.sh4re.domain.user.repository.StudentInfoRepository;
+import com.process.sh4re.domain.user.repository.UserInfoRepository;
 import com.process.sh4re.domain.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -24,11 +20,10 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class SignUpUseCase {
     private final UserRepository userRepository;
-    private final StudentInfoRepository studentInfoRepository;
+    private final UserInfoRepository userInfoRepository;
     private final SchoolRepository schoolRepository;
     private final SignUpPolicy signUpPolicy;
     private final PasswordEncoder passwordEncoder;
-    private final GetOrCreateClassInfoUseCase getOrCreateClassInfoUseCase;
 
     // 회원가입
     @Transactional
@@ -48,23 +43,15 @@ public class SignUpUseCase {
 
         userRepository.save(user);
 
-        ClassInfo classInfo = getOrCreateClassInfoUseCase.execute(
-            GetOrCreateClassInfoData.Command.builder()
-                .year(LocalDateTime.now().getYear())
-                .grade(command.grade())
-                .classNumber(command.classNumber())
-                .build()
-        ).classInfo();
-
-        StudentInfo studentInfo = StudentInfo.builder()
+        UserInfo userInfo = UserInfo.builder()
             .grade(command.grade())
-            .classInfo(classInfo)
+            .classNumber(command.classNumber())
             .studentNumber(command.studentNumber())
             .user(user)
             .year(LocalDateTime.now().getYear())
             .build();
 
-        studentInfoRepository.save(studentInfo);
+        userInfoRepository.save(userInfo);
 
         return SignUpDataMapper.toResult(user);
     }

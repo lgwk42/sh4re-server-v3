@@ -9,6 +9,7 @@ import com.process.sh4re.domain.user.application.data.RegisterStudentData;
 import com.process.sh4re.domain.user.application.usecase.EditStudentUseCase;
 import com.process.sh4re.domain.user.application.usecase.GetAllStudentsUseCase;
 import com.process.sh4re.domain.user.application.usecase.RegisterStudentUseCase;
+import com.process.sh4re.domain.user.presentation.docs.controller.UserManagementControllerDocument;
 import com.process.sh4re.domain.user.presentation.dto.EditStudentDto;
 import com.process.sh4re.domain.user.presentation.dto.GetAllStudentsDto;
 import com.process.sh4re.domain.user.presentation.dto.RegisterStudentDto;
@@ -28,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/users/management")
 @RequiredArgsConstructor
-public class UserManagementController {
+public class UserManagementController implements UserManagementControllerDocument {
 
     private final GetAllStudentsUseCase getAllStudentsUseCase;
     private final RegisterStudentUseCase registerStudentUseCase;

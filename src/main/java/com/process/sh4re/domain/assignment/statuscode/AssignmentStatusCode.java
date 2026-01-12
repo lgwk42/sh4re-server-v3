@@ -12,6 +12,7 @@ public enum AssignmentStatusCode implements StatusCode {
     WRONG_FILE_SIZE("WRONG_FILE_SIZE", "잘못된 파일 크기입니다.", ErrorCategory.BAD_REQUEST),
 
     // 403
+    NO_AUTHORITY_FOR_ASSIGNMENT("NO_AUTHORITY_FOR_ASSIGNMENT", "과제를 수정할 권한이 없습니다.", ErrorCategory.FORBIDDEN),
     NOT_PROPER_ROLE("NOT_PROPER_ROLE", "적절하지 않은 역할입니다.", ErrorCategory.FORBIDDEN),
 
     // 404

@@ -23,27 +23,19 @@ public class SubjectAccessPolicy {
         }
     }
 
-    // 교사이면서 해당 과목을 생성한 사용자만 수정/삭제 가능
+    // 교사면(소유자 여부와 상관없이) 과목을 수정/삭제할 수 있음
     public void assertCanModify(Actor actor, Subject subject) {
-        if (!actor.isTeacher() || !subject.isOwnedBy(actor.userId())) {
+        if (!actor.isTeacher()) {
             throw new SubjectAccessDeniedException();
         }
     }
 
-    // Actor가 조회 가능한 과목 목록 반환 (교사: 자신이 생성한 과목, 학생: 자신이 속한 과목)
+    // Actor가 조회 가능한 과목 목록 반환 (교사: 모든 과목, 학생: 자신이 속한 과목)
     public List<Subject> getAccessibleSubjects(Actor actor) {
         if (actor.isTeacher()) {
-            return subjectRepository.findAllByTeacherId(actor.userId());
+            return subjectRepository.findAll();
         } else {
             return subjectRepository.findAllByStudentId(actor.userId());
-        }
-    }
-
-    public List<Subject> getAccessibleSubjectsWithYear(Actor actor, Integer year) {
-        if (actor.isTeacher()) {
-            return subjectRepository.findAllByTeacherIdAndYear(actor.userId(), year);
-        } else {
-            return subjectRepository.findAllByStudentIdAndYear(actor.userId(), year);
         }
     }
 }

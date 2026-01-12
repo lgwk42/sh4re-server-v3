@@ -37,11 +37,11 @@ public class CreateCodeDto {
 
     @Builder
     public record Response(
+            @JsonProperty("subject_id")
+            Long subjectId,
             Long id,
             String title,
             String language,
-            String description,
-            @JsonProperty("subject_id")
-            Long subjectId
+            String description
     ) {}
 }

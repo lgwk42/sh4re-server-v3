@@ -1,0 +1,47 @@
+package com.process.sh4re.domain.group.repository;
+
+import com.process.sh4re.domain.group.domain.entity.Group;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface GroupRepository extends JpaRepository<Group, Long> {
+
+    // N+1 문제 해결: JOIN FETCH로 Subject 함께 조회
+    @Query("SELECT g FROM Group g " +
+           "LEFT JOIN FETCH g.subject " +
+           "WHERE g.subject.id = :subjectId")
+    List<Group> findAllBySubjectId(@Param("subjectId") Long subjectId);
+
+    // 교사별 그룹 조회 (년도/학년 필터) - Subject JOIN 제거하여 성능 개선
+    @Query("SELECT g FROM Group g " +
+           "LEFT JOIN FETCH g.subject s " +
+           "WHERE s.teacher.id = :teacherId " +
+           "AND (:year IS NULL OR g.year = :year) " +
+           "AND (:grade IS NULL OR g.grade = :grade) " +
+           "ORDER BY g.createdAt DESC")
+    List<Group> findAllByTeacherIdAndYearAndGrade(
+            @Param("teacherId") Long teacherId,
+            @Param("year") Integer year,
+            @Param("grade") Integer grade
+    );
+
+    // 학생별 그룹 조회 (년도/학년 필터) - Subject JOIN 제거하여 성능 개선
+    @Query("SELECT DISTINCT g FROM UserGroup ug " +
+           "JOIN ug.group g " +
+           "LEFT JOIN FETCH g.subject s " +
+           "JOIN ug.userInfo ui " +
+           "WHERE ui.user.id = :studentId " +
+           "AND (:year IS NULL OR g.year = :year) " +
+           "AND (:grade IS NULL OR g.grade = :grade) " +
+           "ORDER BY g.createdAt DESC")
+    List<Group> findAllByStudentIdAndYearAndGrade(
+            @Param("studentId") Long studentId,
+            @Param("year") Integer year,
+            @Param("grade") Integer grade
+    );
+}

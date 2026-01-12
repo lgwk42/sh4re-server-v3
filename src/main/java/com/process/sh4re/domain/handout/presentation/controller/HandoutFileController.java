@@ -5,6 +5,7 @@ import com.process.sh4re.domain.handout.application.data.CreateHandoutFilePresig
 import com.process.sh4re.domain.handout.application.data.GetHandoutFileAccessData;
 import com.process.sh4re.domain.handout.application.usecase.CreateHandoutFilePresignUseCase;
 import com.process.sh4re.domain.handout.application.usecase.GetHandoutFileAccessUseCase;
+import com.process.sh4re.domain.handout.presentation.docs.controller.HandoutFileControllerDocument;
 import com.process.sh4re.domain.handout.presentation.dto.CreateHandoutFilePresignDto;
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto;
 import com.process.sh4re.domain.handout.presentation.dto.GetHandoutFileAccessDto.Response;
@@ -19,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/handouts/files")
 @RequiredArgsConstructor
-public class HandoutFileController {
+public class HandoutFileController implements HandoutFileControllerDocument {
     private final CreateHandoutFilePresignUseCase createHandoutFilePresignUseCase;
     private final GetHandoutFileAccessUseCase getHandoutFileAccessUseCase;
     private final CreateHandoutFilePresignDtoMapper createHandoutFilePresignDtoMapper;

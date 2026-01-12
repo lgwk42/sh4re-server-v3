@@ -3,6 +3,7 @@ package com.process.sh4re.domain.handout.presentation.controller;
 import com.process.sh4re.domain.common.dto.ApiResponse;
 import com.process.sh4re.domain.handout.application.data.*;
 import com.process.sh4re.domain.handout.application.usecase.*;
+import com.process.sh4re.domain.handout.presentation.docs.controller.HandoutControllerDocument;
 import com.process.sh4re.domain.handout.presentation.dto.*;
 import com.process.sh4re.domain.handout.presentation.dto.UpdateHandoutDto.Response;
 import com.process.sh4re.domain.handout.presentation.mapper.*;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/handouts")
 @RequiredArgsConstructor
-public class HandoutController {
+public class HandoutController implements HandoutControllerDocument {
     private final CreateHandoutUseCase createHandoutUseCase;
     private final UpdateHandoutUseCase updateHandoutUseCase;
     private final GetHandoutsListUseCase getHandoutsListUseCase;

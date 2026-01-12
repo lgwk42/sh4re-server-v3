@@ -20,7 +20,7 @@ public class PresignAssignmentUseCase {
 
     // 과제 업로드
     @Transactional
-    public PresignAssignmentData.Result presignAssignment(PresignAssignmentData.Command command) {
+    public PresignAssignmentData.Result execute(PresignAssignmentData.Command command) {
         fileUploadPolicy.check(command);
 
         // S3 Presigned URL 생성

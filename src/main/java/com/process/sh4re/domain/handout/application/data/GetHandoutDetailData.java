@@ -30,7 +30,6 @@ public class GetHandoutDetailData {
     public record SubjectInfo(
             Long id,
             String name,
-            Integer grade,
             Integer classNumber
     ) {}
 

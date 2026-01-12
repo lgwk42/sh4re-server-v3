@@ -1,0 +1,25 @@
+package com.process.sh4re.domain.submission.application.data;
+
+import com.process.sh4re.domain.assignment.vo.AttachedFilesVo;
+import com.process.sh4re.domain.assignment.vo.CodePiecesVo;
+import com.process.sh4re.domain.assignment.vo.CodePileVo;
+import com.process.sh4re.domain.auth.domain.actor.Actor;
+import lombok.Builder;
+
+public class SubmitSubmissionData {
+    @Builder
+    public record Command(
+            CodePileVo codePile,
+            CodePiecesVo codePieces,
+            AttachedFilesVo attachedFiles,
+            Actor actor,
+            Long id
+    ) {
+    }
+
+    @Builder
+    public record Result(
+            Long id
+    ) {
+    }
+}

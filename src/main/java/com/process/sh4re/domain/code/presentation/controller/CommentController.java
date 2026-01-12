@@ -8,6 +8,7 @@ import com.process.sh4re.domain.code.application.data.UpdateCommentData;
 import com.process.sh4re.domain.code.application.usecase.CreateCommentUseCase;
 import com.process.sh4re.domain.code.application.usecase.DeleteCommentUseCase;
 import com.process.sh4re.domain.code.application.usecase.UpdateCommentUseCase;
+import com.process.sh4re.domain.code.presentation.docs.controller.CommentControllerDocument;
 import com.process.sh4re.domain.code.presentation.dto.CreateCommentDto;
 import com.process.sh4re.domain.code.presentation.dto.DeleteCommentDto;
 import com.process.sh4re.domain.code.presentation.dto.UpdateCommentDto;
@@ -25,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/comments")
 @RequiredArgsConstructor
-public class CommentController {
+public class CommentController implements CommentControllerDocument {
     private final CreateCommentUseCase createCommentUseCase;
     private final CreateCommentDtoMapper createCommentDtoMapper;
     private final UpdateCommentUseCase updateCommentUseCase;

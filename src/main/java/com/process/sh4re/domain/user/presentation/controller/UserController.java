@@ -11,6 +11,7 @@ import com.process.sh4re.domain.user.application.usecase.ChangeThemeUseCase;
 import com.process.sh4re.domain.user.application.usecase.GetMyProfileUseCase;
 import com.process.sh4re.domain.user.application.usecase.GetUserProfileUseCase;
 import com.process.sh4re.domain.user.application.usecase.WithdrawUserUseCase;
+import com.process.sh4re.domain.user.presentation.docs.controller.UserControllerDocument;
 import com.process.sh4re.domain.user.presentation.dto.ChangeThemeDto;
 import com.process.sh4re.domain.user.presentation.dto.GetMyProfileDto;
 import com.process.sh4re.domain.user.presentation.dto.GetUserProfileDto;
@@ -33,7 +34,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserControllerDocument {
     private final ChangeThemeUseCase changeThemeUseCase;
     private final GetMyProfileUseCase getMyProfileUseCase;
     private final GetUserProfileUseCase getUserProfileUseCase;

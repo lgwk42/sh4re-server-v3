@@ -38,4 +38,5 @@ out/
 /.env
 
 CLAUDE.md
+AGENTS.md
 .DS_STORE

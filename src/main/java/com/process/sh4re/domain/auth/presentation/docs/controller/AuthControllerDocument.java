@@ -31,6 +31,7 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
@@ -65,7 +66,7 @@ public interface AuthControllerDocument {
                     content = @Content(schema = @Schema(implementation = SignInRequestDoc.class))
             )
             SignInDto.Request request,
-            @Parameter(hidden = true) javax.servlet.http.HttpServletResponse response
+            @Parameter(hidden = true) HttpServletResponse response
     );
 
     @Operation(summary = "로그아웃", description = "로그아웃을 수행합니다.")

@@ -7,6 +7,7 @@ import com.process.sh4re.domain.unit.application.usecase.CreateUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.DeleteUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FindUnitUseCase;
 import com.process.sh4re.domain.unit.application.usecase.FixUnitUseCase;
+import com.process.sh4re.domain.unit.presentation.docs.controller.UnitControllerDocument;
 import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto;
 import com.process.sh4re.domain.unit.presentation.dto.CreateUnitDto.Response;
 import com.process.sh4re.domain.unit.presentation.dto.FixUnitDto;
@@ -23,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/units")
 @RequiredArgsConstructor
-public class UnitController {
+public class UnitController implements UnitControllerDocument {
     private final CreateUnitUseCase createUnitUseCase;
     private final FixUnitUseCase fixUnitUseCase;
     private final DeleteUnitUseCase deleteUnitUseCase;

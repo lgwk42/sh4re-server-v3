@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.auth.application.data.VerifyTokenForResetPasswordData;
+import com.process.sh4re.domain.auth.application.data.VerifyTokenForResetPasswordCommand;
 import jakarta.validation.constraints.NotBlank;
 
 public class VerifyTokenForResetPasswordDto {
@@ -14,8 +14,8 @@ public class VerifyTokenForResetPasswordDto {
             @NotBlank(message = "토큰은 필수 입력값입니다.")
             String token
     ) {
-        public VerifyTokenForResetPasswordData.Command toCommand() {
-            return VerifyTokenForResetPasswordData.Command.builder()
+        public VerifyTokenForResetPasswordCommand toCommand() {
+            return VerifyTokenForResetPasswordCommand.builder()
                     .email(email)
                     .newPassword(newPassword)
                     .token(token)

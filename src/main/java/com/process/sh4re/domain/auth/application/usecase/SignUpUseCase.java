@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
-import com.process.sh4re.domain.auth.application.data.SignUpData;
+import com.process.sh4re.domain.auth.application.data.SignUpCommand;
+import com.process.sh4re.domain.auth.application.data.SignUpResult;
 import com.process.sh4re.domain.auth.application.mapper.SignUpDataMapper;
 import com.process.sh4re.domain.auth.policy.SignUpPolicy;
 import com.process.sh4re.domain.school.domain.School;
@@ -27,7 +28,7 @@ public class SignUpUseCase {
 
     // 회원가입
     @Transactional
-    public SignUpData.Result signUp(SignUpData.Command command) {
+    public SignUpResult signUp(SignUpCommand command) {
         signUpPolicy.verify(command);
 
         School school = schoolRepository.findAll().get(0);

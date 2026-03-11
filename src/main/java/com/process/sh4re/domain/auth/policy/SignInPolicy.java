@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.policy;
 
-import com.process.sh4re.domain.auth.application.data.SignInData;
+import com.process.sh4re.domain.auth.application.data.SignInCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -10,7 +10,7 @@ public class SignInPolicy {
     private final UsernamePolicy usernamePolicy;
     private final PasswordPolicy passwordPolicy;
 
-    public void verify(SignInData.Command command) {
+    public void verify(SignInCommand command) {
         usernamePolicy.verifyForm(command.username());
         passwordPolicy.verifyForm(command.password());
 

@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
-import com.process.sh4re.domain.auth.application.data.SendEmailData;
+import com.process.sh4re.domain.auth.application.data.SendEmailCommand;
 import jakarta.validation.constraints.NotBlank;
 
 public class SendEmailDto {
@@ -8,8 +8,8 @@ public class SendEmailDto {
             @NotBlank(message = "이메일은 필수 입력값 입니다.")
             String email
     ) {
-        public SendEmailData.Command toCommand() {
-            return SendEmailData.Command.builder()
+        public SendEmailCommand toCommand() {
+            return SendEmailCommand.builder()
                     .email(email)
                     .build();
         }

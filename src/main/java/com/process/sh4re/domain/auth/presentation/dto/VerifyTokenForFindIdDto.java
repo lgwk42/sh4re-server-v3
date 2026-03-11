@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
-import com.process.sh4re.domain.auth.application.data.VerifyTokenForFindIdData;
+import com.process.sh4re.domain.auth.application.data.VerifyTokenForFindIdCommand;
 import jakarta.validation.constraints.NotBlank;
 
 public class VerifyTokenForFindIdDto {
@@ -10,8 +10,8 @@ public class VerifyTokenForFindIdDto {
             @NotBlank(message = "토큰은 필수 입력값입니다.")
             String token
     ) {
-        public VerifyTokenForFindIdData.Command toCommand() {
-            return VerifyTokenForFindIdData.Command.builder()
+        public VerifyTokenForFindIdCommand toCommand() {
+            return VerifyTokenForFindIdCommand.builder()
                     .email(email)
                     .token(token)
                     .build();

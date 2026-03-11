@@ -1,7 +1,7 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.process.sh4re.domain.auth.application.data.SignUpData;
+import com.process.sh4re.domain.auth.application.data.SignUpCommand;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -25,8 +25,8 @@ public class SignUpDto {
         @NotNull(message = "학번은 필수 입력값입니다.")
         Integer studentNumber
     ) {
-        public SignUpData.Command toCommand() {
-            return SignUpData.Command.builder()
+        public SignUpCommand toCommand() {
+            return SignUpCommand.builder()
                     .username(username)
                     .password(password)
                     .email(email)

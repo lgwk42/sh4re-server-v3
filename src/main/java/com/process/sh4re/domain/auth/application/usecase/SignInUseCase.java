@@ -1,6 +1,7 @@
 package com.process.sh4re.domain.auth.application.usecase;
 
-import com.process.sh4re.domain.auth.application.data.SignInData;
+import com.process.sh4re.domain.auth.application.data.SignInCommand;
+import com.process.sh4re.domain.auth.application.data.SignInResult;
 import com.process.sh4re.domain.auth.exception.unauthorized.InvalidCredentialsException;
 import com.process.sh4re.domain.auth.infrastructure.security.jwt.JwtTokenProvider;
 import com.process.sh4re.domain.auth.policy.SignInPolicy;
@@ -21,7 +22,7 @@ public class SignInUseCase {
     private final JwtTokenProvider jwtTokenProvider;
 
     // 로그인
-    public SignInData.Result signIn(SignInData.Command command) {
+    public SignInResult signIn(SignInCommand command) {
         signInPolicy.verify(command);
 
         String tenantId = TenantContext.get();
@@ -32,7 +33,7 @@ public class SignInUseCase {
         String accessToken = jwtTokenProvider.generateAccessToken(user, tenantId);
         String refreshToken = jwtTokenProvider.generateRefreshToken(user, tenantId);
 
-        return SignInData.Result.builder()
+        return SignInResult.builder()
                 .id(user.getId())
                 .username(user.getUsername())
                 .email(user.getEmail())

@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.presentation.dto;
 
-import com.process.sh4re.domain.auth.application.data.SignInData;
+import com.process.sh4re.domain.auth.application.data.SignInCommand;
 import com.process.sh4re.domain.user.domain.enums.Role;
 import com.process.sh4re.domain.user.domain.enums.Theme;
 import jakarta.validation.constraints.NotNull;
@@ -13,8 +13,8 @@ public class SignInDto {
             @NotNull(message = "비밀번호는 필수 입력값입니다.")
             String password
     ) {
-        public SignInData.Command toCommand() {
-            return SignInData.Command.builder()
+        public SignInCommand toCommand() {
+            return SignInCommand.builder()
                     .username(username)
                     .password(password)
                     .build();

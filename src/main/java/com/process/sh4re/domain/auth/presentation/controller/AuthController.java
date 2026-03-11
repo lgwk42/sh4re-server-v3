@@ -35,8 +35,8 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> signUp(
         @Valid @RequestBody SignUpDto.Request request
     ) {
-        SignUpData.Command command = request.toCommand();
-        SignUpData.Result result = signUpUseCase.signUp(command);
+        SignUpCommand command = request.toCommand();
+        SignUpResult result = signUpUseCase.signUp(command);
 
         return ApiResponse.success("회원가입을 완료했습니다.", HttpStatus.CREATED);
     }
@@ -46,8 +46,8 @@ public class AuthController implements AuthControllerDocument {
             @Valid @RequestBody SignInDto.Request request,
             HttpServletResponse response
     ) {
-        SignInData.Command command = request.toCommand();
-        SignInData.Result result = signInUseCase.signIn(command);
+        SignInCommand command = request.toCommand();
+        SignInResult result = signInUseCase.signIn(command);
 
         Cookie accessCookie = cookieFactory.accessToken(result.accessToken());
         Cookie refreshCookie = cookieFactory.refreshToken(result.refreshToken());
@@ -73,7 +73,7 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> sendEmailForResetPassword(
             @Valid @RequestBody SendEmailDto.Request request
     ) {
-        SendEmailData.Command command = request.toCommand();
+        SendEmailCommand command = request.toCommand();
 
         resetPasswordUseCase.sendEmailForResetPassword(command);
 
@@ -84,7 +84,7 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> verifyTokenForResetPassword(
             @Valid @RequestBody VerifyTokenForResetPasswordDto.Request request
     ) {
-        VerifyTokenForResetPasswordData.Command command = request.toCommand();
+        VerifyTokenForResetPasswordCommand command = request.toCommand();
 
         resetPasswordUseCase.verifyTokenForResetPassword(command);
 
@@ -95,7 +95,7 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> sendEmailForFindId(
             @Valid @RequestBody SendEmailDto.Request request
     ) {
-        SendEmailData.Command command = request.toCommand();
+        SendEmailCommand command = request.toCommand();
 
         findIdUseCase.sendEmailForFindId(command);
 
@@ -106,7 +106,7 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> verifyCodeForFindId(
             @Valid @RequestBody VerifyCodeForFindIdDto.Request request
     ) {
-        VerifyCodeForFindIdData.Command command = request.toCommand();
+        VerifyCodeForFindIdCommand command = request.toCommand();
 
         findIdUseCase.verifyCodeForFindId(command);
 
@@ -117,7 +117,7 @@ public class AuthController implements AuthControllerDocument {
     public ResponseEntity<ApiResponse<Void>> verifyTokenForFindId(
             @Valid @RequestBody VerifyTokenForFindIdDto.Request request
     ) {
-        VerifyTokenForFindIdData.Command command = request.toCommand();
+        VerifyTokenForFindIdCommand command = request.toCommand();
 
         findIdUseCase.verifyTokenForFindId(command);
 

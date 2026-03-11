@@ -3,7 +3,7 @@ package com.process.sh4re.domain.submission.application.usecase;
 import com.process.sh4re.domain.assignment.exception.notfound.GroupAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.submission.application.data.SubmitSubmissionData;
-import com.process.sh4re.domain.assignment.domain.entity.*;
+import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
 import com.process.sh4re.domain.submission.application.mapper.SubmitSubmissionDataMapper;
 import com.process.sh4re.domain.submission.domain.entity.Submission;

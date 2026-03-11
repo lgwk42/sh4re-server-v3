@@ -2,7 +2,11 @@ package com.process.sh4re.domain.assignment.presentation.controller;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.process.sh4re.domain.assignment.application.data.legacy.FindStudentAssignmentData;
-import com.process.sh4re.domain.assignment.application.usecase.legacy.*;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FindAssignmentsStudentsUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FindDashboardClassUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FindDashboardClassesUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FindStudentAssignmentUseCase;
+import com.process.sh4re.domain.assignment.application.usecase.legacy.FindStudentsAssignmentsUseCase;
 import com.process.sh4re.domain.assignment.presentation.docs.controller.DashBoardControllerDocument;
 import com.process.sh4re.domain.assignment.presentation.dto.legacy.FindStudentAssignmentDto;
 import com.process.sh4re.domain.assignment.presentation.mapper.legacy.FindStudentAssignmentDtoMapper;
@@ -13,7 +17,11 @@ import com.process.sh4re.domain.common.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/dashboard")

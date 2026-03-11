@@ -4,14 +4,14 @@ import com.process.sh4re.domain.assignment.application.data.student.FindAssignme
 import com.process.sh4re.domain.assignment.application.data.student.FindUnitAssignmentsData;
 import com.process.sh4re.domain.assignment.application.mapper.student.FindAssignmentDetailedDataMapper;
 import com.process.sh4re.domain.assignment.application.mapper.student.FindUnitAssignmentsDataMapper;
-import com.process.sh4re.domain.assignment.application.mapper.vo.*;
+import com.process.sh4re.domain.assignment.application.mapper.vo.UnitAssignmentsVoMapper;
 import com.process.sh4re.domain.assignment.domain.entity.GroupAssignment;
 import com.process.sh4re.domain.assignment.domain.entity.TestCase;
 import com.process.sh4re.domain.assignment.exception.notfound.GroupAssignmentNotFoundException;
 import com.process.sh4re.domain.assignment.repository.GroupAssignmentRepository;
 import com.process.sh4re.domain.assignment.repository.TestCaseRepository;
 import com.process.sh4re.domain.common.policy.CheckStudentPolicy;
-import com.process.sh4re.domain.assignment.vo.*;
+import com.process.sh4re.domain.assignment.vo.UnitAssignmentVo;
 import com.process.sh4re.domain.group.domain.entity.Group;
 import com.process.sh4re.domain.group.domain.entity.UserGroup;
 import com.process.sh4re.domain.group.exception.notfound.GroupNotFoundException;

@@ -41,8 +41,7 @@ public enum AuthStatusCode implements StatusCode {
     INCORRECT_TENANT_ID("INCORRECT_TENANT_ID", "테넌트 아이디가 존재하지 않거나 잘못되었습니다.", ErrorCategory.NOT_FOUND),
 
     // 409
-    ALREADY_EXISTS_USERNAME("ALREADY_EXISTS_USERNAME", "해당 아이디를 가진 유저가 이미 존재합니다.", ErrorCategory.CONFLICT),
-    ;
+    ALREADY_EXISTS_USERNAME("ALREADY_EXISTS_USERNAME", "해당 아이디를 가진 유저가 이미 존재합니다.", ErrorCategory.CONFLICT);
 
     private final String code;
     private final String message;

@@ -2,8 +2,8 @@ package com.process.sh4re.domain.exception.exception;
 
 import com.process.sh4re.domain.common.statuscode.StatusCode;
 import lombok.Getter;
+import org.springframework.http.HttpStatus;
 
-// 나중에 HttpStatus 별 예외들이 상속 받음 -> 모든 처리는 사실상 StatusCode가 담담 -> Http 의존성 최소화
 @Getter
 public abstract class ApplicationException extends RuntimeException {
 
@@ -18,4 +18,6 @@ public abstract class ApplicationException extends RuntimeException {
         super(statusCode.getMessage(), cause);
         this.statusCode = statusCode;
     }
+
+    public abstract HttpStatus getHttpStatus();
 }

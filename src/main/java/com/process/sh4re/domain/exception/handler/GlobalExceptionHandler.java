@@ -2,9 +2,7 @@ package com.process.sh4re.domain.exception.handler;
 
 import com.process.sh4re.domain.common.dto.ErrorResponse;
 import com.process.sh4re.domain.exception.exception.ApplicationException;
-import com.process.sh4re.domain.exception.mapper.HttpStatusMapper;
 import com.process.sh4re.domain.common.statuscode.CommonStatusCode;
-import com.process.sh4re.domain.common.statuscode.StatusCode;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -21,12 +19,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleApplicationException(
             ApplicationException ex
     ) {
-        StatusCode statusCode = ex.getStatusCode();
-        HttpStatus httpStatus = HttpStatusMapper.toHttpStatus(statusCode);
-
         return ResponseEntity
-                .status(httpStatus)
-                .body(ErrorResponse.of(statusCode));
+                .status(ex.getHttpStatus())
+                .body(ErrorResponse.of(ex.getStatusCode()));
     }
 
     @ExceptionHandler(Exception.class)
@@ -37,11 +32,8 @@ public class GlobalExceptionHandler {
     ) {
         log.error("Unhandled exception occurred", ex);
 
-        StatusCode statusCode = CommonStatusCode.INTERNAL_SERVER_ERROR;
-        HttpStatus httpStatus = HttpStatusMapper.toHttpStatus(statusCode);
-
         return ResponseEntity
-                .status(httpStatus)
-                .body(ErrorResponse.of(statusCode));
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ErrorResponse.of(CommonStatusCode.INTERNAL_SERVER_ERROR));
     }
 }

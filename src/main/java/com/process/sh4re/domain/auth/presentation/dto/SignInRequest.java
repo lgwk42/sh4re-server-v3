@@ -1,0 +1,18 @@
+package com.process.sh4re.domain.auth.presentation.dto;
+
+import com.process.sh4re.domain.auth.application.data.SignInCommand;
+import jakarta.validation.constraints.NotNull;
+
+public record SignInRequest(
+        @NotNull(message = "유저 아이디는 필수 입력값입니다.")
+        String username,
+        @NotNull(message = "비밀번호는 필수 입력값입니다.")
+        String password
+) {
+    public SignInCommand toCommand() {
+        return SignInCommand.builder()
+                .username(username)
+                .password(password)
+                .build();
+    }
+}

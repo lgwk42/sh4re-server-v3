@@ -16,12 +16,12 @@ import com.process.sh4re.domain.auth.presentation.docs.response.SignUpResponseDo
 import com.process.sh4re.domain.auth.presentation.docs.response.VerifyCodeForFindIdResponseDoc;
 import com.process.sh4re.domain.auth.presentation.docs.response.VerifyTokenForFindIdResponseDoc;
 import com.process.sh4re.domain.auth.presentation.docs.response.VerifyTokenForResetPasswordResponseDoc;
-import com.process.sh4re.domain.auth.presentation.dto.SendEmailDto;
-import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
-import com.process.sh4re.domain.auth.presentation.dto.SignUpDto;
-import com.process.sh4re.domain.auth.presentation.dto.VerifyCodeForFindIdDto;
-import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForFindIdDto;
-import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForResetPasswordDto;
+import com.process.sh4re.domain.auth.presentation.dto.SendEmailRequest;
+import com.process.sh4re.domain.auth.presentation.dto.SignInRequest;
+import com.process.sh4re.domain.auth.presentation.dto.SignUpRequest;
+import com.process.sh4re.domain.auth.presentation.dto.VerifyCodeForFindIdRequest;
+import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForFindIdRequest;
+import com.process.sh4re.domain.auth.presentation.dto.VerifyTokenForResetPasswordRequest;
 import com.process.sh4re.domain.common.docs.response.ErrorResponseDoc;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -51,7 +51,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = SignUpRequestDoc.class))
             )
-            SignUpDto.Request request
+            SignUpRequest request
     );
 
     @Operation(summary = "로그인", description = "아이디와 비밀번호로 로그인합니다.")
@@ -65,7 +65,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = SignInRequestDoc.class))
             )
-            SignInDto.Request request,
+            SignInRequest request,
             @Parameter(hidden = true) HttpServletResponse response
     );
 
@@ -87,7 +87,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = SendEmailRequestDoc.class))
             )
-            SendEmailDto.Request request
+            SendEmailRequest request
     );
 
     @Operation(summary = "비밀번호 재설정", description = "토큰 검증 후 비밀번호를 재설정합니다.")
@@ -101,7 +101,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = VerifyTokenForResetPasswordRequestDoc.class))
             )
-            VerifyTokenForResetPasswordDto.Request request
+            VerifyTokenForResetPasswordRequest request
     );
 
     @Operation(summary = "아이디 찾기 이메일 발송", description = "아이디 찾기 인증 코드를 이메일로 발송합니다.")
@@ -115,7 +115,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = SendEmailRequestDoc.class))
             )
-            SendEmailDto.Request request
+            SendEmailRequest request
     );
 
     @Operation(summary = "아이디 찾기 인증 코드 검증", description = "이메일로 받은 인증 코드를 검증합니다.")
@@ -129,7 +129,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = VerifyCodeForFindIdRequestDoc.class))
             )
-            VerifyCodeForFindIdDto.Request request
+            VerifyCodeForFindIdRequest request
     );
 
     @Operation(summary = "아이디 찾기 인증 토큰 검증", description = "아이디 찾기 인증 토큰을 검증합니다.")
@@ -143,7 +143,7 @@ public interface AuthControllerDocument {
                     required = true,
                     content = @Content(schema = @Schema(implementation = VerifyTokenForFindIdRequestDoc.class))
             )
-            VerifyTokenForFindIdDto.Request request
+            VerifyTokenForFindIdRequest request
     );
 
     @Operation(summary = "토큰 재발급", description = "Refresh 토큰으로 Access 토큰을 재발급합니다.")

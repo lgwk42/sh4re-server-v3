@@ -1,13 +1,13 @@
 package com.process.sh4re.domain.auth.presentation.mapper;
 
 import com.process.sh4re.domain.auth.application.data.SignInResult;
-import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
+import com.process.sh4re.domain.auth.presentation.dto.SignInResponse;
 import org.springframework.stereotype.Component;
 
 @Component
 public class SignInDtoMapper {
-    public static SignInDto.Response toResponse(SignInResult result) {
-        return SignInDto.Response.builder()
+    public static SignInResponse toResponse(SignInResult result) {
+        return SignInResponse.builder()
                 .id(result.id())
                 .username(result.username())
                 .email(result.email())

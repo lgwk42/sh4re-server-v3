@@ -33,7 +33,7 @@ public class AuthController implements AuthControllerDocument {
     @PostMapping("/signup")
     @Override
     public ResponseEntity<ApiResponse<Void>> signUp(
-        @Valid @RequestBody SignUpDto.Request request
+        @Valid @RequestBody SignUpRequest request
     ) {
         SignUpCommand command = request.toCommand();
         SignUpResult result = signUpUseCase.signUp(command);
@@ -42,8 +42,8 @@ public class AuthController implements AuthControllerDocument {
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<ApiResponse<SignInDto.Response>> signIn(
-            @Valid @RequestBody SignInDto.Request request,
+    public ResponseEntity<ApiResponse<SignInResponse>> signIn(
+            @Valid @RequestBody SignInRequest request,
             HttpServletResponse response
     ) {
         SignInCommand command = request.toCommand();
@@ -71,7 +71,7 @@ public class AuthController implements AuthControllerDocument {
 
     @PostMapping("/reset-password/email")
     public ResponseEntity<ApiResponse<Void>> sendEmailForResetPassword(
-            @Valid @RequestBody SendEmailDto.Request request
+            @Valid @RequestBody SendEmailRequest request
     ) {
         SendEmailCommand command = request.toCommand();
 
@@ -82,7 +82,7 @@ public class AuthController implements AuthControllerDocument {
 
     @PostMapping("/reset-password/token/verify")
     public ResponseEntity<ApiResponse<Void>> verifyTokenForResetPassword(
-            @Valid @RequestBody VerifyTokenForResetPasswordDto.Request request
+            @Valid @RequestBody VerifyTokenForResetPasswordRequest request
     ) {
         VerifyTokenForResetPasswordCommand command = request.toCommand();
 
@@ -93,7 +93,7 @@ public class AuthController implements AuthControllerDocument {
 
     @PostMapping("/find-id/email")
     public ResponseEntity<ApiResponse<Void>> sendEmailForFindId(
-            @Valid @RequestBody SendEmailDto.Request request
+            @Valid @RequestBody SendEmailRequest request
     ) {
         SendEmailCommand command = request.toCommand();
 
@@ -104,7 +104,7 @@ public class AuthController implements AuthControllerDocument {
 
     @PostMapping("/find-id/code/verify")
     public ResponseEntity<ApiResponse<Void>> verifyCodeForFindId(
-            @Valid @RequestBody VerifyCodeForFindIdDto.Request request
+            @Valid @RequestBody VerifyCodeForFindIdRequest request
     ) {
         VerifyCodeForFindIdCommand command = request.toCommand();
 
@@ -115,7 +115,7 @@ public class AuthController implements AuthControllerDocument {
 
     @PostMapping("/find-id/token/verify")
     public ResponseEntity<ApiResponse<Void>> verifyTokenForFindId(
-            @Valid @RequestBody VerifyTokenForFindIdDto.Request request
+            @Valid @RequestBody VerifyTokenForFindIdRequest request
     ) {
         VerifyTokenForFindIdCommand command = request.toCommand();
 

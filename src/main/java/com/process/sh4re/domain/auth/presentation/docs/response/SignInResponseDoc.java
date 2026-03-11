@@ -1,6 +1,6 @@
 package com.process.sh4re.domain.auth.presentation.docs.response;
 
-import com.process.sh4re.domain.auth.presentation.dto.SignInDto;
+import com.process.sh4re.domain.auth.presentation.dto.SignInResponse;
 import com.process.sh4re.domain.common.docs.response.SuccessResponseDoc;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -21,5 +21,5 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public class SignInResponseDoc extends SuccessResponseDoc {
 
     @Schema(description = "로그인 사용자 정보")
-    public SignInDto.Response data;
+    public SignInResponse data;
 }
